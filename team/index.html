@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ตารางงานสำหรับทีมงาน</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FBF7F1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charmonman:wght@400;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=Playfair+Display:wght@400;500&family=Taviraj:wght@400;500&display=swap">
+<style>
+/* The wedding team's run sheet: read on a phone while walking around the venue, often outdoors.
+   Ivory paper, big times, one tap to call. Read-only; the couple edit it in the app's day mode. */
+:root{--paper:#FBF7F1;--card:#FFFDFA;--cream:#F4EADF;--ink:#5B4944;--ink-2:#73605B;--line:#EADDD3;--rose:#9E6266;--rose-soft:#F6E4E2;--gold:#C7A46A;--leaf:#6F8466;
+  --f-display:"Playfair Display","Taviraj","Noto Serif Thai",Georgia,serif;--f-body:"IBM Plex Sans Thai Looped","Noto Sans Thai Looped","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;--f-script:"Allura","Charmonman",cursive}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:var(--rose)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:8px}
+.wrap{max-width:640px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+header{text-align:center;padding:10px 0 18px}
+.eyebrow{margin:0;font-size:.82rem;color:var(--ink-2)}
+.names{margin:2px 0 0;font-family:var(--f-script);font-weight:400;font-size:2.6rem;line-height:1.6;color:var(--rose)}
+.date{margin:0;font-family:var(--f-display);font-size:1.1rem}
+.now{margin:16px auto 0;max-width:440px;padding:14px 16px;border-radius:20px;background:var(--rose);color:#fff;text-align:center}
+.now p{margin:0}.now .k{font-size:.8rem;opacity:.85}.now b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.35rem;line-height:1.45}.now .n{font-size:.88rem;opacity:.9}
+.note{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--cream);font-size:.92rem;white-space:pre-wrap}
+section{margin-top:26px}
+h2{margin:0 0 10px;font-family:var(--f-display);font-weight:400;font-size:1.35rem;line-height:1.4;display:flex;align-items:center;gap:8px}
+h2 svg{width:20px;height:20px;color:var(--rose);flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
+ol.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl li:last-child{border-bottom:none}
+.tl .t{font-family:var(--f-display);font-size:1.25rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.tl .ti{margin:0;font-weight:500;line-height:1.5}
+.tl .m{margin:2px 0 0;font-size:.88rem;color:var(--ink-2)}
+.tl .own{display:inline-block;margin-top:6px;font-size:.8rem;padding:1px 10px;border-radius:999px;background:var(--rose-soft);color:var(--rose)}
+.tl li.past{opacity:.5}
+.tl li.cur .t{color:var(--rose)}
+.tl li.cur .ti::after{content:"ตอนนี้";margin-left:8px;font-size:.72rem;font-weight:400;padding:1px 9px;border-radius:999px;background:var(--rose);color:#fff;vertical-align:.15em}
+ul.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:none}
+.list .g{flex:1;min-width:0}
+.list .ti{margin:0;font-weight:500;line-height:1.45}
+.list .m{margin:1px 0 0;font-size:.86rem;color:var(--ink-2);overflow-wrap:anywhere}
+.call{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--leaf);color:#fff;text-decoration:none;font-size:.92rem;font-weight:500}
+.call svg{width:16px;height:16px}
+.maplink{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-size:.9rem}
+.chk{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff}
+.chk.on{background:var(--leaf);border-color:var(--leaf)}
+.chk svg{width:14px;height:14px}
+li.done .ti{text-decoration:line-through;color:var(--ink-2)}
+.empty{margin:0;padding:14px 0;color:var(--ink-2);font-size:.92rem}
+.msg{margin:60px auto;max-width:380px;text-align:center}
+.msg h1{font-family:var(--f-display);font-weight:400;font-size:1.6rem;margin:0 0 8px}
+.msg p{color:var(--ink-2)}
+footer{margin-top:30px;text-align:center;font-size:.8rem;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="msg" id="state" aria-live="polite"><p>กำลังโหลดตารางงาน…</p></div>
+  <div id="sheet" hidden>
+    <header>
+      <p class="eyebrow">ตารางงานสำหรับทีมงาน</p>
+      <h1 class="names" id="names"></h1>
+      <p class="date" id="date"></p>
+      <div class="now" id="now" hidden aria-live="polite"></div>
+      <p class="note" id="note" hidden></p>
+    </header>
+    <section aria-labelledby="h1s"><h2 id="h1s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>กำหนดการ</h2><div class="card"><ol class="tl" id="tl"></ol></div></section>
+    <section aria-labelledby="h2s"><h2 id="h2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/></svg>ติดต่อด่วน</h2><div class="card"><ul class="list" id="contacts"></ul></div></section>
+    <section aria-labelledby="h3s"><h2 id="h3s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>ผู้ให้บริการ</h2><div class="card"><ul class="list" id="vendors"></ul></div></section>
+    <section aria-labelledby="h4s"><h2 id="h4s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>สถานที่</h2><div class="card"><ul class="list" id="places"></ul></div></section>
+    <section aria-labelledby="h5s"><h2 id="h5s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>ของที่ต้องนำไป</h2><div class="card"><ul class="list" id="bring"></ul></div></section>
+    <footer id="foot"></footer>
+  </div>
+</div>
+<script src="../rsvp/config.js"></script>
+<script>
+(function(){
+"use strict";
+const C=window.RSVP_CONFIG||{};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TOKEN=(new URLSearchParams(location.search).get('t')||'').trim();
+const CAT={venue:'สถานที่จัดงาน',catering:'อาหารและเครื่องดื่ม',outfits:'ชุดแต่งงาน',rings:'แหวน',photo:'ช่างภาพและวิดีโอ',makeup:'แต่งหน้าและทำผม',flowers:'ดอกไม้และตกแต่ง',invites:'การ์ดและของชำร่วย',ceremony:'พิธีการและศาสนา',ent:'ดนตรีและความบันเทิง',travel:'การเดินทางและที่พัก',misc:'เบ็ดเตล็ด'};
+const PHONE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/></svg>';
+const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+const isISO=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');const isTime=t=>/^\d{1,2}:\d{2}$/.test(t||'');
+const tmin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+const bkk=()=>{const d=new Date(Date.now()+7*36e5);return {iso:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes()}};
+const tel=p=>{const d=String(p||'').replace(/[^\d+]/g,'');return d.length>=6?d:''};
+const call=p=>tel(p)?`<a class="call" href="tel:${esc(tel(p))}" aria-label="โทร ${esc(p)}">${PHONE} โทร</a>`:'';
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+function state(h,p){$('state').hidden=false;$('sheet').hidden=true;$('state').innerHTML=`<h1>${h}</h1><p>${p}</p>`}
+let data=null;
+async function load(){if(!TOKEN){state('ต้องเปิดจากลิงก์ของบ่าวสาว','ขอลิงก์ตารางงานจากบ่าวสาว ลิงก์จะมี ?t= ต่อท้าย');return}
+ if(!C.supabaseUrl||!C.supabaseKey){state('ยังเปิดไม่ได้','หน้านี้ยังไม่ได้เชื่อมกับระบบ');return}
+ try{const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/team_sheet',{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify({p_token:TOKEN})});
+  const j=await r.json();if(!r.ok||!j||!j.ok){if(!data)state('ลิงก์นี้ใช้ไม่ได้แล้ว','บ่าวสาวอาจเปลี่ยนลิงก์ใหม่ ขอลิงก์ล่าสุดจากบ่าวสาวได้เลย');return}
+  data=j;draw()}catch(e){if(!data)state('โหลดไม่สำเร็จ','ตรวจสอบอินเทอร์เน็ตแล้วลองเปิดใหม่อีกครั้ง')}}
+function draw(){const d=data;$('state').hidden=true;$('sheet').hidden=false;
+ $('names').textContent=[d.nameA,d.nameB].filter(Boolean).join(' & ');document.title='ตารางงาน · '+$('names').textContent;
+ $('date').textContent=isISO(d.weddingDate)?new Date(d.weddingDate+'T12:00:00').toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+ if(d.note){$('note').hidden=false;$('note').textContent=d.note}
+ const w=d.wday||[];const by=t=>w.filter(x=>x.type===t);
+ const sched=by('schedule').sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
+ const today=bkk();const on=isISO(d.weddingDate)&&today.iso===d.weddingDate;let cur=-1;if(on)sched.forEach((x,i)=>{if(isTime(x.time)&&tmin(x.time)<=today.min)cur=i});
+ $('tl').innerHTML=sched.length?sched.map((x,i)=>`<li class="${on&&i<cur?'past':''} ${on&&i===cur?'cur':''}"><span class="t">${esc(x.time||'—')}</span><div><p class="ti">${esc(x.title)}</p>${x.location||x.note?`<p class="m">${esc([x.location,x.note].filter(Boolean).join(' · '))}</p>`:''}${x.owner?`<span class="own">ดูแลโดย ${esc(x.owner)}</span>`:''}</div></li>`).join(''):'<li><span></span><p class="empty">บ่าวสาวยังไม่ได้ใส่กำหนดการ</p></li>';
+ const nw=$('now');if(on&&sched.length){const c=sched[cur],n=sched[cur+1];nw.hidden=false;nw.innerHTML=c?`<p class="k">ตอนนี้</p><b>${esc(c.title)}</b>${n?`<p class="n">ถัดไป ${esc(n.time)} · ${esc(n.title)}${n.owner?' · '+esc(n.owner):''}</p>`:''}`:`<p class="k">วันนี้วันงาน</p><b>เริ่ม ${esc(n.time)} น.</b><p class="n">${esc(n.title)}</p>`}else nw.hidden=true;
+ const contacts=by('contact');$('contacts').innerHTML=contacts.length?contacts.map(x=>`<li><div class="g"><p class="ti">${esc(x.title)}</p>${x.owner||x.phone?`<p class="m">${esc([x.owner,x.phone].filter(Boolean).join(' · '))}</p>`:''}</div>${call(x.phone)}</li>`).join(''):'<li><p class="empty">ยังไม่มีรายชื่อติดต่อด่วน</p></li>';
+ const vs=d.vendors||[];$('vendors').innerHTML=vs.length?vs.map(v=>`<li><div class="g"><p class="ti">${esc(v.name)}</p><p class="m">${esc([CAT[v.cat]||'',v.contact,v.phone].filter(Boolean).join(' · '))}</p></div>${call(v.phone)}</li>`).join(''):'<li><p class="empty">ยังไม่มีผู้ให้บริการที่จองแล้ว</p></li>';
+ const pl=by('place');$('places').innerHTML=pl.length?pl.map(x=>`<li><div class="g"><p class="ti">${esc(x.title)}</p>${x.note?`<p class="m">${esc(x.note)}</p>`:''}</div>${safeUrl(x.link)?`<a class="maplink" href="${esc(x.link)}" target="_blank" rel="noopener">เปิดแผนที่</a>`:''}</li>`).join(''):'<li><p class="empty">ยังไม่มีสถานที่</p></li>';
+ const br=by('bring');$('bring').innerHTML=br.length?br.map(x=>`<li class="${x.done?'done':''}"><span class="chk ${x.done?'on':''}" role="img" aria-label="${x.done?'เตรียมแล้ว':'ยังไม่ได้เตรียม'}">${x.done?TICK:''}</span><div class="g"><p class="ti">${esc(x.title)}</p>${x.owner?`<p class="m">${esc(x.owner)}</p>`:''}</div></li>`).join(''):'<li><p class="empty">ยังไม่มีรายการ</p></li>';
+ $('foot').textContent='อัปเดตล่าสุด '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น. · หน้านี้ดูได้อย่างเดียว บ่าวสาวแก้ไขได้จากแอป'}
+load();setInterval(()=>{if(!document.hidden)load()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data)load()});
+})();
+</script>
+</body>
+</html>

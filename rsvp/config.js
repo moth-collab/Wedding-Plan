@@ -8,8 +8,11 @@ window.RSVP_CONFIG = {
   lang: 'en',
 
   // ชื่อที่จะแสดงบนหน้าเชิญ
-  nameA: 'ชื่อของคุณ',
-  nameB: 'ชื่อคู่ของคุณ',
+  nameA: 'วชิรพงศ์',
+  nameB: 'มนชนก',
+  // ชื่อเต็มพร้อมนามสกุล แสดงเป็นลายเซ็นใต้ข้อความต้อนรับ
+  fullA: 'วชิรพงศ์ อาภรณ์พงษ์',
+  fullB: 'มนชนก อภิชนพงศ์พันธ์',
 
   // วันและเวลา (รูปแบบ ปปปป-ดด-วว และ ชช:นน เวลาไทย)
   weddingDate: '2027-10-27',
@@ -94,20 +97,33 @@ window.RSVP_CONFIG = {
   supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml6a2d2dGJxdm9reGtzcnBweGxtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwNTY2NjAsImV4cCI6MjEwODYzMjY2MH0.2l1aIcbp_rfyUSUr7muQkx0fS0sQm7SzbrFIT1UqfvI',
   // ลิงก์ที่แขกเปิดต้องมี ?k=... ต่อท้าย คัดลอกลิงก์เต็มได้จากแอป OUR DAY › การ์ดเชิญ
 
-  // (ไม่บังคับ) URL ของ Google Apps Script สำหรับส่งคำเชิญ Google Calendar ให้แขกที่ตอบรับ
-  calendarEndpoint: '',
+  // Google Apps Script (Web app) ของ Google Sheet "RSVP": ทุกคำตอบของแขกจะถูกเขียนลงชีตทันที
+  // และแขกที่ตอบรับพร้อมอีเมลจะได้คำเชิญ Google Calendar · เว้นว่าง = ไม่ส่งไปชีต
+  calendarEndpoint: 'https://script.google.com/macros/s/AKfycbyKByERHMiJvF2kVytNibkoNh_E1LFDO5wfEOQI8D5lIlSFtJrWOMXSVLzANnWsdVl7/exec',
 
   // ถ้าตั้ง INVITE_CODE ใน Apps Script ให้เปลี่ยนเป็น true เพื่อแสดงช่องกรอกรหัสจากการ์ด
   askInviteCode: false,
 
-  maxPlus: 3,              // จำนวนผู้ติดตามสูงสุดที่แขกเลือกได้
+  maxPlus: 1,              // จำนวนผู้ติดตามสูงสุดที่แขกเลือกได้ (กำหนดรายคนได้ในแอป › แขก › แก้ไขแขก › ผู้ติดตามได้สูงสุด)
+
+  // ---------- คำถามที่แขกมักถาม ----------
+  // เรื่องการแต่งกายและเวลาที่ควรมาถึง การ์ดสร้างให้เองจากธีมและกำหนดการ
+  // ใส่คำตอบ (a / aEn) เมื่อพร้อม คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น
+  faq: [
+    { q: 'มีที่จอดรถไหม', a: '', qEn: 'Is there parking?', aEn: '' },
+    { q: 'พาลูกหลานมาด้วยได้ไหม', a: '', qEn: 'Can I bring my children?', aEn: '' },
+    { q: 'เดินทางด้วยรถสาธารณะได้อย่างไร', a: '', qEn: 'How do I get there by public transport?', aEn: '' },
+    { q: 'ถ้ามาร่วมงานไม่ได้ แต่อยากร่วมยินดี', a: '', qEn: 'I can’t come but would love to send my best', aEn: '' },
+  ],
 
   // ---------- ข้อความภาษาอังกฤษ ----------
   // เวอร์ชันภาษาอังกฤษของข้อความด้านบน ใส่เฉพาะส่วนที่อยากแปล ช่องที่เว้นว่างจะใช้ข้อความภาษาไทยแทน
   // (ปุ่ม เมนู และคำอธิบายบนการ์ดแปลให้อัตโนมัติแล้ว ส่วนนี้คือข้อความที่คุณเขียนเอง)
   en: {
-    nameA: 'Your name',
-    nameB: 'Your partner’s name',
+    nameA: 'Moth',
+    nameB: 'Mon',
+    fullA: 'Wachirapong Arpornpong',
+    fullB: 'Monchanok Apichonpongpun',
     welcome: 'We would love you to be part of our big day. Thank you for taking a moment to reply, so we can save you a seat and plan the food just right.',
     venue: {
       sub: 'On the Chao Phraya River',

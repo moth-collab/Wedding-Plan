@@ -4,21 +4,30 @@
  * - ถ้าแขกตอบ "ไปร่วมงาน" และใส่อีเมล จะเพิ่มแขกเข้าอีเวนต์งานแต่งในปฏิทิน และ Google ส่งคำเชิญให้ทางอีเมล
  * - ถ้าแขกเปลี่ยนคำตอบเป็น "ไม่สะดวก" หรือ "ยังไม่แน่ใจ" จะเอาชื่อออกจากอีเวนต์ (ไม่ส่งอีเมลแจ้ง)
  * - แขกไม่เห็นรายชื่อแขกคนอื่นในอีเวนต์
+ * - รับข้อมูลสำรองจากแอป OUR DAY วันละครั้ง (แท็บที่ขึ้นต้นด้วย "สำรอง ·")
+ * - keepAlive เรียกฐานข้อมูลวันละครั้ง กันโปรเจกต์ Supabase แบบฟรีหยุดทำงานเมื่อไม่มีคนใช้ 7 วัน
+ *   (รันฟังก์ชัน installTriggers ครั้งเดียวเพื่อตั้งเวลา)
  *
  * ขั้นตอนติดตั้งอยู่ใน README.md
  */
 const CONFIG = {
   SHEET_NAME: 'RSVP',
-  EVENT_TITLE: 'งานแต่งงาน ชื่อของคุณ & ชื่อคู่ของคุณ',
+  EVENT_TITLE: 'งานแต่งงาน วชิรพงศ์ & มนชนก',
   EVENT_DATE: '2027-10-27',      // ปปปป-ดด-วว
-  START_TIME: '18:00',           // ชช:นน เวลาไทย
-  END_TIME: '21:30',
+  START_TIME: '07:30',           // ชช:นน เวลาไทย (ตรงกับกำหนดการบนการ์ด: ลงทะเบียน 07:30 – เลี้ยงกลางวันถึง ~13:00)
+  END_TIME: '13:00',
   TIMEZONE: 'Asia/Bangkok',
-  LOCATION: '',                  // ชื่อและที่อยู่สถานที่
+  LOCATION: 'RARIN, 59 ซอยราษฎร์บูรณะ 11 แขวงบางปะกอก เขตราษฎร์บูรณะ กรุงเทพฯ 10140',
   DESCRIPTION: 'ขอบคุณที่ตอบรับคำเชิญ แล้วพบกันในวันงาน',
   CALENDAR_ID: 'primary',        // ปฏิทินหลักของบัญชีที่ติดตั้งสคริปต์
   SEND_INVITES: true,            // false = เก็บลงชีตอย่างเดียว ไม่เพิ่มแขกเข้าปฏิทิน
   INVITE_CODE: ''                // ใส่รหัส (เช่น 'OURDAY27') ถ้าอยากให้เฉพาะคนที่มีการ์ดตอบได้ แล้วตั้ง askInviteCode: true ใน config.js
+};
+
+// ฐานข้อมูลของแอป (คีย์ anon เป็นคีย์สาธารณะ ใช้เพื่อ keepAlive เท่านั้น)
+const SUPABASE = {
+  URL: 'https://izkgvtbqvokxksrppxlm.supabase.co',
+  ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml6a2d2dGJxdm9reGtzcnBweGxtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwNTY2NjAsImV4cCI6MjEwODYzMjY2MH0.2l1aIcbp_rfyUSUr7muQkx0fS0sQm7SzbrFIT1UqfvI'
 };
 
 const HEADERS = ['submittedAt', 'name', 'email', 'phone', 'rsvp', 'plus', 'diet', 'side', 'message', 'calendar'];
@@ -26,6 +35,9 @@ const HEADERS = ['submittedAt', 'name', 'email', 'phone', 'rsvp', 'plus', 'diet'
 /** รันครั้งแรกครั้งเดียวจากหน้า Apps Script (เลือกฟังก์ชัน setup แล้วกด Run) เพื่อสร้างชีตและอีเวนต์ */
 function setup() {
   sheet_();
+  if (typeof Calendar === 'undefined') {
+    throw new Error('ยังไม่ได้เปิดบริการ Google Calendar API: ที่แถบซ้าย Services กด + เลือก Google Calendar API แล้วกด Add จากนั้นรัน setup อีกครั้ง (ชีตและ Web app ใช้งานได้แล้ว ส่วนนี้เฉพาะการส่งคำเชิญเข้าปฏิทิน)');
+  }
   const id = ensureEvent_();
   const ev = Calendar.Events.get(CONFIG.CALENDAR_ID, id);
   Logger.log('พร้อมใช้งาน · อีเวนต์: ' + ev.htmlLink);
@@ -42,6 +54,7 @@ function doPost(e) {
     lock.waitLock(20000);
     let d = {};
     try { d = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) { return json_({ ok: false, error: 'format' }); }
+    if (d.action === 'backup') return backup_(d);                    // ข้อมูลสำรองจากแอป
     if (d.website) return json_({ ok: true });                       // กับดักบอท
     if (CONFIG.INVITE_CODE && String(d.code || '').trim().toUpperCase() !== CONFIG.INVITE_CODE.trim().toUpperCase()) {
       return json_({ ok: false, error: 'code' });
@@ -70,6 +83,56 @@ function doPost(e) {
   } finally {
     try { lock.releaseLock(); } catch (e) {}
   }
+}
+
+/** รันครั้งเดียว: ตั้งเวลาให้ keepAlive ทำงานทุกวัน */
+function installTriggers() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'keepAlive').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('keepAlive').timeBased().everyDays(1).atHour(9).create();
+  keepAlive();
+  Logger.log('ตั้งเวลาแล้ว: keepAlive จะเรียกฐานข้อมูลทุกวันประมาณ 9 โมงเช้า');
+}
+
+/** เรียกฐานข้อมูลหนึ่งครั้ง (ไม่อ่านหรือเขียนข้อมูลจริง) ให้ Supabase รู้ว่ายังมีคนใช้ */
+function keepAlive() {
+  const r = UrlFetchApp.fetch(SUPABASE.URL + '/rest/v1/rpc/game_board', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { apikey: SUPABASE.ANON_KEY, Authorization: 'Bearer ' + SUPABASE.ANON_KEY },
+    payload: JSON.stringify({ p_token: 'keepalive' })
+  });
+  Logger.log('keepAlive: ' + r.getResponseCode());
+}
+
+/**
+ * ข้อมูลสำรองจากแอป: เขียนทับแท็บ "สำรอง · ชื่อแท็บ" ทุกครั้ง
+ * รหัสสำรองข้อมูลมาจากแอปในการสำรองครั้งแรก แล้วเก็บไว้ใน Script Properties (BACKUP_KEY)
+ * ครั้งต่อไปต้องตรงกันเท่านั้น ถ้าต้องการเริ่มใหม่ ลบ BACKUP_KEY ใน Project Settings › Script Properties
+ */
+function backup_(d) {
+  const key = String(d.key || '');
+  if (!/^[a-z0-9]{24,64}$/.test(key)) return json_({ ok: false, error: 'key' });
+  const props = PropertiesService.getScriptProperties();
+  const saved = props.getProperty('BACKUP_KEY');
+  if (!saved) props.setProperty('BACKUP_KEY', key);
+  else if (saved !== key) return json_({ ok: false, error: 'key' });
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheets = d.sheets || {};
+  const cell = v => v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : v);
+  Object.keys(sheets).slice(0, 12).forEach(name => {
+    const rows = (Array.isArray(sheets[name]) ? sheets[name] : []).slice(0, 5000).map(r => (Array.isArray(r) ? r : []).slice(0, 40).map(v => safe_(cell(v))));
+    if (!rows.length) return;
+    const width = Math.max.apply(null, rows.map(r => r.length).concat([1]));
+    const grid = rows.map(r => r.concat(new Array(width - r.length).fill('')));
+    const title = ('สำรอง · ' + String(name)).slice(0, 90);
+    const sh = ss.getSheetByName(title) || ss.insertSheet(title);
+    sh.clearContents();
+    sh.getRange(1, 1, grid.length, width).setValues(grid);
+    sh.setFrozenRows(1);
+  });
+  const log = ss.getSheetByName('สำรอง · เวลา') || ss.insertSheet('สำรอง · เวลา');
+  if (log.getLastRow() === 0) log.appendRow(['สำรองเมื่อ', 'แท็บ']);
+  log.appendRow([new Date(), Object.keys(sheets).join(', ')]);
+  return json_({ ok: true });
 }
 
 /* ---------- helpers ---------- */

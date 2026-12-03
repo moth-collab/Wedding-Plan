@@ -17,7 +17,7 @@ const D = Math.PI / 180;
 
 export const ZONES = {
   garden:   {name:'Ring Garden', th:'สวนวงกลมริมน้ำ', desc:'สนามหญ้าวงกลมริมแม่น้ำ จัดเป็นมุมถ่ายรูป มีซุ้มห่วงดอกไม้ กำแพงดอกไม้ และกรอบรูปทอง ไม่มีโต๊ะนั่ง', facts:['กลางแจ้ง','บูธถ่ายรูป · ไม่มีที่นั่ง']},
-  hall:     {name:'Rarin Hall', th:'ห้องจัดเลี้ยงริมน้ำ', desc:'ห้องจัดเลี้ยงหลักชั้นล่าง ประตูกระจกโค้งเปิดออกสู่สวน มองเห็นแม่น้ำเจ้าพระยา', facts:['ในร่ม · ชั้น 1','โต๊ะค็อกเทล · ยืน 400']},
+  hall:     {name:'Rarin Hall', th:'ห้องจัดเลี้ยงริมน้ำ', desc:'ห้องจัดเลี้ยงหลักชั้นล่าง ประตูกระจกโค้งเปิดออกสู่สวน มองเห็นแม่น้ำเจ้าพระยา', facts:['ในร่ม · ชั้น 1','โต๊ะค็อกเทล 12 ตัว · มุมนั่ง 24 ที่']},
   ballad:   {name:'Ballad Riverside', th:'ห้องกระจกโค้งชั้น 2', desc:'ห้องกระจกโค้งบนชั้นสอง วิวแม่น้ำกว้าง 180 องศา', facts:['ในร่ม · ชั้น 2','ประมาณ 100 คน']},
   rooftop:  {name:'Rooftop', th:'ดาดฟ้า', desc:'ดาดฟ้าส่วนตัว มองเห็นสะพานพระราม 3 และพระราม 9 เหมาะกับช่วงหลังงาน', facts:['กลางแจ้ง · ดาดฟ้า','100–150 คน']},
   moonlight:{name:'Moonlight', th:'ห้องเล็กและคอร์ทบันไดเวียน', desc:'ห้องขนาดเล็กเปิดสู่คอร์ทส่วนตัว ขึ้นด้วยบันไดเวียนจาก Ring Courtyard', facts:['ในร่ม + คอร์ท','นั่ง 50 · แบบแถว 80']}
@@ -25,7 +25,7 @@ export const ZONES = {
 const ZONE_ORDER = ['garden','hall','ballad','rooftop','moonlight'];
 const ZONES_EN = {
   garden:   {th:'Riverside lawn', desc:'The circular riverside lawn, set up as our photo garden: a floral hoop, a flower wall and a golden frame. No seating here.', facts:['Outdoor','Photo booths · no seating']},
-  hall:     {th:'Riverside ballroom', desc:'The main ground-floor ballroom. Arched glass doors open onto the garden and the Chao Phraya.', facts:['Indoor · level 1','Cocktail tables · 400 standing']},
+  hall:     {th:'Riverside ballroom', desc:'The main ground-floor ballroom. Arched glass doors open onto the garden and the Chao Phraya.', facts:['Indoor · level 1','12 cocktail tables · 24 lounge seats']},
   ballad:   {th:'Curved glass room, level 2', desc:'A curved glass room on the second floor with a sweeping 180° river view.', facts:['Indoor · level 2','About 100 guests']},
   rooftop:  {th:'Rooftop', desc:'A private rooftop looking out to the Rama III and Rama IX bridges, made for the after-party.', facts:['Outdoor · rooftop','100–150 guests']},
   moonlight:{th:'Intimate room & spiral-stair courtyard', desc:'A small room opening onto a private courtyard, reached by a spiral stair from the Ring Courtyard.', facts:['Indoor + courtyard','50 seated · 80 theatre']}
@@ -779,13 +779,10 @@ function buildEngine(T, stage, labelBtns, o) {
     // dance floor, aisle, cocktail tables
     k.put(GB, IM.gold, 0, .006, -3.4, 6.7, .012, 5.7); k.put(GB, IM.dance, 0, .012, -3.4, 6.5, .024, 5.5);
     k.put(GB, IM.carpet, 0, .006, 3.4, 1.8, .012, 9.2);
+    // about 100 guests: 12 high-top tables (one per 8-10 people) and lounge corners seating ~24 elders
     let ci = 0;
-    for (const x of [-9, -6.7, -4.5, 4.5, 6.7, 9]) for (const z of [-4.7, -2.1, .5, 3.1, 5.7]) {
-      if (x === -9 && z > 2) continue;   // keep the bar front clear
-      cocktail(k, x + (rnd() - .5) * .5, z + (rnd() - .5) * .5, rnd, ci++ % 3 === 0 ? 2 : 0);
-    }
-    for (const [x, z] of [[-2.6, 3], [2.6, 3], [-2.6, 6.2], [2.6, 6.2]]) cocktail(k, x, z, rnd, 0);
-    lounge(k, 9.6, 7.3, rnd);   // a soft corner for elders by the garden doors
+    for (const x of [-8.2, -5.2, 5.2, 8.2]) for (const z of [-4.2, .2, 4.4]) cocktail(k, x + (rnd() - .5) * .4, z + (rnd() - .5) * .4, rnd, ci++ % 3 === 0 ? 2 : 0);
+    for (const [x, z] of [[-4.6, 7.1], [4.6, 7.1], [9.6, 7.3], [-9.4, -6.7]]) lounge(k, x, z, rnd);
     // cake table
     k.put(GC, M.cloth, 5.6, .4, -6.7, .55, .8, .55);
     [[.38, .3], [.29, .28], [.2, .26]].reduce((y, [r, h]) => { k.put(GC, M.cloth, 5.6, y + h / 2, -6.7, r, h, r); return y + h; }, .8);
@@ -797,7 +794,7 @@ function buildEngine(T, stage, labelBtns, o) {
     for (const z of [-6, -2, 1.6]) k.put(GS, M.bulb, -W / 2 + .1, 2.6, z, .09, .14, .09);
     for (const [x, z] of [[0, -3.4], [-6.7, -2.7], [6.7, -2.7], [-6.7, 4.5], [6.7, 4.5]]) chandelier(k, x, H - 1.1, z, .85);
     return {view: {pos: [0, 1.65, 7.7], from: [0, 1.9, 10.4], yaw: 0, pitch: -.04}, box: [-10.6, 11.2, -6.3, 8.4], warm: [[0, 3.2, -3.4], [-6.7, 3.2, 1], [6.7, 3.2, 1]], inside: true,
-      spots: [{t: 'เวทีและซุ้มดอกไม้', e: 'Stage & floral arch', p: [0, 1.1, -7.2]}, {t: 'ฟลอร์เต้นรำ', e: 'Dance floor', p: [0, .35, -3.4]}, {t: 'โต๊ะค็อกเทล', e: 'Cocktail tables', p: [-4.5, 1.75, .5]}, {t: 'บาร์เครื่องดื่ม', e: 'Bar', p: [-10.9, 1.5, 4.8]}, {t: 'โต๊ะเค้ก', e: 'Cake table', p: [5.6, 1.95, -6.7]}, {t: 'วิวสวน', e: 'Garden view', p: [11.6, 2.6, 1.5]}]};
+      spots: [{t: 'เวทีและซุ้มดอกไม้', e: 'Stage & floral arch', p: [0, 1.1, -7.2]}, {t: 'ฟลอร์เต้นรำ', e: 'Dance floor', p: [0, .35, -3.4]}, {t: 'โต๊ะค็อกเทล', e: 'Cocktail tables', p: [-5.2, 1.75, .2]}, {t: 'มุมนั่งผู้ใหญ่', e: 'Lounge seating', p: [4.6, 1.3, 7.1]}, {t: 'บาร์เครื่องดื่ม', e: 'Bar', p: [-10.9, 1.5, 4.8]}, {t: 'โต๊ะเค้ก', e: 'Cake table', p: [5.6, 1.95, -6.7]}, {t: 'วิวสวน', e: 'Garden view', p: [11.6, 2.6, 1.5]}]};
   }
   function buildBallad(S, k, rnd) {
     const R = 7.5, H = 3.8, g0 = Math.PI - 1.95, gl = 3.9;

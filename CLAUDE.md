@@ -12,12 +12,13 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
 | | |
 |---|---|
 | App (couple, login required) | https://moth-collab.github.io/Wedding-Plan/ → `index.html` |
-| Guest RSVP page | `https://moth-collab.github.io/Wedding-Plan/rsvp/?k=<rsvp_token>` → `rsvp/` (content/config in `rsvp/config.js`). English by default with a ภาษาไทย switch (`?lang=th`, remembered per device); English wording for couple-written text lives in `config.en`, static UI text in `DICT` + `T(th,en)` in `rsvp/index.html`. Opens with an envelope, then one full-screen page per section (scroll-snap). `&to=Name` greets a guest by name and pre-fills the forms; live countdown (days · hours · minutes to the first schedule time); music (`config.music` = `rsvp/music/lover.m4a`, else a synthesised music box) starts with the envelope tap, pause is remembered per session; day-of mode on the wedding day (Bangkok) shows what's on now/next plus directions, game and wishes on the cover — preview with `&day=1` or `&day=09:30` |
+| Guest RSVP page | `https://moth-collab.github.io/Wedding-Plan/rsvp/?k=<rsvp_token>` → `rsvp/` (content/config in `rsvp/config.js`). English by default with a ภาษาไทย switch (`?lang=th`, remembered per device); English wording for couple-written text lives in `config.en`, static UI text in `DICT` + `T(th,en)` in `rsvp/index.html`. Opens with an envelope, then one full-screen page per section (scroll-snap). `&to=Name` greets a guest by name and pre-fills the forms; live countdown (days · hours · minutes to the first schedule time); music (`config.music` = `rsvp/music/lover.m4a`, else a synthesised music box) starts with the envelope tap, pause is remembered per session; day-of mode on the wedding day (Bangkok) shows what's on now/next plus directions, game and wishes on the cover — preview with `&day=1` or `&day=09:30`. Personal links carry `&g=<guest key>`: the card calls `guest_card` to greet the guest, pre-fill the form and show "you already replied" (with an edit button); on the wedding day it shows a check-in QR (`../?ci=<key>#checkin`). Also: FAQ (`config.faq` + auto dress code/arrival time; empty answers are hidden), larger-text toggle (`inv-big`), reply-by date on the cover, add-to-calendar (Google + .ics). `config.maxPlus` is 1; a guest's `plusMax` overrides it |
 | Guest quiz game | `https://moth-collab.github.io/Wedding-Plan/game/?k=<rsvp_token>` → `game/` (`?board=1` projector leaderboard, `?embed=1` app preview; demo questions when there is no token or no backend) |
+| Team run sheet | `team/?t=<settings.teamToken>` → `team/index.html`, read-only day-of schedule, contacts, booked vendors, places, things to bring (RPC `team_sheet`). Created/rotated in the app's day view |
 | Hosting | GitHub Pages, branch `main`, root. Every push to `main` deploys in ~1–2 min. No build step. |
 | Backend | Supabase project **`our-day`**, ref `izkgvtbqvokxksrppxlm` (org "moth-collab's Org", free plan, ap-southeast-1) |
-| Schema | `supabase/schema.sql` (migration `20261027024417_our_day_core`) + `supabase/migrations/20261203090000_guest_wishes_game.sql` (applied 2026-12-03) |
-| Optional calendar invites | `apps-script/` (Google Apps Script, not deployed yet) |
+| Schema | `supabase/schema.sql` (migration `20261027024417_our_day_core`) + `supabase/migrations/20261203090000_guest_wishes_game.sql` + `20261203120000_guest_keys_team_sheet.sql` (both applied 2026-12-03) |
+| Google Sheet / Apps Script | `apps-script/Code.gs`, deployed as a Web app (URL in `rsvp/config.js` `calendarEndpoint`). Every RSVP is appended to the sheet; the app's daily backup (`action:'backup'`, key = `settings.backupKey`, trust-on-first-use) writes "สำรอง · …" tabs; `installTriggers()` adds a daily `keepAlive` so the free Supabase project doesn't pause; Calendar invites optional (`setup`). After editing Code.gs redeploy: Manage deployments → edit → New version |
 
 ## Stack and architecture
 
@@ -25,15 +26,17 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
   Loads `supabase-js@2.45.4` UMD from jsDelivr and `config.js` (Supabase URL + **anon** key, which is public by design).
 - Rendering: each view is a function returning an HTML string (`vHome`, `vTasks`, `vBudget`, `vGuests`, `vGifts`,
   `vIdeas`, `vVendors`, `vCalendar`, `vOptions`, `vDay`, `vInvite`, `vWishes`, `vGame`). `render()` rebuilds `#main` and restores focus.
-  Hash routes: `#home #tasks #budget #guests #gifts #ideas #vendors #calendar #options #day #invite #wishes #game`.
+  Hash routes: `#home #tasks #budget #guests #gsum #checkin #gifts #ideas #vendors #calendar #options #day #invite #wishes #game`.
+  Main menu: home, tasks (วางแผน: tasks/budget/gifts/ideas), **guests** (แขก: list `#guests`, summary + caterer `#gsum`, check-in `#checkin`), vendors, invite (invite/wishes/game), calendar, options.
 - `venue3d.js` is the shared 3D venue (RARIN) used by the app's vendors view (`venueCard()` in `vVendors`, mounted by `mountVenue()`; `ACT.venueZone` jumps there from the invite view) and the RSVP page.
   Each zone has a lazily built interior: "เข้าไปเดินชม" / "Walk inside" switches to a first-person view (tap the floor to walk,
   drag to look, zone chips hop between rooms). `createVenue({lang:'en'})` gives English labels.
 - The "เราสองคน" page (`vUs`, `#us`) is removed from the menu (`#us` falls back to home; the function is still in the file).
-  The game has its own menu `#game` with the guest link and a QR code (qrcode-generator from jsDelivr, PNG download for printing).
+  The game page `#game` (a tab under the invite menu) has the guest link and a QR code (qrcode-generator from jsDelivr, PNG download for printing).
 - Events: one delegated listener. `data-act="name"` → `ACT.name(id)`, `data-chg` → `CHG`, `data-ui="key"` → `S.ui[key]`,
   `<form data-form="name">` → `FORMS.name`. Modals/forms via `openForm({title, fields, values, onSave, onDelete, validate, mount})`.
-- Guests view: "ส่งการ์ด" per guest (`guestCardModal`) builds the personal link (`guestCardLink`: rsvp link + `to` + `lang`), shares via LINE/copy, and stores `callName`, `lang`, `sentAt` on the guest record (no schema change).
+- Guests view: one button per guest opens `guestCardModal(id, kind)` with three kinds (`GC_KIND`): invite (`sentAt`), reminder for non-responders (`remindedAt`), thank-you after the wedding (`thankedAt`, optional `settings.albumUrl`). It gives each guest a random `key`, builds the personal link (`guestCardLink`: rsvp link + `g=key` + `lang`, `to` only in demo), shares via LINE/copy, makes a 1080×1350 card image with the guest's name (`cardImage`), and has "next guest". Guest fields: `callName lang key sentAt remindedAt thankedAt plusMax arrivedAt checkedIn`.
+- Settings fields added by the app: `teamToken teamNote backupKey backupAt albumUrl`.
 - Always escape user text with `esc()` when building HTML.
 - Section markers in `index.html` (search for `/* ===`): constants, utils, state, calculations, render core, each view,
   modal/form infra, entity forms, actions, demo, live boot (Supabase).
@@ -45,9 +48,9 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
   `tasks expenses vendors guests events ideas polls memories quests answers activity wday gifts wishes plays`.
   Adding a collection = add it to `COLS` in `index.html` **and** to the `col` check constraint (new migration).
 - RLS: members of a workspace only (`is_member()`). RPCs: `create_workspace`, `join_workspace(code)`,
-  `rotate_invite_code`, `submit_rsvp(token, payload)` (anon, used by the RSVP page; matches guests by email/phone/name).
+  `rotate_invite_code`, `submit_rsvp(token, payload)` (anon, used by the RSVP page; matches guests by personal `key`, then email/phone/name; caps plus-ones at `plusMax`).
   Guest-facing anon RPCs (token-checked, SECURITY DEFINER on purpose): `submit_wish`, `get_game`, `submit_game`, `game_board`,
-  `guest_upload_ok`. Quiz questions live in workspace `settings.game`; answers are never sent to guests.
+  `guest_upload_ok`, `guest_card(token,key)` (never returns email/phone), `team_sheet(teamToken)`. Quiz questions live in workspace `settings.game`; answers are never sent to guests.
 - Realtime on `records`, `workspaces`, `workspace_members`. Private storage buckets `files` (`<workspace_id>/...`) and `guest`
   (guest wish photos, 5 MB images only, read via signed URLs).
 - Client `Store.put/del/settings` writes optimistically and queues one write per document.

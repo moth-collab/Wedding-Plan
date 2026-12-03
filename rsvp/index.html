@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wedding invitation · Our Day</title>
 <meta name="description" content="ร่วมเป็นส่วนหนึ่งในวันสำคัญของเรา ดูกำหนดการ สถานที่ และตอบรับคำเชิญได้ที่นี่">
-<!-- แก้สามบรรทัดนี้ให้เป็นชื่อและรูปจริง เพื่อให้ลิงก์ที่แชร์ใน LINE แสดงตัวอย่างสวยงาม (og:image ต้องเป็น URL เต็ม) -->
-<meta property="og:title" content="You’re invited to our wedding">
-<meta property="og:description" content="27 October 2027 · Please RSVP so we can save you a seat">
-<meta property="og:image" content="">
-<meta name="theme-color" content="#FBF7F1">
+<!-- ตัวอย่างลิงก์เวลาแชร์ใน LINE / Facebook (og:image ต้องเป็น URL เต็ม) -->
+<meta property="og:title" content="Moth &amp; Mon · You’re invited to our wedding">
+<meta property="og:description" content="27 October 2027 · RARIN, Bangkok · Please RSVP so we can save you a seat">
+<meta property="og:image" content="https://moth-collab.github.io/Wedding-Plan/rsvp/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FCF5F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charmonman:wght@400;700&family=IBM+Plex+Sans+Thai+Looped:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Taviraj:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap">
@@ -450,6 +453,8 @@ html[lang="en"] .kicker,html[lang="en"] .env-letter-in i{font-family:var(--f-dis
   --roses-tl:url("img/roses-tl.webp"); --roses-br:url("img/roses-br.webp");
 }
 body{background:var(--paper)}
+.sign{display:flex;flex-direction:column;align-items:center;gap:0;margin:22px auto 0;font-family:var(--f-display);font-size:1.02rem;line-height:1.6;color:var(--ink)}
+.sign i{font-family:var(--f-script);font-style:normal;font-size:1.5rem;line-height:1.5;color:var(--sage)}
 .orn2{display:block;width:min(120px,26%);height:auto;color:var(--gold);margin:0 auto}
 /* corner roses on the pages (multiply makes the paper of the crop vanish into any light surface) */
 .flo::before,.flo::after{width:min(210px,44vw);mix-blend-mode:multiply;background-size:contain;background-repeat:no-repeat}
@@ -507,11 +512,47 @@ body.dayof .cover .paper{width:min(520px,92vw)}
 .pg-next{background:rgba(255,252,250,.75)}
 @media (max-width:699px){.cover{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}.cover .inner{gap:10px}.cover .count .cd b{font-size:1.3rem}.paper{width:min(100%,max(300px,calc((100svh - 260px) * 1.125)))}}
 @media (prefers-reduced-motion: reduce){.paper{opacity:1!important;transform:none!important}.env-seal{animation:none}.env-letter,.env-img{transition-duration:.01s}}
+
+/* ================= guest helpers: text size, deadline, save the date, FAQ, my reply, check-in QR ================= */
+body{font-size:1rem}
+html.big{font-size:118%}
+.topbtns{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:140;display:flex;gap:8px;align-items:center}
+body.preview .topbtns{top:calc(70px + env(safe-area-inset-top,0px))}
+.topbtns .lang{position:static}
+.tsz{font:inherit;min-height:38px;min-width:46px;padding:4px 12px;border-radius:999px;border:1px solid rgba(91,73,68,.16);background:rgba(255,253,250,.84);color:var(--ink);cursor:pointer;line-height:1;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 18px -12px rgba(60,40,30,.55);transition:background .2s,color .2s,opacity .25s}
+.tsz span{font-size:13px}.tsz b{font-weight:500;font-size:18px;margin-left:1px}
+.tsz[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff}
+.tsz:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+html.typing .tsz{opacity:0;pointer-events:none}
+.cover-by{margin:0;font-size:.84rem;line-height:1.5;color:var(--ink-2);padding:4px 14px;border-radius:999px;background:rgba(255,252,250,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.dayof .cover-by{display:none}
+.sch-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
+.sch-k{width:100%;margin:0 0 2px;text-align:center;font-size:.86rem;color:var(--ink-2)}
+.faq{display:flex;flex-direction:column;gap:10px;width:min(100%,560px);margin:20px auto 0;text-align:left}
+.qa{background:rgba(255,253,250,.88);border:1px solid var(--line);border-radius:18px;padding:0 18px;box-shadow:0 10px 24px -20px rgba(120,60,70,.45)}
+.qa summary{cursor:pointer;list-style:none;position:relative;padding:14px 30px 14px 0;font-weight:500;line-height:1.5;color:var(--ink)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.3rem;line-height:1;color:var(--sage)}
+.qa[open] summary::after{content:"−"}
+.qa summary:focus-visible{outline:2px solid var(--sage);outline-offset:4px;border-radius:8px}
+.qa p{margin:0 0 16px;color:var(--ink-2);line-height:1.7}
+.answered{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:6px 0 4px}
+.ans-k{margin:0;font-size:.88rem;color:var(--ink-2)}
+.ans-v{margin:0;font-size:1.05rem;color:var(--ink)}
+.ans-v b{font-family:var(--f-display);font-weight:400;font-size:1.6rem;color:var(--sage-deep)}
+.ans-s{margin:0;font-size:.88rem;color:var(--ink-2)}
+.answered .btn2{margin-top:10px}
+.qrdlg{border:none;border-radius:26px;padding:24px 22px 20px;width:min(92vw,360px);text-align:center;background:var(--card,#FFFDFC);color:var(--ink);box-shadow:0 30px 60px -30px rgba(60,30,35,.6)}
+.qrdlg::backdrop{background:rgba(48,28,30,.55)}
+.qr-t{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.35rem;line-height:1.5}
+.qrbox{margin:12px auto;width:min(70vw,250px);aspect-ratio:1;display:grid;place-items:center;color:var(--ink-2);font-size:.9rem}
+.qrbox svg{width:100%;height:auto;display:block}
+.qr-s{margin:0 0 14px;font-size:.9rem;color:var(--ink-2)}
 </style>
 <script src="config.js"></script>
 </head>
 <body>
-<button type="button" class="lang" id="langBtn"></button>
+<div class="topbtns"><button type="button" class="tsz" id="tszBtn" aria-pressed="false"></button><button type="button" class="lang" id="langBtn"></button></div>
 <button type="button" class="music" id="musicBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l11-2.5v12.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <div class="env" id="env" hidden>
   <div class="env-stage">
@@ -537,6 +578,7 @@ body.dayof .cover .paper{width:min(520px,92vw)}
     <p class="date-num" id="dateNum"></p>
     </div>
     <p class="count" id="count"></p>
+    <p class="cover-by" id="coverBy" hidden></p>
     <div class="today" id="today" hidden aria-live="polite"></div>
     <div class="cta-row"><a class="cta" href="#rsvp">ตอบรับคำเชิญ</a><a class="cta ghost" href="#schedule">ดูกำหนดการ</a></div>
   </div>
@@ -547,6 +589,7 @@ body.dayof .cover .paper{width:min(520px,92vw)}
     <div class="orn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="13" r="5.5"/><circle cx="15" cy="13" r="5.5"/></svg></div>
     <h2 class="sec-title" id="welcomeT">ถึงแขกคนสำคัญของเรา</h2>
     <p class="welcome-text" id="welcome"></p>
+    <p class="sign" id="sign" hidden></p>
     <div class="song" id="song" hidden><p class="song-k" id="songK"></p><div class="song-frame"><div id="ytSong"></div></div><p class="song-hint" id="songHint" aria-live="polite"></p></div>
   </section>
 
@@ -561,6 +604,7 @@ body.dayof .cover .paper{width:min(520px,92vw)}
     <h2 class="sec-title" id="schT">กำหนดการ</h2>
     <p class="lead" id="schDate"></p>
     <ol class="tl" id="tl"></ol>
+    <div class="sch-acts" id="schActs"></div>
     <p class="pv pvnote" id="pvSched">นี่คือกำหนดการตัวอย่าง ใส่กำหนดการจริงใน rsvp/config.js › schedule</p>
   </section>
 
@@ -585,11 +629,19 @@ body.dayof .cover .paper{width:min(520px,92vw)}
     <p class="pv pvnote" id="pvTheme">ตั้งชื่อธีม บรรยากาศ และโทนสีได้ใน rsvp/config.js › theme</p>
   </section>
 
+  <section class="wrap" id="faq" aria-labelledby="faqT">
+    <div class="orn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.5"/><path d="M12 16.6v.1"/></svg></div>
+    <h2 class="sec-title" id="faqT">คำถามที่แขกมักถาม</h2>
+    <div class="faq" id="faqList"></div>
+    <p class="pv pvnote" id="pvFaq">ใส่คำตอบเรื่องที่จอดรถ เด็ก หรืออื่นๆ ใน rsvp/config.js › faq คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น</p>
+  </section>
+
   <section class="wrap" id="rsvp" aria-labelledby="rsvpT">
     <div class="orn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></div>
     <h2 class="sec-title" id="rsvpT">ตอบรับคำเชิญ</h2>
     <p class="lead" id="rsvpBy"></p>
     <div class="formcard">
+      <div class="answered" id="answered" hidden aria-live="polite"></div>
       <form id="form" novalidate>
         <div class="closed" id="closedNote" hidden></div>
         <div class="field"><label for="name">ชื่อ-นามสกุล <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="name_err"><p class="err" id="name_err" hidden></p></div>
@@ -648,6 +700,7 @@ body.dayof .cover .paper{width:min(520px,92vw)}
 <footer id="closing"><p class="names-s" id="footNames"></p><p>ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา</p><div class="close-acts" id="closeActs"></div><button type="button" class="btn2 again" id="toTop">กลับไปหน้าแรกของการ์ด</button></footer>
 <a class="cta float away" href="#rsvp" id="floatCta">ตอบรับคำเชิญ</a>
 
+<dialog id="qrDlg" class="qrdlg" aria-labelledby="qrT"><h2 class="qr-t" id="qrT"></h2><div class="qrbox" id="qrBox"></div><p class="qr-s" id="qrS"></p><button type="button" class="btn2" id="qrClose">ปิด</button></dialog>
 <dialog id="lb" aria-label="รูปภาพ"><img id="lbImg" alt=""><div class="lb-bar"><button type="button" id="lbPrev">ก่อนหน้า</button><span id="lbCap"></span><button type="button" id="lbNext">ถัดไป</button><button type="button" id="lbClose">ปิด</button></div></dialog>
 
 <script>
@@ -691,18 +744,26 @@ const DICT={'ถึง แขกคนสำคัญของเรา':'To our
  'ยินยอมให้ใช้ข้อมูลนี้เพื่อการจัดงานแต่งงานครั้งนี้เท่านั้น ข้อมูลเห็นได้เฉพาะเจ้าของงาน และขอให้ลบได้ทุกเมื่อ':'I agree this information is used only for this wedding. Only the couple can see it, and you can ask for it to be deleted at any time.',
  'ส่งคำตอบ':'Send my reply','ฝากคำอวยพรและรูปความทรงจำ':'Wishes & memories','มีรูปที่เคยถ่ายด้วยกัน หรืออยากบอกอะไรถึงเรา ฝากไว้ตรงนี้ได้เลย ส่งถึงเราสองคนโดยตรง ไม่แสดงต่อสาธารณะ':'Have a photo of us together, or something you’d like to tell us? Leave it here. It goes straight to the two of us and is never shown publicly.',
  'ชื่อของคุณ':'Your name','คำอวยพร':'Your wishes','เช่น ขอให้รักกันแบบนี้ไปนานๆ':'e.g. Wishing you a lifetime of this kind of love','รูปความทรงจำ':'Memory photos','(ไม่บังคับ สูงสุด 3 รูป)':'(optional, up to 3)','ส่งคำอวยพร':'Send my wishes',
- 'ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา':'Thank you for being part of our story','กลับไปหน้าแรกของการ์ด':'Back to the beginning','รูปภาพ':'Photo','ก่อนหน้า':'Previous','ถัดไป':'Next','ปิด':'Close'};
+ 'ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา':'Thank you for being part of our story','กลับไปหน้าแรกของการ์ด':'Back to the beginning','รูปภาพ':'Photo','ก่อนหน้า':'Previous','ถัดไป':'Next','ปิด':'Close','คำถามที่แขกมักถาม':'Good to know'};
 function translatePage(){if(!EN)return;const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
  nodes.forEach(n=>{const t=n.nodeValue.trim();if(t&&DICT[t])n.nodeValue=n.nodeValue.replace(t,DICT[t])});
  document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{['placeholder','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v&&DICT[v])el.setAttribute(a,DICT[v])})})}
 translatePage();
 /* personal touch: a link ending in &to=Ploy greets that guest by name and pre-fills the forms */
 const TO=(new URLSearchParams(location.search).get('to')||'').replace(/[<>]/g,'').trim().slice(0,40);
-if(TO){const th=/^(คุณ|พี่|น้อง|ป้า|ลุง|น้า|อา|ปู่|ย่า|ตา|ยาย|พ่อ|แม่|ครู|อาจารย์|ดร\.|หมอ|ท่าน)/.test(TO)?TO:'คุณ'+TO;document.querySelector('.env-to').textContent=T(`ถึง ${th}`,`To ${TO}`);$('welcomeT').textContent=T(`ถึง ${th}`,`Dear ${TO}`);$('name').value=TO;$('w_name').value=TO}
+function greet(n){const th=/^(คุณ|พี่|น้อง|ป้า|ลุง|น้า|อา|ปู่|ย่า|ตา|ยาย|พ่อ|แม่|ครู|อาจารย์|ดร\.|หมอ|ท่าน)/.test(n)?n:'คุณ'+n;const e=document.querySelector('.env-to');if(e)e.textContent=T(`ถึง ${th}`,`To ${n}`);$('welcomeT').textContent=T(`ถึง ${th}`,`Dear ${n}`);$('name').value=n;$('w_name').value=n}
+if(TO)greet(TO);
+// the couple's own link for this guest (?g=…): ties replies to the right person on their list
+const GKEY=(new URLSearchParams(location.search).get('g')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,40);
+/* larger text for anyone who wants it, remembered on this phone */
+{const h=document.documentElement,b=document.getElementById('tszBtn');try{if(localStorage.getItem('inv-big')==='1')h.classList.add('big')}catch(e){}
+ b.innerHTML=`<span aria-hidden="true">${EN?'A':'ก'}<b>${EN?'A':'ก'}</b></span>`;b.setAttribute('aria-label',EN?'Larger text':'ตัวอักษรใหญ่');
+ const draw=()=>b.setAttribute('aria-pressed',String(h.classList.contains('big')));draw();
+ b.onclick=()=>{h.classList.toggle('big');try{localStorage.setItem('inv-big',h.classList.contains('big')?'1':'0')}catch(e){}draw()}}
 {const lb=document.getElementById('langBtn');lb.textContent=EN?'ภาษาไทย':'English';lb.lang=EN?'th':'en';lb.setAttribute('aria-label',EN?'อ่านการ์ดเป็นภาษาไทย':'Read the invitation in English');
  lb.onclick=()=>{const next=EN?'th':'en';try{localStorage.setItem('inv-lang',next);sessionStorage.setItem('inv-open','1');const at=[...document.querySelectorAll('.pg')].find(x=>{const r=x.getBoundingClientRect();return r.bottom>innerHeight*.4});if(at&&at.id)sessionStorage.setItem('inv-page',at.id)}catch(e){}
   const u=new URL(location.href);u.searchParams.delete('lang');u.hash='';location.replace(u.toString())}}
-const ICON={heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',dress:'<path d="M9 3h6l-1 4 4 13H6l4-13z"/>',avoid:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',cube:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',map:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',share:'<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/>'};
+const ICON={qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 19.5h1.5M19.5 14H20"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',dress:'<path d="M9 3h6l-1 4 4 13H6l4-13z"/>',avoid:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',cube:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',map:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',share:'<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 const ZONE_NAMES={garden:'Ring Garden',hall:'Rarin Hall',ballad:'Ballad Riverside',rooftop:'Rooftop',moonlight:'Moonlight'};
 if(!LIVE)document.body.classList.add('preview');
@@ -718,6 +779,7 @@ document.title=`${C.nameA} & ${C.nameB} · ${T('การ์ดเชิญ','We
 (function sprigs(){const sp=(x,y,rot,flip)=>{const leaves=[[.18,-14],[.34,16],[.5,-15],[.66,15],[.82,-12]];const len=120;let e='';leaves.forEach(([t,a],i)=>{const ly=-len*t;e+=`<ellipse cx="0" cy="${ly}" rx="${4.6-i*.5}" ry="${11-i*1.2}" transform="rotate(${a*flip} 0 ${ly}) translate(${a>0?7:-7} 0)"/>`});return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${flip<0?-1:1} 1)"><path d="M0 0 C 4 -40, -6 -80, 2 -${len}" fill="none" stroke-width="1.4"/>${e}<circle cx="2" cy="-${len+4}" r="3.2"/></g>`};$('sprigs').innerHTML=`<g fill="currentColor" stroke="currentColor">${sp(34,392,-14,1)}${sp(58,400,10,1)}${sp(266,392,14,-1)}${sp(242,400,-10,-1)}</g>`})();
 if(isISO(C.weddingDate)){$('dateTh').textContent=thaiDate(C.weddingDate);const [y,m,d]=C.weddingDate.split('-');$('dateNum').textContent=`${d} · ${m} · ${y}`;const days=Math.round((toUTC(C.weddingDate)-toUTC(todayBKK()))/864e5);$('count').dataset.days=days>0?days:'';$('count').textContent=days>0?cntText(days):days===0?T('วันนี้คือวันของเรา','Today is our day'):T('ขอบคุณทุกคนที่มาร่วมงาน','Thank you for celebrating with us')}
 $('welcome').textContent=C.welcome||'';$('welcomeSec').hidden=!C.welcome;
+if(C.fullA&&C.fullB){const s=$('sign');s.hidden=false;s.innerHTML=`<span>${esc(C.fullA)}</span><i>&amp;</i><span>${esc(C.fullB)}</span>`}
 
 /* ---- photos ---- */
 const photos=(C.photos||[]).filter(p=>p&&p.src);
@@ -767,9 +829,14 @@ function dayRender(){const el=$('today');if(!isDay()){if(!el.hidden){el.hidden=t
   :c?`${L(T('ตอนนี้','Happening now'))}<b>${esc(c.title)}</b>${n?`<span class="next">${T('ถัดไป','Next')} ${esc(n.time)} · ${esc(n.title)}</span>`:''}`
   :`${L(T('วันนี้คือวันงาน','Today is the day'))}${n?`<b>${T(`เริ่ม ${esc(n.time)} น.`,`From ${esc(n.time)}`)}</b><span class="next">${esc(n.title)}</span>`:''}`;
  const wishOn=$('wishes')&&!$('wishes').hidden;
- el.innerHTML=`<div class="today-h">${head}</div><div class="today-acts">${dirLink&&!over?`<a class="btn2" href="${esc(dirLink)}" target="_blank" rel="noopener">${ic('pin')} ${T('นำทางไปงาน','Directions')}</a>`:''}<a class="btn2" href="${esc(gameLink)}">${ic('spark')} ${T('เล่นเกมทายใจ','Play the quiz')}</a>${wishOn?`<a class="btn2" href="#wishes">${ic('heart')} ${T('ส่งคำอวยพรและรูป','Send a wish & photo')}</a>`:''}</div>`;
+ el.innerHTML=`<div class="today-h">${head}</div><div class="today-acts">${dirLink&&!over?`<a class="btn2" href="${esc(dirLink)}" target="_blank" rel="noopener">${ic('pin')} ${T('นำทางไปงาน','Directions')}</a>`:''}${LIVE&&GKEY&&!over?`<button type="button" class="btn2" id="qrBtn">${ic('qr')} ${T('QR เช็กอินหน้างาน','Check-in QR')}</button>`:''}<a class="btn2" href="${esc(gameLink)}">${ic('spark')} ${T('เล่นเกมทายใจ','Play the quiz')}</a>${wishOn?`<a class="btn2" href="#wishes">${ic('heart')} ${T('ส่งคำอวยพรและรูป','Send a wish & photo')}</a>`:''}</div>`;
  $('tl').querySelectorAll('li').forEach((li,i)=>{li.classList.toggle('past',over||i<cur);li.classList.toggle('now',!over&&i===cur);const h=li.querySelector('h3');if(h)h.dataset.now=T('ตอนนี้','Now')})}
 dayRender();setInterval(()=>{if(!document.hidden)dayRender()},30000);
+let QRL=null;const loadQR=()=>QRL||(QRL=new Promise((ok,no)=>{if(window.qrcode)return ok(window.qrcode);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';s.onload=()=>window.qrcode?ok(window.qrcode):no(new Error('qr'));s.onerror=()=>{QRL=null;s.remove();no(new Error('qr'))};document.head.appendChild(s)}));
+async function openQR(){const d=$('qrDlg');const nm=(ME&&(ME.callName||ME.name))||TO||'';$('qrT').textContent=T('QR เช็กอินหน้างาน','Your check-in QR');$('qrS').textContent=T(`แสดง QR นี้ที่จุดลงทะเบียน${nm?' · '+nm:''}`,`Show this at the welcome desk${nm?' · '+nm:''}`);$('qrBox').innerHTML='';
+ if(d.showModal)d.showModal();else d.setAttribute('open','');
+ try{const q=(await loadQR())(0,'M');q.addData(new URL('../?ci='+GKEY+'#checkin',location.href).toString());q.make();$('qrBox').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){$('qrBox').textContent=T('โหลด QR ไม่ได้ บอกชื่อกับเจ้าหน้าที่ได้เลย','Couldn’t load the QR. Just tell the desk your name.')}}
+$('today').addEventListener('click',e=>{if(e.target.closest('#qrBtn'))openQR()});$('qrClose').onclick=()=>{const d=$('qrDlg');if(d.close)d.close();else d.removeAttribute('open')};
 $('tl').addEventListener('click',e=>{const b=e.target.closest('[data-zone]');if(!b)return;$('location').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(venue)venue.focus(b.dataset.zone);else pendingZone.z=b.dataset.zone});
 
 /* ---- theme ---- */
@@ -779,6 +846,15 @@ $('swatches').innerHTML=pal.map(p=>`<div class="sw"><span style="background:${p.
 $('dress').innerHTML=(TH.dressCode?`<div>${ic('dress')}<div><h3>${T('การแต่งกาย','Dress code')}</h3><p>${esc(TH.dressCode)}</p></div></div>`:'')+(TH.avoid?`<div>${ic('avoid')}<div><h3>${T('ขอความร่วมมือ','A small request')}</h3><p>${esc(TH.avoid)}</p></div></div>`:'');
 if(TH.name&&TH.mood)$('pvTheme').remove();
 const hasTheme=TH.name||TH.mood||pal.length||TH.dressCode||TH.avoid;if(!hasTheme&&LIVE)$('theme').hidden=true;
+
+/* ---- good to know: dress code and arrival time come from the card itself, the rest from config.faq ---- */
+{const qa=[];const th=C.theme||{};
+ if(th.dressCode)qa.push([T('ควรแต่งกายแบบไหน','What should I wear?'),esc(th.dressCode)+(th.avoid?' · '+esc(th.avoid):'')]);
+ const first=sched.find(x=>isTime(x.time)),main=sched.find(x=>x.main);
+ if(first&&!sampleUsed)qa.push([T('ควรมาถึงกี่โมง','What time should I arrive?'),T(`เริ่มต้อนรับแขก ${esc(first.time)} น.`,`We start welcoming guests at ${esc(first.time)}`)+(main&&main!==first&&isTime(main.time)?T(` · ${esc(main.title)} เวลา ${esc(main.time)} น.`,` · ${esc(main.title)} at ${esc(main.time)}`):'')]);
+ (Array.isArray(RAW.faq)?RAW.faq:[]).forEach(f=>{if(!f)return;const q=EN?(f.qEn||f.q||''):(f.q||''),a=EN?(f.aEn||f.a||''):(f.a||'');if(String(q).trim()&&String(a).trim())qa.push([esc(q),esc(a).replace(/\n/g,'<br>')])});
+ $('faqList').innerHTML=qa.map(([q,a])=>`<details class="qa"><summary>${q}</summary><p>${a}</p></details>`).join('');
+ if(LIVE){$('pvFaq').remove();if(!qa.length)$('faq').hidden=true}}
 
 /* ---- floating CTA ---- */
 if(!C.wishes)$('wishes').hidden=true;
@@ -889,9 +965,28 @@ else{
   setTimeout(()=>{env.classList.add('done');root.classList.remove('env-lock');scrollTo(0,0);startPages();$('names').focus({preventScroll:true})},REDUCE?0:1750);
   setTimeout(()=>env.remove(),REDUCE?400:2700)}}
 
+if(isISO(C.rsvpBy)&&todayBKK()<=C.rsvpBy){const b=$('coverBy');b.hidden=false;b.textContent=T(`กรุณาตอบรับภายใน ${thaiShort(C.rsvpBy)}`,`Kindly reply by ${thaiShort(C.rsvpBy)}`)}
 if(isISO(C.rsvpBy)){$('rsvpBy').textContent=T(`รบกวนตอบภายใน ${thaiShort(C.rsvpBy)} เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดี`,`Kindly reply by ${thaiShort(C.rsvpBy)} so we can plan seats and food just right.`);if(todayBKK()>C.rsvpBy){const n=$('closedNote');n.hidden=false;n.textContent=T('เลยกำหนดตอบรับแล้ว แต่ยังส่งคำตอบได้ หากมีการเปลี่ยนแปลงรบกวนแจ้งเราโดยตรงด้วย','The RSVP date has passed, but you can still reply. If anything changes, please also tell us directly.')}}else $('rsvpBy').hidden=true;
 $('plus').innerHTML=Array.from({length:(+C.maxPlus||0)+1},(_,i)=>`<option value="${i}">${i===0?T('มาคนเดียว','Just me'):EN?`+${i} ${i===1?'guest':'guests'}`:i+' คน'}</option>`).join('');
 $('codeField').hidden=!C.askInviteCode;
+
+/* ---- personal link (?g=…): pre-fill from the couple's guest list and show the reply this guest already sent ---- */
+let ME=null;
+function plusOpts(max){const sel=$('plus'),cur=+sel.value||0;sel.innerHTML=Array.from({length:max+1},(_,i)=>`<option value="${i}">${i===0?T('มาคนเดียว','Just me'):EN?`+${i} ${i===1?'guest':'guests'}`:i+' คน'}</option>`).join('');sel.value=String(Math.min(cur,max))}
+const rsvpWord=r=>r==='yes'?T('ไปร่วมงาน','Coming'):r==='no'?T('ไม่สะดวกมา','Can’t make it'):T('ยังไม่แน่ใจ','Not sure yet');
+function showAnswered(){const a=$('answered');if(!ME||!ME.rsvp){a.hidden=true;return}
+ const who=ME.rsvp==='yes'?(ME.plus>0?T(` · มากับผู้ติดตาม ${ME.plus} คน`,` · with ${ME.plus} ${ME.plus===1?'guest':'guests'}`):T(' · มาคนเดียว',' · just you')):'';
+ a.innerHTML=`<p class="ans-k">${T('คุณตอบเราแล้ว ขอบคุณมาก','You’ve already replied, thank you')}</p><p class="ans-v"><b>${rsvpWord(ME.rsvp)}</b>${who}</p>${ME.diet&&ME.rsvp!=='no'?`<p class="ans-s">${T('เรื่องอาหาร','Food')}: ${esc(ME.diet)}</p>`:''}<button type="button" class="btn2" id="ansEdit">${T('แก้ไขคำตอบ','Change my reply')}</button>`;
+ a.hidden=false;form.hidden=true;$('thanks').hidden=true;$('coverBy').hidden=true;
+ $('ansEdit').onclick=()=>{a.hidden=true;form.hidden=false;form.elements.name.focus()};
+ [$('floatCta'),document.querySelector('.cover .cta')].forEach(x=>{if(x)x.textContent=T('ดูคำตอบของคุณ','See your reply')})}
+if(LIVE&&GKEY)rpc('guest_card',{p_token:TOKEN,p_key:GKEY}).then(j=>{if(!j||!j.ok)return;ME=j;
+ if(!TO&&(j.callName||j.name))greet(j.callName||j.name);
+ if(j.name)$('name').value=j.name;
+ if(j.plusMax!=null)plusOpts(j.plusMax);
+ if(j.side){const r=form.querySelector(`[name=side][value="${j.side}"]`);if(r)r.checked=true}
+ if(j.rsvp){const r=form.querySelector(`[name=rsvp][value="${j.rsvp}"]`);if(r){r.checked=true;setAttend(j.rsvp)}$('plus').value=String(Math.min(j.plus||0,$('plus').options.length-1));if(j.diet)$('diet').value=j.diet;showAnswered()}
+}).catch(()=>{});
 
 /* ---- lightbox ---- */
 const lb=$('lb');let cur=0;
@@ -909,17 +1004,18 @@ form.addEventListener('change',e=>{if(e.target.id==='consent'&&e.target.checked)
 function setErr(id,msg){const e=$(id+'_err');if(!e)return;const el=$(id)||document.querySelector(`[name="${id}"]`);if(msg){e.textContent=msg;e.hidden=false;el&&el.setAttribute('aria-invalid','true')}else{e.hidden=true;el&&el.removeAttribute('aria-invalid')}}
 function validate(d){const errs={};if(d.name.length<2)errs.name=ERRS.name;if(!d.rsvp)errs.rsvp=T('กรุณาเลือกว่าจะมาร่วมงานหรือไม่','Please let us know if you can come');if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))errs.email=ERRS.email;if(d.phone&&d.phone.replace(/\D/g,'').length<9)errs.phone=T('เบอร์โทรควรมีอย่างน้อย 9 หลัก','A phone number needs at least 9 digits');if(C.askInviteCode&&!d.code)errs.code=T('กรุณากรอกรหัสจากการ์ด','Please enter the code from your card');if(!$('consent').checked)errs.consent=T('กรุณายินยอมการใช้ข้อมูลก่อนส่ง','Please tick the consent box before sending');['name','rsvp','email','phone','code','consent'].forEach(k=>setErr(k,errs[k]));return errs}
 async function rpc(fn,body){const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}if(r.status===404)return {ok:false,error:'notready'};if(!r.ok||!j)return {ok:false,error:'server'};return j}
-async function submitAll(d){const j=await rpc('submit_rsvp',{p_token:TOKEN,p:d});if(!j.ok)return j;let invited=false;const cal=C.calendarEndpoint||C.endpoint;if(cal&&d.email&&d.rsvp==='yes'){try{const k=await send(d,cal);invited=!!(k&&k.invited)}catch(e){}}return {ok:true,invited}}
+async function submitAll(d){const j=await rpc('submit_rsvp',{p_token:TOKEN,p:d});if(!j.ok)return j;let invited=false;const cal=C.calendarEndpoint||C.endpoint;if(cal){try{const k=await Promise.race([send(d,cal),new Promise(r=>setTimeout(()=>r(null),9000))]);invited=!!(k&&k.invited)}catch(e){}}return {ok:true,invited}}   // every reply also goes to the couple's Google Sheet
 async function send(payload,url){const body=JSON.stringify(payload);try{const r=await fetch(url,{method:'POST',body,headers:{'Content-Type':'text/plain;charset=utf-8'},redirect:'follow'});return await r.json()}catch(e){await fetch(url,{method:'POST',body,mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'}});return {ok:true,unknown:true}}}
 const ERRS=EN?{link:'This form link isn’t valid. Please open the link the couple sent you.',busy:'Lots of replies are arriving at once. Please try again in a moment.',server:'Couldn’t send. Please try again in a moment.',code:'That code doesn’t match. Please check your card.',name:'Please enter your name',email:'That email doesn’t look right',rsvp:'Please choose a reply',network:'Couldn’t send. Check your connection and try again.',notready:'This isn’t switched on yet. Please try later or message the couple directly.',empty:'Write a wish or add at least one photo.',upload:'A photo couldn’t upload. Try a smaller one, or send just the message.'}:{link:'ลิงก์ฟอร์มไม่ถูกต้อง กรุณาเปิดจากลิงก์ที่ได้รับจากเจ้าของงาน',busy:'ตอนนี้มีคนส่งพร้อมกันเยอะ ลองใหม่ในอีกสักครู่',server:'ส่งไม่สำเร็จ ลองอีกครั้งในอีกสักครู่',code:'รหัสจากการ์ดไม่ถูกต้อง ลองตรวจสอบอีกครั้ง',name:'กรุณากรอกชื่อ',email:'รูปแบบอีเมลไม่ถูกต้อง',rsvp:'กรุณาเลือกการตอบรับ',network:'ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง',notready:'ระบบส่วนนี้ยังไม่เปิดใช้ ลองใหม่ภายหลัง หรือส่งข้อความถึงบ่าวสาวโดยตรง',empty:'เขียนคำอวยพรหรือเลือกรูปอย่างน้อยหนึ่งอย่าง',upload:'อัปโหลดรูปไม่สำเร็จ ลองใช้รูปที่เล็กลงหรือส่งเฉพาะข้อความ'};
 form.addEventListener('submit',async e=>{e.preventDefault();$('formErr').hidden=true;
  const f=form.elements;const rs=(form.querySelector('[name=rsvp]:checked')||{}).value||'';
- const d={name:f.name.value.trim(),rsvp:rs,plus:rs==='no'?0:+f.plus.value||0,diet:rs==='no'?'':f.diet.value.trim(),email:rs==='no'?'':f.email.value.trim().toLowerCase(),phone:f.phone.value.trim(),side:(form.querySelector('[name=side]:checked')||{}).value||'',message:f.message.value.trim(),code:f.code.value.trim(),website:f.website.value};
+ const d={name:f.name.value.trim(),rsvp:rs,plus:rs==='no'?0:+f.plus.value||0,diet:rs==='no'?'':f.diet.value.trim(),email:rs==='no'?'':f.email.value.trim().toLowerCase(),phone:f.phone.value.trim(),side:(form.querySelector('[name=side]:checked')||{}).value||'',message:f.message.value.trim(),code:f.code.value.trim(),website:f.website.value,key:GKEY};
  const errs=validate(d);const first=Object.keys(errs)[0];if(first){const el=first==='rsvp'?form.querySelector('[name=rsvp]'):$(first);el&&el.focus();return}
  const btn=$('submitBtn');btn.disabled=true;btn.textContent=T('กำลังส่ง…','Sending…');
  let res;try{res=LIVE?await submitAll(d):await new Promise(r=>setTimeout(()=>r({ok:true,demo:true,invited:d.rsvp==='yes'&&!!d.email&&!!C.calendarEndpoint}),600))}catch(err){res={ok:false,error:'network'}}
  btn.disabled=false;btn.textContent=T('ส่งคำตอบ','Send my reply');
  if(!res||!res.ok){const x=$('formErr');x.textContent=ERRS[res&&res.error]||ERRS.server;x.hidden=false;return}
+ if(GKEY&&res.ok)ME=Object.assign(ME||{},{rsvp:d.rsvp,plus:typeof res.plus==='number'?res.plus:d.plus,diet:d.diet});
  thanks(d,res)});
 const START=(sched[0]&&sched[0].time)||C.ceremonyTime||C.partyTime;
 const icsTime=t=>{const [h,m]=(isTime(t)?t:'18:00').split(':').map(Number);return new Date(toUTC(C.weddingDate)+((h-7)*60+m)*6e4).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')};
@@ -931,6 +1027,9 @@ function thanks(d,res){form.hidden=true;celebrate();const t=$('thanks');const ye
  t.innerHTML=`<div class="orn" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="13" r="5.5"/><circle cx="15" cy="13" r="5.5"/></svg></div><h2>${yes?T('แล้วพบกันในวันงาน','See you on the day'):d.rsvp==='maybe'?T('ขอบคุณที่แจ้งเรา','Thanks for letting us know'):T('ขอบคุณที่ส่งใจมา','Thank you for your love')}</h2><p class="lead">${EN?(yes?`Thank you, ${esc(d.name)}, for saying yes${d.plus?` with ${d.plus} ${d.plus===1?'guest':'guests'}`:''}.`:d.rsvp==='maybe'?'Once you know, come back to this page and send a new reply. We’ll update it.':`We’ll miss you. Thank you, ${esc(d.name)}, for your kind wishes.`):(yes?`ขอบคุณ ${esc(d.name)} ที่ตอบรับ${d.plus?` พร้อมผู้ติดตาม ${d.plus} คน`:''}`:d.rsvp==='maybe'?'ถ้าตัดสินใจได้แล้ว กลับมาที่หน้านี้แล้วส่งคำตอบใหม่ได้เลย ระบบจะอัปเดตให้':`เสียดายที่ไม่ได้เจอกัน ขอบคุณ ${esc(d.name)} สำหรับคำอวยพร`)}</p>${calNote}${res.demo?`<p class="hint">${T('(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)','(Preview: nothing was actually sent)')}</p>`:''}<button type="button" class="linkbtn" id="again">${T('แก้ไขคำตอบ','Change my reply')}</button>`;
  t.hidden=false;t.focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'center'});$('again').onclick=()=>{t.hidden=true;form.hidden=false;form.elements.name.focus()};
  if(!$('w_name').value)$('w_name').value=d.name}
+
+/* ---- save the date right under the schedule ---- */
+if(isISO(C.weddingDate))$('schActs').innerHTML=`<p class="sch-k">${T('บันทึกวันงานไว้ในปฏิทินของคุณ','Save the date to your calendar')}</p><a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${ic('cal')} Google Calendar</a><a class="btn2" href="${icsUrl()}" download="wedding.ics">${ic('cal')} ${T('ปฏิทิน iPhone และอื่นๆ','iPhone & other calendars')}</a>`;
 
 /* ---- closing: save the date + share ---- */
 {const acts=[];if(isISO(C.weddingDate))acts.push(`<a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${ic('cal')} ${T('บันทึกวันงานในปฏิทิน','Save the date')}</a>`);
