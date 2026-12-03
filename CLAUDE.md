@@ -12,7 +12,7 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
 | | |
 |---|---|
 | App (couple, login required) | https://moth-collab.github.io/Wedding-Plan/ → `index.html` |
-| Guest RSVP page | `https://moth-collab.github.io/Wedding-Plan/rsvp/?k=<rsvp_token>` → `rsvp/` (content/config in `rsvp/config.js`). English by default with a ภาษาไทย switch (`?lang=th`, remembered per device); English wording for couple-written text lives in `config.en`, static UI text in `DICT` + `T(th,en)` in `rsvp/index.html`. Opens with an envelope, then one full-screen page per section (scroll-snap). `&to=Name` greets a guest by name and pre-fills the forms; live countdown (days · hours · minutes to the first schedule time); tap-to-play music (`config.music` file, else a synthesised music box) |
+| Guest RSVP page | `https://moth-collab.github.io/Wedding-Plan/rsvp/?k=<rsvp_token>` → `rsvp/` (content/config in `rsvp/config.js`). English by default with a ภาษาไทย switch (`?lang=th`, remembered per device); English wording for couple-written text lives in `config.en`, static UI text in `DICT` + `T(th,en)` in `rsvp/index.html`. Opens with an envelope, then one full-screen page per section (scroll-snap). `&to=Name` greets a guest by name and pre-fills the forms; live countdown (days · hours · minutes to the first schedule time); music (`config.music` = `rsvp/music/lover.m4a`, else a synthesised music box) starts with the envelope tap, pause is remembered per session; day-of mode on the wedding day (Bangkok) shows what's on now/next plus directions, game and wishes on the cover — preview with `&day=1` or `&day=09:30` |
 | Guest quiz game | `https://moth-collab.github.io/Wedding-Plan/game/?k=<rsvp_token>` → `game/` (`?board=1` projector leaderboard, `?embed=1` app preview; demo questions when there is no token or no backend) |
 | Hosting | GitHub Pages, branch `main`, root. Every push to `main` deploys in ~1–2 min. No build step. |
 | Backend | Supabase project **`our-day`**, ref `izkgvtbqvokxksrppxlm` (org "moth-collab's Org", free plan, ap-southeast-1) |
@@ -33,6 +33,7 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
   The game has its own menu `#game` with the guest link and a QR code (qrcode-generator from jsDelivr, PNG download for printing).
 - Events: one delegated listener. `data-act="name"` → `ACT.name(id)`, `data-chg` → `CHG`, `data-ui="key"` → `S.ui[key]`,
   `<form data-form="name">` → `FORMS.name`. Modals/forms via `openForm({title, fields, values, onSave, onDelete, validate, mount})`.
+- Guests view: "ส่งการ์ด" per guest (`guestCardModal`) builds the personal link (`guestCardLink`: rsvp link + `to` + `lang`), shares via LINE/copy, and stores `callName`, `lang`, `sentAt` on the guest record (no schema change).
 - Always escape user text with `esc()` when building HTML.
 - Section markers in `index.html` (search for `/* ===`): constants, utils, state, calculations, render core, each view,
   modal/form infra, entity forms, actions, demo, live boot (Supabase).
@@ -72,6 +73,11 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
 ## Design system
 
 "Blush & cocoa" wedding theme, shared by the app, `rsvp/` and `game/`.
+
+> The guest invitation (`rsvp/`) now wears a **rose stationery** layer on top (last block in its `<style>`): pink ribbon envelope with a
+> double-heart wax seal, the floral card on blurred satin as the cover, rose corners on pages. Art lives in `rsvp/img/`
+> (`envelope.webp`, `card.webp`, `roses-tl/br.webp` — divided by the paper tone, used with `mix-blend-mode:multiply`, `scene*.jpg`),
+> cut from the couple's two reference images. Song = official YouTube video via the IFrame API (`config.musicYouTube`), player kept visible.
 
 - **Palette:** Ivory `#FBF7F1` (background), Warm Cream `#F4EADF`, Blush `#EBC9C7`, Dusty Rose `#C98F91`,
   Champagne Gold `#C7A46A`, Sage `#A8B5A0`, Cocoa `#5B4944` (text), Soft Taupe `#B9AAA0`.

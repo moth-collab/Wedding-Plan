@@ -34,7 +34,7 @@ window.RSVP_CONFIG = {
     ],
     // แต่ละโซนใช้ทำอะไรในงานของเรา (เว้นว่างถ้าไม่ได้ใช้) — โซน: garden, hall, ballad, rooftop, moonlight
     zones: {
-      garden: '',          // เช่น 'ค็อกเทลต้อนรับและพิธีแลกแหวน'
+      garden: 'มุมถ่ายรูป (ไม่มีโต๊ะนั่ง)',
       hall: 'พิธีมงคลสมรสช่วงเช้าและเลี้ยงอาหารกลางวัน',
       ballad: '',
       rooftop: '',         // เช่น 'After party ชมวิวสะพาน'
@@ -79,6 +79,10 @@ window.RSVP_CONFIG = {
   // ---------- เพลงประกอบ (แขกกดปุ่มโน้ตมุมซ้ายล่างเพื่อเปิดเอง ไม่เล่นอัตโนมัติ) ----------
   // ใส่ไฟล์เพลงที่มีสิทธิ์ใช้ เช่น 'music/our-song.mp3' (วางไว้ในโฟลเดอร์ rsvp/music)
   // เว้นว่าง = ใช้เพลงกล่องดนตรีเบาๆ ที่การ์ดเล่นเองโดยไม่ต้องมีไฟล์
+  // เพลงจาก YouTube (แนะนำ): ใส่ลิงก์วิดีโอทางการ การ์ดจะฝังเครื่องเล่นของ YouTube ไว้ในหน้า "ถึงแขกคนสำคัญ"
+  // ไม่ต้องเก็บไฟล์เพลงเอง จึงไม่มีปัญหาลิขสิทธิ์ · musicStart = เริ่มที่วินาทีไหน
+  musicYouTube: 'https://youtu.be/-BjZmE2gtdo',   // Taylor Swift - Lover (Official Music Video)
+  musicStart: 0,
   music: '',
 
   // ---------- ส่วนที่แขกมีส่วนร่วม ----------
@@ -112,6 +116,7 @@ window.RSVP_CONFIG = {
         // 'Parking on site: give our names at the gate',
       ],
       zones: {
+        garden: 'Our photo garden (no seating)',
         hall: 'Our morning ceremony and lunch reception',
       }
     },

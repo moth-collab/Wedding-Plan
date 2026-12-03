@@ -16,16 +16,16 @@ const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module
 const D = Math.PI / 180;
 
 export const ZONES = {
-  garden:   {name:'Ring Garden', th:'สวนวงกลมริมน้ำ', desc:'สนามหญ้าวงกลมกลางแจ้งริมแม่น้ำ ล้อมด้วยตึกโค้งสีขาว ไฟระย้าเหนือสนามยามค่ำ', facts:['กลางแจ้ง','นั่ง 100 · พิธีแบบแถว 150']},
-  hall:     {name:'Rarin Hall', th:'ห้องจัดเลี้ยงริมน้ำ', desc:'ห้องจัดเลี้ยงหลักชั้นล่าง ประตูกระจกโค้งเปิดออกสู่สวน มองเห็นแม่น้ำเจ้าพระยา', facts:['ในร่ม · ชั้น 1','นั่ง 300 · ยืน 400']},
+  garden:   {name:'Ring Garden', th:'สวนวงกลมริมน้ำ', desc:'สนามหญ้าวงกลมริมแม่น้ำ จัดเป็นมุมถ่ายรูป มีซุ้มห่วงดอกไม้ กำแพงดอกไม้ และกรอบรูปทอง ไม่มีโต๊ะนั่ง', facts:['กลางแจ้ง','บูธถ่ายรูป · ไม่มีที่นั่ง']},
+  hall:     {name:'Rarin Hall', th:'ห้องจัดเลี้ยงริมน้ำ', desc:'ห้องจัดเลี้ยงหลักชั้นล่าง ประตูกระจกโค้งเปิดออกสู่สวน มองเห็นแม่น้ำเจ้าพระยา', facts:['ในร่ม · ชั้น 1','โต๊ะค็อกเทล · ยืน 400']},
   ballad:   {name:'Ballad Riverside', th:'ห้องกระจกโค้งชั้น 2', desc:'ห้องกระจกโค้งบนชั้นสอง วิวแม่น้ำกว้าง 180 องศา', facts:['ในร่ม · ชั้น 2','ประมาณ 100 คน']},
   rooftop:  {name:'Rooftop', th:'ดาดฟ้า', desc:'ดาดฟ้าส่วนตัว มองเห็นสะพานพระราม 3 และพระราม 9 เหมาะกับช่วงหลังงาน', facts:['กลางแจ้ง · ดาดฟ้า','100–150 คน']},
   moonlight:{name:'Moonlight', th:'ห้องเล็กและคอร์ทบันไดเวียน', desc:'ห้องขนาดเล็กเปิดสู่คอร์ทส่วนตัว ขึ้นด้วยบันไดเวียนจาก Ring Courtyard', facts:['ในร่ม + คอร์ท','นั่ง 50 · แบบแถว 80']}
 };
 const ZONE_ORDER = ['garden','hall','ballad','rooftop','moonlight'];
 const ZONES_EN = {
-  garden:   {th:'Riverside lawn', desc:'An open circular lawn by the river, wrapped by the curved white building, with festoon lights overhead after dark.', facts:['Outdoor','100 seated · 150 ceremony']},
-  hall:     {th:'Riverside ballroom', desc:'The main ground-floor ballroom. Arched glass doors open onto the garden and the Chao Phraya.', facts:['Indoor · level 1','300 seated · 400 standing']},
+  garden:   {th:'Riverside lawn', desc:'The circular riverside lawn, set up as our photo garden: a floral hoop, a flower wall and a golden frame. No seating here.', facts:['Outdoor','Photo booths · no seating']},
+  hall:     {th:'Riverside ballroom', desc:'The main ground-floor ballroom. Arched glass doors open onto the garden and the Chao Phraya.', facts:['Indoor · level 1','Cocktail tables · 400 standing']},
   ballad:   {th:'Curved glass room, level 2', desc:'A curved glass room on the second floor with a sweeping 180° river view.', facts:['Indoor · level 2','About 100 guests']},
   rooftop:  {th:'Rooftop', desc:'A private rooftop looking out to the Rama III and Rama IX bridges, made for the after-party.', facts:['Outdoor · rooftop','100–150 guests']},
   moonlight:{th:'Intimate room & spiral-stair courtyard', desc:'A small room opening onto a private courtyard, reached by a spiral stair from the Ring Courtyard.', facts:['Indoor + courtyard','50 seated · 80 theatre']}
@@ -715,6 +715,18 @@ function buildEngine(T, stage, labelBtns, o) {
     for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + .5; k.put(GC, IM.candle, x + Math.cos(a) * .32, .83, z + Math.sin(a) * .32, .03, .1, .03); }
     for (let i = 0; i < seats; i++) { const a = i / seats * Math.PI * 2 + .2; const cx = x + Math.cos(a) * (r + .45), cz = z + Math.sin(a) * (r + .45); chair(k, cx, cz, Math.atan2(cx - x, cz - z)); }
   }
+  function cocktail(k, x, z, rnd, stools) {   // high-top table with a tied-waist cloth
+    k.put(GC, M.cloth, x, 1.08, z, .4, .05, .4);
+    k.put(GK, M.cloth, x, .79, z, .4, .58, .4, 0, null, Math.PI);
+    k.put(GC, M.cloth, x, .36, z, .17, .72, .17);
+    k.put(GK, M.cloth, x, .06, z, .3, .12, .3);
+    k.put(GR, IM.blush, x, .5, z, .19, .19, .5, 0, null, Math.PI / 2);
+    k.put(GC, IM.gold, x, 1.19, z, .045, .14, .045); flowers(k, x, 1.3, z, 7, .09, rnd);
+    k.put(GC, IM.candle, x + .2, 1.15, z + .08, .025, .08, .025);
+    for (let i = 0; i < stools; i++) { const a = i * 2.4 + rnd(), sx = x + Math.cos(a) * .72, sz = z + Math.sin(a) * .72;
+      k.put(GC, IM.gold, sx, .38, sz, .025, .76, .025); k.put(GR, IM.gold, sx, .28, sz, .15, .15, .15, 0, null, Math.PI / 2);
+      k.put(GC, IM.tint, sx, .79, sz, .19, .06, .19, 0, 0xF6E4E2); }
+  }
   function chandelier(k, x, y, z, r) {
     k.put(GC, IM.gold, x, y + .6, z, .012, 1.2, .012);
     k.put(GR, IM.gold, x, y, z, r, r, r, 0, null, Math.PI / 2);
@@ -764,10 +776,16 @@ function buildEngine(T, stage, labelBtns, o) {
     flowers(k, -2, .75, -D / 2 + .6, 18, .45, rnd); flowers(k, 2, .75, -D / 2 + .6, 18, .45, rnd);
     k.put(GB, M.cloth, 0, .78, -D / 2 + 2.3, 2.4, .76, .8); flowers(k, 0, 1.25, -D / 2 + 2.55, 18, .32, rnd);
     chair(k, -.55, -D / 2 + 1.55, Math.PI, .4); chair(k, .55, -D / 2 + 1.55, Math.PI, .4);
-    // dance floor, aisle, tables
+    // dance floor, aisle, cocktail tables
     k.put(GB, IM.gold, 0, .006, -3.4, 6.7, .012, 5.7); k.put(GB, IM.dance, 0, .012, -3.4, 6.5, .024, 5.5);
     k.put(GB, IM.carpet, 0, .006, 3.4, 1.8, .012, 9.2);
-    for (const x of [-8.6, -4.9, 4.9, 8.6]) for (const z of [-4.6, -.9, 2.8, 6.3]) roundTable(k, x, z, .85, 8, rnd);
+    let ci = 0;
+    for (const x of [-9, -6.7, -4.5, 4.5, 6.7, 9]) for (const z of [-4.7, -2.1, .5, 3.1, 5.7]) {
+      if (x === -9 && z > 2) continue;   // keep the bar front clear
+      cocktail(k, x + (rnd() - .5) * .5, z + (rnd() - .5) * .5, rnd, ci++ % 3 === 0 ? 2 : 0);
+    }
+    for (const [x, z] of [[-2.6, 3], [2.6, 3], [-2.6, 6.2], [2.6, 6.2]]) cocktail(k, x, z, rnd, 0);
+    lounge(k, 9.6, 7.3, rnd);   // a soft corner for elders by the garden doors
     // cake table
     k.put(GC, M.cloth, 5.6, .4, -6.7, .55, .8, .55);
     [[.38, .3], [.29, .28], [.2, .26]].reduce((y, [r, h]) => { k.put(GC, M.cloth, 5.6, y + h / 2, -6.7, r, h, r); return y + h; }, .8);
@@ -779,7 +797,7 @@ function buildEngine(T, stage, labelBtns, o) {
     for (const z of [-6, -2, 1.6]) k.put(GS, M.bulb, -W / 2 + .1, 2.6, z, .09, .14, .09);
     for (const [x, z] of [[0, -3.4], [-6.7, -2.7], [6.7, -2.7], [-6.7, 4.5], [6.7, 4.5]]) chandelier(k, x, H - 1.1, z, .85);
     return {view: {pos: [0, 1.65, 7.7], from: [0, 1.9, 10.4], yaw: 0, pitch: -.04}, box: [-10.6, 11.2, -6.3, 8.4], warm: [[0, 3.2, -3.4], [-6.7, 3.2, 1], [6.7, 3.2, 1]], inside: true,
-      spots: [{t: 'เวทีและซุ้มดอกไม้', e: 'Stage & floral arch', p: [0, 1.1, -7.2]}, {t: 'ฟลอร์เต้นรำ', e: 'Dance floor', p: [0, .35, -3.4]}, {t: 'โต๊ะแขก', e: 'Guest tables', p: [-4.9, 1.5, -.9]}, {t: 'บาร์เครื่องดื่ม', e: 'Bar', p: [-10.9, 1.5, 4.8]}, {t: 'โต๊ะเค้ก', e: 'Cake table', p: [5.6, 1.95, -6.7]}, {t: 'วิวสวน', e: 'Garden view', p: [11.6, 2.6, 1.5]}]};
+      spots: [{t: 'เวทีและซุ้มดอกไม้', e: 'Stage & floral arch', p: [0, 1.1, -7.2]}, {t: 'ฟลอร์เต้นรำ', e: 'Dance floor', p: [0, .35, -3.4]}, {t: 'โต๊ะค็อกเทล', e: 'Cocktail tables', p: [-4.5, 1.75, .5]}, {t: 'บาร์เครื่องดื่ม', e: 'Bar', p: [-10.9, 1.5, 4.8]}, {t: 'โต๊ะเค้ก', e: 'Cake table', p: [5.6, 1.95, -6.7]}, {t: 'วิวสวน', e: 'Garden view', p: [11.6, 2.6, 1.5]}]};
   }
   function buildBallad(S, k, rnd) {
     const R = 7.5, H = 3.8, g0 = Math.PI - 1.95, gl = 3.9;
@@ -827,17 +845,38 @@ function buildEngine(T, stage, labelBtns, o) {
     for (let x = -23; x <= 23; x += 2) k.put(GB, M.white, x, .6, -13.9, .1, 1, .1);
     k.put(GB, M.white, 0, 1.1, -13.9, 46.5, .08, .1);
     river(S, k, -.4, -14.2, rnd);
-    k.put(GT, M.white, 0, 2.2, -5.5, 1.8, 1.8, 1.8);
-    for (const x of [-1.8, 1.8]) k.put(GC, M.white, x, 1.1, -5.5, .08, 2.2, .08);
-    for (let i = 0; i < 20; i++) { const t = i / 19 * Math.PI; flowers(k, Math.cos(t) * 1.8, 2.2 + Math.sin(t) * 1.8, -5.5, 4, .25, rnd); }
-    flowers(k, -1.8, .4, -5.5, 14, .4, rnd); flowers(k, 1.8, .4, -5.5, 14, .4, rnd);
-    k.put(GB, IM.carpet, 0, .02, -.7, 1.3, .02, 9);
-    for (let row = 0; row < 6; row++) for (const s of [-1, 1]) for (let c = 0; c < 4; c++) chair(k, s * (1.1 + c * .62), -3.2 + row * 1.05, 0);
-    for (let i = 0; i < 12; i++) flowers(k, (i % 2 ? 1 : -1) * .82, .15, -4 + (i >> 1) * 1.3, 4, .14, rnd);
+    // photo garden: no seating, just places to stand and smile
+    // 1 · giant floral hoop (the "ring" of Ring Garden) with a rug to stand on
+    const hz = -5.2;
+    k.put(GR, IM.gold, 0, 2.05, hz, 1.75, 1.75, 3);
+    k.put(GB, IM.gold, 0, .04, hz, 1.6, .08, .5);
+    for (let i = 0; i < 44; i++) { const t = Math.PI * (.9 + i / 43 * 1.2), w = 1 - Math.abs(i / 43 - .5) * 1.1; flowers(k, Math.cos(t) * 1.75, 2.05 + Math.sin(t) * 1.75, hz, 7, .2 + w * .2, rnd); }
+    for (let i = 0; i < 12; i++) { const t = Math.PI * (.12 + i / 11 * .34); flowers(k, Math.cos(t) * 1.75, 2.05 + Math.sin(t) * 1.75, hz, 5, .2, rnd); }
+    k.put(GC, IM.tint, 0, .015, hz + 1.6, 1.1, .02, .75, 0, 0xF1DDD8);
+    // 2 · flower wall, left
+    const fw = [-5.4, -1.6], fa = .75;
+    k.put(GB, IM.tint, fw[0], 1.35, fw[1], 3.2, 2.7, .12, fa, 0xF3E6DF);
+    for (let i = 0; i < 70; i++) { const u = (i % 10) / 9 - .5, v = Math.floor(i / 10) / 6; const px = fw[0] + Math.cos(fa) * u * 3, pz = fw[1] - Math.sin(fa) * u * 3; k.put(GI, M.flower, px + Math.sin(fa) * .1, .2 + v * 2.4 + (rnd() - .5) * .15, pz + Math.cos(fa) * .1, ...three(.11 + rnd() * .07), 0, FLW[i % FLW.length]); }
+    for (const s of [-1, 1]) k.put(GC, IM.gold, fw[0] + Math.cos(fa) * s * 1.6, 1.35, fw[1] - Math.sin(fa) * s * 1.6, .035, 2.7, .035);
+    // 3 · golden frame with a blush drape, right
+    const gf = [5.4, -1.6], ga = -.75;
+    k.put(GB, IM.blush, gf[0], 1.4, gf[1], 2.6, 2.8, .05, ga);
+    for (const [u, y, w, h] of [[0, 2.8, 2.5, .12], [0, .08, 2.5, .12], [-1.2, 1.44, .12, 2.8], [1.2, 1.44, .12, 2.8]]) k.put(GB, IM.gold, gf[0] + Math.cos(ga) * u + Math.sin(ga) * .08, y, gf[1] - Math.sin(ga) * u + Math.cos(ga) * .08, w, h, .1, ga);
+    flowers(k, gf[0] + Math.cos(ga) * -1.2, 2.75, gf[1] - Math.sin(ga) * -1.2 + .1, 14, .32, rnd);
+    flowers(k, gf[0] + Math.cos(ga) * 1.2, .3, gf[1] - Math.sin(ga) * 1.2 + .1, 12, .3, rnd);
+    // camera on a tripod and a ring light facing the hoop
+    const cz = -1.4;
+    for (let i = 0; i < 3; i++) k.put(GC, IM.cocoa, Math.sin(i * 2.09) * .16, .62, cz + Math.cos(i * 2.09) * .16, .016, 1.3, .016, i * 2.09, null, .14);
+    k.put(GB, IM.cocoa, 0, 1.33, cz, .22, .15, .13); k.put(GC, IM.cocoa, 0, 1.33, cz - .1, .05, .1, .05, 0, null, Math.PI / 2);
+    k.put(GC, IM.cocoa, 1.1, .8, cz + .2, .016, 1.6, .016); k.put(GR, M.bulb, 1.1, 1.65, cz + .2, .3, .3, .6);
+    // a little sign easel and lanterns along the path
+    k.put(GB, IM.tint, -1.6, 1.1, -.16, .6, .8, .03, .35, 0xFBF7F1); k.put(GB, IM.gold, -1.6, 1.1, -.24, .66, .86, .02, .35); flowers(k, -1.85, 1.45, -.12, 6, .1, rnd);
+    for (const s of [-1, 1]) k.put(GC, IM.gold, -1.6 + s * .22, .55, -.1, .015, 1.1, .015, .35, null, s * .12);
+    for (let i = 0; i < 8; i++) { const a = -2.6 + i * .74, r = 8.3; k.put(GB, IM.gold, Math.sin(a) * r, .2, Math.cos(a) * r, .2, .4, .2, a); k.put(GC, IM.candle, Math.sin(a) * r, .22, Math.cos(a) * r, .05, .16, .05); }
     for (const z of [-6.5, -3.2, 0, 3.2, 6.5]) { const x = Math.sqrt(10.6 * 10.6 - z * z); rstrand(S, k, [-x, 3.6, z], [x, 3.6, z], .9, 18); }
     for (const x of [-21, -16, 16, 21]) tree(k, x, -10.4, 1, rnd);
     return {view: {pos: [0, 1.65, 6.4], from: [0, 2.3, 9.4], yaw: 0, pitch: .02}, ring: [0, 0, 10.4], warm: [[0, 3.4, -3], [0, 3.4, 3]], inside: false,
-      spots: [{t: 'ซุ้มพิธี', e: 'Ceremony arch', p: [0, 4.2, -5.5]}, {t: 'ที่นั่งแขก', e: 'Guest seating', p: [-2.6, 1.1, -1.1]}, {t: 'ริมแม่น้ำ', e: 'Riverside', p: [6, 1.6, -13]}]};
+      spots: [{t: 'ซุ้มห่วงดอกไม้', e: 'Floral hoop', p: [0, 4.15, -5.2]}, {t: 'กำแพงดอกไม้', e: 'Flower wall', p: [-5.4, 3, -1.6]}, {t: 'กรอบรูปทอง', e: 'Golden frame', p: [5.4, 3.1, -1.6]}, {t: 'ริมแม่น้ำ', e: 'Riverside', p: [6, 1.6, -13]}]};
   }
   function buildMoon(S, k, rnd) {
     const W = 10, D = 7, H = 3.3, cx = -W / 2 - 4.2;

@@ -402,6 +402,32 @@ html.typing .lang,html.typing .float,html.typing .music{opacity:0;pointer-events
 .music[aria-pressed="true"] svg{display:none}.music[aria-pressed="true"] .eq{display:flex}
 .music:active{transform:scale(.94)}
 .music:focus-visible{outline:2px solid var(--sage,#9E6266);outline-offset:2px}
+/* our song (YouTube player, kept visible as YouTube requires) */
+.song{margin:28px auto 0;width:min(100%,420px);text-align:center}
+.song-k{font-size:.84rem;color:var(--ink-2);margin:0 0 8px}
+.song-frame{position:relative;aspect-ratio:16/9;min-height:200px;border-radius:18px;overflow:hidden;background:#2B211E;border:1px solid var(--line);box-shadow:0 18px 36px -24px rgba(60,40,30,.6);transition:box-shadow .3s}
+.song-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.song-hint{display:none;font-size:.88rem;color:var(--sage-deep);margin:10px 0 0}
+.song.nudge .song-hint{display:block}
+.song.nudge .song-frame{box-shadow:0 0 0 3px var(--card,#FFFDFB),0 0 0 5px var(--sage)}
+/* day-of mode */
+.today{margin:4px auto 0;width:min(100%,420px);display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:22px;background:rgba(255,253,250,.8);border:1px solid rgba(91,73,68,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 16px 32px -22px rgba(60,40,30,.55);animation:reveal .9s ease both}
+.today-h{display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center}
+.today .live{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;color:var(--sage-deep)}
+.today .live i{width:7px;height:7px;border-radius:50%;background:var(--sage);animation:tdpulse 1.6s ease-in-out infinite}
+.today b{font-family:var(--f-display);font-weight:400;font-size:1.3rem;line-height:1.4;color:var(--ink)}
+.today .next{font-size:.86rem;color:var(--ink-2)}
+.today-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.today-acts .btn2{font-size:.86rem;padding-inline:14px}
+body.dayof .cover .cta-row,body.dayof .cover .count,body.dayof .cover .date-num{display:none}
+body.dayof .cover.pg .arch,body.dayof .cover .arch{width:min(200px,48vw,21svh)}
+body.dayof .cover .names{font-size:clamp(2.3rem,9vw,3rem)}
+@media (max-width:699px){.today{padding:12px 14px;gap:10px}.today b{font-size:1.15rem}.today-acts .btn2{font-size:.8rem;padding:6px 12px;min-height:38px}}
+.tl li.past{opacity:.5}
+.tl li.now .dot{background:var(--sage);border-color:var(--sage);box-shadow:0 0 0 5px var(--sage-soft);animation:tdpulse 1.6s ease-in-out infinite}
+.tl li.now h3::after{content:attr(data-now);display:inline-block;margin-left:8px;font-family:var(--f-body);font-size:.72rem;line-height:1.6;padding:1px 9px;border-radius:999px;background:var(--sage);color:#fff;vertical-align:.2em}
+@keyframes tdpulse{0%,100%{opacity:1}50%{opacity:.4}}
+@media (prefers-reduced-motion: reduce){.today,.today .live i,.tl li.now .dot{animation:none}}
 @keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 .count{display:flex;justify-content:center;align-items:flex-start;gap:6px;flex-wrap:wrap}
 .count .cd{display:inline-flex;flex-direction:column;align-items:center;min-width:3.3em}
@@ -415,6 +441,72 @@ html.typing .lang,html.typing .float,html.typing .music{opacity:0;pointer-events
 .cover .names,#mono,#footNames{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 @media (min-width:700px) and (max-height:860px){.cover.pg .arch{width:min(250px,27svh)}.cover.pg .names{font-size:clamp(2.4rem,7svh,3.2rem)}.cover.pg .inner{gap:8px}}
 html[lang="en"] .kicker,html[lang="en"] .env-letter-in i{font-family:var(--f-display);font-style:italic}
+
+/* ================= rose stationery (from the couple's chosen envelope and card) ================= */
+:root{
+  --paper:#FCF5F1; --card:#FFFDFC; --ink:#5B4944; --ink-2:#765E5A; --ink-3:#73605B; --ink-3c:#73605B; --line:#F1D9D8; --hair:rgba(178,93,108,.18);
+  --sage:#AA5464; --sage-deep:#8E4453; --sage-soft:#FBE4E7; --rose:#E59AA6; --rose-soft:#FDEDEF; --blush:#F6C9CE;
+  --gold:#D9909C; --gold-soft:#FCEEF0; --champ:var(--gold);
+  --roses-tl:url("img/roses-tl.webp"); --roses-br:url("img/roses-br.webp");
+}
+body{background:var(--paper)}
+.orn2{display:block;width:min(120px,26%);height:auto;color:var(--gold);margin:0 auto}
+/* corner roses on the pages (multiply makes the paper of the crop vanish into any light surface) */
+.flo::before,.flo::after{width:min(210px,44vw);mix-blend-mode:multiply;background-size:contain;background-repeat:no-repeat}
+.flo::before{top:0;left:0;background-image:var(--roses-tl);background-position:0 0;transform-origin:0 0}
+.flo::after{bottom:0;right:0;background-image:var(--roses-br);background-position:100% 100%;transform:none;transform-origin:100% 100%}
+.flo.in::before,.flo.in::after{opacity:1}
+footer::before{background:var(--roses-br) no-repeat 50% 50%/contain;transform:none;mix-blend-mode:multiply;width:120px;height:120px;margin-bottom:-10px}
+.formcard::before{background:var(--roses-tl) no-repeat 100% 0/contain;transform:scaleX(-1);mix-blend-mode:multiply;top:-10px;right:-10px;width:120px;height:120px}
+.petals i{box-shadow:inset -2px -2px 4px rgba(178,93,108,.18)}
+
+/* envelope screen: satin backdrop, the ribbon envelope, a seal that asks to be touched */
+.env{background:#F6E3E2}
+.env::before{content:"";position:absolute;inset:-30px;width:auto;aspect-ratio:auto;top:-30px;left:-30px;background:url("img/scene-sm.jpg") 92% 22%/cover no-repeat;filter:blur(9px) saturate(1.05);transform:scale(1.04);animation:none;opacity:1}
+.env::after{content:"";position:absolute;inset:0;width:auto;aspect-ratio:auto;bottom:auto;right:auto;background:radial-gradient(90% 70% at 50% 48%,rgba(255,251,249,.62),rgba(253,240,238,.38) 62%,rgba(244,214,214,.42));transform:none;animation:none}
+.env-stage{gap:20px}
+.env-to{font-size:1.25rem;color:var(--ink);padding:6px 18px;border-radius:999px;background:rgba(255,252,250,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.env-hint{font-size:13px;color:var(--ink-2);padding:5px 14px;border-radius:999px;background:rgba(255,252,250,.6)}
+.env-card{width:min(460px,90vw);aspect-ratio:802/622;perspective:none}
+.env-img{position:absolute;inset:0;width:100%;height:100%;z-index:2;filter:drop-shadow(0 26px 26px rgba(150,70,80,.25));transition:transform 1.05s cubic-bezier(.6,0,.3,1),opacity .8s ease .25s}
+.env-letter{left:7%;right:7%;top:6%;bottom:auto;aspect-ratio:694/617;z-index:1;border-radius:0;box-shadow:none;background:url("img/card.webp") 50% 50%/100% 100% no-repeat;filter:drop-shadow(0 18px 22px rgba(150,70,80,.2));padding:0;align-items:center;justify-content:center;opacity:0;transform:translateY(6%) scale(.92);transition:transform 1.2s cubic-bezier(.16,1,.3,1) .35s,opacity .6s ease .3s;container-type:inline-size}
+.env-letter::after{display:none}
+.env-letter-in{gap:2cqw;padding:0 14%}
+.env-letter-in .orn2{width:24cqw}
+.env-letter i{font-size:3.6cqw;color:var(--ink-2)}
+.env-letter b{font-size:9cqw;line-height:1.5;white-space:normal;text-align:center}
+.env-seal{left:47.5%;top:41.9%;width:15.5%;height:auto;aspect-ratio:1;margin:0;translate:-50% -50%;z-index:3;border-radius:50%;background:none;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:sealPulse 2.4s ease-out infinite;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .4s}
+@keyframes sealPulse{0%{box-shadow:0 0 0 0 rgba(255,250,248,.75)}70%{box-shadow:0 0 0 18px rgba(255,250,248,0)}100%{box-shadow:0 0 0 0 rgba(255,250,248,0)}}
+.env-card:hover .env-img{transform:translateY(-4px)}
+.env.open .env-seal{animation:none;transform:scale(1.5);opacity:0}
+.env.open .env-img{transform:translateY(46%) scale(.94);opacity:0}
+.env.open .env-letter{opacity:1;transform:translateY(-4%) scale(1.06);z-index:4}
+.env.done .env-stage{transform:scale(1.04)}
+
+/* cover: the floral card on soft satin */
+.cover{min-height:min(100svh,880px)}
+.cover:not(.has-photo){background:#F6E5E3}
+.cover:not(.has-photo) .bg{inset:-40px;background:url("img/scene.jpg") 88% 30%/cover no-repeat;filter:blur(14px) saturate(1.04);opacity:.95}
+.cover:not(.has-photo)::before{inset:0;height:auto;background:linear-gradient(180deg,rgba(252,245,241,.55),rgba(252,245,241,.22) 45%,rgba(252,245,241,.6));transform:none;opacity:1;z-index:0}
+.cover .arch{display:none}
+.paper{position:relative;width:min(600px,96vw,max(300px,calc((100svh - 300px) * 1.125)));aspect-ratio:694/617;margin:0 auto;background:url("img/card.webp") 50% 50%/100% 100% no-repeat;filter:drop-shadow(0 26px 30px rgba(150,70,80,.22));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;padding:9% 18% 15% 14%;container-type:inline-size;color:var(--ink);transform:translateY(14px) scale(.97);opacity:0;transition:transform 1.4s cubic-bezier(.16,1,.3,1) .1s,opacity 1s ease .1s}
+.cover.in .paper,.cover.has-photo .paper{transform:none;opacity:1}
+.paper .orn2{width:22cqw;margin-bottom:.6cqw}
+.paper .kicker{font-size:clamp(.74rem,3.3cqw,1.08rem);line-height:1.5;color:var(--ink-2)}
+.cover .paper .names,.cover.pg .paper .names{font-size:clamp(1.75rem,9.4cqw,3.5rem);line-height:1.5;margin:.1em 0 0;color:var(--ink)}
+.cover .paper .names i,.cover.pg .paper .names i{display:inline;margin:0 .28em;font-size:.62em;color:var(--sage);vertical-align:.08em}
+.paper .date-th{font-size:clamp(.82rem,3.9cqw,1.25rem);color:var(--ink)}
+.paper .date-num{font-size:clamp(.72rem,3.2cqw,1rem);color:var(--ink-2)}
+.cover .count{padding:8px 18px;border-radius:999px;background:rgba(255,252,250,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.count .cd b{color:var(--ink)}.count>i{color:var(--gold)}
+.cover .inner{gap:14px;max-width:640px}
+.cover.has-photo .paper{width:min(440px,86vw)}
+body.dayof .cover .paper{width:min(520px,92vw)}
+.cta{box-shadow:0 12px 26px -14px rgba(170,84,100,.85)}
+.cta.ghost{background:rgba(255,252,250,.7);color:var(--sage-deep);border-color:rgba(170,84,100,.35)}
+.pg-next{background:rgba(255,252,250,.75)}
+@media (max-width:699px){.cover{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}.cover .inner{gap:10px}.cover .count .cd b{font-size:1.3rem}.paper{width:min(100%,max(300px,calc((100svh - 260px) * 1.125)))}}
+@media (prefers-reduced-motion: reduce){.paper{opacity:1!important;transform:none!important}.env-seal{animation:none}.env-letter,.env-img{transition-duration:.01s}}
 </style>
 <script src="config.js"></script>
 </head>
@@ -425,11 +517,9 @@ html[lang="en"] .kicker,html[lang="en"] .env-letter-in i{font-family:var(--f-dis
   <div class="env-stage">
     <p class="env-to">ถึง แขกคนสำคัญของเรา</p>
     <button type="button" class="env-card" id="envOpen" aria-label="เปิดซองการ์ดเชิญ">
-      <span class="env-back" aria-hidden="true"></span>
-      <span class="env-letter" aria-hidden="true"><span class="env-letter-in"><i>ขอเชิญร่วมงานมงคลสมรส</i><b id="envNames"></b></span></span>
-      <span class="env-front" aria-hidden="true"></span>
-      <span class="env-flap" aria-hidden="true"></span>
-      <span class="env-seal" aria-hidden="true" id="envMono"></span>
+      <span class="env-letter" aria-hidden="true"><span class="env-letter-in"><svg class="orn2" viewBox="0 0 120 22" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M2 13c14 0 22-6 34-6 7 0 10 3 14 5"/><path d="M118 13c-14 0-22-6-34-6-7 0-10 3-14 5"/><path d="M55 17.5s-7-4.3-7-8.6a3.6 3.6 0 0 1 7-1.2 3.6 3.6 0 0 1 7 1.2c0 4.3-7 8.6-7 8.6z"/><path d="M64 18.5s-5.6-3.4-5.6-6.9"/><path d="M60.6 7.6a3 3 0 0 1 4.4-.4 3 3 0 0 1 5.4 2c0 3.6-6.4 8.3-6.4 8.3"/></svg><i>ขอเชิญร่วมงานมงคลสมรส</i><b id="envNames"></b></span></span>
+      <img class="env-img" src="img/envelope.webp" width="802" height="622" alt="" decoding="async" fetchpriority="high">
+      <span class="env-seal" aria-hidden="true"><span id="envMono" hidden></span></span>
     </button>
     <p class="env-hint">แตะซองเพื่อเปิดการ์ด</p>
   </div>
@@ -440,11 +530,14 @@ html[lang="en"] .kicker,html[lang="en"] .env-letter-in i{font-family:var(--f-dis
   <div class="bg" id="coverBg" aria-hidden="true"></div>
   <div class="inner">
     <div class="arch" aria-hidden="true"><svg class="sprigs" viewBox="0 0 300 380" preserveAspectRatio="xMidYMax slice" id="sprigs"></svg><div class="arch-in"><svg viewBox="0 0 132 88" fill="none" stroke-width="1.3"><circle cx="50" cy="48" r="32" stroke="currentColor"/><circle cx="82" cy="48" r="32" stroke="#F0DDB4"/></svg><b id="mono"></b></div></div>
+    <div class="paper" id="paper"><svg class="orn2" viewBox="0 0 120 22" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M2 13c14 0 22-6 34-6 7 0 10 3 14 5"/><path d="M118 13c-14 0-22-6-34-6-7 0-10 3-14 5"/><path d="M55 17.5s-7-4.3-7-8.6a3.6 3.6 0 0 1 7-1.2 3.6 3.6 0 0 1 7 1.2c0 4.3-7 8.6-7 8.6z"/><path d="M64 18.5s-5.6-3.4-5.6-6.9"/><path d="M60.6 7.6a3 3 0 0 1 4.4-.4 3 3 0 0 1 5.4 2c0 3.6-6.4 8.3-6.4 8.3"/></svg>
     <p class="kicker">ขอเชิญร่วมงานมงคลสมรส</p>
     <h1 class="names" id="names" tabindex="-1"></h1>
     <p class="date-th" id="dateTh"></p>
     <p class="date-num" id="dateNum"></p>
+    </div>
     <p class="count" id="count"></p>
+    <div class="today" id="today" hidden aria-live="polite"></div>
     <div class="cta-row"><a class="cta" href="#rsvp">ตอบรับคำเชิญ</a><a class="cta ghost" href="#schedule">ดูกำหนดการ</a></div>
   </div>
 </header>
@@ -454,6 +547,7 @@ html[lang="en"] .kicker,html[lang="en"] .env-letter-in i{font-family:var(--f-dis
     <div class="orn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="13" r="5.5"/><circle cx="15" cy="13" r="5.5"/></svg></div>
     <h2 class="sec-title" id="welcomeT">ถึงแขกคนสำคัญของเรา</h2>
     <p class="welcome-text" id="welcome"></p>
+    <div class="song" id="song" hidden><p class="song-k" id="songK"></p><div class="song-frame"><div id="ytSong"></div></div><p class="song-hint" id="songHint" aria-live="polite"></p></div>
   </section>
 
   <section id="story" aria-labelledby="galT">
@@ -604,11 +698,11 @@ function translatePage(){if(!EN)return;const tw=document.createTreeWalker(docume
 translatePage();
 /* personal touch: a link ending in &to=Ploy greets that guest by name and pre-fills the forms */
 const TO=(new URLSearchParams(location.search).get('to')||'').replace(/[<>]/g,'').trim().slice(0,40);
-if(TO){const th=/^คุณ/.test(TO)?TO:'คุณ'+TO;document.querySelector('.env-to').textContent=T(`ถึง ${th}`,`To ${TO}`);$('welcomeT').textContent=T(`ถึง ${th}`,`Dear ${TO}`);$('name').value=TO;$('w_name').value=TO}
+if(TO){const th=/^(คุณ|พี่|น้อง|ป้า|ลุง|น้า|อา|ปู่|ย่า|ตา|ยาย|พ่อ|แม่|ครู|อาจารย์|ดร\.|หมอ|ท่าน)/.test(TO)?TO:'คุณ'+TO;document.querySelector('.env-to').textContent=T(`ถึง ${th}`,`To ${TO}`);$('welcomeT').textContent=T(`ถึง ${th}`,`Dear ${TO}`);$('name').value=TO;$('w_name').value=TO}
 {const lb=document.getElementById('langBtn');lb.textContent=EN?'ภาษาไทย':'English';lb.lang=EN?'th':'en';lb.setAttribute('aria-label',EN?'อ่านการ์ดเป็นภาษาไทย':'Read the invitation in English');
  lb.onclick=()=>{const next=EN?'th':'en';try{localStorage.setItem('inv-lang',next);sessionStorage.setItem('inv-open','1');const at=[...document.querySelectorAll('.pg')].find(x=>{const r=x.getBoundingClientRect();return r.bottom>innerHeight*.4});if(at&&at.id)sessionStorage.setItem('inv-page',at.id)}catch(e){}
   const u=new URL(location.href);u.searchParams.delete('lang');u.hash='';location.replace(u.toString())}}
-const ICON={clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',dress:'<path d="M9 3h6l-1 4 4 13H6l4-13z"/>',avoid:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',cube:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',map:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',share:'<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/>'};
+const ICON={heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',dress:'<path d="M9 3h6l-1 4 4 13H6l4-13z"/>',avoid:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',cube:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',map:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',share:'<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 const ZONE_NAMES={garden:'Ring Garden',hall:'Rarin Hall',ballad:'Ballad Riverside',rooftop:'Rooftop',moonlight:'Moonlight'};
 if(!LIVE)document.body.classList.add('preview');
@@ -656,6 +750,26 @@ if(V.model3d!==false){
   const usage=Object.assign({},V.zones||{});if(sampleUsed){usage.garden=usage.garden||T('ค็อกเทลต้อนรับและพิธีแลกแหวน (ตัวอย่าง)','Welcome drinks and the ring exchange (sample)');usage.hall=usage.hall||T('งานเลี้ยงฉลอง (ตัวอย่าง)','Dinner reception (sample)');usage.rooftop=usage.rooftop||T('After party (ตัวอย่าง)','After-party (sample)')}
   import('../venue3d.js').then(m=>{venue=m.createVenue({usage,schedule:sched,mode:night?'night':'day',venueName:V.name,venueSub:V.sub,lang:LANG});$('venue3d').appendChild(venue.el);if(pendingZone.z)venue.focus(pendingZone.z)}).catch(e=>{console.warn(e);$('venue3d').hidden=true});
 }else $('venue3d').hidden=true;
+/* ---- day-of mode: on the wedding day (Bangkok time) the cover shows what is on now, what is next and quick links.
+   Preview any time with ?day=1, or a clock time such as ?day=09:30 ---- */
+const DAYQ=new URLSearchParams(location.search).get('day');
+const bkk=()=>{const d=new Date(Date.now()+7*36e5);return {iso:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes()}};
+const tmin=t=>{if(!isTime(t))return null;const [h,m]=t.split(':').map(Number);return h*60+m};
+const isDay=()=>DAYQ!==null||bkk().iso===C.weddingDate;
+const gameLink=(()=>{const u=new URL('../game/',location.href);if(TOKEN)u.searchParams.set('k',TOKEN);return u.toString()})();
+let dayKey='';
+function dayRender(){const el=$('today');if(!isDay()){if(!el.hidden){el.hidden=true;document.body.classList.remove('dayof')}return}
+ const now=isTime(DAYQ)?tmin(DAYQ):bkk().min;let cur=-1;sched.forEach((x,i)=>{const m=tmin(x.time);if(m!==null&&m<=now)cur=i});
+ const endM=tmin(C.endTime);const over=endM!==null&&now>=endM;const key=cur+':'+over;if(key===dayKey)return;dayKey=key;
+ document.body.classList.add('dayof');el.hidden=false;
+ const c=sched[cur],n=sched[cur+1];const L=s=>`<span class="live"><i aria-hidden="true"></i>${s}</span>`;
+ const head=over?`${L(T('จบงานแล้ว','That’s a wrap'))}<b>${T('ขอบคุณที่มาเป็นส่วนหนึ่งของวันนี้','Thank you for celebrating with us')}</b>`
+  :c?`${L(T('ตอนนี้','Happening now'))}<b>${esc(c.title)}</b>${n?`<span class="next">${T('ถัดไป','Next')} ${esc(n.time)} · ${esc(n.title)}</span>`:''}`
+  :`${L(T('วันนี้คือวันงาน','Today is the day'))}${n?`<b>${T(`เริ่ม ${esc(n.time)} น.`,`From ${esc(n.time)}`)}</b><span class="next">${esc(n.title)}</span>`:''}`;
+ const wishOn=$('wishes')&&!$('wishes').hidden;
+ el.innerHTML=`<div class="today-h">${head}</div><div class="today-acts">${dirLink&&!over?`<a class="btn2" href="${esc(dirLink)}" target="_blank" rel="noopener">${ic('pin')} ${T('นำทางไปงาน','Directions')}</a>`:''}<a class="btn2" href="${esc(gameLink)}">${ic('spark')} ${T('เล่นเกมทายใจ','Play the quiz')}</a>${wishOn?`<a class="btn2" href="#wishes">${ic('heart')} ${T('ส่งคำอวยพรและรูป','Send a wish & photo')}</a>`:''}</div>`;
+ $('tl').querySelectorAll('li').forEach((li,i)=>{li.classList.toggle('past',over||i<cur);li.classList.toggle('now',!over&&i===cur);const h=li.querySelector('h3');if(h)h.dataset.now=T('ตอนนี้','Now')})}
+dayRender();setInterval(()=>{if(!document.hidden)dayRender()},30000);
 $('tl').addEventListener('click',e=>{const b=e.target.closest('[data-zone]');if(!b)return;$('location').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(venue)venue.focus(b.dataset.zone);else pendingZone.z=b.dataset.zone});
 
 /* ---- theme ---- */
@@ -728,11 +842,34 @@ const MUSIC=(()=>{const btn=$('musicBtn');let on=false,audio=null,ctx=null,bus=n
    bus=ctx.createGain();bus.connect(lp);bus.connect(dl);bus.master=master}
   ctx.resume();const g=bus.master.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.9,t+1.2);next=Math.max(next,t+.05);tick();timer=setInterval(tick,120);return true}
  function synthOff(){clearInterval(timer);if(!ctx)return;const g=bus.master.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.5);setTimeout(()=>{if(!on)ctx.suspend()},600)}
- function play(){if(C.music){if(!audio){audio=new Audio(C.music);audio.loop=true;audio.preload='auto'}audio.volume=.7;return audio.play().then(()=>true).catch(()=>false)}return Promise.resolve(synthOn())}
- function stop(){if(audio)audio.pause();else synthOff()}
- btn.onclick=async()=>{if(on){on=false;stop();label();return}on=true;label();const ok=await play();if(!ok){on=false;label()}};
- document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden){if(audio)audio.pause();else if(ctx)ctx.suspend()}else{if(audio)audio.play().catch(()=>{});else if(ctx)ctx.resume()}});
- return {get on(){return on}}})();
+ // YouTube: the couple's song played through YouTube's own embedded player (no audio file hosted here)
+ const YTID=(()=>{const v=String(C.musicYouTube||'').trim();const m=v.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(v)?v:''})();
+ let yt=null,ytOk=false,bg=false;const ytWait=[];
+ const ytReady=!YTID?Promise.resolve(false):new Promise(res=>{const box=$('song');box.hidden=false;$('songK').textContent=T('เพลงของเรา','Our song');
+  const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(prev)prev();
+   yt=new YT.Player('ytSong',{host:'https://www.youtube-nocookie.com',videoId:YTID,width:'100%',height:'100%',
+    playerVars:Object.assign({playsinline:1,rel:0,loop:1,playlist:YTID,start:Math.max(0,Math.floor(+C.musicStart||0))},/^https?:/.test(location.origin)?{origin:location.origin}:{}),
+    events:{onReady:()=>{ytOk=true;try{yt.setVolume(70)}catch(e){}res(true)},
+     onStateChange:e=>{ytWait.splice(0).forEach(f=>f(e.data));
+      if(e.data===1){bg=false;$('song').classList.remove('nudge');if(!on){on=true;ss(null);label()}}
+      else if(e.data===2&&on&&!bg&&!stopping){on=false;ss('off');label()}}}})};
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.async=true;s.onerror=()=>res(false);document.head.appendChild(s)});
+ let stopping=false;
+ function ytPlay(){const playing=new Promise(r=>{const t=setTimeout(()=>r(false),3500);ytWait.push(function w(st){if(st===1){clearTimeout(t);r(true)}else if(st!==-1&&st!==3&&st!==5){clearTimeout(t);r(false)}else ytWait.push(w)})});
+  if(ytOk){yt.playVideo();return playing}   // called straight from the tap so the browser counts it as the guest's gesture
+  return Promise.race([ytReady,new Promise(r=>setTimeout(()=>r(false),4000))]).then(ok=>{if(!ok)return false;yt.playVideo();return playing})}
+ function nudge(){const b=$('song');if(!b||b.hidden)return;b.classList.add('nudge');$('songHint').textContent=T('แตะปุ่มเล่นบนวิดีโอเพื่อเปิดเพลง','Tap play on the video to start our song');b.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'})}
+ let fadeT=0;const fade=(to,ms,done)=>{clearInterval(fadeT);const from=audio.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);try{audio.volume=from+(to-from)*k}catch(e){}if(k>=1){clearInterval(fadeT);if(done)done()}},40)};
+ function play(){if(YTID)return ytPlay();if(C.music){if(!audio){audio=new Audio(C.music);audio.loop=true;audio.preload='auto'}try{audio.volume=0}catch(e){}return audio.play().then(()=>{fade(.7,1500);return true}).catch(()=>false)}return Promise.resolve(synthOn())}
+ function stop(){if(YTID){if(yt&&ytOk){stopping=true;yt.pauseVideo();setTimeout(()=>stopping=false,800)}return}if(audio)fade(0,500,()=>{if(!on)audio.pause()});else synthOff()}
+ const KEY='inv-music',ss=(v)=>{try{v==null?sessionStorage.removeItem(KEY):sessionStorage.setItem(KEY,v)}catch(e){}},muted=()=>{try{return sessionStorage.getItem(KEY)==='off'}catch(e){return false}};
+ async function start(manual){if(on)return;on=true;label();const ok=await play();if(!ok){on=false;label();if(manual&&YTID)nudge()}}
+ btn.onclick=async()=>{if(on){on=false;stop();label();ss('off');return}ss(null);start(true)};
+ // music starts with the tap that opens the envelope (browsers only allow sound after a tap); a guest who paused it keeps it paused
+ function auto(){if(!muted())start()}
+ document.addEventListener('pointerdown',function first(e){if(e.target.closest&&e.target.closest('#musicBtn,#env'))return;document.removeEventListener('pointerdown',first,true);auto()},true);
+ document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden){if(YTID){if(yt&&ytOk){bg=true;yt.pauseVideo()}}else if(audio)audio.pause();else if(ctx)ctx.suspend()}else{if(YTID){if(yt&&ytOk&&bg)yt.playVideo()}else if(audio)audio.play().catch(()=>{});else if(ctx)ctx.resume()}});
+ return {get on(){return on},auto}})();
 
 let started=false;
 function startPages(){if(started)return;started=true;
@@ -747,7 +884,7 @@ else{
  env.hidden=false;root.classList.add('env-lock');
  $('envNames').textContent=`${C.nameA} & ${C.nameB}`;$('envMono').textContent=`${(C.nameA||'').trim().charAt(0)}${(C.nameB||'').trim().charAt(0)}`;
  const btn=$('envOpen');setTimeout(()=>btn.focus({preventScroll:true}),60);
- btn.onclick=()=>{if(env.classList.contains('open'))return;env.classList.add('open');try{navigator.vibrate&&navigator.vibrate([12,60,20])}catch(e){}try{sessionStorage.setItem('inv-open','1')}catch(e){}
+ btn.onclick=()=>{if(env.classList.contains('open'))return;env.classList.add('open');try{MUSIC.auto()}catch(e){}try{navigator.vibrate&&navigator.vibrate([12,60,20])}catch(e){}try{sessionStorage.setItem('inv-open','1')}catch(e){}
   setTimeout(()=>celebrate(30),REDUCE?0:520);
   setTimeout(()=>{env.classList.add('done');root.classList.remove('env-lock');scrollTo(0,0);startPages();$('names').focus({preventScroll:true})},REDUCE?0:1750);
   setTimeout(()=>env.remove(),REDUCE?400:2700)}}
