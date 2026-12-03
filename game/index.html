@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เกมทายใจบ่าวสาว</title>
+<meta name="description" content="รู้จักบ่าวสาวดีแค่ไหน ตอบคำถามแล้วลุ้นรางวัลในงาน">
+<meta name="theme-color" content="#4A3936">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Prompt:wght@300;400;500;600&display=swap">
+<style>
+/* A party game played on phones at the reception: warm cocoa "candlelit" stage with blush roses, one big question at a time,
+   thumb-sized answers. ?board=1 turns it into a projector leaderboard. ?embed=1 is the app's preview. */
+:root{color-scheme:dark;--bg:#332623;--bg2:#4A3936;--card:#FBF7F1;--ink:#5B4944;--ink-2:#7A645E;--cream:#FBF7F1;--cream-2:rgba(251,247,241,.78);--gold:#E2C48D;--gold-d:#8F7038;--sage:#9E6266;--sage-soft:#F6E4E2;--rose:#EBC9C7;--bad:#F4B3AA;
+  --f-display:"Playfair Display","Prompt","Noto Sans Thai",Georgia,serif;--f-body:"Prompt","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;--f-script:"Allura","Charm","Playfair Display",cursive}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#6E4F4C 0%,var(--bg2) 40%,var(--bg) 100%) fixed;color:var(--cream);font-family:var(--f-body);font-size:16px;font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100svh}
+body.embed{background:linear-gradient(180deg,#5A4441,var(--bg));min-height:100%}
+::selection{background:var(--gold);color:var(--ink)}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0;line-height:1.2;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
+.app{max-width:560px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+body.embed .app{min-height:100vh;padding-top:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.85rem;color:var(--cream-2)}
+.top b{font-family:var(--f-display);font-weight:400;font-size:1rem;color:var(--cream)}
+.demo{font-size:.78rem;background:rgba(226,196,141,.18);color:var(--gold);border-radius:999px;padding:3px 10px}
+.screen{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:24px 0;animation:in .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* intro */
+.rings{width:132px;height:92px;margin:0 auto;color:var(--gold)}
+.intro{text-align:center;align-items:center}
+.intro h1{font-size:clamp(2.2rem,8vw,3rem)}
+.intro .names{font-family:var(--f-script);font-size:clamp(2.2rem,9vw,2.9rem);line-height:1.45;color:var(--rose);margin-top:-.2em}
+.intro .lead{color:var(--cream-2);max-width:26em}
+.prize{display:flex;gap:12px;align-items:center;text-align:left;background:rgba(251,248,241,.08);border:1px solid rgba(251,248,241,.16);border-radius:18px;padding:12px 16px;max-width:100%}
+.prize svg{width:30px;height:30px;color:var(--gold);flex:none}
+.prize b{display:block;font-weight:500;color:var(--cream)}
+.prize span{font-size:.88rem;color:var(--cream-2)}
+.namebox{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left}
+.namebox label{font-size:.9rem;color:var(--cream-2)}
+.namebox input{width:100%;font:inherit;font-size:1.1rem;padding:14px 16px;border-radius:14px;border:1px solid rgba(251,248,241,.25);background:rgba(251,248,241,.1);color:var(--cream);min-height:54px}
+.namebox input::placeholder{color:rgba(251,248,241,.45)}
+.namebox input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,196,141,.25)}
+.err{color:var(--bad);font-size:.86rem}
+.go{width:100%;border:none;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:600;font-size:1.08rem;min-height:56px;cursor:pointer;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);transition:transform .15s,background .2s}
+.go:hover{background:#ECD3A5}
+.go:active{transform:scale(.98)}
+.go[disabled]{opacity:.6;cursor:progress}
+.ghost{background:transparent;border:1px solid rgba(251,248,241,.3);color:var(--cream);box-shadow:none}
+.ghost:hover{background:rgba(251,248,241,.08)}
+.small{font-size:.82rem;color:var(--cream-2);text-align:center}
+
+/* question */
+.prog{display:flex;gap:5px}
+.prog i{flex:1;height:4px;border-radius:4px;background:rgba(251,248,241,.18);transition:background .3s}
+.prog i.on{background:var(--gold)}
+.qnum{font-size:.85rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.qtext{font-size:clamp(1.6rem,6.2vw,2.2rem);line-height:1.35}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:none;border-radius:18px;background:var(--card);color:var(--ink);padding:14px 16px;min-height:62px;cursor:pointer;font-size:1.05rem;box-shadow:0 10px 24px -16px rgba(0,0,0,.7);transition:transform .15s,box-shadow .2s,background .2s}
+.opt:hover{transform:translateY(-1px)}
+.opt:active{transform:scale(.98)}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sage-soft);color:var(--sage);font-family:var(--f-display);font-size:1rem}
+.opt[aria-pressed="true"]{background:var(--gold);box-shadow:0 0 0 3px rgba(251,248,241,.6)}
+.opt[aria-pressed="true"] .k{background:var(--ink);color:var(--gold)}
+.opts.two .opt{flex-direction:column;justify-content:center;text-align:center;min-height:150px;font-family:var(--f-display);font-size:1.4rem}
+.opts.two .opt .k{width:64px;height:64px;font-size:1.8rem}
+.nav{display:flex;gap:10px}
+.nav .go{flex:1}
+.nav .back{flex:0 0 auto;width:auto;padding:0 20px}
+
+/* result */
+.result{text-align:center;align-items:center}
+.score{font-family:var(--f-display);font-weight:400;font-size:clamp(4.6rem,22vw,7rem);line-height:1;color:var(--gold);font-variant-numeric:lining-nums tabular-nums}
+.score small{font-size:.32em;color:var(--cream-2)}
+.verdict{font-family:var(--f-display);font-size:1.5rem}
+.rank{display:inline-block;background:rgba(251,248,241,.1);border-radius:999px;padding:4px 14px;font-size:.92rem}
+.board{width:100%;background:var(--card);color:var(--ink);border-radius:22px;padding:8px 6px;box-shadow:0 20px 40px -24px rgba(0,0,0,.7);text-align:left}
+.board h3{font-size:1.15rem;padding:10px 14px 6px;font-weight:400}
+.board ol{list-style:none;margin:0;padding:0}
+.board li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid #EFE3DA}
+.board li:first-child{border-top:none}
+.board .n{font-family:var(--f-display);color:var(--gold-d);text-align:center;font-variant-numeric:tabular-nums}
+.board li:nth-child(-n+3) .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink)}
+.board .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board .pts{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.board li.me{background:#F6E4E2;border-radius:12px}
+.board .empty{padding:14px;color:var(--ink-2);font-size:.92rem}
+
+/* projector board */
+body.bigboard .app{max-width:1100px}
+body.bigboard .board{font-size:1.5rem;padding:16px}
+body.bigboard .board h3{font-size:2rem}
+body.bigboard .board li{grid-template-columns:60px minmax(0,1fr) auto;padding:16px 22px}
+body.bigboard .board li:nth-child(-n+3) .n{width:46px;height:46px}
+
+.petal{position:fixed;top:-20px;width:12px;height:12px;border-radius:60% 0;pointer-events:none;z-index:50;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.petal{display:none}}
+
+/* theme v3: blush roses on a cocoa stage */
+body::before,body::after{content:"";position:fixed;top:calc(84px + env(safe-area-inset-top,0px));width:min(30vw,160px);aspect-ratio:1;background:url("../assets/florals.svg") no-repeat top left/contain;opacity:.42;pointer-events:none;z-index:0}
+body::before{left:0}
+body::after{right:0;background-image:url("../assets/florals-r.svg");background-position:top right}
+body.embed::before,body.embed::after,body.bigboard::before,body.bigboard::after{opacity:.28;width:min(30vw,150px)}
+.app{position:relative;z-index:1}
+.go,.prize b,.opt{font-weight:500}
+.qtext{font-weight:400}
+</style>
+<script src="../rsvp/config.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="top"><b id="couple"></b><span class="demo" id="demoTag" hidden>ตัวอย่าง · ไม่บันทึกคะแนน</span></div>
+  <div id="view" class="screen" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+"use strict";
+const C=Object.assign({nameA:'',nameB:'',supabaseUrl:'',supabaseKey:''},window.RSVP_CONFIG||{});
+const qs=new URLSearchParams(location.search);
+const TOKEN=(qs.get('k')||'').trim();
+const LIVE=!!(TOKEN&&C.supabaseUrl&&C.supabaseKey);
+const EMBED=qs.has('embed'), BOARD=qs.has('board');
+if(EMBED)document.body.classList.add('embed');
+if(BOARD)document.body.classList.add('bigboard');
+const $=id=>document.getElementById(id);
+const view=$('view');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEYS=['ก','ข','ค','ง','จ','ฉ'];
+const SAMPLE={open:true,title:'รู้จักเราดีแค่ไหน',prize:'บัตรกำนัลร้านอาหารสำหรับสองท่าน สำหรับ 3 อันดับแรก',questions:[
+ {id:'s1',q:'ใครเป็นคนบอกรักก่อน',who:true,choices:['A','B'],answer:0},
+ {id:'s2',q:'เดตแรกของเราไปที่ไหน',choices:['ร้านกาแฟริมแม่น้ำ','ดูหนัง','งานคอนเสิร์ต','ทะเล'],answer:0},
+ {id:'s3',q:'ใครตื่นสายกว่ากัน',who:true,choices:['A','B'],answer:1},
+ {id:'s4',q:'เราคบกันมากี่ปีแล้ว',choices:['2 ปี','4 ปี','6 ปี','8 ปี'],answer:2},
+ {id:'s5',q:'ใครทำอาหารอร่อยกว่า',who:true,choices:['A','B'],answer:1},
+ {id:'s6',q:'ฮันนีมูนในฝันของเราอยู่ที่ไหน',choices:['ญี่ปุ่น','ไอซ์แลนด์','อิตาลี','มัลดีฟส์'],answer:1}]};
+let GAME=null, names={A:C.nameA,B:C.nameB}, answers=[], idx=0, t0=0, player='', demo=!LIVE, lastRank=null;
+const label=c=>c==='A'?names.A:c==='B'?names.B:c;
+
+async function rpc(fn,body){const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}if(r.status===404)return {ok:false,error:'notready'};if(!r.ok)return {ok:false,error:'server'};return j}
+function setTitle(){$('couple').textContent=names.A&&names.B?`${names.A} & ${names.B}`:'เกมทายใจ';document.title=`${GAME&&GAME.title||'เกมทายใจบ่าวสาว'} · ${names.A} & ${names.B}`;$('demoTag').hidden=!demo}
+
+/* preview from the app: it posts the couple's current questions (with answers) to score locally */
+window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='ourday-game')return;GAME=normalize(e.data.game||{});if(e.data.nameA)names.A=e.data.nameA;if(e.data.nameB)names.B=e.data.nameB;demo=true;setTitle();intro()});
+
+function normalize(g){const q=(g.questions||[]).filter(x=>x&&x.q&&Array.isArray(x.choices)&&x.choices.length>=2).map(x=>({id:x.id,q:String(x.q),who:!!x.who,choices:x.who?['A','B']:x.choices.map(String).slice(0,6),answer:x.answer}));return {open:g.open!==false,title:g.title||'',prize:g.prize||'',questions:q}}
+
+async function load(){
+ if(BOARD){board();return}
+ if(!LIVE){if(EMBED){view.innerHTML='<p class="small">กำลังโหลดตัวอย่าง…</p>';setTimeout(()=>{if(!GAME){GAME=SAMPLE;setTitle();intro()}},900);return}GAME=SAMPLE;setTitle();intro();return}
+ view.innerHTML='<p class="small">กำลังเปิดเกม…</p>';
+ let j;try{j=await rpc('get_game',{p_token:TOKEN})}catch(e){j={ok:false,error:'network'}}
+ if(!j||!j.ok){msg(j&&j.error==='link'?'ลิงก์ไม่ถูกต้อง':'เกมยังไม่พร้อม',j&&j.error==='link'?'กรุณาเปิดจากลิงก์ที่ได้รับจากบ่าวสาว':'ลองเปิดใหม่อีกครั้งในอีกสักครู่');return}
+ if(j.nameA)names.A=j.nameA;if(j.nameB)names.B=j.nameB;GAME=normalize(j);setTitle();
+ if(!j.open||!GAME.questions.length){msg('เกมยังไม่เปิด','บ่าวสาวจะเปิดเกมในวันงาน ระหว่างนี้ไปตอบรับคำเชิญไว้ก่อนได้เลย',true);return}
+ intro()}
+
+function msg(h,p,withBoard){view.className='screen intro';view.innerHTML=`<svg class="rings" viewBox="0 0 132 88" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="50" cy="48" r="32"/><circle cx="82" cy="48" r="32"/></svg><h1>${esc(h)}</h1><p class="lead">${esc(p)}</p>${withBoard?'<div id="bd" style="width:100%"></div>':''}`;if(withBoard)fillBoard($('bd'))}
+
+function intro(){view.className='screen intro';const n=GAME.questions.length;
+ view.innerHTML=`<svg class="rings" viewBox="0 0 132 88" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="50" cy="48" r="32"/><circle cx="82" cy="48" r="32" stroke="#EBC9C7"/></svg>
+ <h1>${esc(GAME.title||'รู้จักเราดีแค่ไหน')}</h1><p class="names">${esc(names.A)} &amp; ${esc(names.B)}</p>
+ <p class="lead">${n} คำถามเกี่ยวกับเราสองคน ตอบตามที่คิด ระบบนับคะแนนให้ เล่นได้คนละหนึ่งครั้ง ถ้าคะแนนเท่ากัน คนที่ตอบเร็วกว่าได้อันดับดีกว่า</p>
+ ${GAME.prize?`<div class="prize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19v-3h-19zM12 6v14M12 6c-1.5-3-5.5-3.5-5.5-1S10 6 12 6zm0 0c1.5-3 5.5-3.5 5.5-1S14 6 12 6z"/></svg><div><b>รางวัล</b><span>${esc(GAME.prize)}</span></div></div>`:''}
+ <form class="namebox" id="nf" novalidate><label for="pn">ชื่อที่จะแสดงบนกระดานคะแนน</label><input id="pn" maxlength="40" autocomplete="nickname" placeholder="เช่น ต้นกล้า โต๊ะ 4" value="${esc(player||localStorage.getItem('ourday-player')||'')}"><p class="err" id="pnErr" hidden></p><button class="go" type="submit">เริ่มเล่น</button></form>
+ ${n?'':'<p class="err">ยังไม่มีคำถาม</p>'}`;
+ $('nf').onsubmit=e=>{e.preventDefault();const v=$('pn').value.trim();if(v.length<2){$('pnErr').textContent='ใส่ชื่ออย่างน้อย 2 ตัวอักษร';$('pnErr').hidden=false;$('pn').focus();return}if(!n)return;player=v;try{localStorage.setItem('ourday-player',v)}catch(x){}answers=new Array(n).fill(null);idx=0;t0=performance.now();question()}}
+
+function question(){const q=GAME.questions[idx];const n=GAME.questions.length;view.className='screen';
+ const two=q.who;
+ view.innerHTML=`<div class="prog" aria-hidden="true">${GAME.questions.map((_,i)=>`<i class="${i<=idx?'on':''}"></i>`).join('')}</div><p class="qnum">ข้อ ${idx+1} จาก ${n}</p><h2 class="qtext" id="qt">${esc(q.q)}</h2>
+ <div class="opts ${two?'two':''}" role="group" aria-labelledby="qt">${q.choices.map((c,i)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${answers[idx]===i}"><span class="k" aria-hidden="true">${two?esc(String(label(c)).trim().charAt(0)):KEYS[i]}</span><span>${esc(label(c))}</span></button>`).join('')}</div>
+ <div class="nav">${idx?'<button type="button" class="go ghost back" id="back">ย้อนกลับ</button>':''}</div>`;
+ view.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;answers[idx]=+b.dataset.i;view.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));setTimeout(()=>{if(idx<n-1){idx++;question()}else finish()},260)};
+ const bk=$('back');if(bk)bk.onclick=()=>{idx--;question()};
+ const first=view.querySelector('.opt');if(first)first.focus({preventScroll:true})}
+
+async function finish(){view.className='screen result';view.innerHTML='<p class="small">กำลังนับคะแนน…</p>';const ms=Math.round(performance.now()-t0);let res;
+ if(demo){const sc=GAME.questions.reduce((s,q,i)=>s+(q.answer!=null&&+q.answer===answers[i]?1:0),0);res={ok:true,score:sc,total:GAME.questions.length,rank:null,demo:true}}
+ else{try{res=await rpc('submit_game',{p_token:TOKEN,p:{name:player,answers,ms}})}catch(e){res={ok:false,error:'network'}}}
+ if(!res||!res.ok){const m={closed:'เกมปิดรับคำตอบแล้ว',busy:'มีคนส่งพร้อมกันเยอะ ลองกดส่งอีกครั้ง',name:'ชื่อสั้นเกินไป',notready:'เกมยังไม่พร้อม',network:'ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง'};view.innerHTML=`<h2>ส่งคะแนนไม่สำเร็จ</h2><p class="lead">${esc(m[res&&res.error]||'ลองอีกครั้งในอีกสักครู่')}</p><button class="go" id="retry">ลองส่งอีกครั้ง</button>`;$('retry').onclick=finish;return}
+ const pct=res.total?res.score/res.total:0;
+ const verdict=pct>=1?'ตัวจริงของเรา!':pct>=.7?'รู้ใจเรามาก':pct>=.4?'รู้จักกันดีพอสมควร':'งานนี้ต้องมาคุยกันเพิ่มแล้ว';
+ view.innerHTML=`<p class="small">${esc(player)}</p><p class="score">${res.score}<small> / ${res.total}</small></p><p class="verdict">${verdict}</p>${res.again?'<p class="rank">คุณเคยเล่นแล้ว นี่คือคะแนนรอบแรก</p>':res.rank?`<p class="rank">ตอนนี้อยู่อันดับที่ ${res.rank}</p>`:''}${res.demo?'<p class="small">ตัวอย่าง: คะแนนนี้ไม่ถูกบันทึก</p>':''}<div id="bd" style="width:100%"></div>${GAME.prize?`<p class="small">ประกาศผู้ได้รางวัลในงาน · ${esc(GAME.prize)}</p>`:''}${res.demo?'<button class="go ghost" id="again">เล่นอีกครั้ง</button>':''}`;
+ lastRank=player;fillBoard($('bd'),res.demo?[{name:player,score:res.score,total:res.total}]:null);const ag=$('again');if(ag)ag.onclick=intro;if(pct>=.7)petals()}
+
+async function fillBoard(el,local){if(!el)return;let rows=local;if(!rows){if(!LIVE){rows=[];}else{try{const j=await rpc('game_board',{p_token:TOKEN});rows=Array.isArray(j)?j:[]}catch(e){rows=[]}}}
+ el.innerHTML=`<div class="board"><h3>กระดานคะแนน</h3>${rows.length?`<ol>${rows.map((r,i)=>`<li class="${r.name===lastRank?'me':''}"><span class="n">${i+1}</span><span class="who">${esc(r.name)}</span><span class="pts">${r.score}/${r.total}</span></li>`).join('')}</ol>`:'<p class="empty">ยังไม่มีใครเล่น เป็นคนแรกเลย</p>'}</div>`}
+
+function board(){view.className='screen';$('couple').textContent=`${names.A} & ${names.B}`;view.innerHTML=`<h1 style="text-align:center;font-size:clamp(2rem,5vw,3.4rem)">กระดานคะแนนเกมทายใจ</h1><div id="bd"></div><p class="small">อัปเดตทุก 10 วินาที</p>`;const tick=()=>fillBoard($('bd'),LIVE?null:[]);tick();setInterval(tick,10000)}
+
+function petals(){const cols=['#E2C48D','#EBC9C7','#FBF7F1','#C98F91','#A8B5A0'];for(let i=0;i<28;i++){const p=document.createElement('span');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.background=cols[i%5];p.style.animationDuration=(2.4+Math.random()*2.2)+'s';p.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),5500)}}
+
+setTitle();load();
+})();
+</script>
+</body>
+</html>

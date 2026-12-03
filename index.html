@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#FAF7F1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1B1916" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBF7F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211917" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="OUR DAY">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,27 +14,30 @@
 <title>OUR DAY</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&family=Trirong:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Prompt:wght@300;400;500;600&display=swap">
 <style>
 /* Layout: floating ivory sidebar + editorial content column; mobile = sticky top bar + bottom tab bar. */
 :root{
-  --bg:#FAF7F1; --surface:#FFFDF9; --surface-2:#F3EEE5; --line:#E5DDCE; --ink:#2E2A25; --ink-2:#6C6458; --ink-3:#9A9083;
-  --sage:#6F876A; --sage-ink:#4E6649; --sage-soft:#E4EBDF; --rose:#B07F7C; --rose-soft:#F4E5E2; --champ:#B8975E; --champ-soft:#F3EAD8;
-  --ok:#5A8656; --warn:#AE7A27; --bad:#B0514A; --ok-soft:#E3EEDF; --warn-soft:#F6EBD5; --bad-soft:#F6E1DE;
-  --shadow:0 1px 2px rgba(60,48,30,.05),0 6px 20px rgba(60,48,30,.06); --on-accent:#FFFFFF;
-  --f-display:"Trirong","Noto Serif Thai",Georgia,serif; --f-body:"Anuphan","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;
+  --bg:#FBF7F1; --surface:#FFFDFB; --surface-2:#F4EADF; --line:#EADCD3; --ink:#5B4944; --ink-2:#7A645E; --ink-3:#7F6A64;
+  --sage:#9E6266; --sage-ink:#8A5256; --sage-soft:#F6E4E2; --rose:#C98F91; --rose-soft:#F8E8E6; --champ:#C7A46A; --champ-soft:#F6EDDD;
+  --ok:#5F7A57; --warn:#97661F; --bad:#A94B43; --ok-soft:#E8EEE4; --warn-soft:#F6EBD5; --bad-soft:#F7E2DF;
+  --shadow:0 1px 2px rgba(91,73,68,.05),0 6px 20px rgba(91,73,68,.07); --on-accent:#FFFFFF;
+  --leaf:#A8B5A0; --leaf-ink:#5E6F57; --blush:#EBC9C7; --taupe:#B9AAA0; --gold-ink:#8F7038;
+  --f-display:"Playfair Display","Prompt","Noto Sans Thai",Georgia,serif; --f-body:"Prompt","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif; --f-script:"Allura","Charm","Playfair Display",cursive;
   --r:16px; --r-sm:10px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#1B1916; --surface:#23201C; --surface-2:#2B2722; --line:#3A342D; --ink:#F0EBE2; --ink-2:#B9AF9F; --ink-3:#8C8374;
-  --sage:#9DB494; --sage-ink:#B9CDB1; --sage-soft:#2C3829; --rose:#D3A29E; --rose-soft:#3D2C2A; --champ:#D7BC88; --champ-soft:#3A3124;
-  --ok:#8CBB85; --warn:#DDAA59; --bad:#E2857C; --ok-soft:#263526; --warn-soft:#3A2F1C; --bad-soft:#3E2523;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --on-accent:#1B1916; color-scheme:dark}}
+  --bg:#211917; --surface:#2A211F; --surface-2:#342926; --line:#4A3B37; --ink:#F4EAE4; --ink-2:#D2BEB6; --ink-3:#AE978F;
+  --sage:#E2AAAC; --sage-ink:#F0C6C6; --sage-soft:#3F2C2C; --rose:#D9A3A5; --rose-soft:#3D2A2A; --champ:#D8B985; --champ-soft:#3B3024;
+  --ok:#A9C59F; --warn:#DDAA59; --bad:#E2857C; --ok-soft:#28331F; --warn-soft:#3A2F1C; --bad-soft:#3E2523;
+  --leaf:#93A38B; --leaf-ink:#B6C6AD; --blush:#5A403F; --taupe:#7E6E66; --gold-ink:#D8B985;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --on-accent:#211917; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#1B1916; --surface:#23201C; --surface-2:#2B2722; --line:#3A342D; --ink:#F0EBE2; --ink-2:#B9AF9F; --ink-3:#8C8374;
-  --sage:#9DB494; --sage-ink:#B9CDB1; --sage-soft:#2C3829; --rose:#D3A29E; --rose-soft:#3D2C2A; --champ:#D7BC88; --champ-soft:#3A3124;
-  --ok:#8CBB85; --warn:#DDAA59; --bad:#E2857C; --ok-soft:#263526; --warn-soft:#3A2F1C; --bad-soft:#3E2523;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --on-accent:#1B1916; color-scheme:dark}
+  --bg:#211917; --surface:#2A211F; --surface-2:#342926; --line:#4A3B37; --ink:#F4EAE4; --ink-2:#D2BEB6; --ink-3:#AE978F;
+  --sage:#E2AAAC; --sage-ink:#F0C6C6; --sage-soft:#3F2C2C; --rose:#D9A3A5; --rose-soft:#3D2A2A; --champ:#D8B985; --champ-soft:#3B3024;
+  --ok:#A9C59F; --warn:#DDAA59; --bad:#E2857C; --ok-soft:#28331F; --warn-soft:#3A2F1C; --bad-soft:#3E2523;
+  --leaf:#93A38B; --leaf-ink:#B6C6AD; --blush:#5A403F; --taupe:#7E6E66; --gold-ink:#D8B985;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --on-accent:#211917; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -236,7 +239,7 @@ tbody tr.click:hover{background:var(--surface-2)}
 .icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .icard .img{aspect-ratio:4/3;max-width:100%;background:var(--surface-2);display:grid;place-items:center;color:var(--ink-3);overflow:hidden}
 .icard .img img{width:100%;height:100%;object-fit:cover}
-.icard .img.ph-pattern{background:repeating-linear-gradient(135deg,var(--surface-2) 0 12px,var(--champ-soft) 12px 24px)}
+.icard .img.ph-pattern{background:linear-gradient(135deg,var(--surface-2),var(--rose-soft) 55%,var(--champ-soft))}
 .icard .body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .votes{display:flex;gap:6px;flex-wrap:wrap}
 .vote{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.82rem;cursor:pointer}
@@ -302,6 +305,7 @@ button,a,input,select,textarea,label,summary{-webkit-tap-highlight-color:transpa
   .ph-actions{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding:2px}
   .ph-actions::-webkit-scrollbar,.fscroll::-webkit-scrollbar,.toolbar.fs::-webkit-scrollbar,.subnav::-webkit-scrollbar{display:none}
   .ph-actions .btn{flex:none}
+  .ph-actions .btn.primary{order:-1}
   .toolbar{gap:8px}
   .toolbar .grow{flex:1 1 100%}
   .fscroll,.toolbar.fs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;padding:2px}
@@ -508,11 +512,201 @@ main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animati
 @keyframes sp{to{transform:rotate(360deg)}}
 .setup{max-width:640px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:20px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---- invite · wishes · game ---- */
+#topwho{display:flex;align-items:center;gap:6px}
+.top-gear{color:var(--ink-2)} .top-gear[aria-current="page"]{color:var(--sage-ink)}
+.linkval{font-size:.82rem;word-break:break-all;font-family:ui-monospace,Menlo,monospace;color:var(--ink-2)}
+.inv-share{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;background:linear-gradient(120deg,var(--surface),color-mix(in srgb,var(--champ-soft) 55%,var(--surface)))}
+.inv-share-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.inv-figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inv-figs a{color:inherit;text-decoration-color:var(--champ);text-underline-offset:4px}
+.ready{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ready li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--hair,var(--line))}
+.ready li:first-child{border-top:none}
+.ready b{display:block;font-weight:500}
+.ready .s{display:block;font-size:.86rem;color:var(--ink-2)}
+.ready code{font-size:.72rem;color:var(--ink-3);background:var(--surface-2);padding:2px 6px;border-radius:6px;white-space:nowrap;align-self:center}
+.rd-mark{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--line);display:grid;place-items:center;margin-top:2px}
+.ready li.ok .rd-mark{border:none;background:var(--sage);color:var(--on-accent)}
+.rd-mark .ic{width:14px;height:14px}
+.sched{list-style:none;margin:0;padding:0 0 0 4px;position:relative}
+.sched::before{content:"";position:absolute;left:55px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--champ),var(--sage))}
+.sched li{display:flex;gap:22px;align-items:flex-start;padding:9px 0}
+.sched time{flex:none;width:40px;font-family:var(--f-display);color:var(--ink-2);font-variant-numeric:tabular-nums;padding-top:1px;position:relative}
+.sched time::after{content:"";position:absolute;right:-15px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--surface);border:1.5px solid var(--champ)}
+.sched b{display:block;font-weight:500}
+.zlink{display:inline-flex;align-items:center;gap:4px;border:none;background:none;padding:2px 0;color:var(--sage-ink);font:inherit;font-size:.84rem;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--sage) 40%,transparent);text-underline-offset:3px}
+.zlink:hover{text-decoration-color:var(--sage)}
+.zlink .ic{width:14px;height:14px}
+.venue-name{font-family:var(--f-display);font-weight:400;font-size:1.6rem}
+.venue-name small{font-family:var(--f-body);font-size:.9rem;color:var(--ink-2);font-weight:400;margin-left:6px}
+.venue-card>.card-h{flex-wrap:wrap;gap:10px}
+.venue-addr{margin:-6px 0 4px}
+.venue-slot{min-height:200px;margin-inline:-4px}
+.zone-use{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 18px}
+.zone-use li{display:flex;flex-direction:column;font-size:.9rem}
+.zone-use .zlink{font-weight:500;align-self:flex-start}
+.home-inv{gap:12px}
+.home-inv-h{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit}
+.home-inv-h b{display:block;font-family:var(--f-display);font-weight:500;font-size:1.15rem}
+.home-inv-h .s{display:block;font-size:.88rem}
+.home-inv-ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--champ-soft);color:var(--champ)}
+.home-inv-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.home-inv-tile{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r-sm);background:var(--surface-2);text-decoration:none;color:inherit;min-width:0}
+.home-inv-tile>.ic{color:var(--rose);flex:none;margin-top:2px}
+.home-inv-tile b{display:block;font-weight:500}
+.home-inv-tile .s{display:block;font-size:.84rem;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.wish-bar{justify-content:space-between;align-items:center}
+.wishes{columns:3 280px;column-gap:16px}
+.wish{break-inside:avoid;margin:0 0 16px;background:var(--surface);border:1px solid var(--hair,var(--line));border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.wish header{display:flex;gap:10px;align-items:center}
+.wish header .grow,.gq .grow,.lb .grow,.game-hero .grow,.home-inv .grow,.ready .grow,.sched .grow{flex:1;min-width:0}
+.wish header b{display:block;font-weight:500}
+.wish header .s{display:block;font-size:.8rem}
+.wish-av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--rose-soft);color:var(--rose);font-family:var(--f-display);font-size:1.05rem}
+.wish-msg{margin:0;font-family:var(--f-display);font-size:1.02rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.wish-ph{display:grid;gap:6px;grid-template-columns:repeat(var(--c,1),1fr)}
+.wish-ph.n2{--c:2}.wish-ph.n3{--c:3}
+.wph{position:relative;aspect-ratio:1;border:none;padding:0;border-radius:10px;overflow:hidden;background:var(--surface-2);cursor:zoom-in;display:grid;place-items:center}
+.wish-ph.n1 .wph{aspect-ratio:16/10;max-height:300px}
+.wph img{width:100%;height:100%;object-fit:cover;display:block}
+.wph.demo{color:color-mix(in srgb,#fff 55%,transparent)}
+.wph.demo .sprigs{position:absolute;inset:auto 0 0 0;width:100%;height:80%}
+.wph.d1{background:linear-gradient(160deg,#F1D9D3,#C98F91)}.wph.d2{background:linear-gradient(160deg,#E9DCCB,#B9AAA0)}.wph.d3{background:linear-gradient(160deg,#DCE2D5,#8E9E86)}.wph.d4{background:linear-gradient(160deg,#F3E6CF,#C7A46A)}
+.lightbox{display:block;max-width:100%;max-height:70vh;margin:0 auto;border-radius:12px}
+.lightbox-demo{width:100%;aspect-ratio:4/3;cursor:default}
+.game-hero{display:flex;flex-direction:row;gap:20px;align-items:center;flex-wrap:wrap}
+.game-hero h2{font-family:var(--f-display);font-weight:400;font-size:1.7rem}
+.game-hero.is-open{background:linear-gradient(120deg,var(--surface),var(--sage-soft))}
+.game-hero .eyebrow{color:var(--ink-3)} .game-hero.is-open .eyebrow{color:var(--sage-ink)}
+.game-hero>.grow{flex:1 1 260px}
+.game-ctl{flex:0 1 auto;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.gq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.gq li{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--hair,var(--line))}
+.gq li:first-child{border-top:none}
+.gq-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--champ-soft);color:var(--champ);display:grid;place-items:center;font-size:.8rem;font-variant-numeric:tabular-nums}
+.gq-a{color:var(--sage-ink);font-weight:500}
+.gq-mv{display:flex;flex:none}
+.gq-mv .icon-btn{width:32px;height:32px}
+.gq-mv .icon-btn[disabled]{opacity:.25;pointer-events:none}
+.lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.lb li{display:flex;gap:10px;align-items:center;padding:7px 8px 7px 6px;border-radius:10px}
+.lb li.top{background:var(--champ-soft)}
+.lb-n{flex:none;width:26px;text-align:center;font-family:var(--f-display);color:var(--ink-2)}
+.lb li.top .lb-n{color:var(--champ);font-weight:600}
+.lb-s{font-weight:500}
+.lb-t{width:44px;text-align:right;font-size:.82rem}
+.lb .icon-btn{width:30px;height:30px;opacity:.5}
+.lb .icon-btn:hover{opacity:1}
+.game-links{border-top:1px solid var(--hair,var(--line));padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.winner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 0}
+.winner b{font-family:var(--f-display);font-size:2rem;font-weight:400}
+.winner-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--champ-soft);color:var(--champ)}
+.winner-ic .ic{width:30px;height:30px}
+.phone-frame{width:min(100%,380px);height:min(70vh,680px);margin:0 auto;border-radius:28px;overflow:hidden;border:6px solid var(--ink);background:var(--bg)}
+.phone-frame iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:760px){
+  .inv-share{grid-template-columns:1fr}
+  .home-inv-row{grid-template-columns:1fr}
+  .ready code{display:none}
+  .game-hero h2{font-size:1.4rem}
+  .venue-slot{margin-inline:-12px}
+  .wishes{columns:1}
+}
+
+/* ================= theme v3 · blush & cocoa =================
+   Palette: ivory, warm cream, blush, dusty rose, champagne gold, sage, cocoa, soft taupe.
+   Type: Playfair Display headings (Thai falls back to Prompt), Prompt body, Allura for the couple's names
+   (Thai names fall back to Charm). The --sage* tokens are the primary accent and now hold dusty rose;
+   --leaf is the actual sage green. Florals: assets/florals.svg (top-left) and florals-r.svg (top-right). */
+:root{--florals:url("assets/florals.svg");--florals-r:url("assets/florals-r.svg");--hair:rgba(140,96,88,.15);--lift:0 1px 1px rgba(91,73,68,.03),0 12px 30px -14px rgba(91,73,68,.2);--wash:#F8E9E5}
+body{font-size:16px;font-weight:300}
+b,strong,th{font-weight:500}
+h1,h2,h3{font-weight:500}
+.help,.legend,.sc-date,.fig .lbl,.s{font-size:13px}
+.ph h1{font-weight:500;font-size:clamp(1.65rem,1.05rem + 1.7vw,2rem);letter-spacing:-.005em}
+.card-h h2,.card>h2{font-weight:500;font-size:clamp(1.2rem,.95rem + .8vw,1.5rem)}
+.card-h h2::before,.card>h2::before{background:var(--rose)}
+.btn{font-size:15px;font-weight:400;border-radius:999px}
+.btn.sm{font-size:13px}
+.btn.primary{background:var(--sage);color:var(--on-accent);border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 8px 18px -10px rgba(158,98,102,.75)}
+.btn.primary:hover{background:var(--sage-ink)}
+.btn.ghost{border-color:color-mix(in srgb,var(--rose) 45%,var(--line));color:var(--sage-ink)}
+.btn.ghost:hover{border-color:var(--rose);background:var(--rose-soft)}
+.btn.danger{border-radius:999px}
+.chip,.seg,.seg button{border-radius:999px}
+input,select,textarea{border-radius:14px}
+.dot.B{background:var(--leaf)}
+.eyebrow{color:var(--ink-3)}
+.subnav a[aria-current="page"]{border-color:var(--rose);color:var(--ink)}
+.nav a[aria-current="page"]{background:linear-gradient(90deg,var(--rose-soft),transparent);color:var(--sage-ink);box-shadow:inset 3px 0 0 var(--rose)}
+.tabbar a[aria-current="page"]{color:var(--sage-ink)}
+.tabbar a[aria-current="page"]::before{background:var(--rose)}
+.datebox::before{background:var(--rose)}
+.countdown .big{color:var(--sage-ink)}
+.brand b{font-family:var(--f-display);letter-spacing:.2em;font-weight:500}
+.brand small{font-family:var(--f-display);font-style:italic}
+.side-couple{background:linear-gradient(180deg,var(--wash),transparent);position:relative;overflow:hidden}
+.side-couple::before{content:"";position:absolute;top:-14px;left:-14px;width:64px;height:64px;background:var(--florals) no-repeat 0 0/contain;opacity:.9;pointer-events:none}
+.side-couple::after{content:"";position:absolute;top:-14px;right:-14px;width:64px;height:64px;background:var(--florals-r) no-repeat 100% 0/contain;opacity:.9;pointer-events:none}
+.side-couple .mono{font-family:var(--f-display);font-weight:400}
+.sc-names{font-family:var(--f-script);font-size:1.75rem;line-height:1.1;color:var(--ink)}
+.mono-amp{color:var(--champ)}
+/* home hero */
+.invite{background:radial-gradient(110% 130% at 0% 0%,var(--wash) 0%,transparent 60%),var(--surface)}
+.invite::after{content:"";position:absolute;top:-22px;right:-22px;width:170px;height:170px;background:var(--florals-r) no-repeat 100% 0/contain;pointer-events:none;z-index:2}
+.couple{font-weight:400;gap:0 .25em}
+.couple span{font-family:var(--f-script);font-weight:400;font-size:clamp(2.9rem,1.9rem + 3vw,3.375rem);line-height:1.4;color:var(--ink)}
+.couple i{font-family:var(--f-display);font-style:italic;color:var(--champ);font-size:.62em}
+.inv-quote{font-family:var(--f-display);font-style:italic;font-weight:400;color:var(--ink-2)}
+.arch{background:linear-gradient(180deg,#FFFAF6 0%,#F7E6E1 100%);color:var(--ink);border:1px solid color-mix(in srgb,var(--rose) 35%,transparent);box-shadow:inset 0 0 0 6px rgba(255,255,255,.55)}
+.arch::before{border-color:color-mix(in srgb,var(--champ) 55%,transparent)}
+.arch::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:var(--florals) no-repeat 0 0/auto 100%,var(--florals-r) no-repeat 100% 0/auto 100%;transform:scaleY(-1);pointer-events:none;z-index:-1;opacity:.95}
+.arch .sprigs{display:none}
+.arch-num{font-family:var(--f-display);font-weight:400;color:var(--ink);text-shadow:none}
+.arch-lbl{color:var(--ink-2);opacity:1}
+.arch-date{border-top-color:color-mix(in srgb,var(--champ) 50%,transparent);color:var(--ink-2);opacity:1}
+.arch-set{color:var(--sage-ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .arch{color:var(--ink);background:linear-gradient(180deg,#342926,#2A211F)}:root:not([data-theme="light"]){--wash:#3A2B29}}
+:root[data-theme="dark"] .arch{color:var(--ink);background:linear-gradient(180deg,#342926,#2A211F)}
+:root[data-theme="dark"]{--wash:#3A2B29}
+/* login */
+.login-arch{background:linear-gradient(180deg,#FFFAF6,#F4DEDA);color:var(--ink);border:1px solid color-mix(in srgb,var(--rose) 35%,transparent)}
+.login-arch::before{border-color:color-mix(in srgb,var(--champ) 55%,transparent)}
+.login-arch::after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:var(--florals) no-repeat 0 0/auto 100%,var(--florals-r) no-repeat 100% 0/auto 100%;transform:scaleY(-1);z-index:-1}
+.login-arch .sprigs{display:none}
+.login-rings{color:var(--champ)}
+.login-arch b{font-family:var(--f-display);letter-spacing:.22em;color:var(--ink)}
+.login-arch small{color:var(--ink-2);opacity:1}
+/* invite / wishes / game screens */
+.inv-share{background:linear-gradient(120deg,var(--surface),var(--wash))}
+.home-inv-ic,.winner-ic{background:var(--rose-soft);color:var(--sage-ink)}
+.wish-msg{font-family:var(--f-display);font-style:italic;font-weight:400}
+.wish-av{background:var(--rose-soft);color:var(--sage-ink)}
+.game-hero{position:relative;overflow:hidden}
+.game-hero.is-open{background:linear-gradient(120deg,var(--surface),var(--rose-soft))}
+.game-hero.is-open .eyebrow{color:var(--sage-ink)}
+.gq-n{background:var(--rose-soft);color:var(--sage-ink)}
+.gq-a{color:var(--sage-ink)}
+.lb li.top{background:var(--rose-soft)}
+.lb li.top .lb-n{color:var(--sage-ink)}
+.ready li.ok .rd-mark{background:var(--leaf-ink)}
+.zlink{color:var(--sage-ink);text-decoration-color:color-mix(in srgb,var(--rose) 50%,transparent)}
+.venue-name{font-weight:500}
+.sched::before{background:linear-gradient(var(--rose),var(--champ))}
+.sched time::after{border-color:var(--rose)}
+@media (max-width:880px){
+  .fab{background:var(--sage);box-shadow:0 0 0 4px color-mix(in srgb,var(--bg) 70%,transparent),0 12px 26px -8px rgba(91,73,68,.45)}
+  .invite::after{width:120px;height:120px;top:-16px;right:-16px}
+  .couple span{font-size:2.9rem}
+}
 </style>
 
 <style>:root{padding-top:env(safe-area-inset-top,0px)}html,body{margin:0}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
+<script src="rsvp/config.js"></script>
 </head>
 <body>
 <div id="app">
@@ -534,7 +728,7 @@ main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animati
 (function(){
 "use strict";
 /* ================= constants ================= */
-const COLS=['tasks','expenses','vendors','guests','events','ideas','polls','memories','quests','answers','activity','wday','gifts'];
+const COLS=['tasks','expenses','vendors','guests','events','ideas','polls','memories','quests','answers','activity','wday','gifts','wishes','plays'];
 const CATS=[['venue','สถานที่จัดงาน',20],['catering','อาหารและเครื่องดื่ม',25],['outfits','ชุดแต่งงาน',8],['rings','แหวน',8],['photo','ช่างภาพและวิดีโอ',8],['makeup','แต่งหน้าและทำผม',3],['flowers','ดอกไม้และตกแต่ง',8],['invites','การ์ดและของชำร่วย',4],['ceremony','พิธีการและศาสนา',4],['ent','ดนตรีและความบันเทิง',3],['travel','การเดินทางและที่พัก',2],['misc','เบ็ดเตล็ด',2],['contingency','เงินสำรองฉุกเฉิน',5]];
 const CAT=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
 const TASK_CATS=[['planning','วางแผนทั่วไป'],...CATS.filter(c=>c[0]!=='contingency').map(c=>[c[0],c[1]]),['guests','แขกและการเชิญ']];
@@ -628,7 +822,13 @@ const P={
  pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
  bag:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>', alert:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/>',
  note:'<path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8.5 9h7M8.5 12.5h4"/>',
- search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+ mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/><path d="M12 16.2c-.9-.7-2.2-1.6-2.2-2.6a1.1 1.1 0 0 1 2.2-.3 1.1 1.1 0 0 1 2.2.3c0 1-1.3 1.9-2.2 2.6z" stroke-width="1.2"/>',
+ heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
+ game:'<path d="M12 3.5 13.6 9l5.4 1.6-5.4 1.6L12 17.7l-1.6-5.5L5 10.6 10.4 9z"/><path d="M18.5 15.5l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7z" stroke-width="1.2"/>',
+ trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>',
+ ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+ up:'<path d="m6 15 6-6 6 6"/>', down:'<path d="m6 9 6 6 6-6"/>'
 };
 const icon=(n,cls='')=>`<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 
@@ -700,19 +900,20 @@ function questProgress(q,t){const w=weekInfo(t);if(q.auto==='tasks')return {cur:
 /* ================= render core ================= */
 let raf=0;function schedule(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;render()})}
 let dt=0;function debounced(){clearTimeout(dt);dt=setTimeout(schedule,120)}
-const NAV=[['home','หน้าหลัก','home'],['tasks','วางแผน','plan'],['vendors','ผู้ให้บริการ','vendors'],['us','เราสองคน','us'],['calendar','ปฏิทิน','calendar'],['options','ตั้งค่า','options']];
+const NAV=[['home','หน้าหลัก','home'],['tasks','วางแผน','plan'],['vendors','ผู้ให้บริการ','vendors'],['invite','การ์ดเชิญ','mail'],['us','เราสองคน','us'],['calendar','ปฏิทิน','calendar'],['options','ตั้งค่า','options']];
 const PLAN_ROUTES=['tasks','budget','guests','gifts','ideas'];
-function route(){const h=(location.hash||'').slice(1);const all=['home','tasks','budget','guests','gifts','ideas','vendors','us','calendar','options','day'];return all.includes(h)?h:'home'}
-function navKey(r){return PLAN_ROUTES.includes(r)?'tasks':r==='day'?'home':r}
-function renderChrome(){const r=navKey(route());const items=!((S.mode==='live'||S.mode==='demo')&&S.settings&&S.me)?'':NAV.map(([k,l,i])=>`<a href="#${k}" ${r===k?'aria-current="page"':''}>${icon(i)}<span>${l}</span></a>`).join('');$('#nav').innerHTML=items;$('#tabbar').innerHTML=items;
+const INVITE_ROUTES=['invite','wishes','game'];
+function route(){const h=(location.hash||'').slice(1);const all=['home','tasks','budget','guests','gifts','ideas','vendors','us','calendar','options','day','invite','wishes','game'];return all.includes(h)?h:'home'}
+function navKey(r){return PLAN_ROUTES.includes(r)?'tasks':INVITE_ROUTES.includes(r)?'invite':r==='day'?'home':r}
+function renderChrome(){const r=navKey(route());const on=(S.mode==='live'||S.mode==='demo')&&S.settings&&S.me;const link=([k,l,i])=>`<a href="#${k}" ${r===k?'aria-current="page"':''}>${icon(i)}<span>${l}</span></a>`;$('#nav').innerHTML=on?NAV.map(link).join(''):'';$('#tabbar').innerHTML=on?NAV.filter(n=>n[0]!=='options').map(link).join(''):'';
  const ready=S.settings&&S.me;const modeP=S.mode==='demo'?'<span class="mode-pill">โหมดตัวอย่าง · ไม่บันทึก</span>':S.mode==='live'?`<span class="mode-pill live">${S.canWrite?'ซิงก์ร่วมกันแล้ว':'ดูได้อย่างเดียว'}</span>`:'';
  $('#sidefoot').innerHTML=(ready?`<div class="who-chip"><span class="dot ${S.me}"></span><span>คุณคือ <b>${esc(nameOf(S.me))}</b></span></div>`:'')+modeP;
- $('#fab').hidden=!ready||route()==='day';{const sc=$('#sidecouple');if(sc){const wd=S.settings&&S.settings.weddingDate;const dd=isISO(wd)?dayDiff(todayISO(),wd):null;sc.innerHTML=ready?`<a class="side-couple" href="#home"><span class="mono">${monogram()}</span><span class="sc-names">${esc(nameOf('A'))} &amp; ${esc(nameOf('B'))}</span><span class="sc-date">${isISO(wd)?fmtD(wd):''}${dd!==null&&dd>0?` · อีก ${dd} วัน`:''}</span></a>`:''}}$('#topwho').innerHTML=ready?`<span class="chip"><span class="dot ${S.me}"></span>${esc(nameOf(S.me))}</span>`:''}
+ $('#fab').hidden=!ready||route()==='day'||INVITE_ROUTES.includes(route());{const sc=$('#sidecouple');if(sc){const wd=S.settings&&S.settings.weddingDate;const dd=isISO(wd)?dayDiff(todayISO(),wd):null;sc.innerHTML=ready?`<a class="side-couple" href="#home"><span class="mono">${monogram()}</span><span class="sc-names">${esc(nameOf('A'))} &amp; ${esc(nameOf('B'))}</span><span class="sc-date">${isISO(wd)?fmtD(wd):''}${dd!==null&&dd>0?` · อีก ${dd} วัน`:''}</span></a>`:''}}$('#topwho').innerHTML=ready?`<span class="chip"><span class="dot ${S.me}"></span>${esc(nameOf(S.me))}</span><a class="icon-btn top-gear" href="#options" aria-label="ตั้งค่า" ${route()==='options'?'aria-current="page"':''}>${icon('options')}</a>`:''}
 function render(){const main=$('#main');const ae=document.activeElement;const fid=ae&&ae.id&&main.contains(ae)?ae.id:null;let sel=null;try{if(ae&&'selectionStart' in ae&&ae.selectionStart!=null)sel=[ae.selectionStart,ae.selectionEnd]}catch(e){}
- renderChrome();main.innerHTML=view();
+ renderChrome();main.innerHTML=view();mountVenue();
  if(fid){const el=document.getElementById(fid);if(el){el.focus({preventScroll:true});try{if(sel)el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
  checkMilestones()}
-function view(){if(S.mode==='loading')return vLoading();if(S.mode==='login')return vLogin();if(S.mode==='error')return vError();if(S.mode==='choose'||!S.settings)return vSetup();resolveMe();if(!S.me)return vWho();const r=route();const banner=topBanner();const map={home:vHome,tasks:vTasks,budget:vBudget,guests:vGuests,ideas:vIdeas,vendors:vVendors,us:vUs,calendar:vCalendar,options:vOptions,day:vDay,gifts:vGifts};return banner+map[r]()}
+function view(){if(S.mode==='loading')return vLoading();if(S.mode==='login')return vLogin();if(S.mode==='error')return vError();if(S.mode==='choose'||!S.settings)return vSetup();resolveMe();if(!S.me)return vWho();const r=route();const banner=topBanner();const map={home:vHome,tasks:vTasks,budget:vBudget,guests:vGuests,ideas:vIdeas,vendors:vVendors,us:vUs,calendar:vCalendar,options:vOptions,day:vDay,gifts:vGifts,invite:vInvite,wishes:vWishes,game:vGame};return banner+map[r]()}
 function topBanner(){if(S.mode==='demo')return `<div class="banner"><span><b>โหมดตัวอย่าง</b> ข้อมูลในหน้านี้เป็นข้อมูลสมมติ ไม่ถูกบันทึก และจะหายเมื่อปิดหน้า</span><span class="toolbar"><span class="muted">ดูในมุมของ</span><span class="seg" role="group" aria-label="สลับมุมมองคู่"><button type="button" data-act="demoMe" data-id="A" aria-pressed="${S.me==='A'}">${esc(nameOf('A'))}</button><button type="button" data-act="demoMe" data-id="B" aria-pressed="${S.me==='B'}">${esc(nameOf('B'))}</button></span>${SB?'<button class="btn sm" data-act="exitDemo">ออกจากโหมดตัวอย่าง</button>':''}</span></div>`;return ''}
 function ph(eyebrow,title,actions=''){return `<header class="ph"><div><p class="eyebrow">${eyebrow}</p><h1>${title}</h1></div><div class="ph-actions">${actions}</div></header>`}
 function empty(ic,title,text,btn=''){return `<div class="empty">${icon(ic)}<h3>${title}</h3><p>${text}</p>${btn}</div>`}
@@ -776,6 +977,7 @@ function vHome(){const s=S.settings,t=todayISO();const wd=s.weddingDate;const da
   <article class="card"><div class="card-h"><h2>เลยกำหนด</h2>${od.length+odPay.length?`<span class="chip bad">${od.length+odPay.length}</span>`:''}</div>${od.length+odPay.length?`<ul class="list">${od.slice(0,5).map(x=>`<li class="li"><span class="datebox bad"><b>${x.due.slice(8)}</b><small>${TH_MON[+x.due.slice(5,7)-1]}</small></span><div class="grow"><button class="trow-main" data-act="editTask" data-id="${x.id}"><span class="t">${esc(x.title)}</span><span class="s">เลยมา ${dayDiff(x.due,t)} วัน · ${esc(nameOf(x.who))}</span></button></div><button class="check" data-act="toggleTask" data-id="${x.id}" aria-label="ทำเครื่องหมายว่าเสร็จ: ${esc(x.title)}" aria-pressed="false">${icon('check')}</button></li>`).join('')}${odPay.slice(0,3).map(({e,p})=>`<li class="li"><span class="datebox bad"><b>${p.due.slice(8)}</b><small>${TH_MON[+p.due.slice(5,7)-1]}</small></span><div class="grow"><button class="trow-main" data-act="editExpense" data-id="${e.id}"><span class="t">ค้างชำระ · ${esc(e.name)}</span><span class="s">${fmtB(p.amount)}</span></button></div></li>`).join('')}</ul>`:empty('check','ไม่มีงานค้าง','ทุกอย่างยังอยู่ในกำหนด')}</article>
   <article class="card"><div class="card-h"><h2>สัปดาห์นี้</h2><span class="muted">${fmtD(w.ws)}–${fmtD(w.we)}</span></div>${sumLine.length?`<ul class="list">${sumLine.map(x=>`<li class="li">${esc(x)}</li>`).join('')}</ul>`:'<p class="muted">สัปดาห์นี้ไม่มีกำหนดส่งหรือนัดหมาย เป็นจังหวะดีที่จะคุยกันเรื่องที่ยังค้างในใจ</p>'}${s.gamify!==false?`<a class="btn sm ghost" href="#us" style="align-self:flex-start">ภารกิจของสัปดาห์</a>`:''}</article>
  </section>
+ ${homeInvite()}
  <section class="card"><div class="card-h"><h2>ความเคลื่อนไหวล่าสุด</h2></div>${acts.length?`<ul class="list">${acts.map(a=>`<li class="li"><span class="dot ${esc(a.by)}" style="margin-top:8px"></span><div class="grow"><span>${esc(a.text)}</span><div class="s muted">${esc(nameOf(a.by))} · ${fmtTime(a.at)}</div></div></li>`).join('')}</ul>`:'<p class="muted">ทุกการเพิ่ม แก้ไข หรือติ๊กงานของทั้งสองคนจะแสดงที่นี่</p>'}</section>`}
 
 /* ================= TASKS ================= */
@@ -913,7 +1115,7 @@ function vOptions(){const s=S.settings;const cb=s.catBudgets||{};const sumCb=CAT
  <div class="toolbar"><button class="btn ghost" data-act="switchMe">เปลี่ยนว่าฉันคือใคร</button>${S.mode==='live'?'<button class="btn ghost" data-act="setPassword">ตั้ง/เปลี่ยนรหัสผ่าน</button><button class="btn ghost" data-act="signOut">ออกจากระบบ</button>':''}</div></article></section>
  <section class="card"><h2>ข้อมูล</h2><div class="toolbar"><button class="btn ghost" data-act="exportExpenses">${icon('download','sm')} รายงานค่าใช้จ่าย CSV</button><button class="btn ghost" data-act="exportGuests">${icon('download','sm')} รายชื่อแขก CSV</button><button class="btn ghost" data-act="backup">${icon('download','sm')} สำรองข้อมูลทั้งหมด (JSON)</button></div>
  <div class="banner bad"><span>${S.mode==='demo'?'ล้างข้อมูลตัวอย่างแล้วเริ่มตั้งค่างานของตัวเอง':'ลบข้อมูลงานแต่งทั้งหมดของทั้งสองคน กู้คืนไม่ได้'}</span><button class="btn danger sm" data-act="wipe">${S.mode==='demo'?'ล้างข้อมูลตัวอย่าง':'ลบข้อมูลทั้งหมด'}</button></div></section>
- <section class="card"><h2>ที่จะต่อยอดได้</h2><p class="muted" style="font-size:.9rem">ยังไม่ได้เปิดใช้: ผู้ช่วย AI แนะนำงบและงาน · จำลองงบแบบ what-if · แจ้งเตือนอัตโนมัติและสรุปรายสัปดาห์ทางอีเมล · อ่านใบเสร็จด้วย OCR · เว็บไซต์งานแต่งและลิงก์ตอบรับสำหรับแขก · ซิงก์กับ Google Calendar โครงสร้างข้อมูลรองรับการต่อยอดเหล่านี้แล้ว</p></section>`}
+ <section class="card"><h2>ที่จะต่อยอดได้</h2><p class="muted" style="font-size:.9rem">ยังไม่ได้เปิดใช้: ผู้ช่วย AI แนะนำงบและงาน · จำลองงบแบบ what-if · แจ้งเตือนอัตโนมัติและสรุปรายสัปดาห์ทางอีเมล · อ่านใบเสร็จด้วย OCR · แผนที่ Google Maps แบบโต้ตอบบนการ์ดเชิญ · ซิงก์กับ Google Calendar โครงสร้างข้อมูลรองรับการต่อยอดเหล่านี้แล้ว</p></section>`}
 function optFields(){return [{k:'nameA',label:'ชื่อคนที่หนึ่ง',req:true,max:40},{k:'nameB',label:'ชื่อคนที่สอง',req:true,max:40},{k:'weddingDate',label:'วันแต่งงาน',type:'date',req:true},{k:'planningStart',label:'วันเริ่มวางแผน',type:'date'},{k:'budget',label:'งบประมาณรวม (บาท)',type:'number',req:true},{k:'guestEstimate',label:'จำนวนแขกโดยประมาณ',type:'number',step:'1'},{k:'costPerHead',label:'ค่าอาหารต่อหัว (บาท)',type:'number'},{k:'style',label:'สไตล์และสิ่งที่ชอบ',max:200,ph:'เช่น งานเช้าในสวน โทนเขียวเสจ แขกไม่เกิน 200'}]}
 
 /* ================= GIFTS / INCOME ================= */
@@ -1156,6 +1358,116 @@ document.addEventListener('input',e=>{const el=e.target.closest('[data-ui]');if(
 document.addEventListener('submit',e=>{const f=e.target;if(f.id==='setupForm'){e.preventDefault();submitSetup(f);return}const k=f.dataset&&f.dataset.form;if(k&&FORMS[k]){e.preventDefault();FORMS[k](f)}});
 window.addEventListener('hashchange',()=>{const mm=$('#main');mm.classList.add('enter');setTimeout(()=>mm.classList.remove('enter'),700);render();window.scrollTo(0,0);$('#main').focus({preventScroll:true})});
 
+/* ================= INVITE · WISHES · GAME ================= */
+/* Invitation content lives in rsvp/config.js (one file the couple edits); the app shows how ready it is,
+   keeps the 3D venue alive across re-renders, reads guests' wishes and runs the guest game. */
+const RC=()=>window.RSVP_CONFIG||{};
+const SAMPLE_SCHED=[{time:'17:30',title:'ลงทะเบียนและค็อกเทลต้อนรับ',zone:'garden'},{time:'18:30',title:'พิธีแลกแหวนและกล่าวคำสัญญา',zone:'garden'},{time:'19:00',title:'งานเลี้ยงฉลอง',zone:'hall'},{time:'20:30',title:'ตัดเค้กและเต้นรำ',zone:'hall'},{time:'21:00',title:'After party ชมวิวสะพาน',zone:'rooftop'}];
+const ZONE_NAME={garden:'Ring Garden',hall:'Rarin Hall',ballad:'Ballad Riverside',rooftop:'Rooftop',moonlight:'Moonlight'};
+function inviteSched(){const s=(RC().schedule||[]).filter(x=>x&&x.title);return s.length?{list:s,sample:false}:{list:S.mode==='demo'?SAMPLE_SCHED:[],sample:S.mode==='demo'}}
+function siteUrl(p){return new URL(p,location.href.split('#')[0]).href}
+function gameLink(board){const t=S.wsMeta&&S.wsMeta.token;const base=siteUrl('game/');const q=[];if(t)q.push('k='+t);if(board)q.push('board=1');return base+(q.length?'?'+q.join('&'):'')}
+function inviteNav(){const r=route();return `<nav class="subnav" aria-label="ส่วนของการ์ดเชิญ">${[['invite','การ์ดเชิญและสถานที่','การ์ดเชิญ'],['wishes','คำอวยพรจากแขก','คำอวยพร'],['game','เกมทายใจ','เกม']].map(([k,l,sh])=>`<a href="#${k}" ${r===k?'aria-current="page"':''}><span class="full">${l}</span><span class="short">${sh}</span></a>`).join('')}</nav>`}
+
+/* the venue's WebGL canvas is expensive to rebuild, so one instance moves between renders */
+let VENUE=null,venueState='';
+function mountVenue(){const slot=document.getElementById('venue3d-slot');
+ if(!slot){if(VENUE&&VENUE.el.isConnected){VENUE.el.remove()}if(VENUE)VENUE.paused();return}
+ if(VENUE){if(VENUE.el.parentNode!==slot){slot.appendChild(VENUE.el);VENUE.attached()}return}
+ if(venueState)return;venueState='loading';
+ import('./venue3d.js').then(m=>{const R=RC(),V=R.venue||{};const sc=inviteSched();const usage=Object.assign({},V.zones||{});
+  if(sc.sample&&!Object.values(usage).some(Boolean))Object.assign(usage,{garden:'ค็อกเทลต้อนรับและพิธีแลกแหวน (ตัวอย่าง)',hall:'งานเลี้ยงฉลอง (ตัวอย่าง)',rooftop:'After party (ตัวอย่าง)'});
+  VENUE=m.createVenue({usage,schedule:sc.list,mode:'day',venueName:V.name||'RARIN',venueSub:V.sub||'ริมแม่น้ำเจ้าพระยา'});venueState='ready';mountVenue()})
+ .catch(e=>{console.warn(e);venueState='failed';const s=document.getElementById('venue3d-slot');if(s)s.innerHTML='<p class="muted" style="padding:20px">เปิดภาพสามมิติไม่ได้ในอุปกรณ์นี้</p>'})}
+
+function inviteReady(){const R=RC(),V=R.venue||{},T=R.theme||{};const st=S.settings||{};
+ const ph=(R.photos||[]).filter(p=>p&&p.src).length;const sc=(R.schedule||[]).filter(x=>x&&x.title).length;const zn=Object.values(V.zones||{}).filter(Boolean).length;
+ const named=R.nameA&&R.nameB&&R.nameA!=='ชื่อของคุณ'&&R.nameB!=='ชื่อคู่ของคุณ';
+ const warn=[];if(named&&(R.nameA!==st.nameA||R.nameB!==st.nameB))warn.push(`ชื่อบนการ์ด (${R.nameA} & ${R.nameB}) ไม่ตรงกับชื่อในแอป`);if(isISO(R.weddingDate)&&isISO(st.weddingDate)&&R.weddingDate!==st.weddingDate)warn.push(`วันบนการ์ด ${fmtD(R.weddingDate)} ไม่ตรงกับวันในแอป ${fmtD(st.weddingDate)}`);
+ return {warn,items:[
+  {t:'ชื่อบ่าวสาวและวันงาน',ok:!!(named&&isISO(R.weddingDate)),s:named?`${R.nameA} & ${R.nameB} · ${fmtD(R.weddingDate)}${R.partyTime?' · '+R.partyTime+' น.':''}`:'ยังเป็นข้อความตัวอย่าง',f:'nameA, nameB, weddingDate'},
+  {t:'สถานที่',ok:!!(V.name&&V.address),s:V.name?`${V.name} · ${zn?'ระบุการใช้ '+zn+' โซน':'ยังไม่ระบุว่าใช้โซนไหน'}`:'ยังไม่ได้ใส่',f:'venue'},
+  {t:'รูปพรีเวดดิ้ง',ok:ph>0,s:ph?`${ph} รูป · รูปแรกเป็นภาพหน้าปก`:'ยังไม่มีรูป วางไฟล์ในโฟลเดอร์ rsvp/photos',f:'photos'},
+  {t:'กำหนดการ',ok:sc>0,s:sc?`${sc} ช่วง`:'ยังไม่ได้ใส่ หน้าเชิญจะซ่อนส่วนนี้ไว้',f:'schedule'},
+  {t:'ธีมงานและการแต่งกาย',ok:!!(T.name||T.dressCode),s:[T.name,T.dressCode].filter(Boolean).join(' · ')||'ยังไม่ได้ใส่',f:'theme'},
+  {t:'คำอวยพรและเกมของแขก',ok:R.wishes!==false||R.game!==false,s:[R.wishes!==false?'เปิดรับคำอวยพรและรูป':'',R.game!==false?'แสดงลิงก์เกมทายใจ':''].filter(Boolean).join(' · ')||'ปิดอยู่',f:'wishes, game'}]}}
+
+function vInvite(){const R=RC(),V=R.venue||{};const rd=inviteReady();const done=rd.items.filter(i=>i.ok).length;const gs=guestStats();const link=rsvpLink();const sc=inviteSched();const live=S.mode==='live';
+ const mapQ=encodeURIComponent([V.name,V.address].filter(Boolean).join(' '));const dir=V.mapUrl||(mapQ?'https://www.google.com/maps/dir/?api=1&destination='+mapQ:'');
+ const zones=Object.entries(V.zones||{}).filter(([,v])=>v);
+ return ph('การ์ดเชิญ','หน้าเชิญ สถานที่ และกิจกรรมของแขก',`<a class="btn ghost" href="${esc(link||siteUrl('rsvp/'))}" target="_blank" rel="noopener">${icon('ext','sm')} เปิดหน้าเชิญ</a>`)+inviteNav()+
+ `<section class="inv-share card"><div class="inv-share-main"><p class="eyebrow">ลิงก์สำหรับแขก</p>${live&&link?`<div class="copy-row"><span class="val linkval">${esc(link)}</span></div><div class="toolbar"><button class="btn primary sm" data-act="copy" data-id="${esc(link)}">${icon('copy','sm')} คัดลอกลิงก์การ์ด</button><a class="btn sm ghost" href="https://line.me/R/share?text=${encodeURIComponent('การ์ดเชิญงานแต่งของเรา '+link)}" target="_blank" rel="noopener">ส่งทาง LINE</a></div>`:`<p class="muted">${live?'ยังไม่มีลิงก์ของพื้นที่นี้ ลองรีเฟรชหน้า':'โหมดตัวอย่างยังไม่มีลิงก์จริง กด “เปิดหน้าเชิญ” เพื่อดูหน้าตาการ์ดพร้อมคำแนะนำ'}</p>`}</div>
+ <div class="figs inv-figs"><div class="fig"><span class="lbl">ตอบรับมา</span><span class="val">${gs.yes} คน</span></div><div class="fig"><span class="lbl">รอคำตอบ</span><span class="val">${gs.pending+gs.maybe} คน</span></div><div class="fig"><span class="lbl">คำอวยพร</span><span class="val"><a href="#wishes">${arr('wishes').length}</a></span></div><div class="fig"><span class="lbl">เล่นเกมแล้ว</span><span class="val"><a href="#game">${arr('plays').length} คน</a></span></div></div></section>
+ <section class="grid g2 inv-top"><article class="card"><div class="card-h"><h2>ความพร้อมของการ์ด</h2><span class="chip ${done===rd.items.length?'ok':'champ'}">${done}/${rd.items.length}</span></div>
+ ${rd.warn.map(w=>`<div class="banner"><span>${icon('alert','sm')} ${esc(w)}</span></div>`).join('')}
+ <ul class="ready">${rd.items.map(i=>`<li class="${i.ok?'ok':''}"><span class="rd-mark" aria-hidden="true">${i.ok?icon('check'):''}</span><div class="grow"><b>${esc(i.t)}</b><span class="s">${esc(i.s)}</span></div><code>${esc(i.f)}</code></li>`).join('')}</ul>
+ <p class="help">ข้อมูลการ์ดแก้ได้ในไฟล์ <code>rsvp/config.js</code> ไฟล์เดียว ส่วนไหนยังว่างอยู่ หน้าเชิญจะซ่อนให้เอง</p></article>
+ <article class="card"><div class="card-h"><h2>กำหนดการบนการ์ด</h2>${sc.sample?'<span class="chip rose">ตัวอย่าง</span>':''}</div>${sc.list.length?`<ol class="sched">${sc.list.map(x=>`<li><time>${esc(x.time||'')}</time><div class="grow"><b>${esc(x.title)}</b>${x.zone&&ZONE_NAME[x.zone]?`<button type="button" class="zlink" data-act="venueZone" data-id="${esc(x.zone)}">${icon('pin','sm')} ${esc(ZONE_NAME[x.zone])}</button>`:''}</div></li>`).join('')}</ol>`:empty('calendar','ยังไม่มีกำหนดการ','ใส่ช่วงเวลาใน schedule ของ rsvp/config.js ระบุ zone เพื่อให้แขกกดดูตำแหน่งในภาพสามมิติได้')}</article></section>
+ <section class="card venue-card" id="venueCard"><div class="card-h"><div><p class="eyebrow">สถานที่จัดงาน</p><h2 class="venue-name">${esc(V.name||'ยังไม่ได้ใส่สถานที่')}${V.sub?` <small>${esc(V.sub)}</small>`:''}</h2></div><span class="toolbar">${dir?`<a class="btn sm ghost" href="${esc(dir)}" target="_blank" rel="noopener">${icon('pin','sm')} นำทาง</a>`:''}${V.tour3dUrl?`<a class="btn sm ghost" href="${esc(V.tour3dUrl)}" target="_blank" rel="noopener">${icon('ext','sm')} ทัวร์เสมือนจริง</a>`:''}</span></div>
+ ${V.address?`<p class="muted venue-addr">${esc(V.address)}</p>`:''}
+ ${V.model3d!==false?`<div id="venue3d-slot" class="venue-slot"></div>`:''}
+ ${zones.length?`<ul class="zone-use">${zones.map(([k,v])=>`<li><button type="button" class="zlink" data-act="venueZone" data-id="${esc(k)}">${esc(ZONE_NAME[k]||k)}</button><span>${esc(v)}</span></li>`).join('')}</ul>`:`<p class="help">บอกแขกว่าแต่ละโซนใช้ทำอะไร ได้ที่ venue.zones ใน rsvp/config.js โซนที่ใช้จะถูกไฮไลต์ในภาพ</p>`}</section>`}
+
+function homeInvite(){const R=RC(),V=R.venue||{};const gs=guestStats();const rd=inviteReady();const done=rd.items.filter(i=>i.ok).length;const g=gameCfg();const w=arr('wishes').sort((a,b)=>(b.at||'').localeCompare(a.at||''))[0];
+ return `<section class="card home-inv"><a class="home-inv-h" href="#invite"><span class="home-inv-ic">${icon('mail')}</span><span class="grow"><b>การ์ดเชิญ${V.name?' · '+esc(V.name):''}</b><span class="s muted">การ์ดพร้อม ${done}/${rd.items.length} · ตอบรับมา ${gs.yes} คน · รอคำตอบ ${gs.pending+gs.maybe} คน</span></span>${icon('right')}</a>
+ <div class="home-inv-row"><a href="#wishes" class="home-inv-tile">${icon('heart')}<span><b>${arr('wishes').length} คำอวยพร</b><span class="s">${w?esc((w.name||'แขก')+(w.message?' · “'+w.message.slice(0,40)+(w.message.length>40?'…':'')+'”':' ส่งรูปมา')):'ยังไม่มีใครเขียน'}</span></span></a><a href="#game" class="home-inv-tile">${icon('game')}<span><b>เกมทายใจ</b><span class="s">${g.open?'เปิดอยู่':'ปิดอยู่'} · ${g.questions.length} คำถาม · ${arr('plays').length} คนเล่น</span></span></a></div></section>`}
+
+/* ---- wishes ---- */
+const GURLS=new Map();let gUrlQ=new Set(),gUrlT=0;
+function guestUrl(p){if(!p||!SB||S.mode!=='live')return '';const c=GURLS.get(p);if(c&&c.exp>Date.now())return c.url;gUrlQ.add(p);clearTimeout(gUrlT);gUrlT=setTimeout(fetchGuestUrls,30);return c?c.url:''}
+async function fetchGuestUrls(){const ids=[...gUrlQ];gUrlQ.clear();if(!ids.length||!SB)return;try{const r=await SB.storage.from('guest').createSignedUrls(ids,3600);(r.data||[]).forEach(d=>{if(d.path)GURLS.set(d.path,{url:d.signedUrl&&!d.error?d.signedUrl:'',exp:Date.now()+(d.signedUrl&&!d.error?50*6e4:5*6e4)})});ids.forEach(id=>{if(!GURLS.has(id))GURLS.set(id,{url:'',exp:Date.now()+5*6e4})})}catch(e){ids.forEach(id=>GURLS.set(id,{url:'',exp:Date.now()+6e4}))}schedule()}
+function photoTile(p){if(String(p).startsWith('demo:'))return `<button type="button" class="wph demo d${esc(String(p).slice(5))}" data-act="viewPhoto" data-id="${esc(p)}" aria-label="ดูรูปตัวอย่าง">${sprigs()}</button>`;const u=guestUrl(p);const c=GURLS.get(p);return `<button type="button" class="wph" data-act="viewPhoto" data-id="${esc(p)}" aria-label="ดูรูปขนาดใหญ่">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:c?'<span class="muted">เปิดรูปไม่ได้</span>':'<span class="spin"></span>'}</button>`}
+function wishCard(x){const p=Array.isArray(x.photos)?x.photos.slice(0,3):[];const side=x.side==='A'?'ฝั่ง'+nameOf('A'):x.side==='B'?'ฝั่ง'+nameOf('B'):x.side==='both'?'เพื่อนของทั้งคู่':'';
+ return `<article class="wish"><header><span class="wish-av" aria-hidden="true">${esc((x.name||'?').trim().charAt(0))}</span><div class="grow"><b>${esc(x.name||'แขก')}</b><span class="s muted">${esc([side,x.at?fmtTime(x.at):''].filter(Boolean).join(' · '))}</span></div><button type="button" class="icon-btn" data-act="delWish" data-id="${esc(x.id)}" aria-label="ลบคำอวยพรของ ${esc(x.name||'แขก')}">${icon('x')}</button></header>${x.message?`<p class="wish-msg">${esc(x.message)}</p>`:''}${p.length?`<div class="wish-ph n${p.length}">${p.map(photoTile).join('')}</div>`:''}</article>`}
+function vWishes(){const all=arr('wishes').sort((a,b)=>(b.at||b.createdAt||'').localeCompare(a.at||a.createdAt||''));const f=S.ui.wf||'all';const list=f==='photo'?all.filter(x=>(x.photos||[]).length):all;const nPh=all.reduce((s,x)=>s+((x.photos||[]).length),0);
+ return ph('การ์ดเชิญ','คำอวยพรจากแขก',all.length?`<button class="btn ghost" data-act="exportWishes">${icon('download','sm')} ส่งออก CSV</button>`:'')+inviteNav()+
+ (all.length?`<div class="toolbar wish-bar"><span class="muted">${all.length} คำอวยพร · ${nPh} รูปความทรงจำ</span><span class="seg" role="group" aria-label="กรองคำอวยพร"><button type="button" data-act="setUi" data-id="wf:all" aria-pressed="${f==='all'}">ทั้งหมด</button><button type="button" data-act="setUi" data-id="wf:photo" aria-pressed="${f==='photo'}">มีรูป</button></span></div>`+(list.length?`<section class="wishes">${list.map(wishCard).join('')}</section>`:`<div class="card">${empty('image','ยังไม่มีคำอวยพรที่แนบรูป','รูปที่แขกแนบมาจะแสดงที่นี่')}</div>`)
+ :`<div class="card">${empty('heart','ยังไม่มีคำอวยพร','ส่งลิงก์การ์ดเชิญให้แขก ท้ายการ์ดมีช่องให้เขียนอวยพรและแนบรูปความทรงจำได้ 3 รูป',`<a class="btn primary" href="#invite">ไปที่ลิงก์การ์ดเชิญ</a>`)}${S.mode==='live'?'<p class="help" style="text-align:center">ต้องเปิดใช้ระบบรับคำอวยพรในฐานข้อมูลก่อน (migration guest_wishes_game) แขกจึงส่งได้</p>':''}</div>`)}
+
+/* ---- game ---- */
+function gameCfg(){const g=(S.settings&&S.settings.game)||{};return {open:!!g.open,title:g.title||'รู้จักเราดีแค่ไหน',prize:g.prize||'',questions:Array.isArray(g.questions)?g.questions:[]}}
+function saveGame(patch){return Store.settings({game:Object.assign(gameCfg(),patch)})}
+const GAME_TPL=()=>[{q:'ใครเป็นคนบอกรักก่อน',who:true,answer:0},{q:'เดตแรกของเราไปที่ไหน',choices:['ร้านกาแฟ','ดูหนัง','คอนเสิร์ต','ทะเล'],answer:0},{q:'ใครตื่นสายกว่ากัน',who:true,answer:1},{q:'เราคบกันมากี่ปีแล้ว',choices:['2 ปี','4 ปี','6 ปี','8 ปี'],answer:1},{q:'ใครขี้งอนกว่ากัน',who:true,answer:0},{q:'ฮันนีมูนในฝันของเราอยู่ที่ไหน',choices:['ญี่ปุ่น','ไอซ์แลนด์','อิตาลี','มัลดีฟส์'],answer:2}].map(x=>({id:uid(),q:x.q,who:!!x.who,choices:x.who?['A','B']:x.choices,answer:x.answer}));
+function ranked(){return arr('plays').sort((a,b)=>num(b.score)-num(a.score)||num(a.ms)-num(b.ms)||(a.at||'').localeCompare(b.at||''))}
+function choiceLabel(q,i){return q.who?nameOf(i===0?'A':'B'):(q.choices||[])[i]||''}
+function vGame(){const g=gameCfg();const qs=g.questions;const rk=ranked();const live=S.mode==='live';const KEYS=['ก','ข','ค','ง','จ','ฉ'];
+ return ph('การ์ดเชิญ','เกมทายใจบ่าวสาว',`<button class="btn ghost" data-act="playGame">${icon('game','sm')} ลองเล่นแบบแขก</button>`)+inviteNav()+
+ `<section class="card game-hero ${g.open?'is-open':''}"><div class="grow"><p class="eyebrow">${g.open?'เปิดรับคำตอบอยู่':'ปิดอยู่ แขกยังเล่นไม่ได้'}</p><h2>${esc(g.title)}</h2><p class="muted">${g.prize?'รางวัล: '+esc(g.prize):'ยังไม่ได้ตั้งรางวัล'} · ${qs.length} คำถาม</p><div class="toolbar"><button class="btn sm ghost" data-act="editGameMeta">แก้ชื่อเกมและรางวัล</button></div></div>
+ <div class="game-ctl"><span class="seg" role="group" aria-label="สถานะเกม"><button type="button" data-act="gameOpen" data-id="0" aria-pressed="${!g.open}">ปิด</button><button type="button" data-act="gameOpen" data-id="1" aria-pressed="${g.open}">เปิดให้เล่น</button></span><p class="help">เปิดในวันงาน แล้วให้แขกสแกนหรือกดลิงก์จากการ์ด</p></div></section>
+ <section class="grid g2 game-grid"><article class="card"><div class="card-h"><h2>คำถาม</h2><span class="toolbar"><button class="btn sm ghost" data-act="newQ" data-id="who">${icon('plus','sm')} ใครมากกว่ากัน</button><button class="btn sm ghost" data-act="newQ" data-id="choice">${icon('plus','sm')} หลายตัวเลือก</button></span></div>
+ ${qs.length?`<ol class="gq">${qs.map((q,i)=>`<li><span class="gq-n">${i+1}</span><div class="grow"><button type="button" class="trow-main" data-act="editQ" data-id="${esc(q.id)}"><span class="t">${esc(q.q)}</span><span class="s">${q.who?'ใครมากกว่ากัน':(q.choices||[]).length+' ตัวเลือก'} · ตอบ <b class="gq-a">${esc(q.who?'':(KEYS[q.answer]||'')+' ')}${esc(choiceLabel(q,num(q.answer)))}</b></span></button></div><span class="gq-mv"><button type="button" class="icon-btn" data-act="moveQ" data-id="${esc(q.id)}:-1" aria-label="เลื่อนขึ้น" ${i===0?'disabled':''}>${icon('up')}</button><button type="button" class="icon-btn" data-act="moveQ" data-id="${esc(q.id)}:1" aria-label="เลื่อนลง" ${i===qs.length-1?'disabled':''}>${icon('down')}</button></span></li>`).join('')}</ol>`:empty('game','ยังไม่มีคำถาม','เริ่มจากชุดตัวอย่าง 6 ข้อแล้วแก้ให้เป็นเรื่องของเรา หรือเพิ่มเองทีละข้อ',`<button class="btn primary" data-act="gameTemplate">ใช้ชุดคำถามตัวอย่าง</button>`)}
+ <p class="help">แนะนำ 6–10 ข้อ เล่นจบใน 2 นาที คำตอบที่ถูกเก็บไว้ที่ระบบ แขกจะไม่เห็นจนกว่าจะส่งคำตอบ</p></article>
+ <article class="card"><div class="card-h"><h2>อันดับผู้เล่น</h2><span class="muted">${rk.length} คน</span></div>
+ ${rk.length?`<ol class="lb">${rk.slice(0,10).map((p,i)=>`<li class="${i<3?'top':''}"><span class="lb-n">${i+1}</span><span class="grow">${esc(p.name)}</span><span class="lb-s num">${num(p.score)}/${num(p.total)}</span><span class="lb-t muted">${p.ms?Math.round(num(p.ms)/1000)+' วิ':''}</span><button type="button" class="icon-btn" data-act="delPlay" data-id="${esc(p.id)}" aria-label="ลบผลของ ${esc(p.name)}">${icon('x')}</button></li>`).join('')}</ol>${rk.length>10?`<p class="help">แสดง 10 อันดับแรก จากทั้งหมด ${rk.length} คน</p>`:''}
+ <div class="toolbar"><button class="btn primary" data-act="drawWinner" data-id="top">${icon('trophy','sm')} สุ่มจากคนที่ได้คะแนนสูงสุด</button><button class="btn ghost" data-act="drawWinner" data-id="all">สุ่มจากทุกคน</button></div>`:empty('trophy','ยังไม่มีใครเล่น','เมื่อแขกเล่นจบ ชื่อและคะแนนจะขึ้นที่นี่ทันที เรียงตามคะแนนแล้วตามความเร็ว')}
+ <div class="game-links"><div class="copy-row"><span class="val linkval">${esc(gameLink())}</span></div><div class="toolbar"><button class="btn sm ghost" data-act="copy" data-id="${esc(gameLink())}">${icon('copy','sm')} คัดลอกลิงก์เกม</button><a class="btn sm ghost" href="${esc(gameLink(true))}" target="_blank" rel="noopener">${icon('ext','sm')} จอใหญ่สำหรับโปรเจกเตอร์</a></div>${live?'':'<p class="help">โหมดตัวอย่าง: ลิงก์ยังไม่ผูกกับงานจริง</p>'}</div></article></section>`}
+function questionForm(id,type){const g=gameCfg();const ex=id?g.questions.find(q=>q.id===id):null;if(id&&!ex)return;const who=ex?!!ex.who:type==='who';
+ const fields=who?[{k:'q',label:'คำถาม',req:true,max:140,full:true,ph:'เช่น ใครบอกรักก่อน'},{k:'answer',label:'คำตอบที่ถูก',type:'select',opts:[['0',nameOf('A')],['1',nameOf('B')]],full:true}]
+  :[{k:'q',label:'คำถาม',req:true,max:140,full:true,ph:'เช่น เดตแรกของเราไปที่ไหน'},{k:'c0',label:'ตัวเลือก ก',req:true,max:60},{k:'c1',label:'ตัวเลือก ข',req:true,max:60},{k:'c2',label:'ตัวเลือก ค (ไม่บังคับ)',max:60},{k:'c3',label:'ตัวเลือก ง (ไม่บังคับ)',max:60},{k:'answer',label:'คำตอบที่ถูก',type:'select',opts:[['0','ก'],['1','ข'],['2','ค'],['3','ง']],full:true}];
+ const ch=ex&&!who?ex.choices||[]:[];const values=ex?{q:ex.q,answer:String(ex.answer),c0:ch[0]||'',c1:ch[1]||'',c2:ch[2]||'',c3:ch[3]||''}:{answer:'0'};
+ openForm({title:ex?'แก้ไขคำถาม':who?'คำถาม “ใครมากกว่ากัน”':'คำถามหลายตัวเลือก',fields,values,
+  validate(o){if(!who&&!o['c'+o.answer])return {answer:'ตัวเลือกที่เป็นคำตอบยังว่างอยู่'}},
+  onSave(o){let q;if(who)q={id:ex?ex.id:uid(),q:o.q,who:true,choices:['A','B'],answer:+o.answer};else{const kept=[0,1,2,3].filter(i=>o['c'+i]);q={id:ex?ex.id:uid(),q:o.q,who:false,choices:kept.map(i=>o['c'+i]),answer:kept.indexOf(+o.answer)}}
+   const list=gameCfg().questions.slice();const i=list.findIndex(x=>x.id===q.id);if(i>=0)list[i]=q;else{if(list.length>=20){toast('ใส่ได้สูงสุด 20 คำถาม','bad');return false}list.push(q)}if(saveGame({questions:list}))toast(ex?'บันทึกคำถามแล้ว':'เพิ่มคำถามแล้ว')},
+  onDelete:ex?()=>{saveGame({questions:gameCfg().questions.filter(x=>x.id!==ex.id)})&&toast('ลบคำถามแล้ว')}:null})}
+function pick(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
+Object.assign(ACT,{
+ venueZone(z){const c=$('#venueCard');if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});if(VENUE)VENUE.focus(z)},
+ viewPhoto(p){if(String(p).startsWith('demo:')){openModal({title:'รูปความทรงจำ',body:`<div class="wph demo d${esc(String(p).slice(5))} lightbox-demo">${sprigs()}</div><p class="help">รูปตัวอย่าง รูปจริงจากแขกจะแสดงขนาดเต็มที่นี่</p>`});return}const u=guestUrl(p);if(!u){toast('รูปยังโหลดไม่เสร็จ ลองอีกครั้ง','bad');return}openModal({title:'รูปความทรงจำ',wide:true,body:`<img class="lightbox" src="${esc(u)}" alt="รูปจากแขก"><div class="toolbar"><a class="btn sm ghost" href="${esc(u)}" target="_blank" rel="noopener">${icon('download','sm')} เปิดไฟล์เต็ม</a></div>`})},
+ delWish(id){const x=S.data.wishes.get(id);if(!x)return;openConfirm(`ลบคำอวยพรของ “${x.name||'แขก'}” และรูปที่แนบมา? กู้คืนไม่ได้`,()=>{const ph=(x.photos||[]).filter(p=>!String(p).startsWith('demo:'));if(Store.del('wishes',id)){if(ph.length&&SB&&S.mode==='live')SB.storage.from('guest').remove(ph).catch(()=>{});toast('ลบแล้ว')}})},
+ exportWishes(){saveFile('wishes-ourday.csv',toCSV([['เวลา','ชื่อ','ฝั่ง','คำอวยพร','จำนวนรูป'],...arr('wishes').sort((a,b)=>(a.at||'').localeCompare(b.at||'')).map(x=>[x.at?fmtTime(x.at):'',x.name||'',x.side==='A'?nameOf('A'):x.side==='B'?nameOf('B'):x.side==='both'?'ทั้งคู่':'',x.message||'',(x.photos||[]).length])]))},
+ gameOpen(v){const open=v==='1';if(open&&!gameCfg().questions.length){toast('เพิ่มคำถามอย่างน้อย 1 ข้อก่อนเปิดเกม','bad');return}if(saveGame({open})){logAct(open?'เปิดเกมทายใจให้แขกเล่น':'ปิดเกมทายใจ');toast(open?'เปิดเกมแล้ว แขกเล่นได้ทันที':'ปิดเกมแล้ว')}},
+ editGameMeta(){const g=gameCfg();openForm({title:'ชื่อเกมและรางวัล',fields:[{k:'title',label:'ชื่อเกม',req:true,max:60,full:true},{k:'prize',label:'รางวัล',max:140,full:true,ph:'เช่น บัตรกำนัลร้านอาหาร 3 รางวัล'}],values:g,onSave(o){saveGame({title:o.title,prize:o.prize})&&toast('บันทึกแล้ว')}})},
+ newQ(t){questionForm(null,t)},editQ(id){questionForm(id)},
+ moveQ(v){const [id,d]=v.split(':');const list=gameCfg().questions.slice();const i=list.findIndex(x=>x.id===id);const j=i+Number(d);if(i<0||j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];saveGame({questions:list})},
+ gameTemplate(){saveGame({questions:GAME_TPL()})&&toast('ใส่ชุดคำถามตัวอย่างแล้ว แก้คำตอบให้เป็นของเราได้เลย')},
+ delPlay(id){const x=S.data.plays.get(id);if(x)openConfirm(`ลบผลของ “${x.name}”? คนนี้จะเล่นใหม่ได้`,()=>{Store.del('plays',id)&&toast('ลบแล้ว')})},
+ drawWinner(mode){const rk=ranked();if(!rk.length)return;const best=num(rk[0].score);const pool=mode==='top'?rk.filter(p=>num(p.score)===best):rk;const w=pool[pick(pool.length)];
+  openModal({title:'ผู้โชคดี',body:`<div class="winner"><span class="winner-ic">${icon('trophy')}</span><b>${esc(w.name)}</b><span class="muted">${num(w.score)}/${num(w.total)} คะแนน · สุ่มจาก ${pool.length} คน${mode==='top'?' ที่ได้คะแนนสูงสุด':''}</span></div>`,foot:`<span></span><div class="foot-right"><button type="button" class="btn ghost" data-close>ปิด</button><button type="button" class="btn primary" data-act="drawWinner" data-id="${mode}">สุ่มอีกครั้ง</button></div>`});celebrate('ยินดีด้วย',w.name)},
+ playGame(){const g=gameCfg();if(!g.questions.length){toast('เพิ่มคำถามอย่างน้อย 1 ข้อก่อนลองเล่น','bad');return}
+  openModal({title:'ลองเล่นแบบแขก',body:`<div class="phone-frame"><iframe src="game/?embed=1" title="ตัวอย่างเกมทายใจ"></iframe></div><p class="help">ตัวอย่างนี้ใช้คำถามล่าสุด และไม่บันทึกคะแนน</p>`,onMount(m){const f=m.querySelector('iframe');if(f)f.addEventListener('load',()=>{try{f.contentWindow.postMessage({type:'ourday-game',game:clone(gameCfg()),nameA:nameOf('A'),nameB:nameOf('B')},location.origin)}catch(e){}})}})}
+});
+
 /* ================= demo ================= */
 function startDemo(){if(S.mode==='live')return;teardown();S.mode='demo';S.canWrite=true;Store.sb=null;S.assets=null;COLS.forEach(c=>S.data[c]=new Map());S.me='A';const t=todayISO();const wd=DEFAULT_DATE;const d=n=>addDays(t,n);
  S.settings={nameA:'มิว',nameB:'ภูมิ',weddingDate:wd,budget:1200000,guestEstimate:220,costPerHead:1200,planningStart:d(-45),style:'งานเช้าในสวน โทนเขียวเสจกับครีม',yearStyle:'ce',gamify:true,notify:{weekly:true,deadline:true,payment:true},catBudgets:Object.fromEntries(CATS.map(c=>[c[0],Math.round(1200000*c[2]/100)])),members:{},dayNotes:'เตรียมซองเงินสำหรับทีมงาน 6 ซอง'};
@@ -1173,6 +1485,9 @@ function startDemo(){if(S.mode==='live')return;teardown();S.mode='demo';S.canWri
  put('answers',{id:d(-1),q:QUESTIONS[qIndex(d(-1))],A:'อยากให้ทุกคนได้กินอิ่มและไม่ต้องรีบกลับ',B:'อยากให้เป็นวันที่เราได้คุยกับแขกทุกโต๊ะ'});
  [['schedule','07:09','พิธีสงฆ์','ครอบครัวฝั่งมิว','ศาลาในสวน'],['schedule','09:30','พิธีหลั่งน้ำพระพุทธมนต์','พิธีกร',''],['schedule','17:30','ต้อนรับแขกและถ่ายภาพ','ทีมแสงเช้า','ซุ้มหน้างาน'],['schedule','18:30','งานเลี้ยงฉลอง','',''],['bring','แหวนทั้งสองวง','ภูมิ'],['bring','ซองเงินสำหรับทีมงาน','มิว'],['contact','แพร','ผู้ประสานงานวันงาน','081-000-0010'],['place','สวนบ้านไม้ริมน้ำ (ตัวอย่าง)','ที่อยู่ตัวอย่าง ตำบลริมน้ำ']].forEach((r,i)=>{const [type,a,b,c,e]=r;const o={id:'w'+i,type};if(type==='schedule')Object.assign(o,{time:a,title:b,owner:c,location:e});if(type==='bring')Object.assign(o,{title:a,owner:b});if(type==='contact')Object.assign(o,{title:a,owner:b,phone:c});if(type==='place')Object.assign(o,{title:a,note:b});put('wday',o)});
  [['เพิ่มเงินมัดจำช่างภาพ ฿20,000','B',-12],['ทำ “ดูและจองสถานที่จัดงาน” เสร็จแล้ว','A',-2],['โหวตไอเดีย “โทนเขียวเสจกับครีม”','B',-1]].forEach(([text,by,n],i)=>put('activity',{id:'a'+i,text,by,at:new Date(Date.now()+n*864e5).toISOString(),ref:''}));
+ [['ป้าสมศรี (ตัวอย่าง)','A','ขอให้รักกันแบบนี้ไปนานๆ ดูแลกันในวันที่เหนื่อย และหัวเราะด้วยกันให้มากๆ นะลูก',['demo:1'],-2],['บอส (ตัวอย่าง)','B','จำได้ว่าภูมิเล่าเรื่องมิวครั้งแรกตอนกินหมูกระทะ วันนั้นยิ้มทั้งคืน ยินดีด้วยนะเพื่อน',['demo:2','demo:3'],-1.4],['ต้นกล้า (ตัวอย่าง)','both','ขอบคุณที่ชวนมาเป็นส่วนหนึ่งของวันสำคัญ ขอให้บ้านใหม่อบอุ่นทุกวัน',[],-.6],['แพร (ตัวอย่าง)','A','',['demo:4'],-.2]].forEach(([name,side,message,photos,n],i)=>{const at=new Date(Date.now()+n*864e5).toISOString();put('wishes',{id:'wi'+i,name,side,message,photos,at,createdAt:at})});
+ S.settings.game={open:false,title:'รู้จักเราดีแค่ไหน',prize:'บัตรกำนัลร้านอาหารสำหรับสองท่าน 3 รางวัล',questions:GAME_TPL()};
+ [['น้องเมย์',6,48],['บอส',6,63],['ป้าสมศรี',5,90],['ต้นกล้า',5,71],['คุณวิภา',4,55],['แพร',3,40]].forEach(([name,score,s],i)=>put('plays',{id:'pl'+i,name:name+' (ตัวอย่าง)',score,total:6,ms:s*1000,at:new Date(Date.now()-i*36e5).toISOString()}));
  schedule()}
 
 /* ================= live boot ================= */
