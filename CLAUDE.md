@@ -12,10 +12,11 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
 | | |
 |---|---|
 | App (couple, login required) | https://moth-collab.github.io/Wedding-Plan/ → `index.html` |
-| Guest RSVP page | `https://moth-collab.github.io/Wedding-Plan/rsvp/?k=<rsvp_token>` → `rsvp/` |
+| Guest RSVP page | `https://moth-collab.github.io/Wedding-Plan/rsvp/?k=<rsvp_token>` → `rsvp/` (content/config in `rsvp/config.js`) |
+| Guest quiz game | `https://moth-collab.github.io/Wedding-Plan/game/?k=<rsvp_token>` → `game/` (`?board=1` projector leaderboard, `?embed=1` app preview; demo questions when there is no token or no backend) |
 | Hosting | GitHub Pages, branch `main`, root. Every push to `main` deploys in ~1–2 min. No build step. |
 | Backend | Supabase project **`our-day`**, ref `izkgvtbqvokxksrppxlm` (org "moth-collab's Org", free plan, ap-southeast-1) |
-| Schema | `supabase/schema.sql` (applied as migration `20261027024417_our_day_core`) |
+| Schema | `supabase/schema.sql` (migration `20261027024417_our_day_core`) + `supabase/migrations/20261203090000_guest_wishes_game.sql` (applied 2026-12-03) |
 | Optional calendar invites | `apps-script/` (Google Apps Script, not deployed yet) |
 
 ## Stack and architecture
@@ -23,8 +24,9 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
 - **No framework, no build.** `index.html` is a single file (~250 KB): CSS in `<style>`, all app JS in the last `<script>`.
   Loads `supabase-js@2.45.4` UMD from jsDelivr and `config.js` (Supabase URL + **anon** key, which is public by design).
 - Rendering: each view is a function returning an HTML string (`vHome`, `vTasks`, `vBudget`, `vGuests`, `vGifts`,
-  `vIdeas`, `vVendors`, `vUs`, `vCalendar`, `vOptions`, `vDay`). `render()` rebuilds `#main` and restores focus.
-  Hash routes: `#home #tasks #budget #guests #gifts #ideas #vendors #us #calendar #options #day`.
+  `vIdeas`, `vVendors`, `vUs`, `vCalendar`, `vOptions`, `vDay`, `vInvite`, `vWishes`, `vGame`). `render()` rebuilds `#main` and restores focus.
+  Hash routes: `#home #tasks #budget #guests #gifts #ideas #vendors #us #calendar #options #day #invite #wishes #game`.
+- `venue3d.js` is the shared 3D venue (RARIN) used by the app's invite view (`mountVenue()`) and the RSVP page.
 - Events: one delegated listener. `data-act="name"` → `ACT.name(id)`, `data-chg` → `CHG`, `data-ui="key"` → `S.ui[key]`,
   `<form data-form="name">` → `FORMS.name`. Modals/forms via `openForm({title, fields, values, onSave, onDelete, validate, mount})`.
 - Always escape user text with `esc()` when building HTML.
@@ -35,11 +37,14 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
 
 - `workspaces` (settings jsonb, `invite_code`, `rsvp_token`), `workspace_members` (user_id, partner `A`/`B`, email; max 2).
 - `records(workspace_id, col, id, data jsonb)` — one table for every collection:
-  `tasks expenses vendors guests events ideas polls memories quests answers activity wday gifts`.
+  `tasks expenses vendors guests events ideas polls memories quests answers activity wday gifts wishes plays`.
   Adding a collection = add it to `COLS` in `index.html` **and** to the `col` check constraint (new migration).
 - RLS: members of a workspace only (`is_member()`). RPCs: `create_workspace`, `join_workspace(code)`,
   `rotate_invite_code`, `submit_rsvp(token, payload)` (anon, used by the RSVP page; matches guests by email/phone/name).
-- Realtime on `records`, `workspaces`, `workspace_members`. Private storage bucket `files`, path `<workspace_id>/...`.
+  Guest-facing anon RPCs (token-checked, SECURITY DEFINER on purpose): `submit_wish`, `get_game`, `submit_game`, `game_board`,
+  `guest_upload_ok`. Quiz questions live in workspace `settings.game`; answers are never sent to guests.
+- Realtime on `records`, `workspaces`, `workspace_members`. Private storage buckets `files` (`<workspace_id>/...`) and `guest`
+  (guest wish photos, 5 MB images only, read via signed URLs).
 - Client `Store.put/del/settings` writes optimistically and queues one write per document.
 
 ### Money rules (budget) — keep these intact
@@ -62,12 +67,25 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
 
 ## Design system
 
-Ivory paper background with faint grain, sage green (`--sage`), dusty rose (`--rose`), champagne (`--champ`).
-Display font **Trirong** (headings, couple names, big numbers), body **Anuphan**. Tokens are in `:root`, with dark-mode
-overrides under `prefers-color-scheme` and `[data-theme]`. Signature elements: the arch-shaped countdown with botanical
-sprigs (`sprigs()`), couple monogram in the sidebar, calendar-tile dates. Phone layer: frosted top/tab bars, floating
-**+** quick-add (`ACT.fab`), tables become cards under 640px (`table.rt` + `data-l` labels).
-Do **not** add letter-spacing or uppercase to Thai text.
+"Blush & cocoa" wedding theme, shared by the app, `rsvp/` and `game/`.
+
+- **Palette:** Ivory `#FBF7F1` (background), Warm Cream `#F4EADF`, Blush `#EBC9C7`, Dusty Rose `#C98F91`,
+  Champagne Gold `#C7A46A`, Sage `#A8B5A0`, Cocoa `#5B4944` (text), Soft Taupe `#B9AAA0`.
+- **Token names are historical:** in the app, `--sage*` is the *primary accent* and holds a deepened dusty rose
+  (`--sage:#9E6266`, dark enough for white text); real sage green is `--leaf` / `--leaf-ink`. Also `--rose`, `--champ`,
+  `--blush`, `--taupe`, `--gold-ink`. Tokens are in `:root`, with dark-mode overrides under `prefers-color-scheme`
+  and `[data-theme]`. The game page is a dark cocoa stage with champagne-gold actions.
+- **Fonts:** `--f-display` **Playfair Display** (headings, big numbers), `--f-body` **Prompt** (body, Thai headings),
+  `--f-script` **Allura** for couple names (Allura has no Thai, so **Charm** is the Thai fallback — keep line-height ≥ 1.4
+  so Thai marks don't collide). Playfair has no Thai either; Thai headings fall through to Prompt. Don't italicise Thai
+  (the browser fakes it).
+- **Type scale:** hero 48px, couple names 54px, page heading 32px, section 24px, body 16px (weight 300), caption 13px,
+  button 15px.
+- **Signature elements:** watercolor rose corners (`assets/florals.svg`, mirrored `florals-r.svg`, used via `--florals`),
+  cream arch-shaped countdown, couple monogram in the sidebar, calendar-tile dates, pill buttons with solid rose primary.
+- **Phone layer:** frosted top/tab bars, floating **+** quick-add (`ACT.fab`), header action rows scroll sideways with the
+  primary button first, tables become cards under 640px (`table.rt` + `data-l` labels).
+- Do **not** add letter-spacing or uppercase to Thai text.
 
 ## Auth notes / known limits
 
@@ -79,7 +97,7 @@ Do **not** add letter-spacing or uppercase to Thai text.
 ## Open ideas (not built)
 
 Google Calendar invites for guests (`apps-script/` ready, needs owner's Google account), what-if budget scenarios saved
-for later, automated reminders / weekly digest, receipt OCR, export to PDF, wedding website section on the RSVP page.
+for later, automated reminders / weekly digest, receipt OCR, export to PDF, Google Maps extras on the RSVP page.
 
 ## Owner preferences
 
