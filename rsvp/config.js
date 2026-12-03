@@ -4,6 +4,9 @@
  * เปิด rsvp/ (ไม่ต้องมี ?k=) เพื่อดูตัวอย่างการ์ดพร้อมคำแนะนำว่ายังขาดอะไร
  */
 window.RSVP_CONFIG = {
+  // ภาษาที่การ์ดเปิดขึ้นมาก่อน: 'en' อังกฤษ หรือ 'th' ไทย (แขกกดปุ่มมุมขวาบนเพื่อสลับได้เสมอ)
+  lang: 'en',
+
   // ชื่อที่จะแสดงบนหน้าเชิญ
   nameA: 'ชื่อของคุณ',
   nameB: 'ชื่อคู่ของคุณ',
@@ -73,7 +76,7 @@ window.RSVP_CONFIG = {
 
   // ---------- ส่วนที่แขกมีส่วนร่วม ----------
   wishes: true,            // เปิดให้แขกฝากคำอวยพรและรูปความทรงจำ
-  game: true,              // แสดงลิงก์เกมทายใจ (ตั้งคำถามได้ในแอป › การ์ดเชิญ › เกมทายใจ)
+  // เกมทายใจไม่อยู่บนการ์ดแล้ว: เปิดลิงก์และ QR ให้แขกได้จากแอป › เมนู "เกมทายใจ"
 
   // ระบบรับคำตอบ (Supabase) — ตั้งไว้ให้แล้ว ไม่ต้องแก้
   supabaseUrl: 'https://izkgvtbqvokxksrppxlm.supabase.co',
@@ -86,5 +89,47 @@ window.RSVP_CONFIG = {
   // ถ้าตั้ง INVITE_CODE ใน Apps Script ให้เปลี่ยนเป็น true เพื่อแสดงช่องกรอกรหัสจากการ์ด
   askInviteCode: false,
 
-  maxPlus: 3               // จำนวนผู้ติดตามสูงสุดที่แขกเลือกได้
+  maxPlus: 3,              // จำนวนผู้ติดตามสูงสุดที่แขกเลือกได้
+
+  // ---------- ข้อความภาษาอังกฤษ ----------
+  // เวอร์ชันภาษาอังกฤษของข้อความด้านบน ใส่เฉพาะส่วนที่อยากแปล ช่องที่เว้นว่างจะใช้ข้อความภาษาไทยแทน
+  // (ปุ่ม เมนู และคำอธิบายบนการ์ดแปลให้อัตโนมัติแล้ว ส่วนนี้คือข้อความที่คุณเขียนเอง)
+  en: {
+    nameA: 'Your name',
+    nameB: 'Your partner’s name',
+    welcome: 'We would love you to be part of our big day. Thank you for taking a moment to reply, so we can save you a seat and plan the food just right.',
+    venue: {
+      sub: 'On the Chao Phraya River',
+      address: '59 Soi Rat Burana 11, Bang Pakok, Rat Burana, Bangkok 10140',
+      travel: [
+        // 'Parking on site: give our names at the gate',
+      ],
+      zones: {
+        // garden: 'Welcome drinks and the ring exchange',
+        // hall: 'Dinner reception',
+        // rooftop: 'After-party with a bridge view',
+      }
+    },
+    schedule: [
+      // { time: '17:30', title: 'Welcome drinks', zone: 'garden', note: 'Drinks and bites by the river' },
+      // { time: '18:30', title: 'Ring exchange & vows', zone: 'garden' },
+      // { time: '19:00', title: 'Dinner reception', zone: 'hall' },
+    ],
+    theme: {
+      name: '',            // e.g. 'Riverside garden at dusk'
+      mood: '',
+      palette: [
+        { hex: '#F4EADF', name: 'Cream' },
+        { hex: '#EBC9C7', name: 'Blush' },
+        { hex: '#C98F91', name: 'Dusty rose' },
+        { hex: '#C7A46A', name: 'Champagne gold' },
+        { hex: '#A8B5A0', name: 'Sage' }
+      ],
+      dressCode: 'Soft pink, cream or pastels',
+      avoid: ''
+    },
+    photos: [
+      // เหมือนด้านบน แต่ใส่คำบรรยายภาษาอังกฤษ { src: 'photos/01.jpg', alt: 'Us by the sea' },
+    ]
+  }
 };

@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ตอบรับคำเชิญ · Our Day</title>
+<title>Wedding invitation · Our Day</title>
 <meta name="description" content="ร่วมเป็นส่วนหนึ่งในวันสำคัญของเรา ดูกำหนดการ สถานที่ และตอบรับคำเชิญได้ที่นี่">
 <!-- แก้สามบรรทัดนี้ให้เป็นชื่อและรูปจริง เพื่อให้ลิงก์ที่แชร์ใน LINE แสดงตัวอย่างสวยงาม (og:image ต้องเป็น URL เต็ม) -->
-<meta property="og:title" content="ตอบรับคำเชิญงานแต่งงานของเรา">
-<meta property="og:description" content="27 ตุลาคม 2570 · ตอบรับเพื่อให้เราเตรียมที่นั่งให้คุณ">
+<meta property="og:title" content="You’re invited to our wedding">
+<meta property="og:description" content="27 October 2027 · Please RSVP so we can save you a seat">
 <meta property="og:image" content="">
 <meta name="theme-color" content="#FBF7F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charmonman:wght@400;700&family=IBM+Plex+Sans+Thai+Looped:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Taviraj:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap">
 <style>
 /* A printed invitation that unfolds as you scroll: full-bleed cover, then one calm letterpress column.
    Single light theme on purpose (it is a card). Wider bands only for the gallery and the 3D venue. */
 :root{
   color-scheme:light;
-  --paper:#FBF7F1; --card:#FFFDFB; --ink:#5B4944; --ink-2:#7A645E; --ink-3:#7F6A64; --line:#EADCD3; --hair:rgba(140,96,88,.16);
+  --paper:#FBF7F1; --card:#FFFDFB; --ink:#5B4944; --ink-2:#735D57; --ink-3:#6F5A54; --line:#EADCD3; --hair:rgba(140,96,88,.16);
   --sage:#9E6266; --sage-deep:#8A5256; --sage-soft:#F6E4E2; --rose:#C98F91; --rose-soft:#F8E8E6; --gold:#C7A46A; --gold-soft:#F6EDDD; --bad:#A94B43; --on-accent:#FFFFFF;
-  --champ:var(--gold); --surface:var(--card); --ink-3c:#7F6A64; --blush:#EBC9C7; --leaf:#A8B5A0; --leaf-ink:#5E6F57; --cocoa:#5B4944;
-  --f-display:"Playfair Display","Prompt","Noto Sans Thai",Georgia,serif; --f-body:"Prompt","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif; --f-script:"Allura","Charm","Playfair Display",cursive;
+  --champ:var(--gold); --surface:var(--card); --ink-3c:#6F5A54; --blush:#EBC9C7; --leaf:#A8B5A0; --leaf-ink:#5E6F57; --cocoa:#5B4944;
+  --f-display:"Playfair Display","Taviraj","Noto Serif Thai",Georgia,serif; --f-body:"IBM Plex Sans Thai Looped","Noto Sans Thai Looped","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif; --f-script:"Allura","Charmonman","Charm","Playfair Display",cursive;
   --florals:url("../assets/florals.svg"); --florals-r:url("../assets/florals-r.svg");
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -228,7 +228,7 @@ dialog img{max-height:84vh;width:auto;margin:0 auto;border-radius:10px}
 /* ---------- theme v3 · blush & cocoa ----------
    Playfair Display headings (Thai falls back to Prompt), Prompt body, Allura for names (Thai names fall back to Charm).
    --sage* hold the primary accent, now dusty rose; --leaf is the sage green. */
-body{font-weight:300}
+body{font-weight:400}
 b,strong{font-weight:500}
 h1,h2,h3{font-weight:500}
 .hint,.tag,.count,.sw{font-size:13px}
@@ -243,7 +243,7 @@ h1,h2,h3{font-weight:500}
 .arch-in b i{color:var(--gold)}
 .kicker{font-family:var(--f-display);font-style:italic;font-weight:400;color:var(--ink-2)}
 .cover.has-photo .kicker{color:inherit}
-.names{font-family:var(--f-script);font-weight:400;font-size:clamp(3.1rem,10vw,3.375rem);line-height:1.45;color:var(--ink);margin-top:.15em}
+.names{font-family:var(--f-script);font-weight:400;font-size:clamp(3.1rem,10vw,3.375rem);line-height:1.6;color:var(--ink);margin-top:.15em}
 .cover.has-photo .names{color:#FFFDFB}
 .names i{font-family:var(--f-display);font-style:italic;font-size:.5em;color:var(--gold)}
 .date-th,.date-num{font-family:var(--f-display);color:var(--ink-2)}
@@ -273,11 +273,143 @@ h1,h2,h3{font-weight:500}
 .game .cta{background:#FFFDFB;color:var(--sage-deep)}
 footer{position:relative}
 footer::before{content:"";display:block;width:150px;height:150px;margin:0 auto -36px;background:var(--florals) no-repeat 0 0/contain;transform:rotate(45deg);opacity:.9}
-footer .names-s{font-family:var(--f-script);font-size:clamp(1.9rem,8vw,2.6rem);font-weight:400;color:var(--ink);line-height:1.45;padding:0 16px;overflow-wrap:anywhere;text-wrap:balance}
+footer .names-s{font-family:var(--f-script);font-size:clamp(1.9rem,8vw,2.6rem);font-weight:400;color:var(--ink);line-height:1.6;padding:0 16px;overflow-wrap:anywhere;text-wrap:balance}
+
+/* ---------- pages, envelope, effects ---------- */
+html.pager{scroll-snap-type:y mandatory;scroll-padding-top:0}
+html.pager.typing,html.env-lock{scroll-snap-type:none}
+html.env-lock,html.env-lock body{overflow:hidden}
+.pg{position:relative;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding-top:calc(64px + env(safe-area-inset-top,0px));padding-bottom:76px}
+.pg.wrap{max-width:none;padding-left:max(20px,calc(50% - 320px));padding-right:max(20px,calc(50% - 320px))}
+.pg.alt{background:#F6EDE6}
+.float{left:auto;right:max(16px,env(safe-area-inset-right,0px));transform:none;padding:10px 20px;min-height:44px}
+.float.away{transform:translateY(20px)}
+.pg>.wrap,.pg>.wide{width:100%;min-width:0}
+.env.open .env-card{outline:none}
+.cover.pg .arch{width:min(300px,66vw,30svh);margin-bottom:4px}
+.cover.pg .inner{gap:8px}
+.cover.pg .names{font-size:clamp(2.6rem,9vw,3.375rem);line-height:1.5}
+.cover.pg .names i{margin:-.1em 0}
+.cover.pg .cta-row{margin-top:6px}
+.cover.pg{min-height:100svh;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+footer.pg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px));align-items:center;gap:6px}
+.names:focus{outline:none}
+.demo{position:fixed;top:0;left:0;right:0;z-index:30}
+.again{margin-top:22px}
+
+/* next-page cue */
+.pg-next{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb,var(--rose) 45%,transparent);background:rgba(255,253,251,.7);color:var(--sage-deep);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .6s 1.2s,background .2s}
+.pg-next svg{width:20px;height:20px}
+.pg-next:hover{background:#FFFDFB}
+.pg.in .pg-next{opacity:1;animation:bob 2.2s ease-in-out 1.6s 4}
+@keyframes bob{50%{translate:-50% 7px}}
+
+/* reveal as each page arrives */
+.pg .rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter .9s,clip-path 1.1s cubic-bezier(.65,0,.35,1);transition-delay:calc(var(--i,0) * 90ms + 120ms)}
+.pg.in .rv{opacity:1;transform:none;filter:none}
+.pg .orn::before,.pg .orn::after{transform-origin:right;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.16,1,.3,1) .35s}
+.pg .orn::after{transform-origin:left}
+.pg.in .orn::before{transform:scaleX(1)}
+.pg.in .orn::after{transform:scaleX(-1)}
+.pg .orn svg{transform:scale(.4) rotate(-40deg);transition:transform 1s cubic-bezier(.34,1.56,.64,1) .2s}
+.pg.in .orn svg{transform:none}
+.pg .gallery>button.rv{transform:none;filter:none;clip-path:inset(100% 0 0 0 round 16px)}
+.pg.in .gallery>button.rv{clip-path:inset(0 0 0 0 round 16px)}
+.pg .swatches .sw.rv{transform:translateY(20px) scale(.55) rotate(-12deg);transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
+.pg.in .swatches .sw.rv{transform:none}
+.sw span{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sw:hover span{transform:translateY(-4px) rotate(-3deg)}
+.pg .tl::before{transform:scaleY(0);transform-origin:top;transition:transform 1.8s cubic-bezier(.16,1,.3,1) .3s}
+.pg.in .tl::before{transform:none}
+.pg .tl li.rv .dot{transform:scale(0);transition:transform .5s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i,0) * 90ms + 500ms)}
+.pg.in .tl li.rv .dot{transform:none}
+
+/* cover: card unfolds, rings draw, names are written */
+.cover .inner{animation:none;opacity:0}
+.cover.in .inner{animation:reveal 1.5s cubic-bezier(.16,1,.3,1) both}
+.cover .arch{transform:scale(.92) translateY(10px);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.cover.in .arch{transform:none}
+.arch-in svg circle{stroke-dasharray:202;stroke-dashoffset:202;transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1) .5s}
+.arch-in svg circle+circle{transition-delay:.8s}
+.cover.in .arch-in svg circle{stroke-dashoffset:0}
+.cover .names{clip-path:inset(-35% 110% -35% -12%)}
+.cover.in .names{clip-path:inset(-35% -12% -35% -12%);transition:clip-path 2.4s cubic-bezier(.6,0,.25,1) .7s}
+.cover .kicker,.cover .date-th,.cover .date-num,.cover .count,.cover .cta-row{opacity:0;transform:translateY(12px);transition:opacity .9s,transform .9s cubic-bezier(.16,1,.3,1)}
+.cover.in .kicker{opacity:.9;transform:none;transition-delay:.4s}
+.cover.in .date-th{opacity:1;transform:none;transition-delay:1.6s}
+.cover.in .date-num{opacity:.85;transform:none;transition-delay:1.75s}
+.cover.in .count{opacity:.9;transform:none;transition-delay:1.9s}
+.cover.in .cta-row{opacity:1;transform:none;transition-delay:2.1s}
+.cover:not(.has-photo){animation:none}
+
+/* florals that bloom on a few pages */
+.flo{overflow:hidden}
+.flo::before,.flo::after{content:"";position:absolute;width:min(170px,36vw);aspect-ratio:1;pointer-events:none;z-index:0;opacity:0;transition:opacity 1.4s,scale 1.6s cubic-bezier(.16,1,.3,1);scale:.6}
+.flo::before{top:-18px;left:-18px;background:var(--florals) no-repeat 0 0/contain;transform-origin:0 0}
+.flo::after{bottom:-18px;right:-18px;background:var(--florals) no-repeat 0 0/contain;transform:rotate(180deg);transform-origin:50% 50%}
+.flo.in::before,.flo.in::after{opacity:.78;scale:1;animation:sway 6s ease-in-out 1.6s infinite alternate}
+.flo>*:not(.pg-next){position:relative;z-index:1}
+footer.flo::before{display:none}
+@keyframes sway{from{rotate:-2.5deg}to{rotate:2.5deg}}
+
+/* petals */
+.petals{position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden}
+.petals i{position:absolute;top:-26px;border-radius:72% 0 72% 0;opacity:.9;animation:fall linear forwards;box-shadow:inset -2px -2px 4px rgba(158,98,102,.2)}
+@keyframes fall{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(var(--dx),110vh,0) rotate(var(--r))}}
+
+/* envelope */
+.env{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#FFFBF7 0%,var(--paper) 55%,#F2E3D8 100%);transition:opacity .9s ease,visibility .9s}
+.env::before,.env::after{content:"";position:absolute;width:min(300px,62vw);aspect-ratio:1;pointer-events:none;animation:sway 6s ease-in-out infinite alternate}
+.env::before{top:-26px;left:-26px;background:var(--florals) no-repeat 0 0/contain;transform-origin:0 0}
+.env::after{bottom:-26px;right:-26px;background:var(--florals) no-repeat 0 0/contain;transform:rotate(180deg)}
+.env-stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.env-to{font-family:var(--f-display);font-style:italic;color:var(--ink-2);font-size:1.15rem}
+.env-hint{font-size:13px;color:var(--ink-3);letter-spacing:0}
+.env-card{position:relative;width:min(340px,84vw);aspect-ratio:10/7;border:none;padding:0;background:none;cursor:pointer;perspective:1100px;-webkit-tap-highlight-color:transparent;animation:hover 4.2s ease-in-out infinite;border-radius:12px}
+.env-card:focus-visible{outline:2px solid var(--sage);outline-offset:8px}
+@keyframes hover{50%{translate:0 -9px}}
+.env-back,.env-front,.env-flap,.env-letter,.env-seal{position:absolute;display:block}
+.env-back{inset:0;border-radius:12px;background:linear-gradient(180deg,#E7CBC4,#F1DCD5);box-shadow:0 34px 50px -28px rgba(91,73,68,.6)}
+.env-letter{left:6%;right:6%;top:7%;bottom:7%;z-index:1;border-radius:8px;background:#FFFDFB;box-shadow:0 2px 10px rgba(91,73,68,.14);display:flex;justify-content:center;padding-top:8%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .6s}
+.env-letter::after{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:5px}
+.env-letter-in{display:flex;flex-direction:column;align-items:center;gap:0}
+.env-letter i{font-family:var(--f-display);font-style:normal;font-size:.8rem;color:var(--ink-2)}
+.env-letter b{font-family:var(--f-script);font-weight:400;font-size:1.7rem;line-height:1.6;color:var(--ink);white-space:nowrap}
+.env-front{inset:0;z-index:2;border-radius:12px;background:linear-gradient(165deg,#F8E9E3,#EED5CE);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
+.env-flap{left:0;right:0;top:0;height:62%;z-index:3;background:linear-gradient(180deg,#EFD7D0,#E2BFB7);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;border-radius:12px 12px 0 0;transition:transform .75s cubic-bezier(.4,0,.2,1) .15s,z-index 0s .55s}
+.env-seal{left:50%;top:62%;width:60px;height:60px;margin:-30px 0 0 -30px;z-index:4;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 30%,#C78387,#9E6266 55%,#7A464A);box-shadow:0 5px 12px rgba(91,40,44,.38),inset 0 0 0 4px rgba(255,255,255,.1),inset 0 0 0 7px rgba(122,70,74,.6);color:#F4DFC0;font-family:var(--f-display);font-size:1.1rem;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .35s .1s}
+.env.open .env-card{animation:none}
+.env.open .env-seal{transform:scale(1.35) rotate(-12deg);opacity:0}
+.env.open .env-flap{transform:rotateX(180deg);z-index:0}
+.env.open .env-letter{transform:translateY(-58%)}
+.env.open .env-hint{opacity:0;transition:opacity .3s}
+.env.done{opacity:0;visibility:hidden}
+.env.done .env-stage{transform:scale(1.12) translateY(-20px)}
+@media (prefers-reduced-motion: reduce){.cover .inner,.cover .names,.cover .kicker,.cover .date-th,.cover .date-num,.cover .count,.cover .cta-row,.pg .rv,.pg .gallery>button.rv{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}.arch-in svg circle{stroke-dashoffset:0}.pg-next{opacity:1}}
+/* language switch */
+.lang{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:140;font:inherit;font-size:.82rem;line-height:1.2;min-height:38px;padding:7px 15px;border-radius:999px;border:1px solid rgba(91,73,68,.16);background:rgba(255,253,250,.84);color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 18px -12px rgba(60,40,30,.55);transition:background .2s,transform .2s}
+.lang:hover{background:#FFFDFB;transform:translateY(-1px)}
+.lang:focus-visible{outline:2px solid var(--sage,#9E6266);outline-offset:2px}
+body.preview .lang{top:calc(70px + env(safe-area-inset-top,0px))}
+html[lang="en"] .kicker,html[lang="en"] .env-letter-in i{font-family:var(--f-display);font-style:italic}
 </style>
 <script src="config.js"></script>
 </head>
 <body>
+<button type="button" class="lang" id="langBtn"></button>
+<div class="env" id="env" hidden>
+  <div class="env-stage">
+    <p class="env-to">ถึง แขกคนสำคัญของเรา</p>
+    <button type="button" class="env-card" id="envOpen" aria-label="เปิดซองการ์ดเชิญ">
+      <span class="env-back" aria-hidden="true"></span>
+      <span class="env-letter" aria-hidden="true"><span class="env-letter-in"><i>ขอเชิญร่วมงานมงคลสมรส</i><b id="envNames"></b></span></span>
+      <span class="env-front" aria-hidden="true"></span>
+      <span class="env-flap" aria-hidden="true"></span>
+      <span class="env-seal" aria-hidden="true" id="envMono"></span>
+    </button>
+    <p class="env-hint">แตะซองเพื่อเปิดการ์ด</p>
+  </div>
+</div>
 <div class="demo" id="demo" hidden>ตัวอย่างการ์ดเชิญ · คำตอบจากหน้านี้จะยังไม่ถูกส่ง กรอบสีครีมคือคำแนะนำที่แขกจะไม่เห็น</div>
 
 <header class="cover" id="cover">
@@ -285,16 +417,13 @@ footer .names-s{font-family:var(--f-script);font-size:clamp(1.9rem,8vw,2.6rem);f
   <div class="inner">
     <div class="arch" aria-hidden="true"><svg class="sprigs" viewBox="0 0 300 380" preserveAspectRatio="xMidYMax slice" id="sprigs"></svg><div class="arch-in"><svg viewBox="0 0 132 88" fill="none" stroke-width="1.3"><circle cx="50" cy="48" r="32" stroke="currentColor"/><circle cx="82" cy="48" r="32" stroke="#F0DDB4"/></svg><b id="mono"></b></div></div>
     <p class="kicker">ขอเชิญร่วมงานมงคลสมรส</p>
-    <h1 class="names" id="names"></h1>
+    <h1 class="names" id="names" tabindex="-1"></h1>
     <p class="date-th" id="dateTh"></p>
     <p class="date-num" id="dateNum"></p>
     <p class="count" id="count"></p>
     <div class="cta-row"><a class="cta" href="#rsvp">ตอบรับคำเชิญ</a><a class="cta ghost" href="#schedule">ดูกำหนดการ</a></div>
   </div>
-  <span class="scroll-cue" aria-hidden="true"></span>
 </header>
-
-<nav class="snav" aria-label="ส่วนของการ์ดเชิญ"><ul id="snav"></ul></nav>
 
 <main>
   <section class="wrap" id="welcomeSec" aria-labelledby="welcomeT">
@@ -396,15 +525,9 @@ footer .names-s{font-family:var(--f-script);font-size:clamp(1.9rem,8vw,2.6rem);f
     </div>
   </section>
 
-  <section class="wrap" id="gameSec" aria-labelledby="gameT" hidden>
-    <div class="game">
-      <svg class="big" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="19" cy="26" r="11"/><circle cx="29" cy="26" r="11"/><path d="M24 4v6M15 7l2.5 4.5M33 7l-2.5 4.5"/></svg>
-      <div><h3 id="gameT">เกมทายใจบ่าวสาว</h3><p>รู้จักเราดีแค่ไหน ตอบคำถามสั้นๆ คะแนนสูงสุดลุ้นรางวัลในงาน</p><a class="cta" id="gameLink" href="../game/">เล่นเกมทายใจ</a></div>
-    </div>
-  </section>
 </main>
 
-<footer><p class="names-s" id="footNames"></p><p>ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา</p></footer>
+<footer id="closing"><p class="names-s" id="footNames"></p><p>ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา</p><button type="button" class="btn2 again" id="toTop">กลับไปหน้าแรกของการ์ด</button></footer>
 <a class="cta float away" href="#rsvp" id="floatCta">ตอบรับคำเชิญ</a>
 
 <dialog id="lb" aria-label="รูปภาพ"><img id="lbImg" alt=""><div class="lb-bar"><button type="button" id="lbPrev">ก่อนหน้า</button><span id="lbCap"></span><button type="button" id="lbNext">ถัดไป</button><button type="button" id="lbClose">ปิด</button></div></dialog>
@@ -412,7 +535,14 @@ footer .names-s{font-family:var(--f-script);font-size:clamp(1.9rem,8vw,2.6rem);f
 <script>
 (function(){
 "use strict";
-const C=Object.assign({nameA:'',nameB:'',weddingDate:'',partyTime:'18:00',endTime:'21:30',photos:[],supabaseUrl:'',supabaseKey:'',calendarEndpoint:'',maxPlus:3,venue:{},schedule:[],theme:{},wishes:true,game:true},window.RSVP_CONFIG||{});
+const RAW=window.RSVP_CONFIG||{};
+// The card is English by default; guests can switch to Thai. Order: ?lang= › the guest's last choice › config.lang › English.
+const LANG=(()=>{let l=new URLSearchParams(location.search).get('lang');if(!l){try{l=localStorage.getItem('inv-lang')}catch(e){}}l=l||RAW.lang||'en';return l==='th'?'th':'en'})();
+const EN=LANG==='en';const T=(th,en)=>EN?en:th;
+document.documentElement.lang=LANG;
+// config.en holds the English wording; anything left empty there falls back to the Thai text
+const merge=(a,b)=>{const o=Object.assign({},a);for(const k in b){const v=b[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&a&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))o[k]=merge(a[k],v);else if(v!==''&&v!=null&&!(Array.isArray(v)&&!v.length))o[k]=v}return o};
+const C=Object.assign({nameA:'',nameB:'',weddingDate:'',partyTime:'18:00',endTime:'21:30',photos:[],supabaseUrl:'',supabaseKey:'',calendarEndpoint:'',maxPlus:3,venue:{},schedule:[],theme:{},wishes:true},EN?merge(RAW,RAW.en||{}):RAW);
 // older config files kept the venue as flat keys
 const V=Object.assign({name:C.venueName||'',sub:'',address:C.venueAddress||'',mapUrl:C.mapUrl||'',tour3dUrl:'',model3d:true,travel:[],zones:{}},C.venue||{});
 const TH=Object.assign({name:'',mood:'',palette:[],dressCode:C.dressCode||'',avoid:''},C.theme||{});
@@ -421,58 +551,82 @@ const LIVE=!!(TOKEN&&C.supabaseUrl&&C.supabaseKey);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isISO=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const cntText=n=>EN?`${n.toLocaleString('en-GB')} ${n===1?'day':'days'} to go`:`อีก ${n.toLocaleString('th-TH')} วัน`;
 const isTime=s=>/^\d{1,2}:\d{2}$/.test(s||'');
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
 const todayBKK=()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
 const toUTC=s=>Date.parse(s+'T00:00:00Z');
-const thaiDate=s=>{try{return new Intl.DateTimeFormat('th-TH',{dateStyle:'full',timeZone:'UTC'}).format(new Date(toUTC(s)))}catch(e){return s}};
-const thaiShort=s=>{try{return new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(toUTC(s)))}catch(e){return s}};
+const LOC=EN?'en-GB':'th-TH';
+const thaiDate=s=>{try{return new Intl.DateTimeFormat(LOC,{dateStyle:'full',timeZone:'UTC'}).format(new Date(toUTC(s)))}catch(e){return s}};
+const thaiShort=s=>{try{return new Intl.DateTimeFormat(LOC,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(toUTC(s)))}catch(e){return s}};
+/* static wording: written in Thai in the markup, swapped to English here */
+const DICT={'ถึง แขกคนสำคัญของเรา':'To our dear guest','เปิดซองการ์ดเชิญ':'Open the invitation','ขอเชิญร่วมงานมงคลสมรส':'You are invited to the wedding of','แตะซองเพื่อเปิดการ์ด':'Tap the envelope to open',
+ 'ตัวอย่างการ์ดเชิญ · คำตอบจากหน้านี้จะยังไม่ถูกส่ง กรอบสีครีมคือคำแนะนำที่แขกจะไม่เห็น':'Invitation preview · replies from this page are not sent. Cream-framed notes are hints guests won’t see.',
+ 'ตอบรับคำเชิญ':'RSVP','ดูกำหนดการ':'See the day','ถึงแขกคนสำคัญของเรา':'Dear friends & family','เรื่องราวของเรา':'Our story','ภาพพรีเวดดิ้งของเราสองคน แตะเพื่อดูภาพใหญ่':'A few of our pre-wedding photos. Tap one to see it larger.',
+ 'ใส่รูปพรีเวดดิ้งใน rsvp/config.js › photos (รูปแรกจะเป็นภาพหน้าปก) กรอบลายนี้แขกจะไม่เห็น':'Add pre-wedding photos in rsvp/config.js › photos (the first one becomes the cover). Guests won’t see this note.',
+ 'กำหนดการ':'The day','นี่คือกำหนดการตัวอย่าง ใส่กำหนดการจริงใน rsvp/config.js › schedule':'This is a sample schedule. Put the real one in rsvp/config.js › schedule','สถานที่จัดงาน':'The venue','ธีมงาน':'Theme & dress code',
+ 'ตั้งชื่อธีม บรรยากาศ และโทนสีได้ใน rsvp/config.js › theme':'Set the theme name, mood and colours in rsvp/config.js › theme','ชื่อ-นามสกุล':'Full name','จะมาร่วมงานไหม':'Will you join us?',
+ 'ไปร่วมงาน':'Joyfully accept','ยินดีมาก':'Wouldn’t miss it','ยังไม่แน่ใจ':'Not sure yet','จะแจ้งอีกครั้ง':'Will confirm later','ไม่สะดวก':'Regretfully decline','ขอส่งใจไปร่วมยินดี':'Celebrating from afar',
+ 'มากับผู้ติดตามกี่คน':'Guests coming with you','ข้อจำกัดด้านอาหาร':'Dietary needs','เช่น มังสวิรัติ แพ้กุ้ง':'e.g. vegetarian, shellfish allergy','อีเมล':'Email',
+ 'ใส่อีเมลเพื่อรับคำเชิญในปฏิทิน Google พร้อมวัน เวลา และสถานที่':'Add your email to get a calendar invite with the date, time and place.','เบอร์โทร':'Phone','คุณเป็นแขกของ':'You are a guest of','ทั้งสองคน':'Both of us',
+ 'ข้อความถึงเรา':'A note for us','ไม่บังคับ':'Optional','อยากฝากรูปความทรงจำด้วย ส่งได้ในส่วน “ฝากคำอวยพร” ด้านล่าง':'Want to share photos too? Use “Wishes & memories” on the next page.','รหัสจากการ์ดเชิญ':'Code from your invitation','เว็บไซต์':'Website',
+ 'ยินยอมให้ใช้ข้อมูลนี้เพื่อการจัดงานแต่งงานครั้งนี้เท่านั้น ข้อมูลเห็นได้เฉพาะเจ้าของงาน และขอให้ลบได้ทุกเมื่อ':'I agree this information is used only for this wedding. Only the couple can see it, and you can ask for it to be deleted at any time.',
+ 'ส่งคำตอบ':'Send my reply','ฝากคำอวยพรและรูปความทรงจำ':'Wishes & memories','มีรูปที่เคยถ่ายด้วยกัน หรืออยากบอกอะไรถึงเรา ฝากไว้ตรงนี้ได้เลย ส่งถึงเราสองคนโดยตรง ไม่แสดงต่อสาธารณะ':'Have a photo of us together, or something you’d like to tell us? Leave it here. It goes straight to the two of us and is never shown publicly.',
+ 'ชื่อของคุณ':'Your name','คำอวยพร':'Your wishes','เช่น ขอให้รักกันแบบนี้ไปนานๆ':'e.g. Wishing you a lifetime of this kind of love','รูปความทรงจำ':'Memory photos','(ไม่บังคับ สูงสุด 3 รูป)':'(optional, up to 3)','ส่งคำอวยพร':'Send my wishes',
+ 'ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา':'Thank you for being part of our story','กลับไปหน้าแรกของการ์ด':'Back to the beginning','รูปภาพ':'Photo','ก่อนหน้า':'Previous','ถัดไป':'Next','ปิด':'Close'};
+function translatePage(){if(!EN)return;const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+ nodes.forEach(n=>{const t=n.nodeValue.trim();if(t&&DICT[t])n.nodeValue=n.nodeValue.replace(t,DICT[t])});
+ document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{['placeholder','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v&&DICT[v])el.setAttribute(a,DICT[v])})})}
+translatePage();
+{const lb=document.getElementById('langBtn');lb.textContent=EN?'ภาษาไทย':'English';lb.lang=EN?'th':'en';lb.setAttribute('aria-label',EN?'อ่านการ์ดเป็นภาษาไทย':'Read the invitation in English');
+ lb.onclick=()=>{const next=EN?'th':'en';try{localStorage.setItem('inv-lang',next);sessionStorage.setItem('inv-open','1');const at=[...document.querySelectorAll('.pg')].find(x=>{const r=x.getBoundingClientRect();return r.bottom>innerHeight*.4});if(at&&at.id)sessionStorage.setItem('inv-page',at.id)}catch(e){}
+  const u=new URL(location.href);u.searchParams.delete('lang');u.hash='';location.replace(u.toString())}}
 const ICON={clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',dress:'<path d="M9 3h6l-1 4 4 13H6l4-13z"/>',avoid:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',cube:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',map:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 const ZONE_NAMES={garden:'Ring Garden',hall:'Rarin Hall',ballad:'Ballad Riverside',rooftop:'Rooftop',moonlight:'Moonlight'};
 if(!LIVE)document.body.classList.add('preview');
 
 /* ---- cover ---- */
-$('demo').hidden=LIVE;if(!LIVE&&TOKEN)$('demo').textContent='ลิงก์นี้ยังไม่ครบ กรุณาเปิดจากลิงก์ที่ได้รับจากเจ้าของงาน (หน้านี้แสดงเป็นตัวอย่าง)';
+$('demo').hidden=LIVE;if(!LIVE&&TOKEN)$('demo').textContent=T('ลิงก์นี้ยังไม่ครบ กรุณาเปิดจากลิงก์ที่ได้รับจากเจ้าของงาน (หน้านี้แสดงเป็นตัวอย่าง)','This link is incomplete. Please open the one the couple sent you (showing a preview).');
 $('names').innerHTML=`${esc(C.nameA)}<i>&amp;</i>${esc(C.nameB)}`;
 $('mono').innerHTML=`${esc((C.nameA||'').trim().charAt(0))}<i>&amp;</i>${esc((C.nameB||'').trim().charAt(0))}`;
 $('footNames').textContent=`${C.nameA} & ${C.nameB}`;
 $('sideA').textContent=C.nameA;$('sideB').textContent=C.nameB;
-document.title=`${C.nameA} & ${C.nameB} · การ์ดเชิญ`;
+document.title=`${C.nameA} & ${C.nameB} · ${T('การ์ดเชิญ','Wedding invitation')}`;
 (function sprigs(){const sp=(x,y,rot,flip)=>{const leaves=[[.18,-14],[.34,16],[.5,-15],[.66,15],[.82,-12]];const len=120;let e='';leaves.forEach(([t,a],i)=>{const ly=-len*t;e+=`<ellipse cx="0" cy="${ly}" rx="${4.6-i*.5}" ry="${11-i*1.2}" transform="rotate(${a*flip} 0 ${ly}) translate(${a>0?7:-7} 0)"/>`});return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${flip<0?-1:1} 1)"><path d="M0 0 C 4 -40, -6 -80, 2 -${len}" fill="none" stroke-width="1.4"/>${e}<circle cx="2" cy="-${len+4}" r="3.2"/></g>`};$('sprigs').innerHTML=`<g fill="currentColor" stroke="currentColor">${sp(34,392,-14,1)}${sp(58,400,10,1)}${sp(266,392,14,-1)}${sp(242,400,-10,-1)}</g>`})();
-if(isISO(C.weddingDate)){$('dateTh').textContent=thaiDate(C.weddingDate);const [y,m,d]=C.weddingDate.split('-');$('dateNum').textContent=`${d} · ${m} · ${y}`;const days=Math.round((toUTC(C.weddingDate)-toUTC(todayBKK()))/864e5);$('count').textContent=days>0?`อีก ${days.toLocaleString('th-TH')} วัน`:days===0?'วันนี้คือวันของเรา':'ขอบคุณทุกคนที่มาร่วมงาน'}
+if(isISO(C.weddingDate)){$('dateTh').textContent=thaiDate(C.weddingDate);const [y,m,d]=C.weddingDate.split('-');$('dateNum').textContent=`${d} · ${m} · ${y}`;const days=Math.round((toUTC(C.weddingDate)-toUTC(todayBKK()))/864e5);$('count').dataset.days=days>0?days:'';$('count').textContent=days>0?cntText(days):days===0?T('วันนี้คือวันของเรา','Today is our day'):T('ขอบคุณทุกคนที่มาร่วมงาน','Thank you for celebrating with us')}
 $('welcome').textContent=C.welcome||'';$('welcomeSec').hidden=!C.welcome;
 
 /* ---- photos ---- */
 const photos=(C.photos||[]).filter(p=>p&&p.src);
 if(photos.length){$('cover').classList.add('has-photo');$('coverBg').style.backgroundImage=`url("${encodeURI(photos[0].src)}")`;
-  $('gallery').innerHTML=photos.map((p,i)=>`<button type="button" data-i="${i}" aria-label="ดูรูป ${i+1}${p.alt?': '+esc(p.alt):''}"><img src="${esc(p.src)}" alt="${esc(p.alt||'')}" loading="lazy" decoding="async"></button>`).join('');$('pvPhotos').remove()}
-else if(!LIVE){$('gallery').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" tabindex="-1" aria-hidden="true"><span class="ph-frame"><span>${ic('image')}รูปพรีเวดดิ้ง ${i}</span></span></button>`).join('')}
+  $('gallery').innerHTML=photos.map((p,i)=>`<button type="button" data-i="${i}" aria-label="${T('ดูรูป','View photo')} ${i+1}${p.alt?': '+esc(p.alt):''}"><img src="${esc(p.src)}" alt="${esc(p.alt||'')}" loading="lazy" decoding="async"></button>`).join('');$('pvPhotos').remove()}
+else if(!LIVE){$('gallery').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" tabindex="-1" aria-hidden="true"><span class="ph-frame"><span>${ic('image')}${T('รูปพรีเวดดิ้ง','Pre-wedding photo')} ${i}</span></span></button>`).join('')}
 else $('story').hidden=true;
 
 /* ---- schedule ---- */
-const SAMPLE=[{time:'17:30',title:'ลงทะเบียนและค็อกเทลต้อนรับ',zone:'garden',note:'เครื่องดื่มและของว่างริมแม่น้ำ'},{time:'18:30',title:'พิธีแลกแหวนและกล่าวคำสัญญา',zone:'garden'},{time:'19:00',title:'งานเลี้ยงฉลอง',zone:'hall',main:true},{time:'20:30',title:'ตัดเค้กและเต้นรำ',zone:'hall'},{time:'21:00',title:'After party ชมวิวสะพาน',zone:'rooftop'}];
+const SAMPLE=EN?[{time:'17:30',title:'Welcome drinks',zone:'garden',note:'Drinks and bites by the river'},{time:'18:30',title:'Ring exchange & vows',zone:'garden'},{time:'19:00',title:'Dinner reception',zone:'hall',main:true},{time:'20:30',title:'Cake & first dance',zone:'hall'},{time:'21:00',title:'After-party with a bridge view',zone:'rooftop'}]:[{time:'17:30',title:'ลงทะเบียนและค็อกเทลต้อนรับ',zone:'garden',note:'เครื่องดื่มและของว่างริมแม่น้ำ'},{time:'18:30',title:'พิธีแลกแหวนและกล่าวคำสัญญา',zone:'garden'},{time:'19:00',title:'งานเลี้ยงฉลอง',zone:'hall',main:true},{time:'20:30',title:'ตัดเค้กและเต้นรำ',zone:'hall'},{time:'21:00',title:'After party ชมวิวสะพาน',zone:'rooftop'}];
 let sched=(C.schedule||[]).filter(x=>x&&x.title);
 const sampleUsed=!sched.length&&!LIVE;
 if(sampleUsed)sched=SAMPLE;else $('pvSched').remove();
-if(!sched.length){sched=[];if(C.ceremonyTime)sched.push({time:C.ceremonyTime,title:'พิธีช่วงเช้า'});sched.push({time:C.partyTime,title:'งานเลี้ยงฉลอง',note:C.endTime?`ถึงประมาณ ${C.endTime} น.`:'',main:true})}
+if(!sched.length){sched=[];if(C.ceremonyTime)sched.push({time:C.ceremonyTime,title:T('พิธีช่วงเช้า','Morning ceremony')});sched.push({time:C.partyTime,title:T('งานเลี้ยงฉลอง','Reception'),note:C.endTime?T(`ถึงประมาณ ${C.endTime} น.`,`Until about ${C.endTime}`):'',main:true})}
 sched.sort((a,b)=>(a.time||'').padStart(5,'0').localeCompare((b.time||'').padStart(5,'0')));
 $('schDate').textContent=isISO(C.weddingDate)?thaiDate(C.weddingDate):'';
-$('tl').innerHTML=sched.map(x=>`<li class="${x.main?'main':''}"><time>${esc(x.time||'')}</time><span class="dot" aria-hidden="true"></span><div><h3>${esc(x.title)}${sampleUsed?'<span class="tag">ตัวอย่าง</span>':''}</h3>${x.note?`<p>${esc(x.note)}</p>`:''}${x.zone&&ZONE_NAMES[x.zone]&&V.model3d!==false?`<button type="button" class="zbtn" data-zone="${esc(x.zone)}">${ic('cube')}${esc(ZONE_NAMES[x.zone])}</button>`:x.zone&&ZONE_NAMES[x.zone]?`<p>${esc(ZONE_NAMES[x.zone])}</p>`:''}</div></li>`).join('');
+$('tl').innerHTML=sched.map(x=>`<li class="${x.main?'main':''}"><time>${esc(x.time||'')}</time><span class="dot" aria-hidden="true"></span><div><h3>${esc(x.title)}${sampleUsed?`<span class="tag">${T('ตัวอย่าง','sample')}</span>`:''}</h3>${x.note?`<p>${esc(x.note)}</p>`:''}${x.zone&&ZONE_NAMES[x.zone]&&V.model3d!==false?`<button type="button" class="zbtn" data-zone="${esc(x.zone)}">${ic('cube')}${esc(ZONE_NAMES[x.zone])}</button>`:x.zone&&ZONE_NAMES[x.zone]?`<p>${esc(ZONE_NAMES[x.zone])}</p>`:''}</div></li>`).join('');
 
 /* ---- venue ---- */
-$('vName').textContent=V.name||'สถานที่จัดงาน';$('vSub').textContent=V.sub||'';
+$('vName').textContent=V.name||T('สถานที่จัดงาน','The venue');$('vSub').textContent=V.sub||'';
 const q=[V.name,V.address].filter(Boolean).join(' ');
 const mapLink=safeUrl(V.mapUrl)||(q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q):'');
 const dirLink=q?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q):'';
-$('addr').innerHTML=`<p><b>${esc(V.name||'')}</b><br>${esc(V.address||'')}</p><div class="addr-acts">${dirLink?`<a class="btn2" href="${esc(dirLink)}" target="_blank" rel="noopener">${ic('pin')} นำทาง</a>`:''}${mapLink?`<a class="btn2" href="${esc(mapLink)}" target="_blank" rel="noopener">${ic('map')} เปิดแผนที่</a>`:''}${V.address?`<button type="button" class="btn2" id="copyAddr">${ic('copy')} คัดลอกที่อยู่</button>`:''}${safeUrl(V.tour3dUrl)?`<a class="btn2" href="${esc(V.tour3dUrl)}" target="_blank" rel="noopener">${ic('cube')} ทัวร์เสมือนจริง</a>`:''}</div>${(V.travel||[]).filter(Boolean).length?`<ul class="travel">${V.travel.filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`;
-if(q){const m=$('map');m.hidden=false;const load=()=>{if(m.firstChild)return;m.innerHTML=`<iframe title="แผนที่ ${esc(V.name||'')}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed"></iframe>`};if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){load();io.disconnect()}},{rootMargin:'300px'});io.observe(m)}else load()}
-const ca=$('copyAddr');if(ca)ca.onclick=async()=>{try{await navigator.clipboard.writeText([V.name,V.address].filter(Boolean).join(' '));ca.lastChild.textContent=' คัดลอกแล้ว'}catch(e){ca.lastChild.textContent=' คัดลอกไม่ได้'}};
+$('addr').innerHTML=`<p><b>${esc(V.name||'')}</b><br>${esc(V.address||'')}</p><div class="addr-acts">${dirLink?`<a class="btn2" href="${esc(dirLink)}" target="_blank" rel="noopener">${ic('pin')} ${T('นำทาง','Directions')}</a>`:''}${mapLink?`<a class="btn2" href="${esc(mapLink)}" target="_blank" rel="noopener">${ic('map')} ${T('เปิดแผนที่','Open map')}</a>`:''}${V.address?`<button type="button" class="btn2" id="copyAddr">${ic('copy')} ${T('คัดลอกที่อยู่','Copy address')}</button>`:''}${safeUrl(V.tour3dUrl)?`<a class="btn2" href="${esc(V.tour3dUrl)}" target="_blank" rel="noopener">${ic('cube')} ${T('ทัวร์เสมือนจริง','Virtual tour')}</a>`:''}</div>${(V.travel||[]).filter(Boolean).length?`<ul class="travel">${V.travel.filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`;
+if(q){const m=$('map');m.hidden=false;const load=()=>{if(m.firstChild)return;m.innerHTML=`<iframe title="${T('แผนที่','Map of')} ${esc(V.name||'')}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed"></iframe>`};if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){load();io.disconnect()}},{rootMargin:'300px'});io.observe(m)}else load()}
+const ca=$('copyAddr');if(ca)ca.onclick=async()=>{try{await navigator.clipboard.writeText([V.name,V.address].filter(Boolean).join(' '));ca.lastChild.textContent=' '+T('คัดลอกแล้ว','Copied')}catch(e){ca.lastChild.textContent=' '+T('คัดลอกไม่ได้','Couldn’t copy')}};
 let venue=null;const pendingZone={z:null};
 if(V.model3d!==false){
   const night=isTime(C.partyTime)&&+C.partyTime.split(':')[0]>=17;
-  const usage=Object.assign({},V.zones||{});if(sampleUsed){usage.garden=usage.garden||'ค็อกเทลต้อนรับและพิธีแลกแหวน (ตัวอย่าง)';usage.hall=usage.hall||'งานเลี้ยงฉลอง (ตัวอย่าง)';usage.rooftop=usage.rooftop||'After party (ตัวอย่าง)'}
-  import('../venue3d.js').then(m=>{venue=m.createVenue({usage,schedule:sched,mode:night?'night':'day',venueName:V.name,venueSub:V.sub});$('venue3d').appendChild(venue.el);if(pendingZone.z)venue.focus(pendingZone.z)}).catch(e=>{console.warn(e);$('venue3d').hidden=true});
+  const usage=Object.assign({},V.zones||{});if(sampleUsed){usage.garden=usage.garden||T('ค็อกเทลต้อนรับและพิธีแลกแหวน (ตัวอย่าง)','Welcome drinks and the ring exchange (sample)');usage.hall=usage.hall||T('งานเลี้ยงฉลอง (ตัวอย่าง)','Dinner reception (sample)');usage.rooftop=usage.rooftop||T('After party (ตัวอย่าง)','After-party (sample)')}
+  import('../venue3d.js').then(m=>{venue=m.createVenue({usage,schedule:sched,mode:night?'night':'day',venueName:V.name,venueSub:V.sub,lang:LANG});$('venue3d').appendChild(venue.el);if(pendingZone.z)venue.focus(pendingZone.z)}).catch(e=>{console.warn(e);$('venue3d').hidden=true});
 }else $('venue3d').hidden=true;
 $('tl').addEventListener('click',e=>{const b=e.target.closest('[data-zone]');if(!b)return;$('location').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(venue)venue.focus(b.dataset.zone);else pendingZone.z=b.dataset.zone});
 
@@ -480,21 +634,64 @@ $('tl').addEventListener('click',e=>{const b=e.target.closest('[data-zone]');if(
 const pal=(TH.palette||[]).filter(p=>p&&/^#[0-9a-f]{3,8}$/i.test(p.hex||''));
 $('thName').textContent=TH.name||'';$('thName').hidden=!TH.name;$('thMood').textContent=TH.mood||'';$('thMood').hidden=!TH.mood;
 $('swatches').innerHTML=pal.map(p=>`<div class="sw"><span style="background:${p.hex}"></span>${esc(p.name||'')}</div>`).join('');$('swatches').hidden=!pal.length;
-$('dress').innerHTML=(TH.dressCode?`<div>${ic('dress')}<div><h3>การแต่งกาย</h3><p>${esc(TH.dressCode)}</p></div></div>`:'')+(TH.avoid?`<div>${ic('avoid')}<div><h3>ขอความร่วมมือ</h3><p>${esc(TH.avoid)}</p></div></div>`:'');
+$('dress').innerHTML=(TH.dressCode?`<div>${ic('dress')}<div><h3>${T('การแต่งกาย','Dress code')}</h3><p>${esc(TH.dressCode)}</p></div></div>`:'')+(TH.avoid?`<div>${ic('avoid')}<div><h3>${T('ขอความร่วมมือ','A small request')}</h3><p>${esc(TH.avoid)}</p></div></div>`:'');
 if(TH.name&&TH.mood)$('pvTheme').remove();
 const hasTheme=TH.name||TH.mood||pal.length||TH.dressCode||TH.avoid;if(!hasTheme&&LIVE)$('theme').hidden=true;
 
-/* ---- section nav + floating CTA ---- */
-const NAVS=[['story','เรื่องราวของเรา'],['schedule','กำหนดการ'],['location','สถานที่'],['theme','ธีมงาน'],['rsvp','ตอบรับ'],['wishes','คำอวยพร'],['gameSec','เกม']];
+/* ---- floating CTA ---- */
 if(!C.wishes)$('wishes').hidden=true;
-if(C.game){$('gameSec').hidden=false;$('gameLink').href=C.gameUrl||('../game/'+(TOKEN?'?k='+encodeURIComponent(TOKEN):''))}
-const navItems=NAVS.filter(([id])=>!$(id).hidden);
-$('snav').innerHTML=navItems.map(([id,l])=>`<li><a href="#${id}" data-sec="${id}">${l}</a></li>`).join('');
-if('IntersectionObserver' in window){const vis=new Map();const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target.id,e.isIntersecting?e.intersectionRatio:0));let best=null,br=0;vis.forEach((r,id)=>{if(r>br){br=r;best=id}});document.querySelectorAll('#snav a').forEach(a=>{const on=a.dataset.sec===best;a.setAttribute('aria-current',on?'true':'false');if(on&&a.scrollIntoView&&a.parentNode.parentNode.scrollWidth>a.parentNode.parentNode.clientWidth)a.parentNode.parentNode.scrollTo({left:a.offsetLeft-40,behavior:'smooth'})})},{threshold:[0,.15,.4,.7],rootMargin:'-60px 0px -30% 0px'});navItems.forEach(([id])=>io.observe($(id)));
+if('IntersectionObserver' in window){
   const fc=$('floatCta');const io2=new IntersectionObserver(es=>{const s={};es.forEach(e=>s[e.target.id]=e.isIntersecting);Object.assign(io2.state,s);fc.classList.toggle('away',!!(io2.state.cover||io2.state.rsvp||io2.state.wishes||io2.state.location))},{threshold:0});io2.state={cover:true};['cover','location','rsvp','wishes'].forEach(id=>io2.observe($(id)))}
 
-if(isISO(C.rsvpBy)){$('rsvpBy').textContent=`รบกวนตอบภายใน ${thaiShort(C.rsvpBy)} เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดี`;if(todayBKK()>C.rsvpBy){const n=$('closedNote');n.hidden=false;n.textContent='เลยกำหนดตอบรับแล้ว แต่ยังส่งคำตอบได้ หากมีการเปลี่ยนแปลงรบกวนแจ้งเราโดยตรงด้วย'}}else $('rsvpBy').hidden=true;
-$('plus').innerHTML=Array.from({length:(+C.maxPlus||0)+1},(_,i)=>`<option value="${i}">${i===0?'มาคนเดียว':i+' คน'}</option>`).join('');
+
+/* ---- the card as pages: envelope, one section per swipe, reveal effects ---- */
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;
+const pages=[$('cover'),...document.querySelectorAll('main>section'),$('closing')].filter(x=>x&&!x.hidden);
+pages.forEach((pg,i)=>{pg.classList.add('pg');if(i%2)pg.classList.add('alt')});
+['welcomeSec','schedule','theme','closing'].forEach(id=>{const x=$(id);if(x&&!x.hidden)x.classList.add('flo')});
+root.classList.add('pager');
+const RV='.orn,.sec-title,.lead,.welcome-text,.theme-name,.venue-head,#venue3d,.addr,.map,.formcard,.swatches .sw,.dress>div,.tl li,.gallery>button,.pvnote,#closing>*';
+pages.forEach(pg=>{if(pg.id==='cover')return;let i=0;pg.querySelectorAll(RV).forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',Math.min(i++,9))})});
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+pages.forEach((pg,i)=>{const nx=pages[i+1];if(!nx||pg.id==='rsvp'||pg.id==='wishes')return;const b=document.createElement('button');b.type='button';b.className='pg-next';b.setAttribute('aria-label',T('ไปหน้าถัดไป','Next page'));b.innerHTML=CHEV;b.onclick=()=>nx.scrollIntoView({behavior:REDUCE?'auto':'smooth'});pg.appendChild(b)});
+$('toTop').onclick=()=>$('cover').scrollIntoView({behavior:REDUCE?'auto':'smooth'});
+// let fields and the on-screen keyboard move the page freely while someone is typing
+document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select'))root.classList.add('typing')});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))root.classList.remove('typing')},250));
+
+/* petals */
+const petalLayer=document.createElement('div');petalLayer.className='petals';petalLayer.setAttribute('aria-hidden','true');document.body.appendChild(petalLayer);
+const PC=['#EBC9C7','#F3DAD6','#C98F91','#FFFDFB','#E8D3B0'];
+function petal(fast){if(petalLayer.childElementCount>46)return;const p=document.createElement('i');const z=8+Math.random()*11;
+ p.style.cssText=`left:${(Math.random()*104-2).toFixed(1)}vw;width:${z.toFixed(1)}px;height:${(z*.78).toFixed(1)}px;background:${PC[Math.random()*PC.length|0]};--dx:${((Math.random()*2-1)*140).toFixed(0)}px;--r:${((Math.random()*2-1)*620).toFixed(0)}deg;animation-duration:${((fast?3.6:8)+Math.random()*4).toFixed(2)}s;animation-delay:${fast?(Math.random()*.7).toFixed(2):0}s`;
+ petalLayer.appendChild(p);p.addEventListener('animationend',()=>p.remove())}
+function celebrate(n){if(REDUCE)return;for(let i=0;i<(n||34);i++)petal(true)}
+let drift=0;function ambient(){if(REDUCE||drift)return;drift=setInterval(()=>{if(!document.hidden)petal(false)},2200)}
+
+/* countdown counts up when the cover opens */
+function countUp(){const el=$('count');const to=+el.dataset.days;if(!to||REDUCE)return;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);el.textContent=cntText(Math.max(1,Math.round(to*e)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+let started=false;
+function startPages(){if(started)return;started=true;
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='cover')countUp()}}),{threshold:.12});pages.forEach(pg=>io.observe(pg))}
+ else pages.forEach(pg=>pg.classList.add('in'));
+ ambient()}
+
+/* envelope */
+const env=$('env');let seen=false;try{seen=sessionStorage.getItem('inv-open')==='1'}catch(e){}
+if(seen||location.hash.length>1){env.remove();startPages();let back=null;try{back=sessionStorage.getItem('inv-page');sessionStorage.removeItem('inv-page')}catch(e){}if(back&&$(back))requestAnimationFrame(()=>$(back).scrollIntoView({behavior:'instant'}))}
+else{
+ env.hidden=false;root.classList.add('env-lock');
+ $('envNames').textContent=`${C.nameA} & ${C.nameB}`;$('envMono').textContent=`${(C.nameA||'').trim().charAt(0)}${(C.nameB||'').trim().charAt(0)}`;
+ const btn=$('envOpen');setTimeout(()=>btn.focus({preventScroll:true}),60);
+ btn.onclick=()=>{if(env.classList.contains('open'))return;env.classList.add('open');try{sessionStorage.setItem('inv-open','1')}catch(e){}
+  setTimeout(()=>celebrate(30),REDUCE?0:520);
+  setTimeout(()=>{env.classList.add('done');root.classList.remove('env-lock');scrollTo(0,0);startPages();$('names').focus({preventScroll:true})},REDUCE?0:1750);
+  setTimeout(()=>env.remove(),REDUCE?400:2700)}}
+
+if(isISO(C.rsvpBy)){$('rsvpBy').textContent=T(`รบกวนตอบภายใน ${thaiShort(C.rsvpBy)} เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดี`,`Kindly reply by ${thaiShort(C.rsvpBy)} so we can plan seats and food just right.`);if(todayBKK()>C.rsvpBy){const n=$('closedNote');n.hidden=false;n.textContent=T('เลยกำหนดตอบรับแล้ว แต่ยังส่งคำตอบได้ หากมีการเปลี่ยนแปลงรบกวนแจ้งเราโดยตรงด้วย','The RSVP date has passed, but you can still reply. If anything changes, please also tell us directly.')}}else $('rsvpBy').hidden=true;
+$('plus').innerHTML=Array.from({length:(+C.maxPlus||0)+1},(_,i)=>`<option value="${i}">${i===0?T('มาคนเดียว','Just me'):EN?`+${i} ${i===1?'guest':'guests'}`:i+' คน'}</option>`).join('');
 $('codeField').hidden=!C.askInviteCode;
 
 /* ---- lightbox ---- */
@@ -511,37 +708,37 @@ function setAttend(v){const b=$('attendBlock');b.hidden=v==='no'||!v;b.style.dis
 form.addEventListener('input',e=>{const id=e.target.id||e.target.name;const er=$(id+'_err');if(er&&!er.hidden){er.hidden=true;e.target.removeAttribute('aria-invalid')}});
 form.addEventListener('change',e=>{if(e.target.id==='consent'&&e.target.checked)setErr('consent','');if(e.target.name==='rsvp'){setErr('rsvp','');setAttend(e.target.value)}});
 function setErr(id,msg){const e=$(id+'_err');if(!e)return;const el=$(id)||document.querySelector(`[name="${id}"]`);if(msg){e.textContent=msg;e.hidden=false;el&&el.setAttribute('aria-invalid','true')}else{e.hidden=true;el&&el.removeAttribute('aria-invalid')}}
-function validate(d){const errs={};if(d.name.length<2)errs.name='กรุณากรอกชื่อ';if(!d.rsvp)errs.rsvp='กรุณาเลือกว่าจะมาร่วมงานหรือไม่';if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))errs.email='รูปแบบอีเมลไม่ถูกต้อง';if(d.phone&&d.phone.replace(/\D/g,'').length<9)errs.phone='เบอร์โทรควรมีอย่างน้อย 9 หลัก';if(C.askInviteCode&&!d.code)errs.code='กรุณากรอกรหัสจากการ์ด';if(!$('consent').checked)errs.consent='กรุณายินยอมการใช้ข้อมูลก่อนส่ง';['name','rsvp','email','phone','code','consent'].forEach(k=>setErr(k,errs[k]));return errs}
+function validate(d){const errs={};if(d.name.length<2)errs.name=ERRS.name;if(!d.rsvp)errs.rsvp=T('กรุณาเลือกว่าจะมาร่วมงานหรือไม่','Please let us know if you can come');if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))errs.email=ERRS.email;if(d.phone&&d.phone.replace(/\D/g,'').length<9)errs.phone=T('เบอร์โทรควรมีอย่างน้อย 9 หลัก','A phone number needs at least 9 digits');if(C.askInviteCode&&!d.code)errs.code=T('กรุณากรอกรหัสจากการ์ด','Please enter the code from your card');if(!$('consent').checked)errs.consent=T('กรุณายินยอมการใช้ข้อมูลก่อนส่ง','Please tick the consent box before sending');['name','rsvp','email','phone','code','consent'].forEach(k=>setErr(k,errs[k]));return errs}
 async function rpc(fn,body){const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}if(r.status===404)return {ok:false,error:'notready'};if(!r.ok||!j)return {ok:false,error:'server'};return j}
 async function submitAll(d){const j=await rpc('submit_rsvp',{p_token:TOKEN,p:d});if(!j.ok)return j;let invited=false;const cal=C.calendarEndpoint||C.endpoint;if(cal&&d.email&&d.rsvp==='yes'){try{const k=await send(d,cal);invited=!!(k&&k.invited)}catch(e){}}return {ok:true,invited}}
 async function send(payload,url){const body=JSON.stringify(payload);try{const r=await fetch(url,{method:'POST',body,headers:{'Content-Type':'text/plain;charset=utf-8'},redirect:'follow'});return await r.json()}catch(e){await fetch(url,{method:'POST',body,mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'}});return {ok:true,unknown:true}}}
-const ERRS={link:'ลิงก์ฟอร์มไม่ถูกต้อง กรุณาเปิดจากลิงก์ที่ได้รับจากเจ้าของงาน',busy:'ตอนนี้มีคนส่งพร้อมกันเยอะ ลองใหม่ในอีกสักครู่',server:'ส่งไม่สำเร็จ ลองอีกครั้งในอีกสักครู่',code:'รหัสจากการ์ดไม่ถูกต้อง ลองตรวจสอบอีกครั้ง',name:'กรุณากรอกชื่อ',email:'รูปแบบอีเมลไม่ถูกต้อง',rsvp:'กรุณาเลือกการตอบรับ',network:'ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง',notready:'ระบบส่วนนี้ยังไม่เปิดใช้ ลองใหม่ภายหลัง หรือส่งข้อความถึงบ่าวสาวโดยตรง',empty:'เขียนคำอวยพรหรือเลือกรูปอย่างน้อยหนึ่งอย่าง',upload:'อัปโหลดรูปไม่สำเร็จ ลองใช้รูปที่เล็กลงหรือส่งเฉพาะข้อความ'};
+const ERRS=EN?{link:'This form link isn’t valid. Please open the link the couple sent you.',busy:'Lots of replies are arriving at once. Please try again in a moment.',server:'Couldn’t send. Please try again in a moment.',code:'That code doesn’t match. Please check your card.',name:'Please enter your name',email:'That email doesn’t look right',rsvp:'Please choose a reply',network:'Couldn’t send. Check your connection and try again.',notready:'This isn’t switched on yet. Please try later or message the couple directly.',empty:'Write a wish or add at least one photo.',upload:'A photo couldn’t upload. Try a smaller one, or send just the message.'}:{link:'ลิงก์ฟอร์มไม่ถูกต้อง กรุณาเปิดจากลิงก์ที่ได้รับจากเจ้าของงาน',busy:'ตอนนี้มีคนส่งพร้อมกันเยอะ ลองใหม่ในอีกสักครู่',server:'ส่งไม่สำเร็จ ลองอีกครั้งในอีกสักครู่',code:'รหัสจากการ์ดไม่ถูกต้อง ลองตรวจสอบอีกครั้ง',name:'กรุณากรอกชื่อ',email:'รูปแบบอีเมลไม่ถูกต้อง',rsvp:'กรุณาเลือกการตอบรับ',network:'ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง',notready:'ระบบส่วนนี้ยังไม่เปิดใช้ ลองใหม่ภายหลัง หรือส่งข้อความถึงบ่าวสาวโดยตรง',empty:'เขียนคำอวยพรหรือเลือกรูปอย่างน้อยหนึ่งอย่าง',upload:'อัปโหลดรูปไม่สำเร็จ ลองใช้รูปที่เล็กลงหรือส่งเฉพาะข้อความ'};
 form.addEventListener('submit',async e=>{e.preventDefault();$('formErr').hidden=true;
  const f=form.elements;const rs=(form.querySelector('[name=rsvp]:checked')||{}).value||'';
  const d={name:f.name.value.trim(),rsvp:rs,plus:rs==='no'?0:+f.plus.value||0,diet:rs==='no'?'':f.diet.value.trim(),email:rs==='no'?'':f.email.value.trim().toLowerCase(),phone:f.phone.value.trim(),side:(form.querySelector('[name=side]:checked')||{}).value||'',message:f.message.value.trim(),code:f.code.value.trim(),website:f.website.value};
  const errs=validate(d);const first=Object.keys(errs)[0];if(first){const el=first==='rsvp'?form.querySelector('[name=rsvp]'):$(first);el&&el.focus();return}
- const btn=$('submitBtn');btn.disabled=true;btn.textContent='กำลังส่ง…';
+ const btn=$('submitBtn');btn.disabled=true;btn.textContent=T('กำลังส่ง…','Sending…');
  let res;try{res=LIVE?await submitAll(d):await new Promise(r=>setTimeout(()=>r({ok:true,demo:true,invited:d.rsvp==='yes'&&!!d.email&&!!C.calendarEndpoint}),600))}catch(err){res={ok:false,error:'network'}}
- btn.disabled=false;btn.textContent='ส่งคำตอบ';
+ btn.disabled=false;btn.textContent=T('ส่งคำตอบ','Send my reply');
  if(!res||!res.ok){const x=$('formErr');x.textContent=ERRS[res&&res.error]||ERRS.server;x.hidden=false;return}
  thanks(d,res)});
 const icsTime=t=>{const [h,m]=(isTime(t)?t:'18:00').split(':').map(Number);return new Date(toUTC(C.weddingDate)+((h-7)*60+m)*6e4).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')};
 const where=()=>[V.name,V.address].filter(Boolean).join(' ');
-function gcalLink(){if(!isISO(C.weddingDate))return '';const p=new URLSearchParams({action:'TEMPLATE',text:`งานแต่งงาน ${C.nameA} & ${C.nameB}`,dates:`${icsTime(C.partyTime)}/${icsTime(C.endTime||'22:00')}`,location:where(),details:mapLink||''});return 'https://calendar.google.com/calendar/render?'+p.toString()}
-function icsUrl(){if(!isISO(C.weddingDate))return '';const e=s=>String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//OUR DAY//RSVP//TH','BEGIN:VEVENT','UID:ourday-'+C.weddingDate+'@rsvp','DTSTAMP:'+now,'DTSTART:'+icsTime(C.partyTime),'DTEND:'+icsTime(C.endTime||'22:00'),'SUMMARY:'+e(`งานแต่งงาน ${C.nameA} & ${C.nameB}`),'LOCATION:'+e(where()),'DESCRIPTION:'+e(mapLink||''),'END:VEVENT','END:VCALENDAR'].join('\r\n');return URL.createObjectURL(new Blob([ics],{type:'text/calendar'}))}
-function thanks(d,res){form.hidden=true;const t=$('thanks');const yes=d.rsvp==='yes';
- const calNote=yes&&isISO(C.weddingDate)?(res.invited?`<p>เราส่งคำเชิญในปฏิทินไปที่ <b>${esc(d.email)}</b> แล้ว กด “ตอบรับ” ในอีเมลเพื่อให้วันงานขึ้นในปฏิทินของคุณ</p>`:`<p>บันทึกวันงานไว้ในปฏิทินของคุณได้เลย</p><div class="cal-btns"><a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">เพิ่มใน Google Calendar</a><a class="btn2" href="${icsUrl()}" download="our-day.ics">ปฏิทินอื่น (.ics)</a></div>`):'';
- t.innerHTML=`<div class="orn" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="13" r="5.5"/><circle cx="15" cy="13" r="5.5"/></svg></div><h2>${yes?'แล้วพบกันในวันงาน':d.rsvp==='maybe'?'ขอบคุณที่แจ้งเรา':'ขอบคุณที่ส่งใจมา'}</h2><p class="lead">${yes?`ขอบคุณ ${esc(d.name)} ที่ตอบรับ${d.plus?` พร้อมผู้ติดตาม ${d.plus} คน`:''}`:d.rsvp==='maybe'?'ถ้าตัดสินใจได้แล้ว กลับมาที่หน้านี้แล้วส่งคำตอบใหม่ได้เลย ระบบจะอัปเดตให้':`เสียดายที่ไม่ได้เจอกัน ขอบคุณ ${esc(d.name)} สำหรับคำอวยพร`}</p>${calNote}${res.demo?'<p class="hint">(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)</p>':''}<button type="button" class="linkbtn" id="again">แก้ไขคำตอบ</button>`;
+function gcalLink(){if(!isISO(C.weddingDate))return '';const p=new URLSearchParams({action:'TEMPLATE',text:T(`งานแต่งงาน ${C.nameA} & ${C.nameB}`,`Wedding of ${C.nameA} & ${C.nameB}`),dates:`${icsTime(C.partyTime)}/${icsTime(C.endTime||'22:00')}`,location:where(),details:mapLink||''});return 'https://calendar.google.com/calendar/render?'+p.toString()}
+function icsUrl(){if(!isISO(C.weddingDate))return '';const e=s=>String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//OUR DAY//RSVP//TH','BEGIN:VEVENT','UID:ourday-'+C.weddingDate+'@rsvp','DTSTAMP:'+now,'DTSTART:'+icsTime(C.partyTime),'DTEND:'+icsTime(C.endTime||'22:00'),'SUMMARY:'+e(T(`งานแต่งงาน ${C.nameA} & ${C.nameB}`,`Wedding of ${C.nameA} & ${C.nameB}`)),'LOCATION:'+e(where()),'DESCRIPTION:'+e(mapLink||''),'END:VEVENT','END:VCALENDAR'].join('\r\n');return URL.createObjectURL(new Blob([ics],{type:'text/calendar'}))}
+function thanks(d,res){form.hidden=true;celebrate();const t=$('thanks');const yes=d.rsvp==='yes';
+ const calNote=yes&&isISO(C.weddingDate)?(res.invited?(EN?`<p>We’ve sent a calendar invite to <b>${esc(d.email)}</b>. Tap “Yes” in that email to put the day in your calendar.</p>`:`<p>เราส่งคำเชิญในปฏิทินไปที่ <b>${esc(d.email)}</b> แล้ว กด “ตอบรับ” ในอีเมลเพื่อให้วันงานขึ้นในปฏิทินของคุณ</p>`):`<p>${T('บันทึกวันงานไว้ในปฏิทินของคุณได้เลย','Save the date in your calendar.')}</p><div class="cal-btns"><a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${T('เพิ่มใน Google Calendar','Add to Google Calendar')}</a><a class="btn2" href="${icsUrl()}" download="our-day.ics">${T('ปฏิทินอื่น (.ics)','Other calendars (.ics)')}</a></div>`):'';
+ t.innerHTML=`<div class="orn" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="13" r="5.5"/><circle cx="15" cy="13" r="5.5"/></svg></div><h2>${yes?T('แล้วพบกันในวันงาน','See you on the day'):d.rsvp==='maybe'?T('ขอบคุณที่แจ้งเรา','Thanks for letting us know'):T('ขอบคุณที่ส่งใจมา','Thank you for your love')}</h2><p class="lead">${EN?(yes?`Thank you, ${esc(d.name)}, for saying yes${d.plus?` with ${d.plus} ${d.plus===1?'guest':'guests'}`:''}.`:d.rsvp==='maybe'?'Once you know, come back to this page and send a new reply. We’ll update it.':`We’ll miss you. Thank you, ${esc(d.name)}, for your kind wishes.`):(yes?`ขอบคุณ ${esc(d.name)} ที่ตอบรับ${d.plus?` พร้อมผู้ติดตาม ${d.plus} คน`:''}`:d.rsvp==='maybe'?'ถ้าตัดสินใจได้แล้ว กลับมาที่หน้านี้แล้วส่งคำตอบใหม่ได้เลย ระบบจะอัปเดตให้':`เสียดายที่ไม่ได้เจอกัน ขอบคุณ ${esc(d.name)} สำหรับคำอวยพร`)}</p>${calNote}${res.demo?`<p class="hint">${T('(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)','(Preview: nothing was actually sent)')}</p>`:''}<button type="button" class="linkbtn" id="again">${T('แก้ไขคำตอบ','Change my reply')}</button>`;
  t.hidden=false;t.focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'center'});$('again').onclick=()=>{t.hidden=true;form.hidden=false;form.elements.name.focus()};
  if(!$('w_name').value)$('w_name').value=d.name}
 
 /* ---- wishes + memory photos ---- */
 const wform=$('wform');const picks=[];const MAXP=3;
-function drawPicker(){$('picker').innerHTML=picks.map((p,i)=>`<div class="pick"><img src="${p.url}" alt="รูปที่เลือก ${i+1}"><button type="button" data-rm="${i}" aria-label="เอารูปที่ ${i+1} ออก">${ic('x')}</button></div>`).join('')+(picks.length<MAXP?`<div class="pick"><label class="pick-add">${ic('plus')}<span>เพิ่มรูป</span><input type="file" id="w_file" accept="image/*" multiple></label></div>`:'')}
+function drawPicker(){$('picker').innerHTML=picks.map((p,i)=>`<div class="pick"><img src="${p.url}" alt="${T('รูปที่เลือก','Chosen photo')} ${i+1}"><button type="button" data-rm="${i}" aria-label="${T('เอารูปที่','Remove photo')} ${i+1}${T(' ออก','')}">${ic('x')}</button></div>`).join('')+(picks.length<MAXP?`<div class="pick"><label class="pick-add">${ic('plus')}<span>${T('เพิ่มรูป','Add photo')}</span><input type="file" id="w_file" accept="image/*" multiple></label></div>`:'')}
 drawPicker();
 $('picker').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const p=picks.splice(+b.dataset.rm,1)[0];URL.revokeObjectURL(p.url);drawPicker()});
 $('picker').addEventListener('change',async e=>{if(e.target.id!=='w_file')return;const files=[...e.target.files].slice(0,MAXP-picks.length);const er=$('w_ph_err');er.hidden=true;
- for(const f of files){if(!/^image\//.test(f.type)){er.textContent='เลือกได้เฉพาะไฟล์รูปภาพ';er.hidden=false;continue}try{const blob=await shrink(f);picks.push({blob,url:URL.createObjectURL(blob)})}catch(err){er.textContent='เปิดรูปนี้ไม่ได้ ลองรูปอื่น (เช่น .jpg หรือ .png)';er.hidden=false}}drawPicker()});
+ for(const f of files){if(!/^image\//.test(f.type)){er.textContent=T('เลือกได้เฉพาะไฟล์รูปภาพ','Only image files, please');er.hidden=false;continue}try{const blob=await shrink(f);picks.push({blob,url:URL.createObjectURL(blob)})}catch(err){er.textContent=T('เปิดรูปนี้ไม่ได้ ลองรูปอื่น (เช่น .jpg หรือ .png)','Couldn’t open that photo. Try another (.jpg or .png).');er.hidden=false}}drawPicker()});
 // resize on the phone before upload: max 1600px, JPEG ~80%, keeps uploads small on mobile data
 async function shrink(file){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.82));if(!b)throw new Error('encode');return b}finally{URL.revokeObjectURL(url)}}
 const rid=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a,x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('')};
@@ -549,18 +746,18 @@ async function upload(blob){const path=`${TOKEN.toLowerCase()}/${Date.now().toSt
 wform.addEventListener('input',e=>{const er=$(e.target.id+'_err');if(er){er.hidden=true;e.target.removeAttribute('aria-invalid')}});
 wform.addEventListener('submit',async e=>{e.preventDefault();$('wErr').hidden=true;
  const name=$('w_name').value.trim(),msg=$('w_msg').value.trim();let bad=false;
- if(name.length<2){$('w_name_err').textContent='กรุณากรอกชื่อ';$('w_name_err').hidden=false;$('w_name').setAttribute('aria-invalid','true');$('w_name').focus();bad=true}
+ if(name.length<2){$('w_name_err').textContent=ERRS.name;$('w_name_err').hidden=false;$('w_name').setAttribute('aria-invalid','true');$('w_name').focus();bad=true}
  if(!bad&&!msg&&!picks.length){$('w_msg_err').textContent=ERRS.empty;$('w_msg_err').hidden=false;$('w_msg').setAttribute('aria-invalid','true');$('w_msg').focus();bad=true}
  if(bad)return;
  const btn=$('wBtn');btn.disabled=true;const prog=$('wprog');const bar=prog.firstElementChild;let res;
  try{
-  if(!LIVE){btn.textContent='กำลังส่ง…';await new Promise(r=>setTimeout(r,700));res={ok:true,demo:true}}
-  else{const paths=[];if(picks.length){prog.hidden=false;for(let i=0;i<picks.length;i++){btn.textContent=`กำลังส่งรูป ${i+1}/${picks.length}…`;bar.style.width=(i/picks.length*100)+'%';try{paths.push(await upload(picks[i].blob))}catch(err){res={ok:false,error:'upload'};break}}bar.style.width='100%'}
-   if(!res){btn.textContent='กำลังส่ง…';res=await rpc('submit_wish',{p_token:TOKEN,p:{name,message:msg,photos:paths,website:$('w_web').value}})}}
+  if(!LIVE){btn.textContent=T('กำลังส่ง…','Sending…');await new Promise(r=>setTimeout(r,700));res={ok:true,demo:true}}
+  else{const paths=[];if(picks.length){prog.hidden=false;for(let i=0;i<picks.length;i++){btn.textContent=`${T('กำลังส่งรูป','Uploading photo')} ${i+1}/${picks.length}…`;bar.style.width=(i/picks.length*100)+'%';try{paths.push(await upload(picks[i].blob))}catch(err){res={ok:false,error:'upload'};break}}bar.style.width='100%'}
+   if(!res){btn.textContent=T('กำลังส่ง…','Sending…');res=await rpc('submit_wish',{p_token:TOKEN,p:{name,message:msg,photos:paths,website:$('w_web').value}})}}
  }catch(err){res={ok:false,error:'network'}}
- btn.disabled=false;btn.textContent='ส่งคำอวยพร';prog.hidden=true;bar.style.width='0';
+ btn.disabled=false;btn.textContent=T('ส่งคำอวยพร','Send my wishes');prog.hidden=true;bar.style.width='0';
  if(!res||!res.ok){const x=$('wErr');x.textContent=ERRS[res&&res.error]||ERRS.server;x.hidden=false;return}
- wform.hidden=true;const t=$('wthanks');t.innerHTML=`<div class="orn" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><h2>ได้รับแล้ว ขอบคุณมาก</h2><p class="lead">คำอวยพร${picks.length?`และรูป ${picks.length} รูป`:''}ของ ${esc(name)} ส่งถึงเราแล้ว</p>${res.demo?'<p class="hint">(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)</p>':''}<button type="button" class="linkbtn" id="wAgain">ฝากเพิ่มอีก</button>`;t.hidden=false;t.focus({preventScroll:true});
+ wform.hidden=true;celebrate();const t=$('wthanks');t.innerHTML=`<div class="orn" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><h2>${T('ได้รับแล้ว ขอบคุณมาก','Received, thank you so much')}</h2><p class="lead">${EN?`${esc(name)}, your wishes${picks.length?` and ${picks.length} ${picks.length===1?'photo':'photos'}`:''} reached us.`:`คำอวยพร${picks.length?`และรูป ${picks.length} รูป`:''}ของ ${esc(name)} ส่งถึงเราแล้ว`}</p>${res.demo?`<p class="hint">${T('(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)','(Preview: nothing was actually sent)')}</p>`:''}<button type="button" class="linkbtn" id="wAgain">${T('ฝากเพิ่มอีก','Leave another')}</button>`;t.hidden=false;t.focus({preventScroll:true});
  $('wAgain').onclick=()=>{picks.splice(0).forEach(p=>URL.revokeObjectURL(p.url));drawPicker();$('w_msg').value='';t.hidden=true;wform.hidden=false;$('w_msg').focus()}});
 })();
 </script>

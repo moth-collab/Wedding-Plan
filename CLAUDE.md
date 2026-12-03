@@ -12,7 +12,7 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
 | | |
 |---|---|
 | App (couple, login required) | https://moth-collab.github.io/Wedding-Plan/ → `index.html` |
-| Guest RSVP page | `https://moth-collab.github.io/Wedding-Plan/rsvp/?k=<rsvp_token>` → `rsvp/` (content/config in `rsvp/config.js`) |
+| Guest RSVP page | `https://moth-collab.github.io/Wedding-Plan/rsvp/?k=<rsvp_token>` → `rsvp/` (content/config in `rsvp/config.js`). English by default with a ภาษาไทย switch (`?lang=th`, remembered per device); English wording for couple-written text lives in `config.en`, static UI text in `DICT` + `T(th,en)` in `rsvp/index.html`. Opens with an envelope, then one full-screen page per section (scroll-snap) |
 | Guest quiz game | `https://moth-collab.github.io/Wedding-Plan/game/?k=<rsvp_token>` → `game/` (`?board=1` projector leaderboard, `?embed=1` app preview; demo questions when there is no token or no backend) |
 | Hosting | GitHub Pages, branch `main`, root. Every push to `main` deploys in ~1–2 min. No build step. |
 | Backend | Supabase project **`our-day`**, ref `izkgvtbqvokxksrppxlm` (org "moth-collab's Org", free plan, ap-southeast-1) |
@@ -24,9 +24,13 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
 - **No framework, no build.** `index.html` is a single file (~250 KB): CSS in `<style>`, all app JS in the last `<script>`.
   Loads `supabase-js@2.45.4` UMD from jsDelivr and `config.js` (Supabase URL + **anon** key, which is public by design).
 - Rendering: each view is a function returning an HTML string (`vHome`, `vTasks`, `vBudget`, `vGuests`, `vGifts`,
-  `vIdeas`, `vVendors`, `vUs`, `vCalendar`, `vOptions`, `vDay`, `vInvite`, `vWishes`, `vGame`). `render()` rebuilds `#main` and restores focus.
-  Hash routes: `#home #tasks #budget #guests #gifts #ideas #vendors #us #calendar #options #day #invite #wishes #game`.
+  `vIdeas`, `vVendors`, `vCalendar`, `vOptions`, `vDay`, `vInvite`, `vWishes`, `vGame`). `render()` rebuilds `#main` and restores focus.
+  Hash routes: `#home #tasks #budget #guests #gifts #ideas #vendors #calendar #options #day #invite #wishes #game`.
 - `venue3d.js` is the shared 3D venue (RARIN) used by the app's invite view (`mountVenue()`) and the RSVP page.
+  Each zone has a lazily built interior: "เข้าไปเดินชม" / "Walk inside" switches to a first-person view (tap the floor to walk,
+  drag to look, zone chips hop between rooms). `createVenue({lang:'en'})` gives English labels.
+- The "เราสองคน" page (`vUs`, `#us`) is removed from the menu (`#us` falls back to home; the function is still in the file).
+  The game has its own menu `#game` with the guest link and a QR code (qrcode-generator from jsDelivr, PNG download for printing).
 - Events: one delegated listener. `data-act="name"` → `ACT.name(id)`, `data-chg` → `CHG`, `data-ui="key"` → `S.ui[key]`,
   `<form data-form="name">` → `FORMS.name`. Modals/forms via `openForm({title, fields, values, onSave, onDelete, validate, mount})`.
 - Always escape user text with `esc()` when building HTML.
@@ -75,11 +79,11 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
   (`--sage:#9E6266`, dark enough for white text); real sage green is `--leaf` / `--leaf-ink`. Also `--rose`, `--champ`,
   `--blush`, `--taupe`, `--gold-ink`. Tokens are in `:root`, with dark-mode overrides under `prefers-color-scheme`
   and `[data-theme]`. The game page is a dark cocoa stage with champagne-gold actions.
-- **Fonts:** `--f-display` **Playfair Display** (headings, big numbers), `--f-body` **Prompt** (body, Thai headings),
-  `--f-script` **Allura** for couple names (Allura has no Thai, so **Charm** is the Thai fallback — keep line-height ≥ 1.4
-  so Thai marks don't collide). Playfair has no Thai either; Thai headings fall through to Prompt. Don't italicise Thai
-  (the browser fakes it).
-- **Type scale:** hero 48px, couple names 54px, page heading 32px, section 24px, body 16px (weight 300), caption 13px,
+- **Fonts:** `--f-display` **Playfair Display** with **Taviraj** as its Thai partner (looped high-contrast serif, headings
+  and big numbers), `--f-body` **IBM Plex Sans Thai Looped** (body, weight 400), `--f-script` **Allura** for couple names
+  with **Charmonman** as the Thai fallback (keep line-height ≥ 1.5 so Thai marks don't collide). Same three variables in
+  the app, `rsvp/` and `game/`. Don't fake-italicise Thai.
+- **Type scale:** hero 48px, couple names 54px, page heading 32px, section 24px, body 16px (weight 400), caption 13px,
   button 15px.
 - **Signature elements:** watercolor rose corners (`assets/florals.svg`, mirrored `florals-r.svg`, used via `--florals`),
   cream arch-shaped countdown, couple monogram in the sidebar, calendar-tile dates, pill buttons with solid rose primary.

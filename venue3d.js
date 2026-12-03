@@ -23,6 +23,31 @@ export const ZONES = {
   moonlight:{name:'Moonlight', th:'ห้องเล็กและคอร์ทบันไดเวียน', desc:'ห้องขนาดเล็กเปิดสู่คอร์ทส่วนตัว ขึ้นด้วยบันไดเวียนจาก Ring Courtyard', facts:['ในร่ม + คอร์ท','นั่ง 50 · แบบแถว 80']}
 };
 const ZONE_ORDER = ['garden','hall','ballad','rooftop','moonlight'];
+const ZONES_EN = {
+  garden:   {th:'Riverside lawn', desc:'An open circular lawn by the river, wrapped by the curved white building, with festoon lights overhead after dark.', facts:['Outdoor','100 seated · 150 ceremony']},
+  hall:     {th:'Riverside ballroom', desc:'The main ground-floor ballroom. Arched glass doors open onto the garden and the Chao Phraya.', facts:['Indoor · level 1','300 seated · 400 standing']},
+  ballad:   {th:'Curved glass room, level 2', desc:'A curved glass room on the second floor with a sweeping 180° river view.', facts:['Indoor · level 2','About 100 guests']},
+  rooftop:  {th:'Rooftop', desc:'A private rooftop looking out to the Rama III and Rama IX bridges, made for the after-party.', facts:['Outdoor · rooftop','100–150 guests']},
+  moonlight:{th:'Intimate room & spiral-stair courtyard', desc:'A small room opening onto a private courtyard, reached by a spiral stair from the Ring Courtyard.', facts:['Indoor + courtyard','50 seated · 80 theatre']}
+};
+const STR = {
+  th: {wait:'กำลังสร้างภาพสามมิติของสถานที่…', time:'ช่วงเวลา', day:'กลางวัน', night:'ยามค่ำ', zin:'ซูมเข้า', zout:'ซูมออก', reset:'กลับมุมมองเริ่มต้น',
+    note:'ภาพจำลอง ไม่ใช่ผังจริง · ลากเพื่อหมุน', noteSel:'ภาพจำลอง · กดเข้าไปเดินชมข้างในได้', noteIn:'แตะพื้นเพื่อเดิน · ลากเพื่อมองรอบ',
+    zones:'โซนในสถานที่', used:'ใช้ในงาน', sub:'ริมแม่น้ำเจ้าพระยา', facts:['ตึกโค้ง 3 ชั้น','เปิดรับวิวแม่น้ำ'],
+    usedIntro: u => `งานของเราใช้ ${u} เลือกโซนแล้วกด “เข้าไปเดินชม” เพื่อดูในมุมสายตาจริง`, noUse:'เลือกโซนบนภาพหรือด้านล่าง แล้วกด “เข้าไปเดินชม” เพื่อเดินดูในห้อง',
+    ourDay:'ในงานของเรา', fail:'อุปกรณ์นี้แสดงภาพสามมิติไม่ได้', fail2:'ดูรายละเอียดแต่ละโซนได้จากปุ่มด้านล่าง',
+    enter:'เข้าไปเดินชม', walk:'เริ่มเดินชมสถานที่', exit:'กลับไปด้านนอก',
+    ariaOut:'ภาพจำลองสามมิติของสถานที่จัดงาน ตึกโค้งสีขาวสามชั้นโอบสวนวงกลมริมแม่น้ำ ใช้ลูกศรเพื่อหมุนและปุ่มบวกลบเพื่อซูม',
+    ariaIn:'ภาพจำลองภายในห้อง แตะพื้นเพื่อเดิน ลากหรือใช้ลูกศรซ้ายขวาเพื่อหันมอง ลูกศรขึ้นลงเพื่อเดินหน้าถอยหลัง'},
+  en: {wait:'Building the 3D venue…', time:'Time of day', day:'Day', night:'Night', zin:'Zoom in', zout:'Zoom out', reset:'Reset view',
+    note:'Illustration, not to scale · drag to turn', noteSel:'Illustration · step inside to walk around', noteIn:'Tap the floor to walk · drag to look around',
+    zones:'Venue spaces', used:'our day', sub:'On the Chao Phraya', facts:['Curved 3-storey building','River views'],
+    usedIntro: u => `Our day uses ${u}. Pick a space, then “Walk inside” to see it at eye level.`, noUse:'Pick a space on the model or below, then “Walk inside” to look around.',
+    ourDay:'On our day', fail:'This device can’t show the 3D view', fail2:'Tap the spaces below for details.',
+    enter:'Walk inside', walk:'Start the walk-through', exit:'Back outside',
+    ariaOut:'3D illustration of the venue: a curved white three-storey building around a circular riverside garden. Use the arrow keys to turn and plus or minus to zoom.',
+    ariaIn:'Inside view. Tap the floor to walk; drag or use left and right arrows to look around, up and down arrows to walk.'}
+};
 
 /* ---------------- styles (injected once, themed from the host page's tokens) ---------------- */
 const CSS = `
@@ -83,6 +108,18 @@ const CSS = `
   .v3d-note{max-width:calc(100% - 110px)}
 }
 @media (prefers-reduced-motion: reduce){.v3d-stage,.v3d-stage canvas,.v3d-lab{transition:none}}
+.v3d-veil{position:absolute;inset:0;z-index:2;background:radial-gradient(circle at 50% 45%,#FFFDF9,#F2E6DE);opacity:0;pointer-events:none;transition:opacity .38s ease}
+.v3d-veil.on{opacity:1}
+.v3d-enter{position:absolute;top:12px;left:12px;z-index:3;font:inherit;font-size:.84rem;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 15px 7px 12px;border:none;border-radius:999px;background:var(--v3d-acc);color:#FFFFFF;cursor:pointer;box-shadow:0 10px 22px -10px rgba(60,30,30,.6)}
+.v3d-enter svg{width:17px;height:17px}
+.v3d-enter[data-v="enter"]{animation:v3dPop .55s cubic-bezier(.34,1.56,.64,1)}
+.v3d-enter[data-v="exit"]{background:rgba(255,253,248,.92);color:#2C2823}
+@keyframes v3dPop{from{transform:scale(.6);opacity:0}}
+.v3d-spot{pointer-events:none;font-size:.76rem;background:rgba(255,253,248,.93)}
+.v3d-spot i{background:var(--v3d-acc)}
+.v3d[data-inside="1"] .v3d-stage canvas{cursor:crosshair}
+@media (max-width:440px){.v3d-seg button span{display:none}.v3d-seg button{padding:6px 9px}}
+@media (prefers-reduced-motion: reduce){.v3d-veil{transition:none}.v3d-enter{animation:none}}
 `;
 function injectCSS() {
   if (document.getElementById('v3d-css')) return;
@@ -93,7 +130,9 @@ const ICO = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
   moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   reset: '<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>'
+  plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>',
+  door: '<path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M3.5 21h17"/><circle cx="14.6" cy="12.4" r=".9"/>',
+  back: '<path d="M14.5 6 8.5 12l6 6"/>'
 };
 const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]}</svg>`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -104,7 +143,8 @@ export function createVenue(opts = {}) {
   const usage = opts.usage || {};
   const sched = (opts.schedule || []).filter(x => x && x.zone);
   const zones = {};
-  ZONE_ORDER.forEach(k => { zones[k] = Object.assign({}, ZONES[k], (opts.zones || {})[k] || {}); });
+  const en = opts.lang === 'en', L = STR[en ? 'en' : 'th'];
+  ZONE_ORDER.forEach(k => { zones[k] = Object.assign({}, ZONES[k], en ? ZONES_EN[k] : {}, (opts.zones || {})[k] || {}); });
   const used = k => !!(usage[k] || sched.some(x => x.zone === k));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let mode = opts.mode === 'night' ? 'night' : 'day';
@@ -114,13 +154,15 @@ export function createVenue(opts = {}) {
   el.className = 'v3d'; el.dataset.mode = mode;
   el.innerHTML = `
   <div class="v3d-stage">
-    <div class="v3d-wait" aria-hidden="true"><div><svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 62h104"/><path d="M22 62V34a38 26 0 0 1 76 0v28" /><path d="M34 62V38a26 18 0 0 1 52 0v24" opacity=".6"/><ellipse cx="60" cy="58" rx="16" ry="3" opacity=".5"/></svg><span>กำลังสร้างภาพสามมิติของสถานที่…</span></div></div>
+    <div class="v3d-wait" aria-hidden="true"><div><svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 62h104"/><path d="M22 62V34a38 26 0 0 1 76 0v28" /><path d="M34 62V38a26 18 0 0 1 52 0v24" opacity=".6"/><ellipse cx="60" cy="58" rx="16" ry="3" opacity=".5"/></svg><span>${L.wait}</span></div></div>
     <div class="v3d-labels"></div>
-    <div class="v3d-tools"><span class="v3d-seg" role="group" aria-label="ช่วงเวลา"><button type="button" data-v="day" aria-pressed="${mode==='day'}">${svg('sun')}<span>กลางวัน</span></button><button type="button" data-v="night" aria-pressed="${mode==='night'}">${svg('moon')}<span>ยามค่ำ</span></button></span></div>
-    <div class="v3d-zoom"><button type="button" class="v3d-btn" data-v="in" aria-label="ซูมเข้า">${svg('plus')}</button><button type="button" class="v3d-btn" data-v="out" aria-label="ซูมออก">${svg('minus')}</button><button type="button" class="v3d-btn" data-v="reset" aria-label="กลับมุมมองเริ่มต้น">${svg('reset')}</button></div>
-    <p class="v3d-note">ภาพจำลอง ไม่ใช่ผังจริง · ลากเพื่อหมุน</p>
+    <div class="v3d-tools"><span class="v3d-seg" role="group" aria-label="${L.time}"><button type="button" data-v="day" aria-label="${L.day}" aria-pressed="${mode==='day'}">${svg('sun')}<span>${L.day}</span></button><button type="button" data-v="night" aria-label="${L.night}" aria-pressed="${mode==='night'}">${svg('moon')}<span>${L.night}</span></button></span></div>
+    <div class="v3d-zoom"><button type="button" class="v3d-btn" data-v="in" aria-label="${L.zin}">${svg('plus')}</button><button type="button" class="v3d-btn" data-v="out" aria-label="${L.zout}">${svg('minus')}</button><button type="button" class="v3d-btn" data-v="reset" aria-label="${L.reset}">${svg('reset')}</button></div>
+    <p class="v3d-note">${L.note}</p>
+    <div class="v3d-veil" aria-hidden="true"></div>
+    <button type="button" class="v3d-enter" data-v="enter" hidden></button>
   </div>
-  <div class="v3d-zones" role="group" aria-label="โซนในสถานที่">${ZONE_ORDER.map(k => `<button type="button" class="v3d-chip ${used(k)?'used':''}" data-z="${k}" aria-pressed="false"><i aria-hidden="true"></i>${esc(zones[k].name)}${used(k)?' <small>ใช้ในงาน</small>':''}</button>`).join('')}</div>
+  <div class="v3d-zones" role="group" aria-label="${L.zones}">${ZONE_ORDER.map(k => `<button type="button" class="v3d-chip ${used(k)?'used':''}" data-z="${k}" aria-pressed="false"><i aria-hidden="true"></i>${esc(zones[k].name)}${used(k)?` <small>${L.used}</small>`:''}</button>`).join('')}</div>
   <div class="v3d-info" aria-live="polite"></div>`;
   const stage = el.querySelector('.v3d-stage');
   const labelsEl = el.querySelector('.v3d-labels');
@@ -129,12 +171,12 @@ export function createVenue(opts = {}) {
   function renderInfo() {
     if (!sel) {
       const u = ZONE_ORDER.filter(used);
-      infoEl.innerHTML = `<h3>${esc(opts.venueName || 'RARIN')}<span>${esc(opts.venueSub || 'ริมแม่น้ำเจ้าพระยา')}</span></h3><div class="v3d-facts"><span>ตึกโค้ง 3 ชั้น</span><span>เปิดรับวิวแม่น้ำ</span></div><p>${u.length ? `งานของเราใช้ ${u.map(k => esc(zones[k].name)).join(' · ')} แตะชื่อโซนเพื่อดูว่าแต่ละช่วงของงานอยู่ตรงไหน` : 'แตะชื่อโซนบนภาพหรือด้านบน เพื่อดูรายละเอียดของแต่ละพื้นที่'}</p>`;
+      infoEl.innerHTML = `<h3>${esc(opts.venueName || 'RARIN')}<span>${esc(opts.venueSub || L.sub)}</span></h3><div class="v3d-facts">${L.facts.map(f => `<span>${f}</span>`).join('')}</div><p>${u.length ? L.usedIntro(u.map(k => esc(zones[k].name)).join(' · ')) : L.noUse}</p>`;
       return;
     }
     const z = zones[sel];
     const items = sched.filter(x => x.zone === sel);
-    infoEl.innerHTML = `<h3>${esc(z.name)}<span>${esc(z.th)}</span></h3><div class="v3d-facts">${(z.facts||[]).map(f => `<span>${esc(f)}</span>`).join('')}</div><p>${esc(z.desc)}</p>${usage[sel] || items.length ? `<div class="v3d-use"><b>ในงานของเรา</b>${usage[sel] ? `<p>${esc(usage[sel])}</p>` : ''}${items.length ? `<ul>${items.map(x => `<li><time>${esc(x.time||'')}</time><span>${esc(x.title||'')}</span></li>`).join('')}</ul>` : ''}</div>` : ''}`;
+    infoEl.innerHTML = `<h3>${esc(z.name)}<span>${esc(z.th)}</span></h3><div class="v3d-facts">${(z.facts||[]).map(f => `<span>${esc(f)}</span>`).join('')}</div><p>${esc(z.desc)}</p>${usage[sel] || items.length ? `<div class="v3d-use"><b>${L.ourDay}</b>${usage[sel] ? `<p>${esc(usage[sel])}</p>` : ''}${items.length ? `<ul>${items.map(x => `<li><time>${esc(x.time||'')}</time><span>${esc(x.title||'')}</span></li>`).join('')}</ul>` : ''}</div>` : ''}`;
   }
   renderInfo();
 
@@ -148,26 +190,52 @@ export function createVenue(opts = {}) {
     labelsEl.appendChild(b); labelBtns[k] = b;
   });
 
-  function select(k) {
-    sel = (k && zones[k] && sel !== k) ? k : null;   // tapping the selected zone again goes back to the overview
+  // First-person walk-through: each zone has an interior you can step into, tap the floor to walk, drag to look.
+  let inside = null;
+  const enterBtn = el.querySelector('.v3d-enter'), noteEl = el.querySelector('.v3d-note');
+  function syncUI() {
+    enterBtn.hidden = !E;
+    el.dataset.inside = inside ? '1' : '';
+    if (!E) return;
+    if (inside) { enterBtn.dataset.v = 'exit'; enterBtn.innerHTML = `${svg('back')}<span>${L.exit}</span>`; noteEl.textContent = L.noteIn; }
+    else { enterBtn.dataset.v = 'enter'; enterBtn.innerHTML = `${svg('door')}<span>${sel ? L.enter : L.walk}</span>`; noteEl.textContent = sel ? L.noteSel : L.note; }
+  }
+  function mark() {
     el.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.z === sel)));
     Object.entries(labelBtns).forEach(([z, b]) => b.classList.toggle('dim', !!sel && z !== sel));
     renderInfo();
+  }
+  function goIn(k) { if (!E || !zones[k]) return; inside = k; if (sel !== k) { sel = k; mark(); } E.enterRoom(k); syncUI(); if (opts.onSelect) opts.onSelect(sel); }
+  function goOut(k) { if (!E || !inside) return; inside = null; E.exitRoom(k || sel || 'overview'); syncUI(); }
+  function select(k) {
+    if (inside) {   // inside a room: another zone walks you there, the same one takes you back out
+      if (k && zones[k] && k !== inside) goIn(k);
+      else goOut(inside);
+      return;
+    }
+    sel = (k && zones[k] && sel !== k) ? k : null;   // tapping the selected zone again goes back to the overview
+    mark();
     if (E) E.flyTo(sel || 'overview');
+    syncUI();
     if (opts.onSelect) opts.onSelect(sel);
   }
 
   el.addEventListener('click', e => {
+    const lab = e.target.closest('.v3d-lab[data-z]');
+    if (lab && !inside && E && lab.dataset.z === sel) { goIn(sel); return; }   // tap the chosen label again to walk in
     const z = e.target.closest('[data-z]');
     if (z) { select(z.dataset.z); return; }
     const v = e.target.closest('[data-v]');
     if (!v) return;
     const a = v.dataset.v;
     if (a === 'day' || a === 'night') setMode(a);
+    else if (a === 'enter') goIn(sel || 'garden');
+    else if (a === 'exit') goOut();
     else if (E && a === 'in') E.zoom(0.8);
     else if (E && a === 'out') E.zoom(1.25);
-    else if (a === 'reset') { sel = null; select(null); }
+    else if (a === 'reset') { if (inside && E) E.resetLook(); else { sel = null; select(null); } }
   });
+  el.addEventListener('keydown', e => { if (e.key === 'Escape' && inside) { e.preventDefault(); goOut(); } });
 
   function setMode(m) {
     mode = m === 'night' ? 'night' : 'day';
@@ -196,15 +264,16 @@ export function createVenue(opts = {}) {
     try {
       const T = await import(THREE_URL);
       if (destroyed) return;
-      E = buildEngine(T, stage, labelBtns, {mode, reduce});
+      E = buildEngine(T, stage, labelBtns, {mode, reduce, en, L});
       stage.querySelector('.v3d-wait').remove();
       if (sel) E.flyTo(sel);
+      syncUI();
       if (visible) loop();
     } catch (err) {
       console.warn('venue3d:', err);
       const w = stage.querySelector('.v3d-wait');
-      if (w) w.innerHTML = '<div><p>อุปกรณ์นี้แสดงภาพสามมิติไม่ได้</p><p style="font-size:.8rem">ดูรายละเอียดแต่ละโซนได้จากปุ่มด้านล่าง</p></div>';
-      el.querySelectorAll('.v3d-tools,.v3d-zoom,.v3d-note').forEach(n => n.remove());
+      if (w) w.innerHTML = `<div><p>${L.fail}</p><p style="font-size:.8rem">${L.fail2}</p></div>`;
+      el.querySelectorAll('.v3d-tools,.v3d-zoom,.v3d-note,.v3d-enter').forEach(n => n.remove());
     }
   }
   const onVis = () => { if (document.hidden) stop(); else if (visible) loop(); };
@@ -218,7 +287,8 @@ export function createVenue(opts = {}) {
 
   return {
     el,
-    focus(k) { if (zones[k]) { sel = null; select(k); } },
+    focus(k) { if (zones[k]) { if (inside) { inside = null; if (E) E.exitRoom(k); syncUI(); } sel = null; select(k); } },
+    enter(k) { if (zones[k]) goIn(k); },
     setMode,
     attached() { watch(); },   // call after moving v.el to a new parent
     paused() { visible = false; stop(); },   // call when the host has taken v.el off the page
@@ -231,7 +301,7 @@ function buildEngine(T, stage, labelBtns, o) {
   const canvas = document.createElement('canvas');
   canvas.tabIndex = 0;
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'ภาพจำลองสามมิติของสถานที่จัดงาน ตึกโค้งสีขาวสามชั้นโอบสวนวงกลมริมแม่น้ำ ใช้ลูกศรเพื่อหมุนและปุ่มบวกลบเพื่อซูม');
+  canvas.setAttribute('aria-label', o.L.ariaOut);
   stage.prepend(canvas);
   const renderer = new T.WebGLRenderer({canvas, antialias: true, alpha: true, powerPreference: 'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -490,16 +560,28 @@ function buildEngine(T, stage, labelBtns, o) {
   canvas.addEventListener('pointermove', e => {
     const p = ptrs.get(e.pointerId); if (!p) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (room) {
+      if (ptrs.size === 1) { look.yaw += dx * .0055; if (e.pointerType === 'mouse') look.pitch = clampP(look.pitch + dy * .004); if (Math.abs(dx) + Math.abs(dy) > 3) dragged = true; }
+      else if (ptrs.size === 2) { const d = dist(); if (pinch0) look.fov = clampF(look.fov * pinch0 / d); pinch0 = d; dragged = true; }
+      look.idle = performance.now(); return;
+    }
     if (ptrs.size === 1) { cur.th -= dx * .0075; if (e.pointerType === 'mouse') cur.ph = clampPh(cur.ph - dy * .006); if (Math.abs(dx) + Math.abs(dy) > 2) dragged = true; }
     else if (ptrs.size === 2) { const d = dist(); if (pinch0) cur.r = clampR(cur.r * pinch0 / d); pinch0 = d; dragged = true; }
     idleSince = performance.now();
   });
   const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; };
-  canvas.addEventListener('pointerup', e => { if (!dragged && e.pointerType !== 'touch') canvas.focus({preventScroll: true}); up(e); });
+  canvas.addEventListener('pointerup', e => { if (room && !dragged && ptrs.size === 1) walkTap(e); if (!dragged && e.pointerType !== 'touch') canvas.focus({preventScroll: true}); up(e); });
   canvas.addEventListener('pointercancel', up);
-  canvas.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey || document.activeElement === canvas)) return; e.preventDefault(); fly.dur = 0; cur.r = clampR(cur.r * (1 + Math.sign(e.deltaY) * .08)); idleSince = performance.now(); }, {passive: false});
+  canvas.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey || document.activeElement === canvas)) return; e.preventDefault(); fly.dur = 0; if (room) { look.fov = clampF(look.fov * (1 + Math.sign(e.deltaY) * .06)); look.idle = performance.now(); return; } cur.r = clampR(cur.r * (1 + Math.sign(e.deltaY) * .08)); idleSince = performance.now(); }, {passive: false});
   canvas.addEventListener('keydown', e => {
     const k = e.key; let used = true; fly.dur = 0;
+    if (room) {
+      if (k === 'ArrowLeft') look.yaw += .14; else if (k === 'ArrowRight') look.yaw -= .14;
+      else if (k === 'ArrowUp' || k === 'w') step(1.3); else if (k === 'ArrowDown' || k === 's') step(-1.3);
+      else if (k === '+' || k === '=') look.fov = clampF(look.fov * .9); else if (k === '-') look.fov = clampF(look.fov * 1.1); else used = false;
+      if (used) { e.preventDefault(); look.idle = performance.now(); }
+      return;
+    }
     if (k === 'ArrowLeft') cur.th += .12; else if (k === 'ArrowRight') cur.th -= .12; else if (k === 'ArrowUp') cur.ph = clampPh(cur.ph - .08); else if (k === 'ArrowDown') cur.ph = clampPh(cur.ph + .08);
     else if (k === '+' || k === '=') cur.r = clampR(cur.r * .88); else if (k === '-') cur.r = clampR(cur.r * 1.12); else used = false;
     if (used) { e.preventDefault(); idleSince = performance.now(); }
@@ -550,7 +632,8 @@ function buildEngine(T, stage, labelBtns, o) {
     camera.position.set(cur.t.x + rr * Math.sin(cur.ph) * Math.sin(cur.th), cur.t.y + rr * Math.cos(cur.ph), cur.t.z + rr * Math.sin(cur.ph) * Math.cos(cur.th));
     camera.lookAt(cur.t);
 
-    if (Math.abs(modeGoal - modeT) > .001) { modeT += (modeGoal - modeT) * Math.min(1, dt * 3.2); applyMode(modeT); }
+    if (Math.abs(modeGoal - modeT) > .001) { modeT += (modeGoal - modeT) * Math.min(1, dt * 3.2); applyMode(modeT); if (room) room.applyMode(modeT); }
+    if (room) { roomFrame(now, dt); return; }
     if (!o.reduce) { boat.position.x += dt * 3.2; if (boat.position.x > 95) boat.position.x = -95; boat.position.y = -.1 + Math.sin(now / 700) * .05; }
 
     // highlight the selected zone
@@ -572,11 +655,328 @@ function buildEngine(T, stage, labelBtns, o) {
     }
   }
 
+
+  /* ---------------- interiors: walk inside each room, first person ---------------- */
+  // Each zone gets its own small scene, built the first time someone walks in. Same illustrative spirit as the
+  // exterior: furniture and proportions are a plausible wedding setup, not the venue's real floor plan.
+  const GB = new T.BoxGeometry(1, 1, 1), GC = new T.CylinderGeometry(1, 1, 1, 28), GS = new T.SphereGeometry(1, 14, 10);
+  const GI = new T.IcosahedronGeometry(1, 1), GK = new T.ConeGeometry(1, 1, 24, 1, true);
+  const GT = new T.TorusGeometry(1, .05, 8, 56, Math.PI), GR = new T.TorusGeometry(1, .04, 8, 48);
+  const IM = {
+    floorWood: new T.MeshStandardMaterial({color: 0xCDB59A, roughness: .55}),
+    floorStone: new T.MeshStandardMaterial({color: 0xEFE8DF, roughness: .35}),
+    wallC: new T.MeshStandardMaterial({color: 0xF6EFE8, roughness: .9}),
+    wallIn: new T.MeshStandardMaterial({color: 0xF4EEE6, roughness: .9, side: T.DoubleSide}),
+    ceil: new T.MeshStandardMaterial({color: 0xFBF8F3, roughness: 1}),
+    gold: new T.MeshStandardMaterial({color: 0xC7A46A, roughness: .35, metalness: .7}),
+    blush: new T.MeshStandardMaterial({color: 0xEBC9C7, roughness: .85}),
+    cocoa: new T.MeshStandardMaterial({color: 0x6E5852, roughness: .7}),
+    dance: new T.MeshStandardMaterial({color: 0xEDE2D5, roughness: .2, metalness: .15}),
+    carpet: new T.MeshStandardMaterial({color: 0xF1DDD8, roughness: 1}),
+    tint: new T.MeshStandardMaterial({color: 0xFFFFFF, roughness: .8}),
+    candle: new T.MeshStandardMaterial({color: 0xFFF4DE, emissive: 0xFFB866, emissiveIntensity: .7}),
+    crystal: new T.MeshStandardMaterial({color: 0xFFFFFF, roughness: .05, metalness: .3, emissive: 0xFFE9C9, emissiveIntensity: .2}),
+    glass: new T.MeshStandardMaterial({color: 0xCFE3E6, roughness: .05, metalness: .1, transparent: true, opacity: .16, side: T.DoubleSide, depthWrite: false})
+  };
+  const WIRE = new T.LineBasicMaterial({color: 0x5A5146, transparent: true, opacity: .5});
+  const FLW = [0xF3D9D6, 0xFFFDF7, 0xE7BDBA, 0xC98F91, 0xF0E2C8], GREENS = [0x6F8D5E, 0x7D9A69, 0x5F7C52, 0x8BA673];
+  const three = v => [v, v, v];
+
+  function kit(g) {   // batches every repeated piece into one InstancedMesh per geometry + material
+    const L = new Map(), d = new T.Object3D();
+    return {
+      put(geo, mat, x, y, z, sx, sy, sz, ry = 0, col = null, rx = 0) { const key = geo.uuid + mat.uuid; let e = L.get(key); if (!e) L.set(key, e = {geo, mat, a: []}); e.a.push([x, y, z, sx, sy, sz, ry, col, rx]); },
+      done() {
+        for (const e of L.values()) {
+          const im = new T.InstancedMesh(e.geo, e.mat, e.a.length);
+          e.a.forEach((v, i) => { d.position.set(v[0], v[1], v[2]); d.rotation.set(v[8], v[6], 0, 'YXZ'); d.scale.set(v[3], v[4], v[5]); d.updateMatrix(); im.setMatrixAt(i, d.matrix); if (v[7] != null) im.setColorAt(i, new T.Color(v[7])); });
+          g.add(im);
+        }
+        L.clear();
+      }
+    };
+  }
+  function flowers(k, x, y, z, n, rad, rnd) {
+    for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * rad; k.put(GI, M.flower, x + Math.cos(a) * r, y + (rnd() - .3) * rad * .7, z + Math.sin(a) * r, ...three(.055 + rnd() * .05), 0, FLW[i % FLW.length]); }
+    for (let i = 0; i < n / 3; i++) { const a = rnd() * Math.PI * 2; k.put(GI, M.leaf, x + Math.cos(a) * rad * .9, y - .05, z + Math.sin(a) * rad * .9, .07, .03, .12, a, GREENS[i % 4]); }
+  }
+  function chair(k, x, z, face, y0 = 0) {   // face = direction the seated guest looks
+    const s = Math.sin(face), c = Math.cos(face);
+    k.put(GB, IM.tint, x, y0 + .47, z, .44, .07, .44, face, 0xF6E4E2);
+    k.put(GB, IM.gold, x + s * .2, y0 + .82, z + c * .2, .42, .62, .035, face);
+    for (const [lx, lz] of [[-.18, -.18], [.18, -.18], [-.18, .18], [.18, .18]]) k.put(GB, IM.gold, x + lx * c + lz * s, y0 + .22, z - lx * s + lz * c, .035, .44, .035, face);
+  }
+  function roundTable(k, x, z, r, seats, rnd) {
+    k.put(GC, M.cloth, x, .38, z, r, .76, r);
+    k.put(GC, IM.tint, x, .765, z, r * .55, .012, r * .55, 0, 0xEBC9C7);
+    k.put(GC, IM.gold, x, .98, z, .025, .42, .025);
+    flowers(k, x, 1.2, z, 16, .22, rnd);
+    for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + .5; k.put(GC, IM.candle, x + Math.cos(a) * .32, .83, z + Math.sin(a) * .32, .03, .1, .03); }
+    for (let i = 0; i < seats; i++) { const a = i / seats * Math.PI * 2 + .2; const cx = x + Math.cos(a) * (r + .45), cz = z + Math.sin(a) * (r + .45); chair(k, cx, cz, Math.atan2(cx - x, cz - z)); }
+  }
+  function chandelier(k, x, y, z, r) {
+    k.put(GC, IM.gold, x, y + .6, z, .012, 1.2, .012);
+    k.put(GR, IM.gold, x, y, z, r, r, r, 0, null, Math.PI / 2);
+    k.put(GR, IM.gold, x, y - .28, z, r * .6, r * .6, r * .6, 0, null, Math.PI / 2);
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; k.put(GS, M.bulb, x + Math.cos(a) * r, y + .05, z + Math.sin(a) * r, .05, .05, .05); k.put(GI, IM.crystal, x + Math.cos(a + .2) * r * .8, y - .2, z + Math.sin(a + .2) * r * .8, .03, .07, .03); }
+  }
+  function rstrand(g, k, a, b, sag, n) {   // festoon lights for interiors
+    const pts = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, x = lerp(a[0], b[0], t), y = lerp(a[1], b[1], t) - Math.sin(t * Math.PI) * sag, z = lerp(a[2], b[2], t);
+      pts.push(x, y, z); if (i && i < n) { pts.push(x, y, z); k.put(GS, M.bulb, x, y - .05, z, .045, .045, .045); }
+    }
+    const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.Float32BufferAttribute(pts, 3)); g.add(new T.LineSegments(lg, WIRE));
+  }
+  function tree(k, x, z, s, rnd) {
+    k.put(GC, M.trunk, x, 1.1 * s, z, .16 * s, 2.2 * s, .16 * s);
+    k.put(GI, M.leaf, x, 2.9 * s, z, ...three(1.5 * s * (.8 + rnd() * .4)), rnd() * 3, GREENS[Math.floor(rnd() * 4)]);
+  }
+  function river(g, k, y, nearZ, rnd) {   // the Chao Phraya, the far bank's skyline and two bridges
+    const w = new T.Mesh(new T.PlaneGeometry(700, 360), M.water); w.rotation.x = -Math.PI / 2; w.position.set(0, y, nearZ - 180); g.add(w);
+    const bank = new T.Mesh(new T.PlaneGeometry(700, 200), M.ground); bank.rotation.x = -Math.PI / 2; bank.position.set(0, y + .4, nearZ - 270); g.add(bank);
+    for (let x = -260; x < 260; x += 5 + rnd() * 7) { const h = 4 + rnd() * rnd() * 40; k.put(GB, M.city, x, y + h / 2, nearZ - 178 - rnd() * 24, 4 + rnd() * 6, h, 4 + rnd() * 6); }
+    for (const bx of [-90, 110]) { k.put(GB, M.bridge, bx, y + 9, nearZ - 85, 4, .8, 170); k.put(GB, M.bridge, bx, y + 22, nearZ - 85, 1.4, 44, 1.4); }
+  }
+  function lounge(k, x, z, rnd) {
+    k.put(GC, IM.cocoa, x, .2, z, .38, .4, .38); flowers(k, x, .5, z, 6, .1, rnd);
+    for (const s of [-1, 1]) { k.put(GB, IM.tint, x + s * 1.05, .22, z, .7, .44, 1.5, 0, 0xF4EADF); k.put(GB, IM.tint, x + s * 1.35, .55, z, .15, .5, 1.5, 0, 0xEBC9C7); }
+  }
+
+  function buildHall(S, k, rnd) {
+    const W = 24, D = 18, H = 4.4;
+    k.put(GB, IM.floorStone, 0, -.05, 0, W, .1, D); k.put(GB, IM.ceil, 0, H + .05, 0, W, .1, D);
+    k.put(GB, IM.wallC, -W / 2 - .05, H / 2, 0, .1, H, D); k.put(GB, IM.wallC, 0, H / 2, -D / 2 - .05, W, H, .1); k.put(GB, IM.wallC, 0, H / 2, D / 2 + .05, W, H, .1);
+    const glass = new T.Mesh(new T.PlaneGeometry(D, H), IM.glass); glass.rotation.y = -Math.PI / 2; glass.position.set(W / 2, H / 2, 0); S.add(glass);
+    for (let z = -D / 2; z <= D / 2; z += 2) k.put(GB, M.white, W / 2, H / 2, z, .12, H, .12);
+    const lawn = new T.Mesh(new T.PlaneGeometry(44, 70), M.lawn); lawn.rotation.x = -Math.PI / 2; lawn.position.set(W / 2 + 22, -.02, 0); S.add(lawn);
+    for (let i = 0; i < 14; i++) tree(k, W / 2 + 8 + rnd() * 24, -26 + rnd() * 52, .9 + rnd() * .6, rnd);
+    rstrand(S, k, [W / 2 + 2.5, 3.2, -8], [W / 2 + 2.5, 3.2, 8], .6, 16);
+    for (const x of [-6.5, 0, 6.5]) k.put(GB, IM.gold, x, H - .01, 0, .05, .02, D - 1);
+    // stage, drape and floral arch
+    k.put(GB, IM.floorWood, 0, .2, -D / 2 + 1.7, 8, .4, 3.4); k.put(GB, IM.floorWood, 0, .1, -D / 2 + 3.65, 3, .2, .5);
+    k.put(GB, IM.blush, 0, 2.2, -D / 2 + .06, 9, 4.4, .05);
+    for (let i = 0; i < 18; i++) k.put(GB, IM.tint, -4.25 + i * .5, 2.2, -D / 2 + .11, .07, 4.4, .04, 0, i % 2 ? 0xF2D8D4 : 0xE6C3BE);
+    k.put(GT, IM.gold, 0, 2.2, -D / 2 + .45, 1.8, 1.8, 1.8);
+    for (const x of [-1.8, 1.8]) k.put(GC, IM.gold, x, 1.3, -D / 2 + .45, .05, 1.8, .05);
+    for (let i = 0; i < 22; i++) { const t = i / 21 * Math.PI; flowers(k, Math.cos(t) * 1.8, 2.2 + Math.sin(t) * 1.8, -D / 2 + .5, 5, .26, rnd); }
+    flowers(k, -2, .75, -D / 2 + .6, 18, .45, rnd); flowers(k, 2, .75, -D / 2 + .6, 18, .45, rnd);
+    k.put(GB, M.cloth, 0, .78, -D / 2 + 2.3, 2.4, .76, .8); flowers(k, 0, 1.25, -D / 2 + 2.55, 18, .32, rnd);
+    chair(k, -.55, -D / 2 + 1.55, Math.PI, .4); chair(k, .55, -D / 2 + 1.55, Math.PI, .4);
+    // dance floor, aisle, tables
+    k.put(GB, IM.gold, 0, .006, -3.4, 6.7, .012, 5.7); k.put(GB, IM.dance, 0, .012, -3.4, 6.5, .024, 5.5);
+    k.put(GB, IM.carpet, 0, .006, 3.4, 1.8, .012, 9.2);
+    for (const x of [-8.6, -4.9, 4.9, 8.6]) for (const z of [-4.6, -.9, 2.8, 6.3]) roundTable(k, x, z, .85, 8, rnd);
+    // cake table
+    k.put(GC, M.cloth, 5.6, .4, -6.7, .55, .8, .55);
+    [[.38, .3], [.29, .28], [.2, .26]].reduce((y, [r, h]) => { k.put(GC, M.cloth, 5.6, y + h / 2, -6.7, r, h, r); return y + h; }, .8);
+    flowers(k, 5.6, 1.7, -6.7, 9, .14, rnd);
+    // bar along the solid wall
+    k.put(GB, IM.cocoa, -10.9, .55, 4.8, .9, 1.1, 4.4); k.put(GB, IM.gold, -10.9, 1.13, 4.8, 1.05, .05, 4.5);
+    k.put(GB, IM.cocoa, -11.85, 1.9, 4.8, .25, 2.4, 4.4);
+    for (let i = 0; i < 20; i++) k.put(GC, IM.tint, -11.65, 1.45 + (i % 2) * .75, 3 + (i >> 1) * .38, .05, .3, .05, 0, [0x7E9C6A, 0xC98F91, 0xE8D3B0, 0x8F7038][i % 4]);
+    for (const z of [-6, -2, 1.6]) k.put(GS, M.bulb, -W / 2 + .1, 2.6, z, .09, .14, .09);
+    for (const [x, z] of [[0, -3.4], [-6.7, -2.7], [6.7, -2.7], [-6.7, 4.5], [6.7, 4.5]]) chandelier(k, x, H - 1.1, z, .85);
+    return {view: {pos: [0, 1.65, 7.7], from: [0, 1.9, 10.4], yaw: 0, pitch: -.04}, box: [-10.6, 11.2, -6.3, 8.4], warm: [[0, 3.2, -3.4], [-6.7, 3.2, 1], [6.7, 3.2, 1]], inside: true,
+      spots: [{t: 'เวทีและซุ้มดอกไม้', e: 'Stage & floral arch', p: [0, 1.1, -7.2]}, {t: 'ฟลอร์เต้นรำ', e: 'Dance floor', p: [0, .35, -3.4]}, {t: 'โต๊ะแขก', e: 'Guest tables', p: [-4.9, 1.5, -.9]}, {t: 'บาร์เครื่องดื่ม', e: 'Bar', p: [-10.9, 1.5, 4.8]}, {t: 'โต๊ะเค้ก', e: 'Cake table', p: [5.6, 1.95, -6.7]}, {t: 'วิวสวน', e: 'Garden view', p: [11.6, 2.6, 1.5]}]};
+  }
+  function buildBallad(S, k, rnd) {
+    const R = 7.5, H = 3.8, g0 = Math.PI - 1.95, gl = 3.9;
+    k.put(GC, IM.floorWood, 0, -.05, 0, R, .1, R); k.put(GC, IM.ceil, 0, H + .05, 0, R, .1, R);
+    const glass = new T.Mesh(new T.CylinderGeometry(R, R, H, 64, 1, true, g0, gl), IM.glass); glass.position.y = H / 2; S.add(glass);
+    const wall = new T.Mesh(new T.CylinderGeometry(R, R, H, 48, 1, true, g0 + gl, Math.PI * 2 - gl), IM.wallIn); wall.position.y = H / 2; S.add(wall);
+    for (let i = 0; i <= 18; i++) { const a = g0 + gl * i / 18; k.put(GB, M.white, Math.sin(a) * R, H / 2, Math.cos(a) * R, .1, H, .1, a); }
+    k.put(GR, IM.gold, 0, H - .04, 0, 4, 4, 4, 0, null, Math.PI / 2);
+    river(S, k, -4, -R - 2, rnd);
+    for (const [x, z] of [[-3.2, -2.5], [0, -4.2], [3.2, -2.5], [-2.5, .9], [2.5, .9]]) roundTable(k, x, z, .72, 6, rnd);
+    k.put(GB, IM.cocoa, 0, .22, 5.7, 3.6, .44, .9); k.put(GB, IM.blush, 0, .52, 5.7, 3.5, .18, .85); k.put(GB, IM.blush, 0, .85, 6.1, 3.5, .6, .2);
+    k.put(GC, IM.gold, 0, .22, 4.6, .45, .44, .45); flowers(k, 0, .55, 4.6, 10, .18, rnd);
+    for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, r = 2 + (i % 3) * 1.2, y = H - .9 - (i % 2) * .45; k.put(GC, IM.cocoa, Math.cos(a) * r, (y + H) / 2, Math.sin(a) * r, .006, H - y, .006); k.put(GS, M.bulb, Math.cos(a) * r, y, Math.sin(a) * r, .12, .12, .12); }
+    return {view: {pos: [0, 1.65, 4.3], from: [0, 1.85, 6.2], yaw: 0, pitch: -.02}, ring: [0, 0, 6.6], warm: [[0, 3, -2], [0, 3, 3]], inside: true,
+      spots: [{t: 'วิวแม่น้ำ 180°', e: '180° river view', p: [0, 2.8, -7.2]}, {t: 'โต๊ะแขก', e: 'Guest tables', p: [0, 1.5, -4.2]}, {t: 'มุมโซฟา', e: 'Lounge corner', p: [0, 1.3, 5.7]}]};
+  }
+  function buildRooftop(S, k, rnd) {
+    const W = 26, D = 16;
+    k.put(GB, IM.floorWood, 0, -.1, 0, W, .2, D);
+    k.put(GB, IM.glass, 0, .55, -D / 2, W, 1.1, .04); k.put(GB, IM.glass, -W / 2, .55, 0, .04, 1.1, D); k.put(GB, IM.glass, W / 2, .55, 0, .04, 1.1, D);
+    k.put(GB, IM.gold, 0, 1.1, -D / 2, W, .04, .06); k.put(GB, IM.gold, -W / 2, 1.1, 0, .06, .04, D); k.put(GB, IM.gold, W / 2, 1.1, 0, .06, .04, D);
+    k.put(GB, M.white, 0, 1.4, D / 2, W, 2.8, .2);
+    k.put(GB, IM.cocoa, 0, .55, D / 2 - 1.3, 5, 1.1, .8); k.put(GB, IM.gold, 0, 1.12, D / 2 - 1.3, 5.1, .05, .9);
+    for (let i = 0; i < 16; i++) k.put(GC, IM.tint, -2.2 + i * .3, 1.95, D / 2 - .25, .05, .3, .05, 0, [0x7E9C6A, 0xC98F91, 0xE8D3B0, 0x8F7038][i % 4]);
+    k.put(GB, IM.cocoa, 0, 1.78, D / 2 - .2, 5, .04, .25);
+    for (const [x, z] of [[-8, -3.2], [-2.5, -4.7], [3.5, -3.6], [9, -4.6], [-9.3, 2.6], [8.6, 2.3]]) { k.put(GC, M.white, x, 1.25, z, .04, 2.5, .04); k.put(GK, M.umbrella, x, 2.55, z, 1.6, .55, 1.6); lounge(k, x, z, rnd); }
+    for (const [x, z] of [[-4.6, .8], [-.6, 1.4], [3.2, .4], [5.2, -1.2], [-6, -6.2], [1, -6.4]]) { k.put(GC, IM.gold, x, .55, z, .035, 1.1, .035); k.put(GC, M.cloth, x, 1.12, z, .34, .04, .34); k.put(GC, IM.candle, x, 1.2, z, .03, .1, .03); }
+    for (const x of [-W / 2 + .3, W / 2 - .3]) for (const z of [-D / 2 + .3, -1, D / 2 - 1.5]) k.put(GC, M.white, x, 1.75, z, .05, 3.5, .05);
+    rstrand(S, k, [-W / 2 + .3, 3.4, -D / 2 + .3], [W / 2 - .3, 3.4, -1], .55, 24);
+    rstrand(S, k, [W / 2 - .3, 3.4, -1], [-W / 2 + .3, 3.4, D / 2 - 1.5], .55, 24);
+    rstrand(S, k, [-W / 2 + .3, 3.4, -1], [W / 2 - .3, 3.4, -D / 2 + .3], .55, 24);
+    for (let x = -11; x <= 11; x += 2.75) { k.put(GB, M.white, x, .3, -D / 2 + .45, 1.6, .6, .55); for (let j = 0; j < 3; j++) k.put(GI, M.leaf, x - .5 + j * .5, .75, -D / 2 + .45, .32, .3, .3, j, GREENS[(j + (x | 0)) & 3]); }
+    river(S, k, -10.5, -D / 2 - 4, rnd);
+    return {view: {pos: [0, 1.65, 5.2], from: [0, 1.95, 7.2], yaw: 0, pitch: -.05}, box: [-12.2, 12.2, -7, 6.6], warm: [[0, 2.6, -3], [0, 2.6, 4]], inside: false,
+      spots: [{t: 'โซนเลานจ์ใต้ร่ม', e: 'Umbrella lounges', p: [-2.5, 1.3, -4.7]}, {t: 'บาร์ดาดฟ้า', e: 'Rooftop bar', p: [0, 1.6, D / 2 - 1.3]}, {t: 'วิวแม่น้ำและสะพาน', e: 'River & bridges', p: [0, 2.2, -40]}]};
+  }
+  function buildGarden(S, k, rnd) {
+    const lawn = new T.Mesh(new T.CircleGeometry(9, 72), M.lawn); lawn.rotation.x = -Math.PI / 2; S.add(lawn);
+    const ring = new T.Mesh(new T.RingGeometry(9, 10.7, 72), M.path); ring.rotation.x = -Math.PI / 2; ring.position.y = .01; S.add(ring);
+    const land = new T.Mesh(new T.PlaneGeometry(140, 70), M.ground); land.rotation.x = -Math.PI / 2; land.position.set(0, -.03, 22); S.add(land);
+    const t0 = -2.09, tl = 4.19;
+    const bw = new T.Mesh(new T.CylinderGeometry(11.2, 11.2, 10, 72, 1, true, t0, tl), IM.wallIn); bw.position.y = 5; S.add(bw);
+    for (let f = 0; f < 3; f++) { const gb = new T.Mesh(new T.CylinderGeometry(11.15, 11.15, 2.4, 72, 1, true, t0, tl), M.glass); gb.position.y = f * 3.2 + 1.75; S.add(gb); }
+    k.put(GB, M.deck, 0, .05, -12.3, 48, .2, 3.4);
+    for (let x = -23; x <= 23; x += 2) k.put(GB, M.white, x, .6, -13.9, .1, 1, .1);
+    k.put(GB, M.white, 0, 1.1, -13.9, 46.5, .08, .1);
+    river(S, k, -.4, -14.2, rnd);
+    k.put(GT, M.white, 0, 2.2, -5.5, 1.8, 1.8, 1.8);
+    for (const x of [-1.8, 1.8]) k.put(GC, M.white, x, 1.1, -5.5, .08, 2.2, .08);
+    for (let i = 0; i < 20; i++) { const t = i / 19 * Math.PI; flowers(k, Math.cos(t) * 1.8, 2.2 + Math.sin(t) * 1.8, -5.5, 4, .25, rnd); }
+    flowers(k, -1.8, .4, -5.5, 14, .4, rnd); flowers(k, 1.8, .4, -5.5, 14, .4, rnd);
+    k.put(GB, IM.carpet, 0, .02, -.7, 1.3, .02, 9);
+    for (let row = 0; row < 6; row++) for (const s of [-1, 1]) for (let c = 0; c < 4; c++) chair(k, s * (1.1 + c * .62), -3.2 + row * 1.05, 0);
+    for (let i = 0; i < 12; i++) flowers(k, (i % 2 ? 1 : -1) * .82, .15, -4 + (i >> 1) * 1.3, 4, .14, rnd);
+    for (const z of [-6.5, -3.2, 0, 3.2, 6.5]) { const x = Math.sqrt(10.6 * 10.6 - z * z); rstrand(S, k, [-x, 3.6, z], [x, 3.6, z], .9, 18); }
+    for (const x of [-21, -16, 16, 21]) tree(k, x, -10.4, 1, rnd);
+    return {view: {pos: [0, 1.65, 6.4], from: [0, 2.3, 9.4], yaw: 0, pitch: .02}, ring: [0, 0, 10.4], warm: [[0, 3.4, -3], [0, 3.4, 3]], inside: false,
+      spots: [{t: 'ซุ้มพิธี', e: 'Ceremony arch', p: [0, 4.2, -5.5]}, {t: 'ที่นั่งแขก', e: 'Guest seating', p: [-2.6, 1.1, -1.1]}, {t: 'ริมแม่น้ำ', e: 'Riverside', p: [6, 1.6, -13]}]};
+  }
+  function buildMoon(S, k, rnd) {
+    const W = 10, D = 7, H = 3.3, cx = -W / 2 - 4.2;
+    k.put(GB, IM.floorWood, 0, -.05, 0, W, .1, D); k.put(GB, IM.ceil, 0, H + .05, 0, W, .1, D);
+    k.put(GB, IM.wallC, 0, H / 2, D / 2 + .05, W, H, .1); k.put(GB, IM.wallC, 0, H / 2, -D / 2 - .05, W, H, .1); k.put(GB, IM.wallC, W / 2 + .05, H / 2, 0, .1, H, D);
+    const glass = new T.Mesh(new T.PlaneGeometry(D, H), IM.glass); glass.rotation.y = Math.PI / 2; glass.position.set(-W / 2, H / 2, 0); S.add(glass);
+    for (let z = -D / 2; z <= D / 2 + .01; z += 1.4) k.put(GB, M.white, -W / 2, H / 2, z, .1, H, .1);
+    k.put(GB, IM.gold, 0, 1.75, D / 2 - .02, 1.5, 2.1, .03);
+    // courtyard with the spiral stair
+    const yard = new T.Mesh(new T.CircleGeometry(4, 48), M.path); yard.rotation.x = -Math.PI / 2; yard.position.set(cx, .01, 0); S.add(yard);
+    const low = new T.Mesh(new T.CylinderGeometry(4.1, 4.1, 1.1, 48, 1, true), IM.wallIn); low.position.set(cx, .55, 0); S.add(low);
+    k.put(GB, M.white, cx - 4.6, 3.2, 0, .3, 6.4, 11); k.put(GB, M.white, cx, 3.2, -5.4, 9.5, 6.4, .3); k.put(GB, M.white, cx, 3.2, 5.4, 9.5, 6.4, .3);
+    k.put(GC, M.white, cx, 2.2, 0, .16, 4.4, .16);
+    for (let i = 0; i < 24; i++) { const t = i / 24 * Math.PI * 1.8 + .4; k.put(GB, M.white, cx + Math.cos(t) * .85, .18 + i * .17, Math.sin(t) * .85, 1.5, .08, .45, -t); }
+    { const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40 * Math.PI * 1.8 + .4; pts.push(new T.Vector3(cx + Math.cos(t) * 1.55, 1.1 + i / 40 * 4.1, Math.sin(t) * 1.55)); } S.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 80, .04, 6), IM.gold)); }
+    for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; k.put(GC, M.white, cx + Math.cos(a) * 3.3, .35, Math.sin(a) * 3.3, .35, .7, .35); k.put(GI, M.leaf, cx + Math.cos(a) * 3.3, 1, Math.sin(a) * 3.3, ...three(.55), a, GREENS[i % 4]); }
+    rstrand(S, k, [cx - 4.4, 3.6, -5.2], [cx + 3.6, 3.4, 5.2], .6, 14);
+    // long dinner table
+    k.put(GB, M.cloth, 0, .38, 0, 6.4, .76, 1.2); k.put(GB, IM.tint, 0, .765, 0, 6.2, .01, .4, 0, 0xEBC9C7);
+    for (let i = 0; i < 9; i++) flowers(k, -2.8 + i * .7, .9, 0, 7, .16, rnd);
+    for (let i = 0; i < 12; i++) k.put(GC, IM.candle, -3 + i * .55, .86, i % 2 ? .27 : -.27, .025, .16, .025);
+    for (let i = 0; i < 7; i++) { const x = -2.7 + i * .9; chair(k, x, -1, Math.PI); chair(k, x, 1, 0); }
+    for (const x of [-2, 0, 2]) { k.put(GC, IM.cocoa, x, H - .45, 0, .006, .9, .006); k.put(GK, IM.gold, x, H - .95, 0, .32, .26, .32); k.put(GS, M.bulb, x, H - 1.05, 0, .09, .09, .09); }
+    return {view: {pos: [3.9, 1.6, 2.5], from: [4.5, 1.8, 3.3], yaw: .95, pitch: -.1}, box: [cx - 3.4, 4.6, -3.1, 3.1], warm: [[0, 2.4, 0], [cx, 2.6, 0]], inside: true,
+      spots: [{t: 'โต๊ะยาวแบบดินเนอร์', e: 'Long dinner table', p: [0, 1.4, 0]}, {t: 'คอร์ทบันไดเวียน', e: 'Spiral-stair courtyard', p: [cx, 4.6, 0]}]};
+  }
+  function roomLights(S, warm, inside) {
+    const hemi = new T.HemisphereLight(0xFFFFFF, 0xD8C6B6, 1), sun = new T.DirectionalLight(0xFFF2DE, 1.5); sun.position.set(-20, 30, 12); S.add(hemi, sun);
+    const pts = warm.map(p => { const l = new T.PointLight(0xFFC98A, 0, 18, 1.5); l.position.set(p[0], p[1], p[2]); S.add(l); return l; });
+    const skyD = new T.Color(0xDCE7E6), skyN = new T.Color(0x1F2436), bg = new T.Color();
+    S.background = bg; S.fog = new T.Fog(0xDCE7E6, 80, 430);
+    return m => {
+      bg.copy(skyD).lerp(skyN, m); S.fog.color.copy(bg);
+      hemi.intensity = lerp(inside ? 1.15 : 1.3, inside ? .45 : .3, m); hemi.groundColor.setHex(m > .5 ? 0x3A302C : 0xD8C6B6);
+      sun.intensity = lerp(1.7, .12, m); pts.forEach(l => l.intensity = lerp(inside ? 3.5 : 0, inside ? 11 : 14, m));
+    };
+  }
+  const walkMark = new T.Mesh(new T.RingGeometry(.2, .3, 40), new T.MeshBasicMaterial({color: 0xFFFFFF, transparent: true, opacity: 0, depthWrite: false}));
+  walkMark.rotation.x = -Math.PI / 2;
+  function buildRoom(zone) {
+    const S = new T.Scene(), K = kit(S), rnd = prng(zone.length * 13 + 5);
+    const make = {hall: buildHall, ballad: buildBallad, rooftop: buildRooftop, moonlight: buildMoon}[zone] || buildGarden;
+    const spec = make(S, K, rnd); K.done();
+    return {scene: S, view: spec.view, box: spec.box, ring: spec.ring, spots: spec.spots, applyMode: roomLights(S, spec.warm, spec.inside)};
+  }
+
+  const rooms = {}, rcam = new T.PerspectiveCamera(62, 1.6, .1, 900);
+  const look = {yaw: 0, pitch: 0, fov: 62, t0: 0, idle: 0, x: 0, z: 0, gx: 0, gz: 0, bob: 0};
+  const clampP = v => Math.min(.5, Math.max(-.6, v)), clampF = v => Math.min(78, Math.max(28, v));
+  const labelsEl = stage.querySelector('.v3d-labels'), veil = stage.querySelector('.v3d-veil');
+  const floorPlane = new T.Plane(new T.Vector3(0, 1, 0), 0), ray = new T.Raycaster(), hit = new T.Vector3(), ndc = new T.Vector2();
+  let room = null, swapT = 0, spotEls = [];
+  function fence(x, z) {   // keep the walker inside the room
+    if (room.ring) {
+      const [rx, rz, rr] = room.ring, dx = x - rx, dz = z - rz, d = Math.hypot(dx, dz);
+      if (d > rr) { x = rx + dx / d * rr; z = rz + dz / d * rr; }
+    }
+    if (room.box) { const b = room.box; x = Math.min(b[1], Math.max(b[0], x)); z = Math.min(b[3], Math.max(b[2], z)); }
+    return [x, z];
+  }
+  function goal(x, z) { [look.gx, look.gz] = fence(x, z); walkMark.position.set(look.gx, .035, look.gz); walkMark.material.opacity = .95; look.idle = performance.now(); }
+  function walkTap(e) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, rcam);
+    if (!ray.ray.intersectPlane(floorPlane, hit)) return;
+    const dx = hit.x - look.x, dz = hit.z - look.z, d = Math.hypot(dx, dz);
+    if (d < .3) return;
+    const max = 9, f = d > max ? max / d : 1;   // a tap on the horizon walks you a good way, not into the river
+    goal(look.x + dx * f, look.z + dz * f);
+  }
+  function step(n) { goal(look.gx - Math.sin(look.yaw) * n, look.gz - Math.cos(look.yaw) * n); }
+  function setSpots(list) {
+    spotEls.forEach(s => s.el.remove());
+    spotEls = list.map(s => { const b = document.createElement('span'); b.className = 'v3d-lab v3d-spot off'; b.innerHTML = `<i aria-hidden="true"></i>${esc(o.en ? s.e : s.t)}`; labelsEl.appendChild(b); return {el: b, p: new T.Vector3(s.p[0], s.p[1], s.p[2])}; });
+  }
+  function veilSwap(fn) {
+    clearTimeout(swapT);
+    if (o.reduce || !veil) { fn(); return; }
+    veil.classList.add('on');
+    swapT = setTimeout(() => { fn(); requestAnimationFrame(() => veil.classList.remove('on')); }, 380);
+  }
+  function enterRoom(zone) {
+    veilSwap(() => {
+      room = rooms[zone] || (rooms[zone] = buildRoom(zone));
+      room.applyMode(modeT);
+      room.scene.add(walkMark); walkMark.material.opacity = 0;
+      const v = room.view;
+      look.yaw = v.yaw; look.pitch = v.pitch; look.fov = 62; look.t0 = performance.now(); look.idle = look.t0;
+      look.x = look.gx = v.pos[0]; look.z = look.gz = v.pos[2];
+      setSpots(room.spots);
+      for (const z in labelBtns) labelBtns[z].classList.add('off');
+      canvas.setAttribute('aria-label', o.L.ariaIn);
+    });
+  }
+  function exitRoom(zone) {
+    veilSwap(() => {
+      room = null; setSpots([]);
+      const v = VIEWS[zone] || VIEWS.overview;
+      cur.t.set(v.t[0], v.t[1], v.t[2]); cur.th = v.th; cur.ph = v.ph; cur.r = v.r * .45;   // start close, then pull back out
+      flyTo(zone);
+      canvas.setAttribute('aria-label', o.L.ariaOut);
+    });
+  }
+  function roomFrame(now, dt) {
+    const v = room.view, k = o.reduce ? 1 : Math.min(1, (now - look.t0) / 1700), e = 1 - Math.pow(1 - k, 3);
+    // walk toward the tapped spot with a soft ease and a hint of footstep bob
+    const wx = look.gx - look.x, wz = look.gz - look.z, wd = Math.hypot(wx, wz);
+    if (wd > .01) {
+      const sp = Math.min(wd, dt * Math.min(3.2, .6 + wd * 1.4));
+      look.x += wx / wd * sp; look.z += wz / wd * sp;
+      if (!o.reduce) look.bob += sp * 5.5;
+      if (wd > .6 && !ptrs.size) {   // turn gently toward where you're walking
+        let want = Math.atan2(-wx, -wz), d = want - look.yaw;
+        while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
+        if (Math.abs(d) < 1.3) look.yaw += d * Math.min(1, dt * 1.6);
+      }
+    } else if (!o.reduce && k >= 1 && now - look.idle > 6000 && !ptrs.size) look.yaw += dt * .04;   // slow look-around when idle
+    walkMark.material.opacity = Math.max(0, walkMark.material.opacity - dt * (wd > .05 ? .25 : 1.6));
+    const bob = Math.sin(look.bob) * .025 * Math.min(1, wd * 2);
+    rcam.position.set(lerp(v.from[0], look.x, e), lerp(v.from[1], v.pos[1], e) + bob, lerp(v.from[2], look.z, e));
+    rcam.rotation.set(look.pitch, look.yaw + (1 - e) * .4, 0, 'YXZ');
+    const want = Math.min(88, look.fov * (W / H < 1 ? 1.28 : 1));
+    rcam.aspect = W / H; rcam.fov += (want - rcam.fov) * Math.min(1, dt * 9); rcam.updateProjectionMatrix();
+    renderer.render(room.scene, rcam);
+    for (const s of spotEls) {
+      v3.copy(s.p).project(rcam);
+      const off = v3.z > 1 || v3.x < -1.02 || v3.x > 1.02 || v3.y < -1.05 || v3.y > 1.08;
+      s.el.classList.toggle('off', off);
+      if (!off) { s.el.style.left = ((v3.x + 1) / 2 * W).toFixed(1) + 'px'; s.el.style.top = ((1 - v3.y) / 2 * H - 6).toFixed(1) + 'px'; }
+    }
+  }
+
   return {
     frame, flyTo,
-    zoom(f) { fly.dur = 0; fly.to = null; cur.r = clampR(cur.r * f); idleSince = performance.now(); },
-    setMode(m) { modeGoal = m === 'night' ? 1 : 0; if (o.reduce) { modeT = modeGoal; applyMode(modeT); } },
-    dispose() { ro.disconnect(); renderer.dispose(); scene.traverse(n => { if (n.geometry) n.geometry.dispose(); }); canvas.remove(); }
+    zoom(f) { if (room) { look.fov = clampF(look.fov * f); look.idle = performance.now(); return; } fly.dur = 0; fly.to = null; cur.r = clampR(cur.r * f); idleSince = performance.now(); },
+    setMode(m) { modeGoal = m === 'night' ? 1 : 0; if (o.reduce) { modeT = modeGoal; applyMode(modeT); if (room) room.applyMode(modeT); } },
+    enterRoom, exitRoom,
+    resetLook() { if (!room) return; look.yaw = room.view.yaw; look.pitch = room.view.pitch; look.fov = 62; look.gx = room.view.pos[0]; look.gz = room.view.pos[2]; },
+    dispose() { ro.disconnect(); clearTimeout(swapT); renderer.dispose(); [scene, ...Object.values(rooms).map(r => r.scene)].forEach(sc => sc.traverse(n => { if (n.geometry) n.geometry.dispose(); })); canvas.remove(); }
   };
 }
 const lerp = (a, b, t) => a + (b - a) * t;

@@ -14,7 +14,7 @@
 <title>OUR DAY</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charmonman:wght@400;700&family=IBM+Plex+Sans+Thai+Looped:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Taviraj:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap">
 <style>
 /* Layout: floating ivory sidebar + editorial content column; mobile = sticky top bar + bottom tab bar. */
 :root{
@@ -23,7 +23,7 @@
   --ok:#5F7A57; --warn:#97661F; --bad:#A94B43; --ok-soft:#E8EEE4; --warn-soft:#F6EBD5; --bad-soft:#F7E2DF;
   --shadow:0 1px 2px rgba(91,73,68,.05),0 6px 20px rgba(91,73,68,.07); --on-accent:#FFFFFF;
   --leaf:#A8B5A0; --leaf-ink:#5E6F57; --blush:#EBC9C7; --taupe:#B9AAA0; --gold-ink:#8F7038;
-  --f-display:"Playfair Display","Prompt","Noto Sans Thai",Georgia,serif; --f-body:"Prompt","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif; --f-script:"Allura","Charm","Playfair Display",cursive;
+  --f-display:"Playfair Display","Taviraj","Noto Serif Thai",Georgia,serif; --f-body:"IBM Plex Sans Thai Looped","Noto Sans Thai Looped","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif; --f-script:"Allura","Charmonman","Charm","Playfair Display",cursive;
   --r:16px; --r-sm:10px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -621,7 +621,7 @@ main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animati
    (Thai names fall back to Charm). The --sage* tokens are the primary accent and now hold dusty rose;
    --leaf is the actual sage green. Florals: assets/florals.svg (top-left) and florals-r.svg (top-right). */
 :root{--florals:url("assets/florals.svg");--florals-r:url("assets/florals-r.svg");--hair:rgba(140,96,88,.15);--lift:0 1px 1px rgba(91,73,68,.03),0 12px 30px -14px rgba(91,73,68,.2);--wash:#F8E9E5}
-body{font-size:16px;font-weight:300}
+body{font-size:16px;font-weight:400}
 b,strong,th{font-weight:500}
 h1,h2,h3{font-weight:500}
 .help,.legend,.sc-date,.fig .lbl,.s{font-size:13px}
@@ -651,13 +651,13 @@ input,select,textarea{border-radius:14px}
 .side-couple::before{content:"";position:absolute;top:-14px;left:-14px;width:64px;height:64px;background:var(--florals) no-repeat 0 0/contain;opacity:.9;pointer-events:none}
 .side-couple::after{content:"";position:absolute;top:-14px;right:-14px;width:64px;height:64px;background:var(--florals-r) no-repeat 100% 0/contain;opacity:.9;pointer-events:none}
 .side-couple .mono{font-family:var(--f-display);font-weight:400}
-.sc-names{font-family:var(--f-script);font-size:1.75rem;line-height:1.1;color:var(--ink)}
+.sc-names{font-family:var(--f-script);font-size:1.75rem;line-height:1.5;color:var(--ink)}
 .mono-amp{color:var(--champ)}
 /* home hero */
 .invite{background:radial-gradient(110% 130% at 0% 0%,var(--wash) 0%,transparent 60%),var(--surface)}
 .invite::after{content:"";position:absolute;top:-22px;right:-22px;width:170px;height:170px;background:var(--florals-r) no-repeat 100% 0/contain;pointer-events:none;z-index:2}
 .couple{font-weight:400;gap:0 .25em}
-.couple span{font-family:var(--f-script);font-weight:400;font-size:clamp(2.9rem,1.9rem + 3vw,3.375rem);line-height:1.4;color:var(--ink)}
+.couple span{font-family:var(--f-script);font-weight:400;font-size:clamp(2.9rem,1.9rem + 3vw,3.375rem);line-height:1.55;color:var(--ink)}
 .couple i{font-family:var(--f-display);font-style:italic;color:var(--champ);font-size:.62em}
 .inv-quote{font-family:var(--f-display);font-style:italic;font-weight:400;color:var(--ink-2)}
 .arch{background:linear-gradient(180deg,#FFFAF6 0%,#F7E6E1 100%);color:var(--ink);border:1px solid color-mix(in srgb,var(--rose) 35%,transparent);box-shadow:inset 0 0 0 6px rgba(255,255,255,.55)}
@@ -703,7 +703,18 @@ input,select,textarea{border-radius:14px}
 }
 </style>
 
-<style>:root{padding-top:env(safe-area-inset-top,0px)}html,body{margin:0}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px)}html,body{margin:0}
+/* game QR */
+.game-qr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 26px;align-items:center;margin-top:16px}
+.game-qr .grow{display:flex;flex-direction:column;gap:8px;min-width:0}
+.game-qr h2{margin:0}
+.qr-box{width:184px;aspect-ratio:1;background:#FFFFFF;border-radius:18px;padding:8px;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 14px 30px -22px rgba(91,73,68,.5)}
+.qr-box svg{width:100%;height:100%;display:block}
+.qr-big{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:6px 0 10px}
+.qr-big .qr-box{width:min(440px,78vw);padding:14px}
+.qr-cap{font-family:var(--f-display);font-size:1.5rem;color:var(--ink)}
+@media (max-width:640px){.game-qr{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.game-qr .toolbar{justify-content:center}.qr-box{width:min(230px,64vw)}}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="rsvp/config.js"></script>
@@ -900,17 +911,17 @@ function questProgress(q,t){const w=weekInfo(t);if(q.auto==='tasks')return {cur:
 /* ================= render core ================= */
 let raf=0;function schedule(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;render()})}
 let dt=0;function debounced(){clearTimeout(dt);dt=setTimeout(schedule,120)}
-const NAV=[['home','หน้าหลัก','home'],['tasks','วางแผน','plan'],['vendors','ผู้ให้บริการ','vendors'],['invite','การ์ดเชิญ','mail'],['us','เราสองคน','us'],['calendar','ปฏิทิน','calendar'],['options','ตั้งค่า','options']];
+const NAV=[['home','หน้าหลัก','home'],['tasks','วางแผน','plan'],['vendors','ผู้ให้บริการ','vendors'],['invite','การ์ดเชิญ','mail'],['game','เกมทายใจ','game'],['calendar','ปฏิทิน','calendar'],['options','ตั้งค่า','options']];
 const PLAN_ROUTES=['tasks','budget','guests','gifts','ideas'];
-const INVITE_ROUTES=['invite','wishes','game'];
-function route(){const h=(location.hash||'').slice(1);const all=['home','tasks','budget','guests','gifts','ideas','vendors','us','calendar','options','day','invite','wishes','game'];return all.includes(h)?h:'home'}
+const INVITE_ROUTES=['invite','wishes'];
+function route(){const h=(location.hash||'').slice(1);const all=['home','tasks','budget','guests','gifts','ideas','vendors','calendar','options','day','invite','wishes','game'];return all.includes(h)?h:'home'}
 function navKey(r){return PLAN_ROUTES.includes(r)?'tasks':INVITE_ROUTES.includes(r)?'invite':r==='day'?'home':r}
 function renderChrome(){const r=navKey(route());const on=(S.mode==='live'||S.mode==='demo')&&S.settings&&S.me;const link=([k,l,i])=>`<a href="#${k}" ${r===k?'aria-current="page"':''}>${icon(i)}<span>${l}</span></a>`;$('#nav').innerHTML=on?NAV.map(link).join(''):'';$('#tabbar').innerHTML=on?NAV.filter(n=>n[0]!=='options').map(link).join(''):'';
  const ready=S.settings&&S.me;const modeP=S.mode==='demo'?'<span class="mode-pill">โหมดตัวอย่าง · ไม่บันทึก</span>':S.mode==='live'?`<span class="mode-pill live">${S.canWrite?'ซิงก์ร่วมกันแล้ว':'ดูได้อย่างเดียว'}</span>`:'';
  $('#sidefoot').innerHTML=(ready?`<div class="who-chip"><span class="dot ${S.me}"></span><span>คุณคือ <b>${esc(nameOf(S.me))}</b></span></div>`:'')+modeP;
- $('#fab').hidden=!ready||route()==='day'||INVITE_ROUTES.includes(route());{const sc=$('#sidecouple');if(sc){const wd=S.settings&&S.settings.weddingDate;const dd=isISO(wd)?dayDiff(todayISO(),wd):null;sc.innerHTML=ready?`<a class="side-couple" href="#home"><span class="mono">${monogram()}</span><span class="sc-names">${esc(nameOf('A'))} &amp; ${esc(nameOf('B'))}</span><span class="sc-date">${isISO(wd)?fmtD(wd):''}${dd!==null&&dd>0?` · อีก ${dd} วัน`:''}</span></a>`:''}}$('#topwho').innerHTML=ready?`<span class="chip"><span class="dot ${S.me}"></span>${esc(nameOf(S.me))}</span><a class="icon-btn top-gear" href="#options" aria-label="ตั้งค่า" ${route()==='options'?'aria-current="page"':''}>${icon('options')}</a>`:''}
+ $('#fab').hidden=!ready||route()==='day'||route()==='game'||INVITE_ROUTES.includes(route());{const sc=$('#sidecouple');if(sc){const wd=S.settings&&S.settings.weddingDate;const dd=isISO(wd)?dayDiff(todayISO(),wd):null;sc.innerHTML=ready?`<a class="side-couple" href="#home"><span class="mono">${monogram()}</span><span class="sc-names">${esc(nameOf('A'))} &amp; ${esc(nameOf('B'))}</span><span class="sc-date">${isISO(wd)?fmtD(wd):''}${dd!==null&&dd>0?` · อีก ${dd} วัน`:''}</span></a>`:''}}$('#topwho').innerHTML=ready?`<span class="chip"><span class="dot ${S.me}"></span>${esc(nameOf(S.me))}</span><a class="icon-btn top-gear" href="#options" aria-label="ตั้งค่า" ${route()==='options'?'aria-current="page"':''}>${icon('options')}</a>`:''}
 function render(){const main=$('#main');const ae=document.activeElement;const fid=ae&&ae.id&&main.contains(ae)?ae.id:null;let sel=null;try{if(ae&&'selectionStart' in ae&&ae.selectionStart!=null)sel=[ae.selectionStart,ae.selectionEnd]}catch(e){}
- renderChrome();main.innerHTML=view();mountVenue();
+ renderChrome();main.innerHTML=view();mountVenue();if(route()==='game')mountGameQR();
  if(fid){const el=document.getElementById(fid);if(el){el.focus({preventScroll:true});try{if(sel)el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
  checkMilestones()}
 function view(){if(S.mode==='loading')return vLoading();if(S.mode==='login')return vLogin();if(S.mode==='error')return vError();if(S.mode==='choose'||!S.settings)return vSetup();resolveMe();if(!S.me)return vWho();const r=route();const banner=topBanner();const map={home:vHome,tasks:vTasks,budget:vBudget,guests:vGuests,ideas:vIdeas,vendors:vVendors,us:vUs,calendar:vCalendar,options:vOptions,day:vDay,gifts:vGifts,invite:vInvite,wishes:vWishes,game:vGame};return banner+map[r]()}
@@ -975,7 +986,7 @@ function vHome(){const s=S.settings,t=todayISO();const wd=s.weddingDate;const da
  <section class="grid g3">
   <article class="card"><div class="card-h"><h2>ใกล้ถึงกำหนด</h2><span class="muted">21 วันข้างหน้า</span></div>${up.length?`<ul class="list">${up.slice(0,7).map(i=>`<li class="li"><span class="datebox"><b>${i.d.slice(8)}</b><small>${TH_MON[+i.d.slice(5,7)-1]}</small></span><div class="grow"><button class="trow-main" data-act="${i.act}" data-id="${i.id}"><span class="t">${esc(i.t)}</span><span class="s">${esc(i.s)}</span></button></div></li>`).join('')}</ul>`:empty('check','ไม่มีอะไรเร่งด่วน','สามสัปดาห์ข้างหน้ายังว่าง')}</article>
   <article class="card"><div class="card-h"><h2>เลยกำหนด</h2>${od.length+odPay.length?`<span class="chip bad">${od.length+odPay.length}</span>`:''}</div>${od.length+odPay.length?`<ul class="list">${od.slice(0,5).map(x=>`<li class="li"><span class="datebox bad"><b>${x.due.slice(8)}</b><small>${TH_MON[+x.due.slice(5,7)-1]}</small></span><div class="grow"><button class="trow-main" data-act="editTask" data-id="${x.id}"><span class="t">${esc(x.title)}</span><span class="s">เลยมา ${dayDiff(x.due,t)} วัน · ${esc(nameOf(x.who))}</span></button></div><button class="check" data-act="toggleTask" data-id="${x.id}" aria-label="ทำเครื่องหมายว่าเสร็จ: ${esc(x.title)}" aria-pressed="false">${icon('check')}</button></li>`).join('')}${odPay.slice(0,3).map(({e,p})=>`<li class="li"><span class="datebox bad"><b>${p.due.slice(8)}</b><small>${TH_MON[+p.due.slice(5,7)-1]}</small></span><div class="grow"><button class="trow-main" data-act="editExpense" data-id="${e.id}"><span class="t">ค้างชำระ · ${esc(e.name)}</span><span class="s">${fmtB(p.amount)}</span></button></div></li>`).join('')}</ul>`:empty('check','ไม่มีงานค้าง','ทุกอย่างยังอยู่ในกำหนด')}</article>
-  <article class="card"><div class="card-h"><h2>สัปดาห์นี้</h2><span class="muted">${fmtD(w.ws)}–${fmtD(w.we)}</span></div>${sumLine.length?`<ul class="list">${sumLine.map(x=>`<li class="li">${esc(x)}</li>`).join('')}</ul>`:'<p class="muted">สัปดาห์นี้ไม่มีกำหนดส่งหรือนัดหมาย เป็นจังหวะดีที่จะคุยกันเรื่องที่ยังค้างในใจ</p>'}${s.gamify!==false?`<a class="btn sm ghost" href="#us" style="align-self:flex-start">ภารกิจของสัปดาห์</a>`:''}</article>
+  <article class="card"><div class="card-h"><h2>สัปดาห์นี้</h2><span class="muted">${fmtD(w.ws)}–${fmtD(w.we)}</span></div>${sumLine.length?`<ul class="list">${sumLine.map(x=>`<li class="li">${esc(x)}</li>`).join('')}</ul>`:'<p class="muted">สัปดาห์นี้ไม่มีกำหนดส่งหรือนัดหมาย เป็นจังหวะดีที่จะคุยกันเรื่องที่ยังค้างในใจ</p>'}</article>
  </section>
  ${homeInvite()}
  <section class="card"><div class="card-h"><h2>ความเคลื่อนไหวล่าสุด</h2></div>${acts.length?`<ul class="list">${acts.map(a=>`<li class="li"><span class="dot ${esc(a.by)}" style="margin-top:8px"></span><div class="grow"><span>${esc(a.text)}</span><div class="s muted">${esc(nameOf(a.by))} · ${fmtTime(a.at)}</div></div></li>`).join('')}</ul>`:'<p class="muted">ทุกการเพิ่ม แก้ไข หรือติ๊กงานของทั้งสองคนจะแสดงที่นี่</p>'}</section>`}
@@ -1108,7 +1119,7 @@ function vOptions(){const s=S.settings;const cb=s.catBudgets||{};const sumCb=CAT
  <form class="card" data-form="catBudgets" id="cbForm" novalidate><div class="card-h"><h2>งบรายหมวด</h2><button type="button" class="btn sm ghost" data-act="splitBudget">แบ่งตามสัดส่วนแนะนำ</button></div><p class="help">รวมทุกหมวด ${fmtB(sumCb)} จากงบรวม ${fmtB(s.budget)} ${sumCb>num(s.budget)?'<b style="color:var(--bad)">· เกินงบรวม</b>':''}</p><div class="fgrid">${CATS.map(c=>fieldHtml({k:'cb_'+c[0],label:`${c[1]} (แนะนำ ${c[2]}%)`,type:'number'},cb[c[0]]??'')).join('')}</div><div class="toolbar" style="justify-content:flex-end"><button class="btn primary" type="submit">บันทึกงบรายหมวด</button></div></form>
  <section class="grid g2"><form class="card" data-form="prefs" id="prefsForm"><h2>การแสดงผลและการแจ้งเตือน</h2>
  <div class="field"><label for="yearStyle">ปีที่แสดง</label><select id="yearStyle" name="yearStyle"><option value="ce" ${s.yearStyle!=='be'?'selected':''}>ค.ศ. (27/10/2027)</option><option value="be" ${s.yearStyle==='be'?'selected':''}>พ.ศ. (27/10/2570)</option></select><p class="help">สกุลเงินบาท · เขตเวลา Asia/Bangkok · รูปแบบวันที่ วว/ดด/ปปปป</p></div>
- <label class="checkline"><input type="checkbox" name="gamify" ${s.gamify!==false?'checked':''}> เปิดภารกิจและแต้มในหน้าเราสองคน</label>
+ <label class="checkline"><input type="checkbox" name="gamify" ${s.gamify!==false?'checked':''}> เปิดภารกิจและแต้มสะสม</label>
  <fieldset style="border:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px"><legend class="field" style="font-size:.84rem;color:var(--ink-2);font-weight:500;margin-bottom:4px">การแจ้งเตือนที่อยากได้</legend><label class="checkline"><input type="checkbox" name="n_weekly" ${n.weekly?'checked':''}> สรุปประจำสัปดาห์</label><label class="checkline"><input type="checkbox" name="n_deadline" ${n.deadline?'checked':''}> งานใกล้ครบกำหนด</label><label class="checkline"><input type="checkbox" name="n_payment" ${n.payment?'checked':''}> งวดชำระเงิน</label></fieldset>
  <p class="help">ตอนนี้ยังไม่มีระบบส่งข้อความหรืออีเมลอัตโนมัติ ค่าที่เลือกจะถูกเก็บไว้ใช้เมื่อเชื่อมต่อระบบแจ้งเตือนในอนาคต ระหว่างนี้ดูได้จากหน้าหลักและปฏิทิน</p><div class="toolbar" style="justify-content:flex-end"><button class="btn primary" type="submit">บันทึก</button></div></form>
  <article class="card"><h2>พื้นที่ร่วมกันของเรา</h2>${S.mode==='live'?partnerHtml():'<p>ตอนนี้อยู่ในโหมดตัวอย่าง ข้อมูลอยู่ในหน้าจอนี้เท่านั้น</p>'}
@@ -1366,8 +1377,27 @@ const SAMPLE_SCHED=[{time:'17:30',title:'ลงทะเบียนและค
 const ZONE_NAME={garden:'Ring Garden',hall:'Rarin Hall',ballad:'Ballad Riverside',rooftop:'Rooftop',moonlight:'Moonlight'};
 function inviteSched(){const s=(RC().schedule||[]).filter(x=>x&&x.title);return s.length?{list:s,sample:false}:{list:S.mode==='demo'?SAMPLE_SCHED:[],sample:S.mode==='demo'}}
 function siteUrl(p){return new URL(p,location.href.split('#')[0]).href}
+let QRLIB=null;
+function loadQR(){return QRLIB||(QRLIB=new Promise((ok,no)=>{if(window.qrcode)return ok(window.qrcode);const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';sc.onload=()=>window.qrcode?ok(window.qrcode):no(new Error('qr'));sc.onerror=()=>{QRLIB=null;sc.remove();no(new Error('qr'))};document.head.appendChild(sc)}))}
+function qrMods(q,text){const qr=q(0,'M');qr.addData(text);qr.make();const n=qr.getModuleCount();const m=[];for(let r=0;r<n;r++){const row=[];for(let c=0;c<n;c++)row.push(qr.isDark(r,c));m.push(row)}return m}
+function qrSvg(m){const n=m.length;let d='';m.forEach((row,r)=>row.forEach((on,c)=>{if(on)d+=`M${c} ${r}h1v1h-1z`}));return `<svg viewBox="-3 -3 ${n+6} ${n+6}" shape-rendering="crispEdges" aria-hidden="true"><rect x="-3" y="-3" width="${n+6}" height="${n+6}" fill="#FFFFFF"/><path d="${d}" fill="#3B2E2B"/></svg>`}
+function mountGameQR(){const el=document.getElementById('gameQR');if(!el)return;const link=gameLink();loadQR().then(q=>{if(el.isConnected)el.innerHTML=qrSvg(qrMods(q,link))}).catch(()=>{if(el.isConnected)el.innerHTML='<span class="help">สร้าง QR ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วเปิดหน้านี้ใหม่</span>'})}
+Object.assign(ACT,{
+ qrBig(){const g=gameCfg();loadQR().then(q=>openModal({title:'สแกนเพื่อเล่นเกมทายใจ',wide:true,body:`<div class="qr-big"><div class="qr-box">${qrSvg(qrMods(q,gameLink()))}</div><p class="qr-cap">${esc(g.title)}</p><p class="muted">เปิดกล้องมือถือแล้วสแกน ${g.prize?'· รางวัล: '+esc(g.prize):''}</p></div>`})).catch(()=>toast('สร้าง QR ไม่ได้ ตรวจสอบอินเทอร์เน็ต','bad'))},
+ async qrPng(){let q;try{q=await loadQR()}catch(e){toast('สร้าง QR ไม่ได้ ตรวจสอบอินเทอร์เน็ต','bad');return}
+  const g=gameCfg(),m=qrMods(q,gameLink()),n=m.length,W=1200,H=1560,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  try{await document.fonts.ready}catch(e){}
+  x.fillStyle='#FBF7F1';x.fillRect(0,0,W,H);x.strokeStyle='#C7A46A';x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);
+  x.textAlign='center';x.fillStyle='#5B4944';x.font='400 64px "Prompt","Noto Sans Thai",sans-serif';x.fillText(g.title||'เกมทายใจบ่าวสาว',W/2,190);
+  x.fillStyle='#7A645E';x.font='300 40px "Prompt","Noto Sans Thai",sans-serif';x.fillText(`${nameOf('A')} & ${nameOf('B')}`,W/2,260);
+  const size=860,cell=Math.floor(size/(n+6)),qs=cell*(n+6),ox=(W-qs)/2,oy=330;x.fillStyle='#FFFFFF';x.fillRect(ox,oy,qs,qs);x.fillStyle='#3B2E2B';
+  m.forEach((row,r)=>row.forEach((on,c)=>{if(on)x.fillRect(ox+(c+3)*cell,oy+(r+3)*cell,cell,cell)}));
+  x.fillStyle='#5B4944';x.font='400 44px "Prompt","Noto Sans Thai",sans-serif';x.fillText('สแกนด้วยกล้องมือถือเพื่อเล่น',W/2,oy+qs+110);
+  if(g.prize){x.fillStyle='#8F7038';x.font='300 36px "Prompt","Noto Sans Thai",sans-serif';x.fillText('รางวัล: '+g.prize,W/2,oy+qs+175)}
+  cv.toBlob(b=>{if(!b){toast('ดาวน์โหลดไม่สำเร็จ','bad');return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qr-เกมทายใจ.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)},'image/png')}
+});
 function gameLink(board){const t=S.wsMeta&&S.wsMeta.token;const base=siteUrl('game/');const q=[];if(t)q.push('k='+t);if(board)q.push('board=1');return base+(q.length?'?'+q.join('&'):'')}
-function inviteNav(){const r=route();return `<nav class="subnav" aria-label="ส่วนของการ์ดเชิญ">${[['invite','การ์ดเชิญและสถานที่','การ์ดเชิญ'],['wishes','คำอวยพรจากแขก','คำอวยพร'],['game','เกมทายใจ','เกม']].map(([k,l,sh])=>`<a href="#${k}" ${r===k?'aria-current="page"':''}><span class="full">${l}</span><span class="short">${sh}</span></a>`).join('')}</nav>`}
+function inviteNav(){const r=route();return `<nav class="subnav" aria-label="ส่วนของการ์ดเชิญ">${[['invite','การ์ดเชิญและสถานที่','การ์ดเชิญ'],['wishes','คำอวยพรจากแขก','คำอวยพร']].map(([k,l,sh])=>`<a href="#${k}" ${r===k?'aria-current="page"':''}><span class="full">${l}</span><span class="short">${sh}</span></a>`).join('')}</nav>`}
 
 /* the venue's WebGL canvas is expensive to rebuild, so one instance moves between renders */
 let VENUE=null,venueState='';
@@ -1431,16 +1461,17 @@ const GAME_TPL=()=>[{q:'ใครเป็นคนบอกรักก่อ�
 function ranked(){return arr('plays').sort((a,b)=>num(b.score)-num(a.score)||num(a.ms)-num(b.ms)||(a.at||'').localeCompare(b.at||''))}
 function choiceLabel(q,i){return q.who?nameOf(i===0?'A':'B'):(q.choices||[])[i]||''}
 function vGame(){const g=gameCfg();const qs=g.questions;const rk=ranked();const live=S.mode==='live';const KEYS=['ก','ข','ค','ง','จ','ฉ'];
- return ph('การ์ดเชิญ','เกมทายใจบ่าวสาว',`<button class="btn ghost" data-act="playGame">${icon('game','sm')} ลองเล่นแบบแขก</button>`)+inviteNav()+
+ return ph('เกมในวันงาน','เกมทายใจบ่าวสาว',`<button class="btn ghost" data-act="playGame">${icon('game','sm')} ลองเล่นแบบแขก</button>`)+
  `<section class="card game-hero ${g.open?'is-open':''}"><div class="grow"><p class="eyebrow">${g.open?'เปิดรับคำตอบอยู่':'ปิดอยู่ แขกยังเล่นไม่ได้'}</p><h2>${esc(g.title)}</h2><p class="muted">${g.prize?'รางวัล: '+esc(g.prize):'ยังไม่ได้ตั้งรางวัล'} · ${qs.length} คำถาม</p><div class="toolbar"><button class="btn sm ghost" data-act="editGameMeta">แก้ชื่อเกมและรางวัล</button></div></div>
- <div class="game-ctl"><span class="seg" role="group" aria-label="สถานะเกม"><button type="button" data-act="gameOpen" data-id="0" aria-pressed="${!g.open}">ปิด</button><button type="button" data-act="gameOpen" data-id="1" aria-pressed="${g.open}">เปิดให้เล่น</button></span><p class="help">เปิดในวันงาน แล้วให้แขกสแกนหรือกดลิงก์จากการ์ด</p></div></section>
+ <div class="game-ctl"><span class="seg" role="group" aria-label="สถานะเกม"><button type="button" data-act="gameOpen" data-id="0" aria-pressed="${!g.open}">ปิด</button><button type="button" data-act="gameOpen" data-id="1" aria-pressed="${g.open}">เปิดให้เล่น</button></span><p class="help">เปิดในวันงาน แล้วให้แขกสแกน QR ด้านล่าง</p></div></section>
+ <section class="card game-qr"><div class="qr-box" id="gameQR" role="img" aria-label="QR Code ลิงก์เกมทายใจ"><span class="muted">กำลังสร้าง QR…</span></div><div class="grow"><p class="eyebrow">ลิงก์เกมสำหรับแขก</p><h2>สแกนแล้วเล่นได้ทันที</h2><p class="muted">พิมพ์วางบนโต๊ะแขก หรือขึ้นจอในงาน เกมแยกจากการ์ดเชิญ แขกเล่นได้เมื่อกด “เปิดให้เล่น” แล้ว</p><div class="copy-row"><span class="val linkval">${esc(gameLink())}</span></div><div class="toolbar"><button class="btn sm primary" data-act="qrBig">${icon('game','sm')} แสดง QR เต็มจอ</button><button class="btn sm ghost" data-act="qrPng">${icon('down','sm')} ดาวน์โหลดสำหรับพิมพ์</button><button class="btn sm ghost" data-act="copy" data-id="${esc(gameLink())}">${icon('copy','sm')} คัดลอกลิงก์</button><a class="btn sm ghost" href="${esc(gameLink(true))}" target="_blank" rel="noopener">${icon('ext','sm')} กระดานคะแนนจอใหญ่</a></div>${live?'':'<p class="help">โหมดตัวอย่าง: ลิงก์ยังไม่ผูกกับงานจริง</p>'}</div></section>
  <section class="grid g2 game-grid"><article class="card"><div class="card-h"><h2>คำถาม</h2><span class="toolbar"><button class="btn sm ghost" data-act="newQ" data-id="who">${icon('plus','sm')} ใครมากกว่ากัน</button><button class="btn sm ghost" data-act="newQ" data-id="choice">${icon('plus','sm')} หลายตัวเลือก</button></span></div>
  ${qs.length?`<ol class="gq">${qs.map((q,i)=>`<li><span class="gq-n">${i+1}</span><div class="grow"><button type="button" class="trow-main" data-act="editQ" data-id="${esc(q.id)}"><span class="t">${esc(q.q)}</span><span class="s">${q.who?'ใครมากกว่ากัน':(q.choices||[]).length+' ตัวเลือก'} · ตอบ <b class="gq-a">${esc(q.who?'':(KEYS[q.answer]||'')+' ')}${esc(choiceLabel(q,num(q.answer)))}</b></span></button></div><span class="gq-mv"><button type="button" class="icon-btn" data-act="moveQ" data-id="${esc(q.id)}:-1" aria-label="เลื่อนขึ้น" ${i===0?'disabled':''}>${icon('up')}</button><button type="button" class="icon-btn" data-act="moveQ" data-id="${esc(q.id)}:1" aria-label="เลื่อนลง" ${i===qs.length-1?'disabled':''}>${icon('down')}</button></span></li>`).join('')}</ol>`:empty('game','ยังไม่มีคำถาม','เริ่มจากชุดตัวอย่าง 6 ข้อแล้วแก้ให้เป็นเรื่องของเรา หรือเพิ่มเองทีละข้อ',`<button class="btn primary" data-act="gameTemplate">ใช้ชุดคำถามตัวอย่าง</button>`)}
  <p class="help">แนะนำ 6–10 ข้อ เล่นจบใน 2 นาที คำตอบที่ถูกเก็บไว้ที่ระบบ แขกจะไม่เห็นจนกว่าจะส่งคำตอบ</p></article>
  <article class="card"><div class="card-h"><h2>อันดับผู้เล่น</h2><span class="muted">${rk.length} คน</span></div>
  ${rk.length?`<ol class="lb">${rk.slice(0,10).map((p,i)=>`<li class="${i<3?'top':''}"><span class="lb-n">${i+1}</span><span class="grow">${esc(p.name)}</span><span class="lb-s num">${num(p.score)}/${num(p.total)}</span><span class="lb-t muted">${p.ms?Math.round(num(p.ms)/1000)+' วิ':''}</span><button type="button" class="icon-btn" data-act="delPlay" data-id="${esc(p.id)}" aria-label="ลบผลของ ${esc(p.name)}">${icon('x')}</button></li>`).join('')}</ol>${rk.length>10?`<p class="help">แสดง 10 อันดับแรก จากทั้งหมด ${rk.length} คน</p>`:''}
  <div class="toolbar"><button class="btn primary" data-act="drawWinner" data-id="top">${icon('trophy','sm')} สุ่มจากคนที่ได้คะแนนสูงสุด</button><button class="btn ghost" data-act="drawWinner" data-id="all">สุ่มจากทุกคน</button></div>`:empty('trophy','ยังไม่มีใครเล่น','เมื่อแขกเล่นจบ ชื่อและคะแนนจะขึ้นที่นี่ทันที เรียงตามคะแนนแล้วตามความเร็ว')}
- <div class="game-links"><div class="copy-row"><span class="val linkval">${esc(gameLink())}</span></div><div class="toolbar"><button class="btn sm ghost" data-act="copy" data-id="${esc(gameLink())}">${icon('copy','sm')} คัดลอกลิงก์เกม</button><a class="btn sm ghost" href="${esc(gameLink(true))}" target="_blank" rel="noopener">${icon('ext','sm')} จอใหญ่สำหรับโปรเจกเตอร์</a></div>${live?'':'<p class="help">โหมดตัวอย่าง: ลิงก์ยังไม่ผูกกับงานจริง</p>'}</div></article></section>`}
+</article></section>`}
 function questionForm(id,type){const g=gameCfg();const ex=id?g.questions.find(q=>q.id===id):null;if(id&&!ex)return;const who=ex?!!ex.who:type==='who';
  const fields=who?[{k:'q',label:'คำถาม',req:true,max:140,full:true,ph:'เช่น ใครบอกรักก่อน'},{k:'answer',label:'คำตอบที่ถูก',type:'select',opts:[['0',nameOf('A')],['1',nameOf('B')]],full:true}]
   :[{k:'q',label:'คำถาม',req:true,max:140,full:true,ph:'เช่น เดตแรกของเราไปที่ไหน'},{k:'c0',label:'ตัวเลือก ก',req:true,max:60},{k:'c1',label:'ตัวเลือก ข',req:true,max:60},{k:'c2',label:'ตัวเลือก ค (ไม่บังคับ)',max:60},{k:'c3',label:'ตัวเลือก ง (ไม่บังคับ)',max:60},{k:'answer',label:'คำตอบที่ถูก',type:'select',opts:[['0','ก'],['1','ข'],['2','ค'],['3','ง']],full:true}];
