@@ -13,9 +13,9 @@ window.RSVP_CONFIG = {
 
   // วันและเวลา (รูปแบบ ปปปป-ดด-วว และ ชช:นน เวลาไทย)
   weddingDate: '2027-10-27',
-  ceremonyTime: '',        // เวลาพิธีช่วงเช้า เช่น '07:09' (เว้นว่างถ้าไม่เชิญแขกช่วงเช้า)
-  partyTime: '18:00',      // เวลาเริ่มงานเลี้ยง
-  endTime: '21:30',        // เวลาจบงานโดยประมาณ
+  ceremonyTime: '09:09',   // เวลาฤกษ์พิธีช่วงเช้า (ยืนยันเวลาฤกษ์จริงอีกครั้ง)
+  partyTime: '11:00',      // เวลาเริ่มเลี้ยงอาหารหลังพิธี
+  endTime: '13:00',        // เวลาจบงานโดยประมาณ
 
   welcome: 'เราสองคนตั้งใจเชิญคุณมาร่วมเป็นส่วนหนึ่งของวันสำคัญ ขอบคุณที่สละเวลาตอบรับ เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดีสำหรับทุกคน',
   rsvpBy: '2027-09-15',    // วันสุดท้ายที่ขอให้ตอบ
@@ -35,7 +35,7 @@ window.RSVP_CONFIG = {
     // แต่ละโซนใช้ทำอะไรในงานของเรา (เว้นว่างถ้าไม่ได้ใช้) — โซน: garden, hall, ballad, rooftop, moonlight
     zones: {
       garden: '',          // เช่น 'ค็อกเทลต้อนรับและพิธีแลกแหวน'
-      hall: '',            // เช่น 'งานเลี้ยงฉลอง'
+      hall: 'พิธีมงคลสมรสช่วงเช้าและเลี้ยงอาหารกลางวัน',
       ballad: '',
       rooftop: '',         // เช่น 'After party ชมวิวสะพาน'
       moonlight: ''
@@ -44,11 +44,13 @@ window.RSVP_CONFIG = {
 
   // ---------- กำหนดการ (Schedule) ----------
   // zone ใส่ชื่อโซนด้านบน เพื่อให้แขกกดดูตำแหน่งในภาพ 3 มิติได้
+  // งานของเรา: พิธีช่วงเช้าที่ Rarin Hall (เวลาด้านล่างเป็นร่าง ปรับให้ตรงฤกษ์จริงได้เลย)
   schedule: [
-    // { time: '17:30', title: 'ลงทะเบียนและค็อกเทลต้อนรับ', zone: 'garden', note: 'มีเครื่องดื่มและของว่าง' },
-    // { time: '18:30', title: 'พิธีแลกแหวน', zone: 'garden' },
-    // { time: '19:00', title: 'งานเลี้ยงฉลอง', zone: 'hall' },
-    // { time: '20:30', title: 'ตัดเค้กและเต้นรำ', zone: 'hall' },
+    { time: '07:30', title: 'ลงทะเบียนและต้อนรับแขก', zone: 'hall', note: 'มีเครื่องดื่มและของว่างรอรับ' },
+    { time: '08:09', title: 'พิธีแห่ขันหมาก', zone: 'hall' },
+    { time: '09:09', title: 'พิธีหลั่งน้ำพระพุทธมนต์', zone: 'hall', main: true, note: 'ร่วมรดน้ำอวยพรบ่าวสาว' },
+    { time: '10:30', title: 'ถ่ายภาพร่วมกับบ่าวสาว', zone: 'hall' },
+    { time: '11:00', title: 'เลี้ยงอาหารกลางวัน', zone: 'hall', note: 'ถึงประมาณ 13:00 น.' },
   ],
 
   // ---------- ธีมงาน (Theme) ----------
@@ -73,6 +75,11 @@ window.RSVP_CONFIG = {
     // { src: 'photos/01.jpg', alt: 'เราสองคนที่ทะเล' },
     // { src: 'photos/02.jpg', alt: 'วันที่ขอแต่งงาน' },
   ],
+
+  // ---------- เพลงประกอบ (แขกกดปุ่มโน้ตมุมซ้ายล่างเพื่อเปิดเอง ไม่เล่นอัตโนมัติ) ----------
+  // ใส่ไฟล์เพลงที่มีสิทธิ์ใช้ เช่น 'music/our-song.mp3' (วางไว้ในโฟลเดอร์ rsvp/music)
+  // เว้นว่าง = ใช้เพลงกล่องดนตรีเบาๆ ที่การ์ดเล่นเองโดยไม่ต้องมีไฟล์
+  music: '',
 
   // ---------- ส่วนที่แขกมีส่วนร่วม ----------
   wishes: true,            // เปิดให้แขกฝากคำอวยพรและรูปความทรงจำ
@@ -105,15 +112,15 @@ window.RSVP_CONFIG = {
         // 'Parking on site: give our names at the gate',
       ],
       zones: {
-        // garden: 'Welcome drinks and the ring exchange',
-        // hall: 'Dinner reception',
-        // rooftop: 'After-party with a bridge view',
+        hall: 'Our morning ceremony and lunch reception',
       }
     },
     schedule: [
-      // { time: '17:30', title: 'Welcome drinks', zone: 'garden', note: 'Drinks and bites by the river' },
-      // { time: '18:30', title: 'Ring exchange & vows', zone: 'garden' },
-      // { time: '19:00', title: 'Dinner reception', zone: 'hall' },
+      { time: '07:30', title: 'Welcome & registration', zone: 'hall', note: 'Coffee and light bites waiting for you' },
+      { time: '08:09', title: 'Khan Maak procession', zone: 'hall', note: 'The groom’s joyful parade of gifts' },
+      { time: '09:09', title: 'Water blessing ceremony', zone: 'hall', main: true, note: 'Pour water over our hands and share your blessing' },
+      { time: '10:30', title: 'Photos with the couple', zone: 'hall' },
+      { time: '11:00', title: 'Lunch reception', zone: 'hall', note: 'Until about 1 pm' },
     ],
     theme: {
       name: '',            // e.g. 'Riverside garden at dusk'

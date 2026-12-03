@@ -12,7 +12,7 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
 | | |
 |---|---|
 | App (couple, login required) | https://moth-collab.github.io/Wedding-Plan/ → `index.html` |
-| Guest RSVP page | `https://moth-collab.github.io/Wedding-Plan/rsvp/?k=<rsvp_token>` → `rsvp/` (content/config in `rsvp/config.js`). English by default with a ภาษาไทย switch (`?lang=th`, remembered per device); English wording for couple-written text lives in `config.en`, static UI text in `DICT` + `T(th,en)` in `rsvp/index.html`. Opens with an envelope, then one full-screen page per section (scroll-snap) |
+| Guest RSVP page | `https://moth-collab.github.io/Wedding-Plan/rsvp/?k=<rsvp_token>` → `rsvp/` (content/config in `rsvp/config.js`). English by default with a ภาษาไทย switch (`?lang=th`, remembered per device); English wording for couple-written text lives in `config.en`, static UI text in `DICT` + `T(th,en)` in `rsvp/index.html`. Opens with an envelope, then one full-screen page per section (scroll-snap). `&to=Name` greets a guest by name and pre-fills the forms; live countdown (days · hours · minutes to the first schedule time); tap-to-play music (`config.music` file, else a synthesised music box) |
 | Guest quiz game | `https://moth-collab.github.io/Wedding-Plan/game/?k=<rsvp_token>` → `game/` (`?board=1` projector leaderboard, `?embed=1` app preview; demo questions when there is no token or no backend) |
 | Hosting | GitHub Pages, branch `main`, root. Every push to `main` deploys in ~1–2 min. No build step. |
 | Backend | Supabase project **`our-day`**, ref `izkgvtbqvokxksrppxlm` (org "moth-collab's Org", free plan, ap-southeast-1) |
@@ -26,7 +26,7 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
 - Rendering: each view is a function returning an HTML string (`vHome`, `vTasks`, `vBudget`, `vGuests`, `vGifts`,
   `vIdeas`, `vVendors`, `vCalendar`, `vOptions`, `vDay`, `vInvite`, `vWishes`, `vGame`). `render()` rebuilds `#main` and restores focus.
   Hash routes: `#home #tasks #budget #guests #gifts #ideas #vendors #calendar #options #day #invite #wishes #game`.
-- `venue3d.js` is the shared 3D venue (RARIN) used by the app's invite view (`mountVenue()`) and the RSVP page.
+- `venue3d.js` is the shared 3D venue (RARIN) used by the app's vendors view (`venueCard()` in `vVendors`, mounted by `mountVenue()`; `ACT.venueZone` jumps there from the invite view) and the RSVP page.
   Each zone has a lazily built interior: "เข้าไปเดินชม" / "Walk inside" switches to a first-person view (tap the floor to walk,
   drag to look, zone chips hop between rooms). `createVenue({lang:'en'})` gives English labels.
 - The "เราสองคน" page (`vUs`, `#us`) is removed from the menu (`#us` falls back to home; the function is still in the file).

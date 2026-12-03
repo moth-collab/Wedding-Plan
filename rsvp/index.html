@@ -391,12 +391,36 @@ footer.flo::before{display:none}
 .lang:hover{background:#FFFDFB;transform:translateY(-1px)}
 .lang:focus-visible{outline:2px solid var(--sage,#9E6266);outline-offset:2px}
 body.preview .lang{top:calc(70px + env(safe-area-inset-top,0px))}
+.lang{transition:background .2s,transform .2s,opacity .25s}
+html.typing .lang,html.typing .float,html.typing .music{opacity:0;pointer-events:none}
+.music{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:140;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(91,73,68,.16);background:rgba(255,253,250,.86);color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 22px -12px rgba(60,40,30,.55);transition:background .25s,color .25s,opacity .25s,transform .2s}
+.music svg{width:20px;height:20px;grid-area:1/1}
+.music .eq{grid-area:1/1;display:none;gap:3px;align-items:flex-end;height:16px}
+.music .eq i{width:3px;height:100%;border-radius:2px;background:currentColor;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+.music .eq i:nth-child(2){animation-delay:-.35s}.music .eq i:nth-child(3){animation-delay:-.7s}
+.music[aria-pressed="true"]{background:var(--sage,#9E6266);color:#fff;border-color:transparent}
+.music[aria-pressed="true"] svg{display:none}.music[aria-pressed="true"] .eq{display:flex}
+.music:active{transform:scale(.94)}
+.music:focus-visible{outline:2px solid var(--sage,#9E6266);outline-offset:2px}
+@keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.count{display:flex;justify-content:center;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.count .cd{display:inline-flex;flex-direction:column;align-items:center;min-width:3.3em}
+.count .cd b{font-family:var(--f-display);font-weight:400;font-size:1.55rem;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.count .cd small{font-size:.72rem;color:var(--ink-2);line-height:1.3}
+.count>i{font-style:normal;color:var(--gold);line-height:1.9}
+@media (prefers-reduced-motion: reduce){.music .eq i{animation:none}}
+@media (max-width:699px) and (max-height:900px){.cover.pg .arch{width:min(260px,62vw,26svh)}.cover.pg .count .cd b{font-size:1.35rem}}
+.close-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:4px 0 2px}
+.close-acts .btn2 svg{width:17px;height:17px}
+.cover .names,#mono,#footNames{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+@media (min-width:700px) and (max-height:860px){.cover.pg .arch{width:min(250px,27svh)}.cover.pg .names{font-size:clamp(2.4rem,7svh,3.2rem)}.cover.pg .inner{gap:8px}}
 html[lang="en"] .kicker,html[lang="en"] .env-letter-in i{font-family:var(--f-display);font-style:italic}
 </style>
 <script src="config.js"></script>
 </head>
 <body>
 <button type="button" class="lang" id="langBtn"></button>
+<button type="button" class="music" id="musicBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l11-2.5v12.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <div class="env" id="env" hidden>
   <div class="env-stage">
     <p class="env-to">ถึง แขกคนสำคัญของเรา</p>
@@ -527,7 +551,7 @@ html[lang="en"] .kicker,html[lang="en"] .env-letter-in i{font-family:var(--f-dis
 
 </main>
 
-<footer id="closing"><p class="names-s" id="footNames"></p><p>ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา</p><button type="button" class="btn2 again" id="toTop">กลับไปหน้าแรกของการ์ด</button></footer>
+<footer id="closing"><p class="names-s" id="footNames"></p><p>ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา</p><div class="close-acts" id="closeActs"></div><button type="button" class="btn2 again" id="toTop">กลับไปหน้าแรกของการ์ด</button></footer>
 <a class="cta float away" href="#rsvp" id="floatCta">ตอบรับคำเชิญ</a>
 
 <dialog id="lb" aria-label="รูปภาพ"><img id="lbImg" alt=""><div class="lb-bar"><button type="button" id="lbPrev">ก่อนหน้า</button><span id="lbCap"></span><button type="button" id="lbNext">ถัดไป</button><button type="button" id="lbClose">ปิด</button></div></dialog>
@@ -578,10 +602,13 @@ function translatePage(){if(!EN)return;const tw=document.createTreeWalker(docume
  nodes.forEach(n=>{const t=n.nodeValue.trim();if(t&&DICT[t])n.nodeValue=n.nodeValue.replace(t,DICT[t])});
  document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{['placeholder','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v&&DICT[v])el.setAttribute(a,DICT[v])})})}
 translatePage();
+/* personal touch: a link ending in &to=Ploy greets that guest by name and pre-fills the forms */
+const TO=(new URLSearchParams(location.search).get('to')||'').replace(/[<>]/g,'').trim().slice(0,40);
+if(TO){const th=/^คุณ/.test(TO)?TO:'คุณ'+TO;document.querySelector('.env-to').textContent=T(`ถึง ${th}`,`To ${TO}`);$('welcomeT').textContent=T(`ถึง ${th}`,`Dear ${TO}`);$('name').value=TO;$('w_name').value=TO}
 {const lb=document.getElementById('langBtn');lb.textContent=EN?'ภาษาไทย':'English';lb.lang=EN?'th':'en';lb.setAttribute('aria-label',EN?'อ่านการ์ดเป็นภาษาไทย':'Read the invitation in English');
  lb.onclick=()=>{const next=EN?'th':'en';try{localStorage.setItem('inv-lang',next);sessionStorage.setItem('inv-open','1');const at=[...document.querySelectorAll('.pg')].find(x=>{const r=x.getBoundingClientRect();return r.bottom>innerHeight*.4});if(at&&at.id)sessionStorage.setItem('inv-page',at.id)}catch(e){}
   const u=new URL(location.href);u.searchParams.delete('lang');u.hash='';location.replace(u.toString())}}
-const ICON={clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',dress:'<path d="M9 3h6l-1 4 4 13H6l4-13z"/>',avoid:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',cube:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',map:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/>'};
+const ICON={clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',dress:'<path d="M9 3h6l-1 4 4 13H6l4-13z"/>',avoid:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',cube:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',map:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',share:'<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 const ZONE_NAMES={garden:'Ring Garden',hall:'Rarin Hall',ballad:'Ballad Riverside',rooftop:'Rooftop',moonlight:'Moonlight'};
 if(!LIVE)document.body.classList.add('preview');
@@ -591,6 +618,7 @@ $('demo').hidden=LIVE;if(!LIVE&&TOKEN)$('demo').textContent=T('ลิงก์�
 $('names').innerHTML=`${esc(C.nameA)}<i>&amp;</i>${esc(C.nameB)}`;
 $('mono').innerHTML=`${esc((C.nameA||'').trim().charAt(0))}<i>&amp;</i>${esc((C.nameB||'').trim().charAt(0))}`;
 $('footNames').textContent=`${C.nameA} & ${C.nameB}`;
+let bloomAt=0;const bloom=()=>{const n=Date.now();if(n-bloomAt<900)return;bloomAt=n;celebrate(16);try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}};['names','mono','footNames'].forEach(id=>$(id).addEventListener('click',bloom));
 $('sideA').textContent=C.nameA;$('sideB').textContent=C.nameB;
 document.title=`${C.nameA} & ${C.nameB} · ${T('การ์ดเชิญ','Wedding invitation')}`;
 (function sprigs(){const sp=(x,y,rot,flip)=>{const leaves=[[.18,-14],[.34,16],[.5,-15],[.66,15],[.82,-12]];const len=120;let e='';leaves.forEach(([t,a],i)=>{const ly=-len*t;e+=`<ellipse cx="0" cy="${ly}" rx="${4.6-i*.5}" ry="${11-i*1.2}" transform="rotate(${a*flip} 0 ${ly}) translate(${a>0?7:-7} 0)"/>`});return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${flip<0?-1:1} 1)"><path d="M0 0 C 4 -40, -6 -80, 2 -${len}" fill="none" stroke-width="1.4"/>${e}<circle cx="2" cy="-${len+4}" r="3.2"/></g>`};$('sprigs').innerHTML=`<g fill="currentColor" stroke="currentColor">${sp(34,392,-14,1)}${sp(58,400,10,1)}${sp(266,392,14,-1)}${sp(242,400,-10,-1)}</g>`})();
@@ -670,7 +698,41 @@ function celebrate(n){if(REDUCE)return;for(let i=0;i<(n||34);i++)petal(true)}
 let drift=0;function ambient(){if(REDUCE||drift)return;drift=setInterval(()=>{if(!document.hidden)petal(false)},2200)}
 
 /* countdown counts up when the cover opens */
-function countUp(){const el=$('count');const to=+el.dataset.days;if(!to||REDUCE)return;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);el.textContent=cntText(Math.max(1,Math.round(to*e)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+/* live countdown: days · hours · minutes until guests arrive (Bangkok time) */
+let cdKey='',cdTimer=0;
+function cdTarget(){if(!isISO(C.weddingDate))return 0;const [y,m,d]=C.weddingDate.split('-').map(Number);const st=(sched[0]&&sched[0].time)||C.ceremonyTime||C.partyTime;const [h,mi]=(isTime(st)?st:'09:00').split(':').map(Number);return Date.UTC(y,m-1,d,h-7,mi)}
+function cdParts(){const ms=cdTarget()-Date.now();if(ms<=0)return null;const m=Math.floor(ms/6e4);return {d:Math.floor(m/1440),h:Math.floor(m%1440/60),m:m%60}}
+function cdRender(days){const el=$('count');const p=cdParts();if(!p){clearInterval(cdTimer);if(el.querySelector('.cd'))el.textContent=T('วันนี้คือวันของเรา','Today is our day');return}
+ const d=days==null?p.d:days,key=d+':'+p.h+':'+p.m;if(key===cdKey)return;cdKey=key;
+ const L=EN?[p.d===1?'day':'days',p.h===1?'hour':'hours',p.m===1?'minute':'minutes']:['วัน','ชั่วโมง','นาที'];
+ el.setAttribute('role','timer');el.setAttribute('aria-label',EN?`${p.d} days ${p.h} hours ${p.m} minutes to go`:`อีก ${p.d} วัน ${p.h} ชั่วโมง ${p.m} นาที`);
+ el.innerHTML=[[d,L[0]],[p.h,L[1]],[p.m,L[2]]].map(([n,l])=>`<span class="cd" aria-hidden="true"><b>${n.toLocaleString(LOC)}</b><small>${l}</small></span>`).join('<i aria-hidden="true">·</i>')}
+if(cdParts()){cdRender();cdTimer=setInterval(()=>{if(!document.hidden)cdRender()},1000)}
+function countUp(){const p=cdParts();if(!p||REDUCE||!p.d)return;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);cdRender(Math.round(p.d*e));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+/* music: only ever starts from a tap. config.music plays the couple's own song; otherwise a soft music-box tune is synthesised */
+const MUSIC=(()=>{const btn=$('musicBtn');let on=false,audio=null,ctx=null,bus=null,timer=0,next=0,step=0;
+ const label=()=>{btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',on?T('ปิดเพลง','Pause music'):T('เปิดเพลงประกอบ','Play music'))};label();
+ const hz=n=>440*Math.pow(2,(n-69)/12);
+ // an original lullaby in D: D · Bm · G · A, music-box arpeggios over a soft bass and a slow melody
+ const CH=[[62,66,69,74],[59,62,66,71],[55,59,62,67],[57,61,64,69]],ARP=[0,1,2,3,2,1,2,3],MEL=[78,76,74,73,74,71,74,78,79,78,74,76,73,76,74,71];
+ function tone(t,n,dur,vol,type){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz(n);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.05)}
+ function tick(){const e=60/74/2;while(next<ctx.currentTime+.35){const bar=Math.floor(step/8)%4,i=step%8,ch=CH[bar];
+   tone(next,ch[ARP[i]]+12,1.6,.05,'sine');tone(next,ch[ARP[i]]+24,.5,.012,'triangle');
+   if(i===0||i===4)tone(next,ch[0]-12,2.2,.07,'sine');
+   if(i%2===0){const n=MEL[(Math.floor(step/2))%16];if((step/2)%4!==3)tone(next,n,1.4,.045,'sine')}
+   next+=e;step++}}
+ function synthOn(){if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();const master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+   const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.connect(master);
+   const dl=ctx.createDelay(1);dl.delayTime.value=.34;const fb=ctx.createGain();fb.gain.value=.3;const wet=ctx.createGain();wet.gain.value=.35;dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(lp);
+   bus=ctx.createGain();bus.connect(lp);bus.connect(dl);bus.master=master}
+  ctx.resume();const g=bus.master.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.9,t+1.2);next=Math.max(next,t+.05);tick();timer=setInterval(tick,120);return true}
+ function synthOff(){clearInterval(timer);if(!ctx)return;const g=bus.master.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.5);setTimeout(()=>{if(!on)ctx.suspend()},600)}
+ function play(){if(C.music){if(!audio){audio=new Audio(C.music);audio.loop=true;audio.preload='auto'}audio.volume=.7;return audio.play().then(()=>true).catch(()=>false)}return Promise.resolve(synthOn())}
+ function stop(){if(audio)audio.pause();else synthOff()}
+ btn.onclick=async()=>{if(on){on=false;stop();label();return}on=true;label();const ok=await play();if(!ok){on=false;label()}};
+ document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden){if(audio)audio.pause();else if(ctx)ctx.suspend()}else{if(audio)audio.play().catch(()=>{});else if(ctx)ctx.resume()}});
+ return {get on(){return on}}})();
 
 let started=false;
 function startPages(){if(started)return;started=true;
@@ -685,7 +747,7 @@ else{
  env.hidden=false;root.classList.add('env-lock');
  $('envNames').textContent=`${C.nameA} & ${C.nameB}`;$('envMono').textContent=`${(C.nameA||'').trim().charAt(0)}${(C.nameB||'').trim().charAt(0)}`;
  const btn=$('envOpen');setTimeout(()=>btn.focus({preventScroll:true}),60);
- btn.onclick=()=>{if(env.classList.contains('open'))return;env.classList.add('open');try{sessionStorage.setItem('inv-open','1')}catch(e){}
+ btn.onclick=()=>{if(env.classList.contains('open'))return;env.classList.add('open');try{navigator.vibrate&&navigator.vibrate([12,60,20])}catch(e){}try{sessionStorage.setItem('inv-open','1')}catch(e){}
   setTimeout(()=>celebrate(30),REDUCE?0:520);
   setTimeout(()=>{env.classList.add('done');root.classList.remove('env-lock');scrollTo(0,0);startPages();$('names').focus({preventScroll:true})},REDUCE?0:1750);
   setTimeout(()=>env.remove(),REDUCE?400:2700)}}
@@ -722,15 +784,22 @@ form.addEventListener('submit',async e=>{e.preventDefault();$('formErr').hidden=
  btn.disabled=false;btn.textContent=T('ส่งคำตอบ','Send my reply');
  if(!res||!res.ok){const x=$('formErr');x.textContent=ERRS[res&&res.error]||ERRS.server;x.hidden=false;return}
  thanks(d,res)});
+const START=(sched[0]&&sched[0].time)||C.ceremonyTime||C.partyTime;
 const icsTime=t=>{const [h,m]=(isTime(t)?t:'18:00').split(':').map(Number);return new Date(toUTC(C.weddingDate)+((h-7)*60+m)*6e4).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')};
 const where=()=>[V.name,V.address].filter(Boolean).join(' ');
-function gcalLink(){if(!isISO(C.weddingDate))return '';const p=new URLSearchParams({action:'TEMPLATE',text:T(`งานแต่งงาน ${C.nameA} & ${C.nameB}`,`Wedding of ${C.nameA} & ${C.nameB}`),dates:`${icsTime(C.partyTime)}/${icsTime(C.endTime||'22:00')}`,location:where(),details:mapLink||''});return 'https://calendar.google.com/calendar/render?'+p.toString()}
-function icsUrl(){if(!isISO(C.weddingDate))return '';const e=s=>String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//OUR DAY//RSVP//TH','BEGIN:VEVENT','UID:ourday-'+C.weddingDate+'@rsvp','DTSTAMP:'+now,'DTSTART:'+icsTime(C.partyTime),'DTEND:'+icsTime(C.endTime||'22:00'),'SUMMARY:'+e(T(`งานแต่งงาน ${C.nameA} & ${C.nameB}`,`Wedding of ${C.nameA} & ${C.nameB}`)),'LOCATION:'+e(where()),'DESCRIPTION:'+e(mapLink||''),'END:VEVENT','END:VCALENDAR'].join('\r\n');return URL.createObjectURL(new Blob([ics],{type:'text/calendar'}))}
+function gcalLink(){if(!isISO(C.weddingDate))return '';const p=new URLSearchParams({action:'TEMPLATE',text:T(`งานแต่งงาน ${C.nameA} & ${C.nameB}`,`Wedding of ${C.nameA} & ${C.nameB}`),dates:`${icsTime(START)}/${icsTime(C.endTime||'22:00')}`,location:where(),details:mapLink||''});return 'https://calendar.google.com/calendar/render?'+p.toString()}
+function icsUrl(){if(!isISO(C.weddingDate))return '';const e=s=>String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//OUR DAY//RSVP//TH','BEGIN:VEVENT','UID:ourday-'+C.weddingDate+'@rsvp','DTSTAMP:'+now,'DTSTART:'+icsTime(START),'DTEND:'+icsTime(C.endTime||'22:00'),'SUMMARY:'+e(T(`งานแต่งงาน ${C.nameA} & ${C.nameB}`,`Wedding of ${C.nameA} & ${C.nameB}`)),'LOCATION:'+e(where()),'DESCRIPTION:'+e(mapLink||''),'END:VEVENT','END:VCALENDAR'].join('\r\n');return URL.createObjectURL(new Blob([ics],{type:'text/calendar'}))}
 function thanks(d,res){form.hidden=true;celebrate();const t=$('thanks');const yes=d.rsvp==='yes';
  const calNote=yes&&isISO(C.weddingDate)?(res.invited?(EN?`<p>We’ve sent a calendar invite to <b>${esc(d.email)}</b>. Tap “Yes” in that email to put the day in your calendar.</p>`:`<p>เราส่งคำเชิญในปฏิทินไปที่ <b>${esc(d.email)}</b> แล้ว กด “ตอบรับ” ในอีเมลเพื่อให้วันงานขึ้นในปฏิทินของคุณ</p>`):`<p>${T('บันทึกวันงานไว้ในปฏิทินของคุณได้เลย','Save the date in your calendar.')}</p><div class="cal-btns"><a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${T('เพิ่มใน Google Calendar','Add to Google Calendar')}</a><a class="btn2" href="${icsUrl()}" download="our-day.ics">${T('ปฏิทินอื่น (.ics)','Other calendars (.ics)')}</a></div>`):'';
  t.innerHTML=`<div class="orn" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="13" r="5.5"/><circle cx="15" cy="13" r="5.5"/></svg></div><h2>${yes?T('แล้วพบกันในวันงาน','See you on the day'):d.rsvp==='maybe'?T('ขอบคุณที่แจ้งเรา','Thanks for letting us know'):T('ขอบคุณที่ส่งใจมา','Thank you for your love')}</h2><p class="lead">${EN?(yes?`Thank you, ${esc(d.name)}, for saying yes${d.plus?` with ${d.plus} ${d.plus===1?'guest':'guests'}`:''}.`:d.rsvp==='maybe'?'Once you know, come back to this page and send a new reply. We’ll update it.':`We’ll miss you. Thank you, ${esc(d.name)}, for your kind wishes.`):(yes?`ขอบคุณ ${esc(d.name)} ที่ตอบรับ${d.plus?` พร้อมผู้ติดตาม ${d.plus} คน`:''}`:d.rsvp==='maybe'?'ถ้าตัดสินใจได้แล้ว กลับมาที่หน้านี้แล้วส่งคำตอบใหม่ได้เลย ระบบจะอัปเดตให้':`เสียดายที่ไม่ได้เจอกัน ขอบคุณ ${esc(d.name)} สำหรับคำอวยพร`)}</p>${calNote}${res.demo?`<p class="hint">${T('(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)','(Preview: nothing was actually sent)')}</p>`:''}<button type="button" class="linkbtn" id="again">${T('แก้ไขคำตอบ','Change my reply')}</button>`;
  t.hidden=false;t.focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'center'});$('again').onclick=()=>{t.hidden=true;form.hidden=false;form.elements.name.focus()};
  if(!$('w_name').value)$('w_name').value=d.name}
+
+/* ---- closing: save the date + share ---- */
+{const acts=[];if(isISO(C.weddingDate))acts.push(`<a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${ic('cal')} ${T('บันทึกวันงานในปฏิทิน','Save the date')}</a>`);
+ acts.push(`<button type="button" class="btn2" id="shareBtn">${ic('share')} ${T('แชร์การ์ดนี้','Share this card')}</button>`);$('closeActs').innerHTML=acts.join('');
+ $('shareBtn').onclick=async()=>{const u=new URL(location.href);u.searchParams.delete('to');u.searchParams.delete('lang');u.hash='';const b=$('shareBtn');const data={title:document.title,text:T(`ขอเชิญร่วมงานมงคลสมรสของ ${C.nameA} & ${C.nameB}`,`${C.nameA} & ${C.nameB} are getting married`),url:u.toString()};
+  try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.url);b.lastChild.textContent=' '+T('คัดลอกลิงก์แล้ว','Link copied')}}catch(e){}}}
 
 /* ---- wishes + memory photos ---- */
 const wform=$('wform');const picks=[];const MAXP=3;

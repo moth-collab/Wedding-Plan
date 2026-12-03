@@ -62,7 +62,7 @@ const CSS = `
 .v3d-wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--v3d-ink2);font-size:.9rem;padding:20px;z-index:1}
 .v3d-wait svg{width:120px;height:70px;color:var(--v3d-gold);margin:0 auto 10px;display:block}
 .v3d-labels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
-.v3d-lab{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;transform:translate(-50%,-100%);font:inherit;font-size:.8rem;line-height:1.2;white-space:nowrap;padding:6px 11px 6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,253,248,.86);color:#2C2823;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 18px -8px rgba(40,30,15,.45);transition:opacity .25s,background .2s,transform .2s;will-change:left,top}
+.v3d-lab{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;transform:translate(-50%,-100%);font:inherit;font-size:.8rem;line-height:1.2;white-space:nowrap;padding:6px 11px 6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,253,248,.86);color:#2C2823;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 18px -8px rgba(40,30,15,.45);transition:opacity .25s,background .2s;will-change:transform}
 .v3d-lab::after{content:"";position:absolute;left:50%;bottom:-7px;width:1px;height:7px;background:rgba(255,253,248,.9)}
 .v3d-lab i{width:8px;height:8px;border-radius:50%;background:var(--v3d-gold);flex:none;box-shadow:0 0 0 3px rgba(199,164,106,.24)}
 .v3d-lab.used i{background:var(--v3d-acc);box-shadow:0 0 0 3px rgba(201,143,145,.28)}
@@ -105,7 +105,7 @@ const CSS = `
   .v3d-stage{aspect-ratio:4/5;min-height:340px;border-radius:20px}
   .v3d-info{grid-template-columns:minmax(0,1fr);padding:14px 16px}
   .v3d-facts{justify-content:flex-start}
-  .v3d-note{max-width:calc(100% - 110px)}
+  .v3d-note{max-width:calc(100% - 162px);line-height:1.35}
 }
 @media (prefers-reduced-motion: reduce){.v3d-stage,.v3d-stage canvas,.v3d-lab{transition:none}}
 .v3d-veil{position:absolute;inset:0;z-index:2;background:radial-gradient(circle at 50% 45%,#FFFDF9,#F2E6DE);opacity:0;pointer-events:none;transition:opacity .38s ease}
@@ -117,7 +117,7 @@ const CSS = `
 @keyframes v3dPop{from{transform:scale(.6);opacity:0}}
 .v3d-spot{pointer-events:none;font-size:.76rem;background:rgba(255,253,248,.93)}
 .v3d-spot i{background:var(--v3d-acc)}
-.v3d[data-inside="1"] .v3d-stage canvas{cursor:crosshair}
+.v3d[data-inside="1"] .v3d-stage canvas{cursor:crosshair;touch-action:none}
 @media (max-width:440px){.v3d-seg button span{display:none}.v3d-seg button{padding:6px 9px}}
 @media (prefers-reduced-motion: reduce){.v3d-veil{transition:none}.v3d-enter{animation:none}}
 `;
@@ -548,20 +548,21 @@ function buildEngine(T, stage, labelBtns, o) {
     while (v.th - fly.from.th > Math.PI) fly.from.th += Math.PI * 2;
     while (fly.from.th - v.th > Math.PI) fly.from.th -= Math.PI * 2;
     selected = VIEWS[k] && k !== 'overview' ? k : null;
+    if (selected) prep(selected);   // build that room quietly so walking in is instant
     idleSince = performance.now();
   }
   let selected = null;
 
   /* controls: drag to orbit, pinch / ctrl+wheel / buttons to zoom, arrows on keyboard */
-  const ptrs = new Map(); let pinch0 = 0, idleSince = performance.now(), dragged = false;
+  const ptrs = new Map(); let pinch0 = 0, idleSince = performance.now(), dragged = false, dragSum = 0;
   const clampPh = v => Math.min(1.38, Math.max(.32, v));
   const clampR = v => Math.min(110, Math.max(12, v));
-  canvas.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY}); dragged = false; fly.dur = 0; if (ptrs.size === 2) pinch0 = dist(); if (e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY}); dragged = false; dragSum = 0; fly.dur = 0; if (ptrs.size === 2) pinch0 = dist(); if (e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', e => {
     const p = ptrs.get(e.pointerId); if (!p) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
     if (room) {
-      if (ptrs.size === 1) { look.yaw += dx * .0055; if (e.pointerType === 'mouse') look.pitch = clampP(look.pitch + dy * .004); if (Math.abs(dx) + Math.abs(dy) > 3) dragged = true; }
+      if (ptrs.size === 1) { look.yaw += dx * .0052; look.pitch = clampP(look.pitch + dy * .0042); dragSum += Math.abs(dx) + Math.abs(dy); if (dragSum > 6) dragged = true; }
       else if (ptrs.size === 2) { const d = dist(); if (pinch0) look.fov = clampF(look.fov * pinch0 / d); pinch0 = d; dragged = true; }
       look.idle = performance.now(); return;
     }
@@ -651,7 +652,7 @@ function buildEngine(T, stage, labelBtns, o) {
       const b = labelBtns[k]; v3.copy(anchors[k]).project(camera);
       const off = v3.z > 1 || v3.x < -1.05 || v3.x > 1.05 || v3.y < -1.05 || v3.y > 1.1;
       b.classList.toggle('off', off);
-      if (!off) { b.style.left = ((v3.x + 1) / 2 * W).toFixed(1) + 'px'; b.style.top = ((1 - v3.y) / 2 * H - 6).toFixed(1) + 'px'; }
+      if (!off) b.style.transform = `translate3d(${((v3.x + 1) / 2 * W).toFixed(1)}px,${((1 - v3.y) / 2 * H - 6).toFixed(1)}px,0) translate(-50%,-100%)`;
     }
   }
 
@@ -884,11 +885,13 @@ function buildEngine(T, stage, labelBtns, o) {
   }
 
   const rooms = {}, rcam = new T.PerspectiveCamera(62, 1.6, .1, 900);
-  const look = {yaw: 0, pitch: 0, fov: 62, t0: 0, idle: 0, x: 0, z: 0, gx: 0, gz: 0, bob: 0};
+  const look = {yaw: 0, pitch: 0, cy: 0, cp: 0, fov: 62, t0: 0, idle: 0, x: 0, z: 0, gx: 0, gz: 0, vx: 0, vz: 0, bob: 0};
   const clampP = v => Math.min(.5, Math.max(-.6, v)), clampF = v => Math.min(78, Math.max(28, v));
   const labelsEl = stage.querySelector('.v3d-labels'), veil = stage.querySelector('.v3d-veil');
   const floorPlane = new T.Plane(new T.Vector3(0, 1, 0), 0), ray = new T.Raycaster(), hit = new T.Vector3(), ndc = new T.Vector2();
-  let room = null, swapT = 0, spotEls = [];
+  let room = null, swapT = 0, swapSeq = 0, spotEls = [];
+  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 1500}) : f => setTimeout(f, 400);
+  function prep(zone) { if (!ZONE_ORDER.includes(zone) || rooms[zone]) return; idle(() => { if (!rooms[zone]) rooms[zone] = buildRoom(zone); }); }
   function fence(x, z) {   // keep the walker inside the room
     if (room.ring) {
       const [rx, rz, rr] = room.ring, dx = x - rx, dz = z - rz, d = Math.hypot(dx, dz);
@@ -911,22 +914,29 @@ function buildEngine(T, stage, labelBtns, o) {
   function step(n) { goal(look.gx - Math.sin(look.yaw) * n, look.gz - Math.cos(look.yaw) * n); }
   function setSpots(list) {
     spotEls.forEach(s => s.el.remove());
-    spotEls = list.map(s => { const b = document.createElement('span'); b.className = 'v3d-lab v3d-spot off'; b.innerHTML = `<i aria-hidden="true"></i>${esc(o.en ? s.e : s.t)}`; labelsEl.appendChild(b); return {el: b, p: new T.Vector3(s.p[0], s.p[1], s.p[2])}; });
+    spotEls = list.map(s => { const b = document.createElement('span'); b.className = 'v3d-lab v3d-spot off'; b.innerHTML = `<i aria-hidden="true"></i>${esc(o.en ? s.e : s.t)}`; labelsEl.appendChild(b); return {el: b, off: true, p: new T.Vector3(s.p[0], s.p[1], s.p[2])}; });
   }
+  // Fade to a veil, swap scenes behind it, and only lift it once the new room's shaders are compiled (no first-frame hitch).
   function veilSwap(fn) {
-    clearTimeout(swapT);
-    if (o.reduce || !veil) { fn(); return; }
+    clearTimeout(swapT); const seq = ++swapSeq;
+    if (o.reduce || !veil) { Promise.resolve(fn(seq)).catch(() => {}); return; }
     veil.classList.add('on');
-    swapT = setTimeout(() => { fn(); requestAnimationFrame(() => veil.classList.remove('on')); }, 380);
+    swapT = setTimeout(async () => {
+      try { await fn(seq); } catch (e) { console.warn('venue3d:', e); }
+      if (seq === swapSeq) requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.remove('on')));
+    }, 380);
   }
   function enterRoom(zone) {
-    veilSwap(() => {
-      room = rooms[zone] || (rooms[zone] = buildRoom(zone));
-      room.applyMode(modeT);
-      room.scene.add(walkMark); walkMark.material.opacity = 0;
+    veilSwap(async seq => {
+      const r = rooms[zone] || (rooms[zone] = buildRoom(zone));
+      r.applyMode(modeT); r.scene.add(walkMark);
+      if (!r.ready) { try { if (renderer.compileAsync) await renderer.compileAsync(r.scene, rcam); } catch (e) {} r.ready = true; }
+      if (seq !== swapSeq) return;
+      room = r; walkMark.material.opacity = 0;
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); renderer.setSize(W, H, false);   // interiors are fill-heavy; keep phones at 60fps
       const v = room.view;
-      look.yaw = v.yaw; look.pitch = v.pitch; look.fov = 62; look.t0 = performance.now(); look.idle = look.t0;
-      look.x = look.gx = v.pos[0]; look.z = look.gz = v.pos[2];
+      look.yaw = look.cy = v.yaw; look.pitch = look.cp = v.pitch; look.fov = 62; look.t0 = performance.now(); look.idle = look.t0;
+      look.x = look.gx = v.pos[0]; look.z = look.gz = v.pos[2]; look.vx = look.vz = 0; look.bob = 0;
       setSpots(room.spots);
       for (const z in labelBtns) labelBtns[z].classList.add('off');
       canvas.setAttribute('aria-label', o.L.ariaIn);
@@ -935,6 +945,7 @@ function buildEngine(T, stage, labelBtns, o) {
   function exitRoom(zone) {
     veilSwap(() => {
       room = null; setSpots([]);
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H, false);
       const v = VIEWS[zone] || VIEWS.overview;
       cur.t.set(v.t[0], v.t[1], v.t[2]); cur.th = v.th; cur.ph = v.ph; cur.r = v.r * .45;   // start close, then pull back out
       flyTo(zone);
@@ -942,31 +953,35 @@ function buildEngine(T, stage, labelBtns, o) {
     });
   }
   function roomFrame(now, dt) {
-    const v = room.view, k = o.reduce ? 1 : Math.min(1, (now - look.t0) / 1700), e = 1 - Math.pow(1 - k, 3);
-    // walk toward the tapped spot with a soft ease and a hint of footstep bob
+    const v = room.view, k = o.reduce ? 1 : Math.min(1, (now - look.t0) / 1700), e = .5 - .5 * Math.cos(Math.PI * k);   // gentle in and out
+    // walking: steer toward the tapped spot, ease into a stroll and slow down on arrival
     const wx = look.gx - look.x, wz = look.gz - look.z, wd = Math.hypot(wx, wz);
-    if (wd > .01) {
-      const sp = Math.min(wd, dt * Math.min(3.2, .6 + wd * 1.4));
-      look.x += wx / wd * sp; look.z += wz / wd * sp;
-      if (!o.reduce) look.bob += sp * 5.5;
-      if (wd > .6 && !ptrs.size) {   // turn gently toward where you're walking
-        let want = Math.atan2(-wx, -wz), d = want - look.yaw;
-        while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
-        if (Math.abs(d) < 1.3) look.yaw += d * Math.min(1, dt * 1.6);
-      }
-    } else if (!o.reduce && k >= 1 && now - look.idle > 6000 && !ptrs.size) look.yaw += dt * .04;   // slow look-around when idle
-    walkMark.material.opacity = Math.max(0, walkMark.material.opacity - dt * (wd > .05 ? .25 : 1.6));
-    const bob = Math.sin(look.bob) * .025 * Math.min(1, wd * 2);
+    const vmax = Math.min(2.2, wd * 1.7), tvx = wd > .004 ? wx / wd * vmax : 0, tvz = wd > .004 ? wz / wd * vmax : 0;
+    const acc = o.reduce ? 1 : 1 - Math.exp(-dt * 4.5);
+    look.vx += (tvx - look.vx) * acc; look.vz += (tvz - look.vz) * acc;
+    look.x += look.vx * dt; look.z += look.vz * dt;
+    const speed = Math.hypot(look.vx, look.vz);
+    if (!o.reduce) look.bob += speed * dt * 6.2;
+    if (speed > .5 && wd > .8 && !ptrs.size) {   // turn softly toward where you're heading
+      let d = Math.atan2(-look.vx, -look.vz) - look.yaw;
+      while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
+      if (Math.abs(d) < 1.2) look.yaw += d * Math.min(1, dt * 1.1);
+    } else if (!o.reduce && k >= 1 && speed < .05 && now - look.idle > 6000 && !ptrs.size) look.yaw += dt * .035;   // slow look-around when idle
+    // the view glides after the finger instead of snapping to every pointer event
+    const g = o.reduce ? 1 : 1 - Math.exp(-dt * 11);
+    look.cy += (look.yaw - look.cy) * g; look.cp += (look.pitch - look.cp) * g;
+    walkMark.material.opacity = Math.max(0, walkMark.material.opacity - dt * (wd > .05 ? .3 : 1.8));
+    const bob = Math.sin(look.bob) * .014 * Math.min(1, speed / 1.2);
     rcam.position.set(lerp(v.from[0], look.x, e), lerp(v.from[1], v.pos[1], e) + bob, lerp(v.from[2], look.z, e));
-    rcam.rotation.set(look.pitch, look.yaw + (1 - e) * .4, 0, 'YXZ');
+    rcam.rotation.set(look.cp, look.cy + (1 - e) * .35, 0, 'YXZ');
     const want = Math.min(88, look.fov * (W / H < 1 ? 1.28 : 1));
-    rcam.aspect = W / H; rcam.fov += (want - rcam.fov) * Math.min(1, dt * 9); rcam.updateProjectionMatrix();
+    rcam.aspect = W / H; rcam.fov += (want - rcam.fov) * Math.min(1, dt * 8); rcam.updateProjectionMatrix();
     renderer.render(room.scene, rcam);
-    for (const s of spotEls) {
-      v3.copy(s.p).project(rcam);
+    for (const sp of spotEls) {
+      v3.copy(sp.p).project(rcam);
       const off = v3.z > 1 || v3.x < -1.02 || v3.x > 1.02 || v3.y < -1.05 || v3.y > 1.08;
-      s.el.classList.toggle('off', off);
-      if (!off) { s.el.style.left = ((v3.x + 1) / 2 * W).toFixed(1) + 'px'; s.el.style.top = ((1 - v3.y) / 2 * H - 6).toFixed(1) + 'px'; }
+      if (off !== sp.off) { sp.off = off; sp.el.classList.toggle('off', off); }
+      if (!off) sp.el.style.transform = `translate3d(${((v3.x + 1) / 2 * W).toFixed(1)}px,${((1 - v3.y) / 2 * H - 6).toFixed(1)}px,0) translate(-50%,-100%)`;
     }
   }
 
@@ -975,7 +990,7 @@ function buildEngine(T, stage, labelBtns, o) {
     zoom(f) { if (room) { look.fov = clampF(look.fov * f); look.idle = performance.now(); return; } fly.dur = 0; fly.to = null; cur.r = clampR(cur.r * f); idleSince = performance.now(); },
     setMode(m) { modeGoal = m === 'night' ? 1 : 0; if (o.reduce) { modeT = modeGoal; applyMode(modeT); if (room) room.applyMode(modeT); } },
     enterRoom, exitRoom,
-    resetLook() { if (!room) return; look.yaw = room.view.yaw; look.pitch = room.view.pitch; look.fov = 62; look.gx = room.view.pos[0]; look.gz = room.view.pos[2]; },
+    resetLook() { if (!room) return; look.yaw = room.view.yaw; look.pitch = room.view.pitch; look.fov = 62; look.gx = room.view.pos[0]; look.gz = room.view.pos[2]; look.idle = performance.now(); },
     dispose() { ro.disconnect(); clearTimeout(swapT); renderer.dispose(); [scene, ...Object.values(rooms).map(r => r.scene)].forEach(sc => sc.traverse(n => { if (n.geometry) n.geometry.dispose(); })); canvas.remove(); }
   };
 }
