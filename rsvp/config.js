@@ -96,6 +96,7 @@ window.RSVP_CONFIG = {
   // เพลงจาก YouTube (แนะนำ): ใส่ลิงก์วิดีโอทางการ การ์ดจะฝังเครื่องเล่นของ YouTube ไว้ในหน้า "ถึงแขกคนสำคัญ"
   // ไม่ต้องเก็บไฟล์เพลงเอง จึงไม่มีปัญหาลิขสิทธิ์ · musicStart = เริ่มที่วินาทีไหน
   musicYouTube: 'https://youtu.be/-BjZmE2gtdo',   // Taylor Swift - Lover (Official Music Video)
+  songTitle: 'Lover · Taylor Swift',   // ชื่อเพลงที่ขึ้นสั้นๆ ตอนเพลงเริ่ม
   musicStart: 0,
   music: '',
 
