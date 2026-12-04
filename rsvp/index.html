@@ -8,7 +8,7 @@
 <!-- ตัวอย่างลิงก์เวลาแชร์ใน LINE / Facebook (og:image ต้องเป็น URL เต็ม) -->
 <meta property="og:title" content="Moth &amp; Mon · You’re invited to our wedding">
 <meta property="og:description" content="27 October 2027 · RARIN, Bangkok · Please RSVP so we can save you a seat">
-<meta property="og:image" content="https://moth-collab.github.io/Wedding-Plan/rsvp/img/og.jpg">
+<meta property="og:image" content="https://moth-collab.github.io/Wedding-Plan/rsvp/img/og-v2.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -408,7 +408,7 @@ html.typing .lang,html.typing .float,html.typing .music{opacity:0;pointer-events
 /* our song (YouTube player, kept visible as YouTube requires) */
 .song{margin:28px auto 0;width:min(100%,420px);text-align:center}
 .song-k{font-size:.84rem;color:var(--ink-2);margin:0 0 8px}
-.song-frame{position:relative;aspect-ratio:16/9;min-height:200px;border-radius:18px;overflow:hidden;background:#2B211E;border:1px solid var(--line);box-shadow:0 18px 36px -24px rgba(60,40,30,.6);transition:box-shadow .3s}
+.song-frame{position:relative;aspect-ratio:16/9;min-height:200px;width:100%;border-radius:18px;overflow:hidden;background:#2B211E;border:1px solid var(--line);box-shadow:0 18px 36px -24px rgba(60,40,30,.6);transition:box-shadow .3s}
 .song-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .song-hint{display:none;font-size:.88rem;color:var(--sage-deep);margin:10px 0 0}
 .song.nudge .song-hint{display:block}
@@ -644,6 +644,39 @@ html.loading,html.loading body{overflow:hidden}
 .close-rose{width:clamp(120px,34vw,170px);height:auto;margin:0 auto 4px;filter:drop-shadow(0 14px 18px rgba(150,80,85,.18));transform-origin:50% 92%;animation:roseSway 6s ease-in-out infinite}
 @keyframes roseSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
 @media (prefers-reduced-motion: reduce){.close-rose{animation:none}}
+/* ---- page dots ---- */
+.pgdots{position:fixed;right:max(2px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;padding:6px 0;border-radius:999px;background:rgba(255,252,250,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .3s}
+.pgdots button{display:grid;place-items:center;width:16px;height:19px;padding:0;border:0;background:none;cursor:pointer}
+.pgdots i{display:block;width:6px;height:6px;border-radius:999px;background:rgba(158,98,102,.3);transition:height .35s cubic-bezier(.16,1,.3,1),background .3s}
+.pgdots button[aria-current] i{height:16px;background:var(--sage)}
+.pgdots button:focus-visible{outline:2px solid var(--sage);outline-offset:1px;border-radius:6px}
+html.typing .pgdots,html.loading .pgdots{opacity:0;pointer-events:none}
+@media (min-width:900px){.pgdots{right:18px;padding:8px 2px}.pgdots button{width:22px;height:24px}.pgdots i{width:8px;height:8px}.pgdots button[aria-current] i{height:20px}}
+/* ---- FAQ under the theme ---- */
+.faq-wrap{margin-top:30px}
+.faq-wrap .faq{margin-top:12px}
+/* ---- welcome: upright Thai, balanced lines; the song as a polaroid ---- */
+.welcome-text{text-wrap:balance}
+html[lang="th"] .welcome-text{font-style:normal;font-weight:400}
+.song{width:min(100%,384px)}
+.song-pola{background:#FFFDFB;padding:10px 10px 2px;border-radius:5px;box-shadow:0 0 0 1px rgba(140,96,88,.1),0 22px 36px -22px rgba(91,73,68,.55);transform:rotate(-1.4deg)}
+.song-pola .song-frame{border-radius:2px;border:0;box-shadow:none}
+.song-pola .song-k{font-family:var(--f-script);font-size:1.5rem;line-height:1.6;color:var(--ink);margin:4px 0 4px}
+/* ---- photos: a swipeable row of polaroids ---- */
+.gallery{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:22px calc(50% - min(37vw,150px,18svh)) 26px;margin-top:8px;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+.gallery button,.gallery button:first-child,.gallery button:nth-child(2),.gallery button:nth-child(3){flex:none;width:min(74vw,300px,36svh);aspect-ratio:auto;grid-column:auto;grid-row:auto;scroll-snap-align:center;background:#FFFDFB;border-radius:4px;padding:10px 10px 0;overflow:visible;cursor:zoom-in;box-shadow:0 0 0 1px rgba(140,96,88,.08),0 22px 34px -20px rgba(91,73,68,.5);transform:rotate(var(--tilt,0deg));transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.gallery button.cur{transform:rotate(0deg) scale(1.02)}
+.gallery button:hover img{transform:none}
+.pola-img{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:var(--gold-soft)}
+.pola-cap{display:block;font-family:var(--f-script);font-size:1.35rem;line-height:1.6;color:var(--ink);padding:4px 6px 8px;min-height:2.9em;text-align:center}
+.pg .gallery>button.rv{clip-path:none;opacity:0;transform:translateY(26px) rotate(var(--tilt,0deg))}
+.pg.in .gallery>button.rv{clip-path:none;opacity:1;transform:rotate(var(--tilt,0deg))}
+.pg.in .gallery>button.rv.cur{transform:rotate(0deg) scale(1.02)}
+.pola-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px;color:var(--ink-2);font-size:.86rem;font-variant-numeric:tabular-nums}
+.pn-b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,253,251,.85);color:var(--ink);cursor:pointer}
+.pn-b svg{width:18px;height:18px}
+@media (prefers-reduced-motion: reduce){.gallery button{transition:none}}
 </style>
 <script src="config.js"></script>
 </head>
@@ -721,7 +754,7 @@ html.loading,html.loading body{overflow:hidden}
     <h2 class="sec-title" id="welcomeT">ถึงแขกคนสำคัญของเรา</h2>
     <p class="welcome-text" id="welcome"></p>
     <p class="sign" id="sign" hidden></p>
-    <div class="song" id="song" hidden><p class="song-k" id="songK"></p><div class="song-frame"><div id="ytSong"></div></div><p class="song-hint" id="songHint" aria-live="polite"></p></div>
+    <div class="song" id="song" hidden><div class="song-pola"><div class="song-frame"><div id="ytSong"></div></div><p class="song-k" id="songK"></p></div><p class="song-hint" id="songHint" aria-live="polite"></p></div>
   </section>
 
   <section id="story" aria-labelledby="galT">
@@ -759,14 +792,9 @@ html.loading,html.loading body{overflow:hidden}
     <div class="swatches" id="swatches"></div><p class="sw-names" id="swNames"></p>
     <div class="dress" id="dress"></div>
     <p class="pv pvnote" id="pvTheme">ตั้งชื่อธีม บรรยากาศ และโทนสีได้ใน rsvp/config.js › theme</p>
+    <div class="faq-wrap" id="faq"><h3 class="gt-h" id="faqH">คำถามที่แขกมักถาม</h3><div class="faq" id="faqList"></div><p class="pv pvnote" id="pvFaq">ใส่คำตอบเรื่องที่จอดรถ เด็ก หรืออื่นๆ ใน rsvp/config.js › faq คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น</p></div>
   </section>
 
-  <section class="wrap" id="faq" aria-labelledby="faqT">
-    <div class="orn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.5"/><path d="M12 16.6v.1"/></svg></div>
-    <h2 class="sec-title" id="faqT">คำถามที่แขกมักถาม</h2>
-    <div class="faq" id="faqList"></div>
-    <p class="pv pvnote" id="pvFaq">ใส่คำตอบเรื่องที่จอดรถ เด็ก หรืออื่นๆ ใน rsvp/config.js › faq คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น</p>
-  </section>
 
   <section class="wrap" id="rsvp" aria-labelledby="rsvpT">
     <div class="orn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></div>
@@ -917,11 +945,17 @@ $('welcome').textContent=C.welcome||'';$('welcomeSec').hidden=!C.welcome;
 if(C.fullA&&C.fullB){const s=$('sign');s.hidden=false;s.innerHTML=`<span>${esc(C.fullA)}</span><i>&amp;</i><span>${esc(C.fullB)}</span>`}
 
 /* ---- photos ---- */
-const photos=(C.photos||[]).filter(p=>p&&p.src);
+const photos=(C.photos||[]).filter(p=>p&&p.src);const TILT=[-2.2,1.6,-1.2,2.4,-1.8,1.1];
 if(photos.length){$('cover').classList.add('has-photo');$('coverBg').style.backgroundImage=`url("${encodeURI(photos[0].src)}")`;
-  $('gallery').innerHTML=photos.map((p,i)=>`<button type="button" data-i="${i}" aria-label="${T('ดูรูป','View photo')} ${i+1}${p.alt?': '+esc(p.alt):''}"><img src="${esc(p.src)}" alt="${esc(p.alt||'')}" loading="lazy" decoding="async"></button>`).join('');$('pvPhotos').remove()}
-else if(!LIVE){$('gallery').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" tabindex="-1" aria-hidden="true"><span class="ph-frame"><span>${ic('image')}${T('รูปพรีเวดดิ้ง','Pre-wedding photo')} ${i}</span></span></button>`).join('')}
+  $('gallery').innerHTML=photos.map((p,i)=>`<button type="button" data-i="${i}" style="--tilt:${TILT[i%6]}deg" aria-label="${T('ดูรูป','View photo')} ${i+1}${p.alt?': '+esc(p.alt):''}"><span class="pola-img"><img src="${esc(p.src)}" alt="${esc(p.alt||'')}" loading="lazy" decoding="async"></span><span class="pola-cap">${esc(p.alt||'')}</span></button>`).join('');$('pvPhotos').remove()}
+else if(!LIVE){$('gallery').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" tabindex="-1" aria-hidden="true" style="--tilt:${TILT[(i-1)%6]}deg"><span class="pola-img"><span class="ph-frame"><span>${ic('image')}${T('รูปพรีเวดดิ้ง','Pre-wedding photo')} ${i}</span></span></span><span class="pola-cap">${T('ความทรงจำของเรา','our moments')}</span></button>`).join('')}
 else $('story').hidden=true;
+{const g=$('gallery'),n=g.children.length;if(n>1){const CH=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+ const nav=document.createElement('div');nav.className='pola-nav';nav.id='polaNav';nav.innerHTML=`<button type="button" class="pn-b" data-d="-1" aria-label="${T('รูปก่อนหน้า','Previous photo')}">${CH('m15 6-6 6 6 6')}</button><span class="pn-n"></span><button type="button" class="pn-b" data-d="1" aria-label="${T('รูปถัดไป','Next photo')}">${CH('m9 6 6 6-6 6')}</button>`;g.after(nav);
+ const step=()=>g.children[0].getBoundingClientRect().width+18;
+ const upd=()=>{const i=Math.min(n-1,Math.max(0,Math.round(g.scrollLeft/step())));nav.querySelector('.pn-n').textContent=`${i+1} / ${n}`;[...g.children].forEach((c,j)=>c.classList.toggle('cur',j===i))};
+ let raf=0;g.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;upd()})},{passive:true});upd();
+ nav.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)g.scrollBy({left:step()*+b.dataset.d,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}}
 
 /* ---- schedule ---- */
 const SAMPLE=EN?[{time:'17:30',title:'Welcome drinks',zone:'garden',note:'Drinks and bites by the river'},{time:'18:30',title:'Ring exchange & vows',zone:'garden'},{time:'19:00',title:'Dinner reception',zone:'hall',main:true},{time:'20:30',title:'Cake & first dance',zone:'hall'},{time:'21:00',title:'After-party with a bridge view',zone:'rooftop'}]:[{time:'17:30',title:'ลงทะเบียนและค็อกเทลต้อนรับ',zone:'garden',note:'เครื่องดื่มและของว่างริมแม่น้ำ'},{time:'18:30',title:'พิธีแลกแหวนและกล่าวคำสัญญา',zone:'garden'},{time:'19:00',title:'งานเลี้ยงฉลอง',zone:'hall',main:true},{time:'20:30',title:'ตัดเค้กและเต้นรำ',zone:'hall'},{time:'21:00',title:'After party ชมวิวสะพาน',zone:'rooftop'}];
@@ -1000,17 +1034,18 @@ const hasTheme=TH.name||TH.mood||pal.length||TH.dressCode||TH.avoid;if(!hasTheme
 
 /* ---- good to know: dress code and arrival time come from the card itself, the rest from config.faq ---- */
 {const qa=[];const th=C.theme||{};
- if(th.dressCode)qa.push([T('ควรแต่งกายแบบไหน','What should I wear?'),esc(th.dressCode)+(th.avoid?' · '+esc(th.avoid):'')]);
  const first=sched.find(x=>isTime(x.time)),main=sched.find(x=>x.main);
  if(first&&!sampleUsed)qa.push([T('ควรมาถึงกี่โมง','What time should I arrive?'),T(`เริ่มต้อนรับแขก ${esc(first.time)} น.`,`We start welcoming guests at ${esc(first.time)}`)+(main&&main!==first&&isTime(main.time)?T(` · ${esc(main.title)} เวลา ${esc(main.time)} น.`,` · ${esc(main.title)} at ${esc(main.time)}`):'')]);
  (Array.isArray(RAW.faq)?RAW.faq:[]).forEach(f=>{if(!f)return;const q=EN?(f.qEn||f.q||''):(f.q||''),a=EN?(f.aEn||f.a||''):(f.a||'');if(String(q).trim()&&String(a).trim())qa.push([esc(q),esc(a).replace(/\n/g,'<br>')])});
  $('faqList').innerHTML=qa.map(([q,a])=>`<details class="qa"><summary>${q}</summary><p>${a}</p></details>`).join('');
- if(LIVE){$('pvFaq').remove();if(!qa.length)$('faq').hidden=true}}
+ if(LIVE){$('pvFaq').remove();if(!qa.length)$('faq').hidden=true}
+ // no theme set but there are answers: the page becomes just "good to know"
+ if(LIVE&&!hasTheme&&qa.length){$('theme').hidden=false;['thName','thMood','swatches','swNames','dress'].forEach(id=>$(id).hidden=true);$('thT').textContent=T('คำถามที่แขกมักถาม','Good to know');$('faqH').hidden=true}}
 
 /* ---- floating CTA ---- */
 if(!C.wishes)$('wishes').hidden=true;
 if('IntersectionObserver' in window){
-  const fc=$('floatCta');const io2=new IntersectionObserver(es=>{const s={};es.forEach(e=>s[e.target.id]=e.isIntersecting);Object.assign(io2.state,s);fc.classList.toggle('away',!!(io2.state.cover||io2.state.rsvp||io2.state.wishes||io2.state.location))},{threshold:0});io2.state={cover:true};['cover','location','rsvp','wishes'].forEach(id=>io2.observe($(id)))}
+  const fc=$('floatCta');const io2=new IntersectionObserver(es=>{const s={};es.forEach(e=>s[e.target.id]=e.isIntersecting);Object.assign(io2.state,s);fc.classList.toggle('away',!!(io2.state.cover||io2.state.rsvp||io2.state.wishes||io2.state.location||io2.state.schActs||io2.state.polaNav||io2.state.closing))},{threshold:0});io2.state={cover:true};['cover','location','rsvp','wishes','schActs','polaNav','closing'].forEach(id=>{const el=$(id);if(el)io2.observe(el)})}
 
 
 /* ---- the card as pages: envelope, one section per swipe, reveal effects ---- */
@@ -1020,11 +1055,18 @@ const pages=[$('cover'),...document.querySelectorAll('main>section'),$('closing'
 pages.forEach((pg,i)=>{pg.classList.add('pg');if(i%2)pg.classList.add('alt')});
 ['welcomeSec','schedule','theme','closing'].forEach(id=>{const x=$(id);if(x&&!x.hidden)x.classList.add('flo')});
 root.classList.add('pager');
-const RV='.orn,.sec-title,.lead,.welcome-text,.theme-name,.venue-head,#venue3d,.addr,.map,.gt-h,.gt,.sw-names,.formcard,.swatches .sw,.dress>div,.tl li,.gallery>button,.pvnote,#closing>*';
+const RV='.orn,.sec-title,.lead,.welcome-text,.theme-name,.venue-head,#venue3d,.addr,.map,.gt-h,.gt,.sw-names,.qa,.formcard,.swatches .sw,.dress>div,.tl li,.gallery>button,.pvnote,#closing>*';
 pages.forEach(pg=>{if(pg.id==='cover')return;let i=0;pg.querySelectorAll(RV).forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',Math.min(i++,9))})});
 const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 pages.forEach((pg,i)=>{const nx=pages[i+1];if(!nx||pg.id==='rsvp'||pg.id==='wishes')return;const b=document.createElement('button');b.type='button';b.className='pg-next';b.setAttribute('aria-label',T('ไปหน้าถัดไป','Next page'));b.innerHTML=CHEV;b.onclick=()=>nx.scrollIntoView({behavior:REDUCE?'auto':'smooth'});pg.appendChild(b)});
 $('toTop').onclick=()=>$('cover').scrollIntoView({behavior:REDUCE?'auto':'smooth'});
+/* page dots on the right edge: where am I, and a quick jump to any page */
+{const nav=document.createElement('nav');nav.className='pgdots';nav.setAttribute('aria-label',T('หน้าในการ์ด','Pages of the invitation'));
+ const label=pg=>pg.id==='cover'?T('หน้าปก','Cover'):pg.id==='closing'?T('ท้ายการ์ด','The end'):((pg.querySelector('.sec-title')||{}).textContent||'').trim();
+ nav.innerHTML=pages.map((pg,i)=>`<button type="button" data-i="${i}" aria-label="${esc(label(pg))}" title="${esc(label(pg))}"><i></i></button>`).join('');document.body.appendChild(nav);
+ nav.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)pages[+b.dataset.i].scrollIntoView({behavior:REDUCE?'auto':'smooth'})});
+ const btns=[...nav.children];const set=i=>btns.forEach((b,j)=>{if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});set(0);
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(pages.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});pages.forEach(pg=>io.observe(pg))}}
 // let fields and the on-screen keyboard move the page freely while someone is typing
 document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select'))root.classList.add('typing')});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))root.classList.remove('typing')},250));
