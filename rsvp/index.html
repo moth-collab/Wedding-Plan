@@ -736,6 +736,53 @@ html[lang="th"] .welcome-text{font-style:normal;font-weight:400}
  .bs-count:empty{display:none}
  main,footer#closing{margin-left:40vw}
 }
+/* ---- round 5: venue tabs, postcard wishes, signed welcome ---- */
+.vtabs{display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto 18px;padding:4px;background:color-mix(in srgb,var(--rose-soft) 85%,var(--card));border:1px solid var(--hair);border-radius:999px}
+.vtabs[hidden],.vpanel[hidden]{display:none}
+.vtabs button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:inherit;font-size:.92rem;line-height:1.3;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.vtabs button svg{width:17px;height:17px;flex:none}
+.vtabs button:hover{color:var(--ink)}
+.vtabs button[aria-selected=true]{background:var(--card);color:var(--sage-deep);box-shadow:0 1px 2px rgba(91,73,68,.12),0 6px 14px -8px rgba(91,73,68,.45)}
+.vtabs button:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.vpanel .map,.vpanel .gt-wrap,#vp-go .getthere{margin-top:0}
+#vp-go .gt-h{display:none}
+@media (max-width:640px){#vp-map .addr-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#vp-map .addr-acts .btn2{justify-content:center;padding:10px 10px;gap:6px;text-align:center}}
+.btn2 svg{flex:none}
+@media (max-width:440px){.vtabs{width:100%}.vtabs button{padding:0 6px;gap:5px;font-size:.86rem}.vtabs button svg{width:15px;height:15px}}
+@media (max-width:350px){.vtabs button svg{display:none}}
+
+.sign{gap:2px;margin-top:26px}
+.sign .sg-k{font-family:var(--f-display);font-size:.98rem;color:var(--ink-2);margin-bottom:4px}
+html[lang=en] .sign .sg-k{font-style:italic}
+.sign .sg-n{font-family:var(--f-script);font-size:clamp(1.55rem,1.25rem + 1.6vw,2.05rem);line-height:1.6;color:var(--ink)}
+.sign i{font-size:1.3rem;line-height:1.2}
+.sign .sg-line{width:150px;height:12px;color:var(--gold);margin-top:2px}
+
+.postcard .pc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 20px}
+.pc-to{flex:1;min-width:0;padding-top:6px}
+.pc-k{display:block;font-family:var(--f-display);font-size:.9rem;color:var(--gold-ink,#8A6A35)}
+.pc-names{font-family:var(--f-script);font-size:clamp(1.7rem,1.4rem + 1.6vw,2.2rem);line-height:1.6;color:var(--ink);margin:0}
+.pc-lines{display:block;height:9px;max-width:220px;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.pc-post{position:relative;flex:none;width:84px;margin:-8px -4px 0 0}
+.pc-stamp{display:block;width:84px;height:102px;transform:rotate(3deg);filter:drop-shadow(0 4px 6px rgba(91,73,68,.22))}
+.pc-s-paper{fill:#FFFDFB}
+.pc-s-perf{fill:none;stroke:var(--card);stroke-width:6;stroke-dasharray:0 8;stroke-linecap:round}
+.pc-s-face{fill:color-mix(in srgb,var(--rose-soft) 70%,#fff);stroke:var(--gold);stroke-width:.7}
+.pc-s-t{font-family:var(--f-display);font-size:7.5px;fill:var(--ink-2);text-anchor:middle}
+.pc-mark{position:absolute;left:-58px;top:56px;width:112px;height:60px;transform:rotate(-12deg);fill:none;stroke:var(--sage);stroke-width:1.1;opacity:.55;pointer-events:none}
+.pc-mark text{fill:var(--sage);stroke:none;font-family:var(--f-display);font-size:7px;text-anchor:middle}
+.pc-mark .pc-m-d{font-size:8.5px}
+.formcard.postcard::before{right:auto;left:-10px;top:auto;bottom:-10px;transform:scaleY(-1)}
+.postcard .picker{gap:16px;padding:8px 4px 6px}
+.postcard .pick{aspect-ratio:auto;overflow:visible;background:#fff;border:0;border-radius:2px;padding:6px 6px 22px;box-shadow:0 1px 2px rgba(91,73,68,.14),0 12px 20px -14px rgba(91,73,68,.55);transform:rotate(var(--tilt,0deg));transition:transform .25s}
+.postcard .pick:nth-child(3n+1){--tilt:-3deg}.postcard .pick:nth-child(3n+2){--tilt:2.5deg}.postcard .pick:nth-child(3n){--tilt:-1.5deg}
+.postcard .pick img{aspect-ratio:1;height:auto;border-radius:1px;display:block}
+.postcard .pick:has(img)::before{content:"";position:absolute;top:-8px;left:50%;width:42px;height:15px;transform:translateX(-50%) rotate(-5deg);background:color-mix(in srgb,var(--gold) 34%,transparent);z-index:1}
+.postcard .pick button{top:-10px;right:-10px;z-index:2}
+.postcard .pick-add{aspect-ratio:1;height:auto;border:1px dashed color-mix(in srgb,var(--rose) 70%,transparent);border-radius:1px;background:color-mix(in srgb,var(--rose-soft) 70%,#fff)}
+.postcard .pick-add:focus-within{border-radius:1px}
+@media (max-width:520px){.pc-post{width:70px}.pc-stamp{width:70px;height:85px}.pc-mark{left:-46px;top:50px;width:96px;height:52px}.postcard .picker{gap:12px}}
+@media (prefers-reduced-motion: reduce){.postcard .pick{transition:none}}
 @media (prefers-reduced-motion: reduce){.count .cd b .t.fl,.np .eq i{animation:none}.pg .swash path{transition:none;stroke-dashoffset:0}}
 </style>
 <script src="config.js"></script>
@@ -838,10 +885,10 @@ html[lang="th"] .welcome-text{font-style:normal;font-weight:400}
     <h2 class="sec-title" id="locT">สถานที่จัดงาน</h2></div>
     <div class="wide">
       <div class="venue-head"><p class="venue-name" id="vName"></p><p class="venue-sub" id="vSub"></p></div>
-      <div id="venue3d"></div>
-      <div class="addr" id="addr"></div>
-      <div class="map" id="map" hidden></div>
-      <div class="gt-wrap" id="travel"><h3 class="gt-h">การเดินทาง</h3><div class="getthere" id="gtList"></div><p class="pv pvnote" id="pvTravel">เขียนรายละเอียดที่จอดรถ รถไฟฟ้า เรือ หรือที่พัก ได้ใน rsvp/config.js › venue › getThere ช่องที่เว้นว่างจะไม่แสดง</p></div>
+      <div class="vtabs" id="vTabs" role="tablist" hidden></div>
+      <div class="vpanel" id="vp-3d" role="tabpanel" aria-labelledby="vt-3d"><div id="venue3d"></div></div>
+      <div class="vpanel" id="vp-map" role="tabpanel" aria-labelledby="vt-map"><div class="map" id="map" hidden></div><div class="addr" id="addr"></div></div>
+      <div class="vpanel" id="vp-go" role="tabpanel" aria-labelledby="vt-go"><div class="gt-wrap" id="travel"><h3 class="gt-h">การเดินทาง</h3><div class="getthere" id="gtList"></div><p class="pv pvnote" id="pvTravel">เขียนรายละเอียดที่จอดรถ รถไฟฟ้า เรือ หรือที่พัก ได้ใน rsvp/config.js › venue › getThere ช่องที่เว้นว่างจะไม่แสดง</p></div></div>
     </div>
   </section>
 
@@ -1003,7 +1050,7 @@ document.title=`${C.nameA} & ${C.nameB} · ${T('การ์ดเชิญ','We
 (function sprigs(){const sp=(x,y,rot,flip)=>{const leaves=[[.18,-14],[.34,16],[.5,-15],[.66,15],[.82,-12]];const len=120;let e='';leaves.forEach(([t,a],i)=>{const ly=-len*t;e+=`<ellipse cx="0" cy="${ly}" rx="${4.6-i*.5}" ry="${11-i*1.2}" transform="rotate(${a*flip} 0 ${ly}) translate(${a>0?7:-7} 0)"/>`});return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${flip<0?-1:1} 1)"><path d="M0 0 C 4 -40, -6 -80, 2 -${len}" fill="none" stroke-width="1.4"/>${e}<circle cx="2" cy="-${len+4}" r="3.2"/></g>`};$('sprigs').innerHTML=`<g fill="currentColor" stroke="currentColor">${sp(34,392,-14,1)}${sp(58,400,10,1)}${sp(266,392,14,-1)}${sp(242,400,-10,-1)}</g>`})();
 if(isISO(C.weddingDate)){$('dateTh').textContent=thaiDate(C.weddingDate);const days=Math.round((toUTC(C.weddingDate)-toUTC(todayBKK()))/864e5);$('count').dataset.days=days>0?days:'';$('count').textContent=days>0?cntText(days):days===0?T('วันนี้คือวันของเรา','Today is our day'):T('ขอบคุณทุกคนที่มาร่วมงาน','Thank you for celebrating with us')}
 $('welcome').textContent=C.welcome||'';$('welcomeSec').hidden=!C.welcome;
-if(C.fullA&&C.fullB){const s=$('sign');s.hidden=false;s.innerHTML=`<span>${esc(C.fullA)}</span><i>&amp;</i><span>${esc(C.fullB)}</span>`}
+if(C.fullA&&C.fullB){const s=$('sign');s.hidden=false;s.innerHTML=`<span class="sg-k">${T('ด้วยรัก','With love,')}</span><span class="sg-n">${esc(C.fullA)}</span><i>&amp;</i><span class="sg-n">${esc(C.fullB)}</span><svg class="sg-line" viewBox="0 0 160 12" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M4 8c22-6 44 2 68-2s50-5 84 0"/></svg>`}
 
 /* ---- photos ---- */
 const photos=(C.photos||[]).filter(p=>p&&p.src);const TILT=[-2.2,1.6,-1.2,2.4,-1.8,1.1];
@@ -1049,6 +1096,11 @@ $('bsNames').innerHTML=$('names').innerHTML;$('bsDate').textContent=$('dateTh').
 /* ---- a hand-drawn flourish draws itself under each page title ---- */
 document.querySelectorAll('.sec-title').forEach(h=>h.insertAdjacentHTML('afterend','<svg class="swash" viewBox="0 0 160 14" aria-hidden="true"><path pathLength="1" d="M6 9.5c18-5 36-6 56-2.5 10 1.8 15 1.8 18-.2 3 2 8 2 18 .2 20-3.5 38-2.5 56 2.5"/><path pathLength="1" d="M80 6.8c-2.6-3-6.4-3.6-9-1.6 2.6 2.4 6 2.8 9 1.6zm0 0c2.6-3 6.4-3.6 9-1.6-2.6 2.4-6 2.8-9 1.6z"/></svg>'));
 /* ---- the RSVP form wears a reply-card face ---- */
+{const fc=document.querySelector('#wishes .formcard');if(fc){fc.classList.add('reply','postcard');
+ const dt=isISO(C.weddingDate)?C.weddingDate.split('-').reverse().join('.'):'';
+ fc.insertAdjacentHTML('afterbegin',`<div class="pc-head" aria-hidden="true"><div class="pc-to"><span class="pc-k">${T('ส่งถึง','To')}</span><p class="pc-names">${esc(C.nameA)} &amp; ${esc(C.nameB)}</p><span class="pc-lines"></span></div>
+ <div class="pc-post"><svg class="pc-stamp" viewBox="0 0 84 102"><rect class="pc-s-paper" x="4" y="4" width="76" height="94"/><rect class="pc-s-perf" x="4" y="4" width="76" height="94"/><rect class="pc-s-face" x="11" y="11" width="62" height="80"/><image href="img/rose-head.webp" x="15" y="14" width="54" height="54"/><text class="pc-s-t" x="42" y="84">${esc(dt)}</text></svg>
+ <svg class="pc-mark" viewBox="0 0 120 64"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="22"/><text x="32" y="29">OUR DAY</text><text class="pc-m-d" x="32" y="41">${esc(dt)}</text><path d="M62 20c8-4 14 4 22 0s14-4 22 0M62 32c8-4 14 4 22 0s14-4 22 0M62 44c8-4 14 4 22 0s14-4 22 0"/></svg></div></div>`)}}
 {const fc=document.querySelector('#rsvp .formcard');if(fc){fc.classList.add('reply');fc.insertAdjacentHTML('afterbegin',`<div class="rc-head" aria-hidden="true"><span class="rc-k">R.S.V.P.</span><p class="rc-names">${esc(C.nameA)} &amp; ${esc(C.nameB)}</p><svg class="rc-rule" viewBox="0 0 120 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M4 5h44M72 5h44"/><path d="M60 8.6s-4.6-2.8-4.6-5.6a2.4 2.4 0 0 1 4.6-.8 2.4 2.4 0 0 1 4.6.8c0 2.8-4.6 5.6-4.6 5.6z"/></svg></div>`)}}
 
 /* ---- venue ---- */
@@ -1057,7 +1109,8 @@ const q=[V.name,V.address].filter(Boolean).join(' ');
 const mapLink=safeUrl(V.mapUrl)||(q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q):'');
 const dirLink=q?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q):'';
 $('addr').innerHTML=`<p><b>${esc(V.name||'')}</b><br>${esc(V.address||'')}</p><div class="addr-acts">${dirLink?`<a class="btn2" href="${esc(dirLink)}" target="_blank" rel="noopener">${ic('pin')} ${T('นำทาง','Directions')}</a>`:''}${mapLink?`<a class="btn2" href="${esc(mapLink)}" target="_blank" rel="noopener">${ic('map')} ${T('เปิดแผนที่','Open map')}</a>`:''}${V.address?`<button type="button" class="btn2" id="copyAddr">${ic('copy')} ${T('คัดลอกที่อยู่','Copy address')}</button>`:''}${safeUrl(V.tour3dUrl)?`<a class="btn2" href="${esc(V.tour3dUrl)}" target="_blank" rel="noopener">${ic('cube')} ${T('ทัวร์เสมือนจริง','Virtual tour')}</a>`:''}</div>${(V.travel||[]).filter(Boolean).length?`<ul class="travel">${V.travel.filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`;
-if(q){const m=$('map');m.hidden=false;const load=()=>{if(m.firstChild)return;m.innerHTML=`<iframe title="${T('แผนที่','Map of')} ${esc(V.name||'')}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed"></iframe>`};if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){load();io.disconnect()}},{rootMargin:'300px'});io.observe(m)}else load()}
+let mapLoad=null;
+if(q){const m=$('map');m.hidden=false;const load=mapLoad=()=>{if(m.firstChild)return;m.innerHTML=`<iframe title="${T('แผนที่','Map of')} ${esc(V.name||'')}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed"></iframe>`};if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){load();io.disconnect()}},{rootMargin:'300px'});io.observe(m)}else load()}
 const ca=$('copyAddr');if(ca)ca.onclick=async()=>{try{await navigator.clipboard.writeText([V.name,V.address].filter(Boolean).join(' '));ca.lastChild.textContent=' '+T('คัดลอกแล้ว','Copied')}catch(e){ca.lastChild.textContent=' '+T('คัดลอกไม่ได้','Couldn’t copy')}};
 /* ---- getting there: cards from config.venue.getThere; driving, transit and places to stay always link to Google Maps */
 {const G=V.getThere||{};const dest=q?encodeURIComponent(q):'';const gm=m=>dest?'https://www.google.com/maps/dir/?api=1&destination='+dest+'&travelmode='+m:'';
@@ -1073,8 +1126,22 @@ let venue=null;const pendingZone={z:null};
 if(V.model3d!==false){
   const night=isTime(C.partyTime)&&+C.partyTime.split(':')[0]>=17;
   const usage=Object.assign({},V.zones||{});if(sampleUsed){usage.garden=usage.garden||T('ค็อกเทลต้อนรับและพิธีแลกแหวน (ตัวอย่าง)','Welcome drinks and the ring exchange (sample)');usage.hall=usage.hall||T('งานเลี้ยงฉลอง (ตัวอย่าง)','Dinner reception (sample)');usage.rooftop=usage.rooftop||T('After party (ตัวอย่าง)','After-party (sample)')}
-  import('../venue3d.js').then(m=>{venue=m.createVenue({usage,schedule:sched,mode:night?'night':'day',venueName:V.name,venueSub:V.sub,lang:LANG});$('venue3d').appendChild(venue.el);if(pendingZone.z)venue.focus(pendingZone.z)}).catch(e=>{console.warn(e);$('venue3d').hidden=true});
+  import('../venue3d.js').then(m=>{venue=m.createVenue({usage,schedule:sched,mode:night?'night':'day',venueName:V.name,venueSub:V.sub,lang:LANG});$('venue3d').appendChild(venue.el);if(pendingZone.z)venue.focus(pendingZone.z)}).catch(e=>{console.warn(e);$('venue3d').hidden=true;vtDrop('3d')});
 }else $('venue3d').hidden=true;
+/* ---- venue page tabs: walk around in 3D · map · getting there, one at a time so the page stays one screen tall.
+   A tab is left out when it has nothing to show; with a single tab left the bar hides. ---- */
+const VT=[['3d',T('เดินชม 3D','Walk in 3D'),'cube',()=>!$('venue3d').hidden],['map',T('แผนที่','Map'),'map',()=>!$('map').hidden||!!(V.name||V.address)],['go',T('การเดินทาง','Getting there'),'car',()=>!$('travel').hidden]];
+let vtOn=VT.filter(t=>t[3]()).map(t=>t[0]);
+function vtDraw(){const bar=$('vTabs');bar.setAttribute('aria-label',T('ดูสถานที่จัดงาน','Explore the venue'));bar.hidden=vtOn.length<2;
+ bar.innerHTML=VT.filter(t=>vtOn.includes(t[0])).map(([k,l,i])=>`<button type="button" role="tab" id="vt-${k}" aria-controls="vp-${k}" data-vt="${k}">${ic(i)}<span>${esc(l)}</span></button>`).join('');
+ VT.forEach(([k])=>{if(!vtOn.includes(k))$('vp-'+k).hidden=true})}
+function vtab(k,focus,user){if(!vtOn.includes(k))k=vtOn[0];if(user&&k==='map'&&mapLoad)mapLoad();VT.forEach(([x])=>{const b=$('vt-'+x),on=x===k;if(b){b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()}if(vtOn.includes(x))$('vp-'+x).hidden=!on})}
+function vtDrop(k){const cur=(document.querySelector('#vTabs [aria-selected="true"]')||{}).dataset;vtOn=vtOn.filter(x=>x!==k);vtDraw();vtab(cur&&cur.vt!==k?cur.vt:vtOn[0])}
+vtDraw();vtab(vtOn[0]);
+$('vTabs').addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(b)vtab(b.dataset.vt,false,true)});
+$('vTabs').addEventListener('keydown',e=>{const b=e.target.closest('[data-vt]');if(!b)return;const i=vtOn.indexOf(b.dataset.vt);let j=null;
+ if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%vtOn.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i-1+vtOn.length)%vtOn.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=vtOn.length-1;
+ if(j!==null){e.preventDefault();vtab(vtOn[j],true,true)}});
 /* ---- day-of mode: on the wedding day (Bangkok time) the cover shows what is on now, what is next and quick links.
    Preview any time with ?day=1, or a clock time such as ?day=09:30 ---- */
 const DAYQ=new URLSearchParams(location.search).get('day');
@@ -1100,7 +1167,7 @@ async function openQR(){const d=$('qrDlg');const nm=(ME&&(ME.callName||ME.name))
  if(d.showModal)d.showModal();else d.setAttribute('open','');
  try{const q=(await loadQR())(0,'M');q.addData(new URL('../?ci='+GKEY+'#checkin',location.href).toString());q.make();$('qrBox').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){$('qrBox').textContent=T('โหลด QR ไม่ได้ บอกชื่อกับเจ้าหน้าที่ได้เลย','Couldn’t load the QR. Just tell the desk your name.')}}
 $('today').addEventListener('click',e=>{if(e.target.closest('#qrBtn'))openQR()});$('qrClose').onclick=()=>{const d=$('qrDlg');if(d.close)d.close();else d.removeAttribute('open')};
-$('tl').addEventListener('click',e=>{const b=e.target.closest('[data-zone]');if(!b)return;$('location').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(venue)venue.focus(b.dataset.zone);else pendingZone.z=b.dataset.zone});
+$('tl').addEventListener('click',e=>{const b=e.target.closest('[data-zone]');if(!b)return;vtab('3d');$('location').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(venue)venue.focus(b.dataset.zone);else pendingZone.z=b.dataset.zone});
 
 /* ---- theme ---- */
 const pal=(TH.palette||[]).filter(p=>p&&/^#[0-9a-f]{3,8}$/i.test(p.hex||''));
@@ -1242,7 +1309,10 @@ if(seen||location.hash.length>1){env.remove();startPages();let back=null;try{bac
 else{
  env.hidden=false;root.classList.add('env-lock');
  $('envNames').textContent=`${C.nameA} & ${C.nameB}`;$('envMono').textContent=`${(C.nameA||'').trim().charAt(0)}${(C.nameB||'').trim().charAt(0)}`;
- const btn=$('envOpen');setTimeout(()=>btn.focus({preventScroll:true}),60);
+ const btn=$('envOpen');
+ // no auto-focus (it drew a box round the envelope on load); the first Tab or Enter goes to the envelope instead
+ const envKey=e=>{if(!env.isConnected||env.classList.contains('open')){removeEventListener('keydown',envKey,true);return}if(document.activeElement===btn)return;if(e.key==='Tab'){e.preventDefault();btn.focus({preventScroll:true})}else if(e.key==='Enter'||e.key===' '){e.preventDefault();btn.click()}};
+ addEventListener('keydown',envKey,true);
  btn.onclick=()=>{if(env.classList.contains('open'))return;env.classList.add('open');try{MUSIC.auto()}catch(e){}try{navigator.vibrate&&navigator.vibrate([12,60,20])}catch(e){}try{sessionStorage.setItem('inv-open','1')}catch(e){}
   setTimeout(()=>celebrate(30),REDUCE?0:520);
   setTimeout(()=>{env.classList.add('done');root.classList.remove('env-lock');scrollTo(0,0);startPages();$('names').focus({preventScroll:true})},REDUCE?0:1750);
@@ -1259,9 +1329,10 @@ function plusOpts(max){const sel=$('plus'),cur=+sel.value||0;sel.innerHTML=Array
 const rsvpWord=r=>r==='yes'?T('ไปร่วมงาน','Coming'):r==='no'?T('ไม่สะดวกมา','Can’t make it'):T('ยังไม่แน่ใจ','Not sure yet');
 function showAnswered(){const a=$('answered');if(!ME||!ME.rsvp){a.hidden=true;return}
  const who=ME.rsvp==='yes'?(ME.plus>0?T(` · มากับผู้ติดตาม ${ME.plus} คน`,` · with ${ME.plus} ${ME.plus===1?'guest':'guests'}`):T(' · มาคนเดียว',' · just you')):'';
- a.innerHTML=`<p class="ans-k">${T('คุณตอบเราแล้ว ขอบคุณมาก','You’ve already replied, thank you')}</p><p class="ans-v"><b>${rsvpWord(ME.rsvp)}</b>${who}</p>${ME.diet&&ME.rsvp!=='no'?`<p class="ans-s">${T('เรื่องอาหาร','Food')}: ${esc(ME.diet)}</p>`:''}<button type="button" class="btn2" id="ansEdit">${T('แก้ไขคำตอบ','Change my reply')}</button>`;
+ a.innerHTML=`<p class="ans-k">${T('คุณตอบเราแล้ว ขอบคุณมาก','You’ve already replied, thank you')}</p><p class="ans-v"><b>${rsvpWord(ME.rsvp)}</b>${who}</p>${ME.diet&&ME.rsvp!=='no'?`<p class="ans-s">${T('เรื่องอาหาร','Food')}: ${esc(ME.diet)}</p>`:''}${ME.rsvp==='yes'?`<div class="story" id="ansStory"><button type="button" class="btn2">${ic('image')} ${T('ทำการ์ดของฉันไว้เก็บหรือลงสตอรี่','Make my card for photos & stories')}</button></div>`:''}<button type="button" class="${ME.rsvp==='yes'?'linkbtn':'btn2'}" id="ansEdit">${T('แก้ไขคำตอบ','Change my reply')}</button>`;
  a.hidden=false;form.hidden=true;$('thanks').hidden=true;$('coverBy').hidden=true;
  $('ansEdit').onclick=()=>{a.hidden=true;form.hidden=false;form.elements.name.focus()};
+ const st=$('ansStory');if(st)st.firstElementChild.onclick=()=>storyCard({name:ME.name||ME.callName||'',plus:+ME.plus||0,rsvp:'yes'},st);
  [$('floatCta'),document.querySelector('.cover .cta'),document.querySelector('.book-side .cta')].forEach(x=>{if(x)x.textContent=T('ดูคำตอบของคุณ','See your reply')})}
 /* tell the couple this guest has opened the card; skipped on the couple's own devices (they are signed in to the app on this site) and with &pv=1 */
 if(LIVE&&GKEY&&!new URLSearchParams(location.search).has('pv')){let mine=false;try{mine=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){}if(!mine)setTimeout(()=>rpc('card_open',{p_token:TOKEN,p_key:GKEY}).catch(()=>{}),1200)}
@@ -1332,16 +1403,16 @@ async function drawStory(d){const W=1080,H=1920;const cs=getComputedStyle(docume
  const p=cdParts();put([d.plus?T(`มาด้วยกัน ${1+d.plus} คน`,`Party of ${1+d.plus}`):'',p?T(`อีก ${p.d} วัน`,`${p.d} days to go`):''].filter(Boolean).join('  ·  '),`400 S ${fb}`,34,ink2,W/2,1415,880);
  if(isISO(C.weddingDate)){const [yy,mm,dd]=C.weddingDate.split('-');put(`${dd} · ${mm} · ${yy}`,`400 S ${fd}`,40,gold,W/2,1490,600)}
  return cv}
-async function storyCard(d){const box=$('story'),btn=$('storyBtn');btn.disabled=true;btn.textContent=T('กำลังทำการ์ด…','Making your card…');
+async function storyCard(d,box){const btn=box.querySelector('button');btn.disabled=true;btn.textContent=T('กำลังทำการ์ด…','Making your card…');
  try{const cv=await drawStory(d);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)throw new Error('no image');const url=URL.createObjectURL(blob);const file=new File([blob],'our-day-card.png',{type:'image/png'});const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
-  box.innerHTML=`<img class="story-img" src="${url}" alt="${esc(T('การ์ดของคุณ','Your card'))}"><div class="story-acts">${canShare?`<button type="button" class="cta" id="storyShare">${T('แชร์หรือบันทึกรูป','Share or save')}</button>`:''}<a class="${canShare?'btn2':'cta'}" href="${url}" download="our-day-card.png">${T('ดาวน์โหลดรูป','Download image')}</a></div><p class="hint">${T('เก็บไว้ดูในวันงาน หรือลงสตอรี่ได้เลย','Keep it for the day, or post it to your story')}</p>`;
-  const sb=$('storyShare');if(sb)sb.onclick=()=>navigator.share({files:[file]}).catch(()=>{})}
+  box.innerHTML=`<img class="story-img" src="${url}" alt="${esc(T('การ์ดของคุณ','Your card'))}"><div class="story-acts">${canShare?`<button type="button" class="cta story-share">${T('แชร์หรือบันทึกรูป','Share or save')}</button>`:''}<a class="${canShare?'btn2':'cta'}" href="${url}" download="our-day-card.png">${T('ดาวน์โหลดรูป','Download image')}</a></div><p class="hint">${T('เก็บไว้ดูในวันงาน หรือลงสตอรี่ได้เลย','Keep it for the day, or post it to your story')}</p>`;
+  const sb=box.querySelector('.story-share');if(sb)sb.onclick=()=>navigator.share({files:[file]}).catch(()=>{})}
  catch(e){console.warn(e);btn.disabled=false;btn.textContent=T('ทำการ์ดไม่สำเร็จ ลองอีกครั้ง','Could not make the card, try again')}}
 function thanks(d,res){form.hidden=true;celebrate();const t=$('thanks');const yes=d.rsvp==='yes';const t0=(sched.find(x=>isTime(x.time))||{}).time;
  const ticket=yes&&isISO(C.weddingDate)?`<div class="ty-card"><div><small>${T('วันงาน','Date')}</small><b>${esc(thaiShort(C.weddingDate))}</b></div>${t0?`<div><small>${T('เริ่ม','From')}</small><b>${esc(t0)}${T(' น.','')}</b></div>`:''}${V.name?`<div><small>${T('สถานที่','Venue')}</small><b>${esc(V.name)}</b></div>`:''}<div><small>${T('มาด้วยกัน','Party of')}</small><b>${EN?`${1+(d.plus||0)}`:`${1+(d.plus||0)} คน`}</b></div></div>`:'';
  const calNote=yes&&isISO(C.weddingDate)?(res.invited?(EN?`<p>We’ve sent a calendar invite to <b>${esc(d.email)}</b>. Tap “Yes” in that email to put the day in your calendar.</p>`:`<p>เราส่งคำเชิญในปฏิทินไปที่ <b>${esc(d.email)}</b> แล้ว กด “ตอบรับ” ในอีเมลเพื่อให้วันงานขึ้นในปฏิทินของคุณ</p>`):`<p>${T('บันทึกวันงานไว้ในปฏิทินของคุณได้เลย','Save the date in your calendar.')}</p><div class="cal-btns"><a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${T('เพิ่มใน Google Calendar','Add to Google Calendar')}</a><a class="btn2" href="${icsUrl()}" download="our-day.ics">${T('ปฏิทินอื่น (.ics)','Other calendars (.ics)')}</a></div>`):'';
  t.className='thanks ty';t.innerHTML=`${sealSVG()}<h2>${yes?T('แล้วพบกันในวันงาน','See you on the day'):d.rsvp==='maybe'?T('ขอบคุณที่แจ้งเรา','Thanks for letting us know'):T('ขอบคุณที่ส่งใจมา','Thank you for your love')}</h2><p class="lead">${EN?(yes?`Thank you, ${esc(d.name)}, for saying yes${d.plus?` with ${d.plus} ${d.plus===1?'guest':'guests'}`:''}.`:d.rsvp==='maybe'?'Once you know, come back to this page and send a new reply. We’ll update it.':`We’ll miss you. Thank you, ${esc(d.name)}, for your kind wishes.`):(yes?`ขอบคุณ ${esc(d.name)} ที่ตอบรับ${d.plus?` พร้อมผู้ติดตาม ${d.plus} คน`:''}`:d.rsvp==='maybe'?'ถ้าตัดสินใจได้แล้ว กลับมาที่หน้านี้แล้วส่งคำตอบใหม่ได้เลย ระบบจะอัปเดตให้':`เสียดายที่ไม่ได้เจอกัน ขอบคุณ ${esc(d.name)} สำหรับคำอวยพร`)}</p>${ticket}${yes?`<div class="story" id="story"><button type="button" class="btn2" id="storyBtn">${T('ทำการ์ดของฉันไว้เก็บหรือลงสตอรี่','Make my card for photos & stories')}</button></div>`:''}${calNote}${res.demo?`<p class="hint">${T('(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)','(Preview: nothing was actually sent)')}</p>`:''}<button type="button" class="linkbtn" id="again">${T('แก้ไขคำตอบ','Change my reply')}</button>`;
- t.hidden=false;if($('storyBtn'))$('storyBtn').onclick=()=>storyCard(d);t.focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'center'});$('again').onclick=()=>{t.hidden=true;form.hidden=false;form.elements.name.focus()};
+ t.hidden=false;if($('storyBtn'))$('storyBtn').onclick=()=>storyCard(d,$('story'));t.focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'center'});$('again').onclick=()=>{t.hidden=true;form.hidden=false;form.elements.name.focus()};
  if(!$('w_name').value)$('w_name').value=d.name}
 
 /* ---- save the date right under the schedule ---- */
@@ -1380,6 +1451,20 @@ wform.addEventListener('submit',async e=>{e.preventDefault();$('wErr').hidden=tr
  if(!res||!res.ok){const x=$('wErr');x.textContent=ERRS[res&&res.error]||ERRS.server;x.hidden=false;return}
  wform.hidden=true;celebrate();const t=$('wthanks');t.className='thanks ty';t.innerHTML=`${sealSVG()}<h2>${T('ได้รับแล้ว ขอบคุณมาก','Received, thank you so much')}</h2><p class="lead">${EN?`${esc(name)}, your wishes${picks.length?` and ${picks.length} ${picks.length===1?'photo':'photos'}`:''} reached us.`:`คำอวยพร${picks.length?`และรูป ${picks.length} รูป`:''}ของ ${esc(name)} ส่งถึงเราแล้ว`}</p>${res.demo?`<p class="hint">${T('(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)','(Preview: nothing was actually sent)')}</p>`:''}<button type="button" class="linkbtn" id="wAgain">${T('ฝากเพิ่มอีก','Leave another')}</button>`;t.hidden=false;t.focus({preventScroll:true});
  $('wAgain').onclick=()=>{picks.splice(0).forEach(p=>URL.revokeObjectURL(p.url));drawPicker();$('w_msg').value='';t.hidden=true;wform.hidden=false;$('w_msg').focus()}});
+
+/* ---- Thai line breaks: the browser may break Thai between any two dictionary words, which splits phrases
+   (ที่ / นั่ง, ร่วม / มือ). Runs of short words are joined with an invisible WORD JOINER (U+2060) so they wrap
+   as one piece; a run stops at about 12 letters, and long words still break freely, so nothing overflows.
+   New text (thank-you notes, the answered box, day-of mode) is handled as it is added. ---- */
+{const SEG=('Segmenter' in Intl)?new Intl.Segmenter('th',{granularity:'word'}):null;
+ const THR=/[ก-๎]/,ONLY=/^[ก-๎]+$/,MARK=/[ัิ-ฺ็-๎]/g,NO='script,style,svg,textarea,input,select,option,noscript';
+ const glueText=t=>{const src=t.replace(/⁠/g,'');let out='',run=0,prev=false;
+  for(const s of SEG.segment(src)){const w=s.segment,short=ONLY.test(w)&&w.replace(MARK,'').length<=5,g=short?w.replace(MARK,'').length:0;
+   if(short&&prev&&run+g<=12){out+='⁠'+w;run+=g}else{out+=w;run=g}prev=short}
+  return out};
+ const fix=n=>{const p=n.parentElement;if(!p||p.closest(NO)||!THR.test(n.nodeValue))return;const v=glueText(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v};
+ const glue=r=>{if(r.nodeType===3)return fix(r);if(r.nodeType!==1||r.closest(NO))return;const tw=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);const l=[];while(tw.nextNode())l.push(tw.currentNode);l.forEach(fix)};
+ if(SEG){glue(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(glue))).observe(document.body,{childList:true,subtree:true})}}
 })();
 </script>
 </body>

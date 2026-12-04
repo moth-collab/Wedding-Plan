@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>เกมทายใจบ่าวสาว</title>
-<meta name="description" content="รู้จักบ่าวสาวดีแค่ไหน ตอบคำถามแล้วลุ้นรางวัลในงาน">
+<title>How well do you know us?</title>
+<meta name="description" content="How well do you know the couple? Answer a few questions and win a prize at the wedding.">
 <meta name="theme-color" content="#4A3936">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,12 @@ body.embed .app{min-height:100vh;padding-top:16px}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* intro */
-.rings{width:132px;height:92px;margin:0 auto;color:var(--gold)}
+.rings{display:block;width:min(240px,62vw);aspect-ratio:5/4;height:auto;margin:0 auto 4px;object-fit:cover;border-radius:999px 999px 22px 22px;box-shadow:0 0 0 1px rgba(226,196,141,.55),0 0 0 7px rgba(251,247,241,.06),0 0 0 8px rgba(226,196,141,.28),0 26px 50px -22px rgba(0,0,0,.8)}
+.lang{border:1px solid rgba(251,248,241,.28);background:rgba(251,248,241,.08);color:var(--cream);border-radius:999px;padding:5px 14px;min-height:34px;font-size:.82rem;cursor:pointer}
+.lang:hover{background:rgba(251,248,241,.16)}
+.top-r{display:flex;align-items:center;gap:8px;min-width:0}
+.top b,.lang{white-space:nowrap}
+.demo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .intro{text-align:center;align-items:center}
 .intro h1{font-size:clamp(2.2rem,8vw,3rem)}
 .intro .names{font-family:var(--f-script);font-size:clamp(2.2rem,9vw,2.9rem);line-height:1.6;color:var(--rose);margin-top:-.2em}
@@ -118,7 +123,7 @@ body.embed::before,body.embed::after,body.bigboard::before,body.bigboard::after{
 </head>
 <body>
 <div class="app">
-  <div class="top"><b id="couple"></b><span class="demo" id="demoTag" hidden>ตัวอย่าง · ไม่บันทึกคะแนน</span></div>
+  <div class="top"><b id="couple"></b><span class="top-r"><span class="demo" id="demoTag" hidden></span><button type="button" class="lang" id="langBtn"></button></span></div>
   <div id="view" class="screen" aria-live="polite"></div>
 </div>
 <script>
@@ -126,6 +131,12 @@ body.embed::before,body.embed::after,body.bigboard::before,body.bigboard::after{
 "use strict";
 const C=Object.assign({nameA:'',nameB:'',supabaseUrl:'',supabaseKey:''},window.RSVP_CONFIG||{});
 const qs=new URLSearchParams(location.search);
+// English by default; ?lang=th or the button in the top bar switches to Thai (remembered on this device)
+const LANG=(()=>{let l=qs.get('lang');if(!l){try{l=localStorage.getItem('game-lang')}catch(e){}}return l==='th'?'th':'en'})();
+const EN=LANG==='en';const T=(th,en)=>EN?en:th;document.documentElement.lang=LANG;
+const ENC=(window.RSVP_CONFIG||{}).en||{};
+// the app's nicknames (e.g. มอธ) in English: config.en.nicknames, or the card's own names
+const nameEn=n=>{if(!EN||!n)return n;const m=ENC.nicknames||{};if(m[n])return m[n];if(n===C.nameA&&ENC.nameA)return ENC.nameA;if(n===C.nameB&&ENC.nameB)return ENC.nameB;return n};
 const TOKEN=(qs.get('k')||'').trim();
 const LIVE=!!(TOKEN&&C.supabaseUrl&&C.supabaseKey);
 const EMBED=qs.has('embed'), BOARD=qs.has('board');
@@ -134,68 +145,71 @@ if(BOARD)document.body.classList.add('bigboard');
 const $=id=>document.getElementById(id);
 const view=$('view');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEYS=['ก','ข','ค','ง','จ','ฉ'];
-const SAMPLE={open:true,title:'รู้จักเราดีแค่ไหน',prize:'บัตรกำนัลร้านอาหารสำหรับสองท่าน สำหรับ 3 อันดับแรก',questions:[
- {id:'s1',q:'ใครเป็นคนบอกรักก่อน',who:true,choices:['A','B'],answer:0},
- {id:'s2',q:'เดตแรกของเราไปที่ไหน',choices:['ร้านกาแฟริมแม่น้ำ','ดูหนัง','งานคอนเสิร์ต','ทะเล'],answer:0},
- {id:'s3',q:'ใครตื่นสายกว่ากัน',who:true,choices:['A','B'],answer:1},
- {id:'s4',q:'เราคบกันมากี่ปีแล้ว',choices:['2 ปี','4 ปี','6 ปี','8 ปี'],answer:2},
- {id:'s5',q:'ใครทำอาหารอร่อยกว่า',who:true,choices:['A','B'],answer:1},
- {id:'s6',q:'ฮันนีมูนในฝันของเราอยู่ที่ไหน',choices:['ญี่ปุ่น','ไอซ์แลนด์','อิตาลี','มัลดีฟส์'],answer:1}]};
-let GAME=null, names={A:C.nameA,B:C.nameB}, answers=[], idx=0, t0=0, player='', demo=!LIVE, lastRank=null;
+const KEYS=EN?['A','B','C','D','E','F']:['ก','ข','ค','ง','จ','ฉ'];
+const DEF_TITLE='รู้จักเราดีแค่ไหน';
+const SAMPLE={open:true,title:'',prize:T('บัตรกำนัลร้านอาหารสำหรับสองท่าน สำหรับ 3 อันดับแรก','Dinner for two for the top 3'),questions:[
+ {id:'s1',q:T('ใครเป็นคนบอกรักก่อน','Who said “I love you” first?'),who:true,choices:['A','B'],answer:0},
+ {id:'s2',q:T('เดตแรกของเราไปที่ไหน','Where was our first date?'),choices:T(['ร้านกาแฟริมแม่น้ำ','ดูหนัง','งานคอนเสิร์ต','ทะเล'],['A riverside café','The movies','A concert','The beach']),answer:0},
+ {id:'s3',q:T('ใครตื่นสายกว่ากัน','Who sleeps in later?'),who:true,choices:['A','B'],answer:1},
+ {id:'s4',q:T('เราคบกันมากี่ปีแล้ว','How long have we been together?'),choices:T(['2 ปี','4 ปี','6 ปี','8 ปี'],['2 years','4 years','6 years','8 years']),answer:2},
+ {id:'s5',q:T('ใครทำอาหารอร่อยกว่า','Who is the better cook?'),who:true,choices:['A','B'],answer:1},
+ {id:'s6',q:T('ฮันนีมูนในฝันของเราอยู่ที่ไหน','Where is our dream honeymoon?'),choices:T(['ญี่ปุ่น','ไอซ์แลนด์','อิตาลี','มัลดีฟส์'],['Japan','Iceland','Italy','The Maldives']),answer:1}]};
+let GAME=null, names={A:nameEn(C.nameA),B:nameEn(C.nameB)}, answers=[], idx=0, t0=0, player='', demo=!LIVE, lastRank=null;
 const label=c=>c==='A'?names.A:c==='B'?names.B:c;
 
 async function rpc(fn,body){const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}if(r.status===404)return {ok:false,error:'notready'};if(!r.ok)return {ok:false,error:'server'};return j}
-function setTitle(){$('couple').textContent=names.A&&names.B?`${names.A} & ${names.B}`:'เกมทายใจ';document.title=`${GAME&&GAME.title||'เกมทายใจบ่าวสาว'} · ${names.A} & ${names.B}`;$('demoTag').hidden=!demo}
+const title=()=>{const t=GAME&&GAME.title;return !t||(EN&&t.trim()===DEF_TITLE)?T(DEF_TITLE,'How well do you know us?'):t};
+function setTitle(){$('couple').textContent=names.A&&names.B?`${names.A} & ${names.B}`:T('เกมทายใจ','Couple quiz');document.title=`${title()} · ${names.A} & ${names.B}`;const d=$('demoTag');d.textContent=T('ตัวอย่าง · ไม่บันทึกคะแนน','Preview · not saved');d.title=T('ตัวอย่าง · ไม่บันทึกคะแนน','Preview · scores are not saved');d.hidden=!demo}
+{const b=$('langBtn');b.textContent=EN?'ภาษาไทย':'English';b.lang=EN?'th':'en';b.hidden=EMBED;b.onclick=()=>{const l=EN?'th':'en';try{localStorage.setItem('game-lang',l)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',l);location.replace(u)}}
 
 /* preview from the app: it posts the couple's current questions (with answers) to score locally */
-window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='ourday-game')return;GAME=normalize(e.data.game||{});if(e.data.nameA)names.A=e.data.nameA;if(e.data.nameB)names.B=e.data.nameB;demo=true;setTitle();intro()});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='ourday-game')return;GAME=normalize(e.data.game||{});if(e.data.nameA)names.A=nameEn(e.data.nameA);if(e.data.nameB)names.B=nameEn(e.data.nameB);demo=true;setTitle();intro()});
 
 function normalize(g){const q=(g.questions||[]).filter(x=>x&&x.q&&Array.isArray(x.choices)&&x.choices.length>=2).map(x=>({id:x.id,q:String(x.q),who:!!x.who,choices:x.who?['A','B']:x.choices.map(String).slice(0,6),answer:x.answer}));return {open:g.open!==false,title:g.title||'',prize:g.prize||'',questions:q}}
 
 async function load(){
  if(BOARD){board();return}
- if(!LIVE){if(EMBED){view.innerHTML='<p class="small">กำลังโหลดตัวอย่าง…</p>';setTimeout(()=>{if(!GAME){GAME=SAMPLE;setTitle();intro()}},900);return}GAME=SAMPLE;setTitle();intro();return}
- view.innerHTML='<p class="small">กำลังเปิดเกม…</p>';
+ if(!LIVE){if(EMBED){view.innerHTML=`<p class="small">${T('กำลังโหลดตัวอย่าง…','Loading the preview…')}</p>`;setTimeout(()=>{if(!GAME){GAME=SAMPLE;setTitle();intro()}},900);return}GAME=SAMPLE;setTitle();intro();return}
+ view.innerHTML=`<p class="small">${T('กำลังเปิดเกม…','Opening the game…')}</p>`;
  let j;try{j=await rpc('get_game',{p_token:TOKEN})}catch(e){j={ok:false,error:'network'}}
- if(!j||!j.ok){msg(j&&j.error==='link'?'ลิงก์ไม่ถูกต้อง':'เกมยังไม่พร้อม',j&&j.error==='link'?'กรุณาเปิดจากลิงก์ที่ได้รับจากบ่าวสาว':'ลองเปิดใหม่อีกครั้งในอีกสักครู่');return}
- if(j.nameA)names.A=j.nameA;if(j.nameB)names.B=j.nameB;GAME=normalize(j);setTitle();
- if(!j.open||!GAME.questions.length){msg('เกมยังไม่เปิด','บ่าวสาวจะเปิดเกมในวันงาน ระหว่างนี้ไปตอบรับคำเชิญไว้ก่อนได้เลย',true);return}
+ if(!j||!j.ok){msg(j&&j.error==='link'?T('ลิงก์ไม่ถูกต้อง','This link doesn’t work'):T('เกมยังไม่พร้อม','The game isn’t ready yet'),j&&j.error==='link'?T('กรุณาเปิดจากลิงก์ที่ได้รับจากบ่าวสาว','Please open the link the couple sent you.'):T('ลองเปิดใหม่อีกครั้งในอีกสักครู่','Please try again in a moment.'));return}
+ if(j.nameA)names.A=nameEn(j.nameA);if(j.nameB)names.B=nameEn(j.nameB);GAME=normalize(j);setTitle();
+ if(!j.open||!GAME.questions.length){msg(T('เกมยังไม่เปิด','The game opens on the day'),T('บ่าวสาวจะเปิดเกมในวันงาน ระหว่างนี้ไปตอบรับคำเชิญไว้ก่อนได้เลย','We’ll open the quiz at the wedding. In the meantime, please reply to the invitation.'),true);return}
  intro()}
 
-function msg(h,p,withBoard){view.className='screen intro';view.innerHTML=`<svg class="rings" viewBox="0 0 132 88" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="50" cy="48" r="32"/><circle cx="82" cy="48" r="32"/></svg><h1>${esc(h)}</h1><p class="lead">${esc(p)}</p>${withBoard?'<div id="bd" style="width:100%"></div>':''}`;if(withBoard)fillBoard($('bd'))}
+function msg(h,p,withBoard){view.className='screen intro';view.innerHTML=`<img class="rings" src="img/rings.jpg" width="640" height="512" alt="" decoding="async"><h1>${esc(h)}</h1><p class="lead">${esc(p)}</p>${withBoard?'<div id="bd" style="width:100%"></div>':''}`;if(withBoard)fillBoard($('bd'))}
 
 function intro(){view.className='screen intro';const n=GAME.questions.length;
- view.innerHTML=`<svg class="rings" viewBox="0 0 132 88" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="50" cy="48" r="32"/><circle cx="82" cy="48" r="32" stroke="#EBC9C7"/></svg>
- <h1>${esc(GAME.title||'รู้จักเราดีแค่ไหน')}</h1><p class="names">${esc(names.A)} &amp; ${esc(names.B)}</p>
- <p class="lead">${n} คำถามเกี่ยวกับเราสองคน ตอบตามที่คิด ระบบนับคะแนนให้ เล่นได้คนละหนึ่งครั้ง ถ้าคะแนนเท่ากัน คนที่ตอบเร็วกว่าได้อันดับดีกว่า</p>
- ${GAME.prize?`<div class="prize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19v-3h-19zM12 6v14M12 6c-1.5-3-5.5-3.5-5.5-1S10 6 12 6zm0 0c1.5-3 5.5-3.5 5.5-1S14 6 12 6z"/></svg><div><b>รางวัล</b><span>${esc(GAME.prize)}</span></div></div>`:''}
- <form class="namebox" id="nf" novalidate><label for="pn">ชื่อที่จะแสดงบนกระดานคะแนน</label><input id="pn" maxlength="40" autocomplete="nickname" placeholder="เช่น ต้นกล้า โต๊ะ 4" value="${esc(player||localStorage.getItem('ourday-player')||'')}"><p class="err" id="pnErr" hidden></p><button class="go" type="submit">เริ่มเล่น</button></form>
- ${n?'':'<p class="err">ยังไม่มีคำถาม</p>'}`;
- $('nf').onsubmit=e=>{e.preventDefault();const v=$('pn').value.trim();if(v.length<2){$('pnErr').textContent='ใส่ชื่ออย่างน้อย 2 ตัวอักษร';$('pnErr').hidden=false;$('pn').focus();return}if(!n)return;player=v;try{localStorage.setItem('ourday-player',v)}catch(x){}answers=new Array(n).fill(null);idx=0;t0=performance.now();question()}}
+ view.innerHTML=`<img class="rings" src="img/rings.jpg" width="640" height="512" alt="" decoding="async">
+ <h1>${esc(title())}</h1><p class="names">${esc(names.A)} &amp; ${esc(names.B)}</p>
+ <p class="lead">${T(`${n} คำถามเกี่ยวกับเราสองคน ตอบตามที่คิด ระบบนับคะแนนให้ เล่นได้คนละหนึ่งครั้ง ถ้าคะแนนเท่ากัน คนที่ตอบเร็วกว่าได้อันดับดีกว่า`,`${n} questions about the two of us. Go with your gut and we’ll keep score. One play each; on a tie, the faster player ranks higher.`)}</p>
+ ${GAME.prize?`<div class="prize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19v-3h-19zM12 6v14M12 6c-1.5-3-5.5-3.5-5.5-1S10 6 12 6zm0 0c1.5-3 5.5-3.5 5.5-1S14 6 12 6z"/></svg><div><b>${T('รางวัล','Prize')}</b><span>${esc(GAME.prize)}</span></div></div>`:''}
+ <form class="namebox" id="nf" novalidate><label for="pn">${T('ชื่อที่จะแสดงบนกระดานคะแนน','Your name for the scoreboard')}</label><input id="pn" maxlength="40" autocomplete="nickname" placeholder="${T('เช่น ต้นกล้า โต๊ะ 4','e.g. Alex, table 4')}" value="${esc(player||localStorage.getItem('ourday-player')||'')}"><p class="err" id="pnErr" hidden></p><button class="go" type="submit">${T('เริ่มเล่น','Start')}</button></form>
+ ${n?'':`<p class="err">${T('ยังไม่มีคำถาม','No questions yet')}</p>`}`;
+ $('nf').onsubmit=e=>{e.preventDefault();const v=$('pn').value.trim();if(v.length<2){$('pnErr').textContent=T('ใส่ชื่ออย่างน้อย 2 ตัวอักษร','Please enter at least 2 characters');$('pnErr').hidden=false;$('pn').focus();return}if(!n)return;player=v;try{localStorage.setItem('ourday-player',v)}catch(x){}answers=new Array(n).fill(null);idx=0;t0=performance.now();question()}}
 
 function question(){const q=GAME.questions[idx];const n=GAME.questions.length;view.className='screen';
  const two=q.who;
- view.innerHTML=`<div class="prog" aria-hidden="true">${GAME.questions.map((_,i)=>`<i class="${i<=idx?'on':''}"></i>`).join('')}</div><p class="qnum">ข้อ ${idx+1} จาก ${n}</p><h2 class="qtext" id="qt">${esc(q.q)}</h2>
+ view.innerHTML=`<div class="prog" aria-hidden="true">${GAME.questions.map((_,i)=>`<i class="${i<=idx?'on':''}"></i>`).join('')}</div><p class="qnum">${T(`ข้อ ${idx+1} จาก ${n}`,`Question ${idx+1} of ${n}`)}</p><h2 class="qtext" id="qt">${esc(q.q)}</h2>
  <div class="opts ${two?'two':''}" role="group" aria-labelledby="qt">${q.choices.map((c,i)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${answers[idx]===i}"><span class="k" aria-hidden="true">${two?esc(String(label(c)).trim().charAt(0)):KEYS[i]}</span><span>${esc(label(c))}</span></button>`).join('')}</div>
- <div class="nav">${idx?'<button type="button" class="go ghost back" id="back">ย้อนกลับ</button>':''}</div>`;
+ <div class="nav">${idx?`<button type="button" class="go ghost back" id="back">${T('ย้อนกลับ','Back')}</button>`:''}</div>`;
  view.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;answers[idx]=+b.dataset.i;view.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));setTimeout(()=>{if(idx<n-1){idx++;question()}else finish()},260)};
  const bk=$('back');if(bk)bk.onclick=()=>{idx--;question()};
  const first=view.querySelector('.opt');if(first)first.focus({preventScroll:true})}
 
-async function finish(){view.className='screen result';view.innerHTML='<p class="small">กำลังนับคะแนน…</p>';const ms=Math.round(performance.now()-t0);let res;
+async function finish(){view.className='screen result';view.innerHTML=`<p class="small">${T('กำลังนับคะแนน…','Counting your score…')}</p>`;const ms=Math.round(performance.now()-t0);let res;
  if(demo){const sc=GAME.questions.reduce((s,q,i)=>s+(q.answer!=null&&+q.answer===answers[i]?1:0),0);res={ok:true,score:sc,total:GAME.questions.length,rank:null,demo:true}}
  else{try{res=await rpc('submit_game',{p_token:TOKEN,p:{name:player,answers,ms}})}catch(e){res={ok:false,error:'network'}}}
- if(!res||!res.ok){const m={closed:'เกมปิดรับคำตอบแล้ว',busy:'มีคนส่งพร้อมกันเยอะ ลองกดส่งอีกครั้ง',name:'ชื่อสั้นเกินไป',notready:'เกมยังไม่พร้อม',network:'ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง'};view.innerHTML=`<h2>ส่งคะแนนไม่สำเร็จ</h2><p class="lead">${esc(m[res&&res.error]||'ลองอีกครั้งในอีกสักครู่')}</p><button class="go" id="retry">ลองส่งอีกครั้ง</button>`;$('retry').onclick=finish;return}
+ if(!res||!res.ok){const m={closed:T('เกมปิดรับคำตอบแล้ว','The game is closed now.'),busy:T('มีคนส่งพร้อมกันเยอะ ลองกดส่งอีกครั้ง','Lots of people are sending at once. Please try again.'),name:T('ชื่อสั้นเกินไป','That name is too short.'),notready:T('เกมยังไม่พร้อม','The game isn’t ready yet.'),network:T('ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง','Couldn’t send. Check your internet and try again.')};view.innerHTML=`<h2>${T('ส่งคะแนนไม่สำเร็จ','Your score wasn’t sent')}</h2><p class="lead">${esc(m[res&&res.error]||T('ลองอีกครั้งในอีกสักครู่','Please try again in a moment.'))}</p><button class="go" id="retry">${T('ลองส่งอีกครั้ง','Try again')}</button>`;$('retry').onclick=finish;return}
  const pct=res.total?res.score/res.total:0;
- const verdict=pct>=1?'ตัวจริงของเรา!':pct>=.7?'รู้ใจเรามาก':pct>=.4?'รู้จักกันดีพอสมควร':'งานนี้ต้องมาคุยกันเพิ่มแล้ว';
- view.innerHTML=`<p class="small">${esc(player)}</p><p class="score">${res.score}<small> / ${res.total}</small></p><p class="verdict">${verdict}</p>${res.again?'<p class="rank">คุณเคยเล่นแล้ว นี่คือคะแนนรอบแรก</p>':res.rank?`<p class="rank">ตอนนี้อยู่อันดับที่ ${res.rank}</p>`:''}${res.demo?'<p class="small">ตัวอย่าง: คะแนนนี้ไม่ถูกบันทึก</p>':''}<div id="bd" style="width:100%"></div>${GAME.prize?`<p class="small">ประกาศผู้ได้รางวัลในงาน · ${esc(GAME.prize)}</p>`:''}${res.demo?'<button class="go ghost" id="again">เล่นอีกครั้ง</button>':''}`;
+ const verdict=pct>=1?T('ตัวจริงของเรา!','You really know us!'):pct>=.7?T('รู้ใจเรามาก','You know us so well'):pct>=.4?T('รู้จักกันดีพอสมควร','Not bad at all'):T('งานนี้ต้องมาคุยกันเพิ่มแล้ว','Come and chat with us more!');
+ view.innerHTML=`<p class="small">${esc(player)}</p><p class="score">${res.score}<small> / ${res.total}</small></p><p class="verdict">${verdict}</p>${res.again?`<p class="rank">${T('คุณเคยเล่นแล้ว นี่คือคะแนนรอบแรก','You’ve played already. This is your first score.')}</p>`:res.rank?`<p class="rank">${T(`ตอนนี้อยู่อันดับที่ ${res.rank}`,`You’re in place ${res.rank} right now`)}</p>`:''}${res.demo?`<p class="small">${T('ตัวอย่าง: คะแนนนี้ไม่ถูกบันทึก','Preview: this score isn’t saved')}</p>`:''}<div id="bd" style="width:100%"></div>${GAME.prize?`<p class="small">${T('ประกาศผู้ได้รางวัลในงาน','Winners announced at the wedding')} · ${esc(GAME.prize)}</p>`:''}${res.demo?`<button class="go ghost" id="again">${T('เล่นอีกครั้ง','Play again')}</button>`:''}`;
  lastRank=player;fillBoard($('bd'),res.demo?[{name:player,score:res.score,total:res.total}]:null);const ag=$('again');if(ag)ag.onclick=intro;if(pct>=.7)petals()}
 
 async function fillBoard(el,local){if(!el)return;let rows=local;if(!rows){if(!LIVE){rows=[];}else{try{const j=await rpc('game_board',{p_token:TOKEN});rows=Array.isArray(j)?j:[]}catch(e){rows=[]}}}
- el.innerHTML=`<div class="board"><h3>กระดานคะแนน</h3>${rows.length?`<ol>${rows.map((r,i)=>`<li class="${r.name===lastRank?'me':''}"><span class="n">${i+1}</span><span class="who">${esc(r.name)}</span><span class="pts">${r.score}/${r.total}</span></li>`).join('')}</ol>`:'<p class="empty">ยังไม่มีใครเล่น เป็นคนแรกเลย</p>'}</div>`}
+ el.innerHTML=`<div class="board"><h3>${T('กระดานคะแนน','Scoreboard')}</h3>${rows.length?`<ol>${rows.map((r,i)=>`<li class="${r.name===lastRank?'me':''}"><span class="n">${i+1}</span><span class="who">${esc(r.name)}</span><span class="pts">${r.score}/${r.total}</span></li>`).join('')}</ol>`:`<p class="empty">${T('ยังไม่มีใครเล่น เป็นคนแรกเลย','No one has played yet. Be the first!')}</p>`}</div>`}
 
-function board(){view.className='screen';$('couple').textContent=`${names.A} & ${names.B}`;view.innerHTML=`<h1 style="text-align:center;font-size:clamp(2rem,5vw,3.4rem)">กระดานคะแนนเกมทายใจ</h1><div id="bd"></div><p class="small">อัปเดตทุก 10 วินาที</p>`;const tick=()=>fillBoard($('bd'),LIVE?null:[]);tick();setInterval(tick,10000)}
+function board(){view.className='screen';$('couple').textContent=`${names.A} & ${names.B}`;view.innerHTML=`<h1 style="text-align:center;font-size:clamp(2rem,5vw,3.4rem)">${T('กระดานคะแนนเกมทายใจ','Quiz scoreboard')}</h1><div id="bd"></div><p class="small">${T('อัปเดตทุก 10 วินาที','Updates every 10 seconds')}</p>`;const tick=()=>fillBoard($('bd'),LIVE?null:[]);tick();setInterval(tick,10000)}
 
 function petals(){const cols=['#E2C48D','#EBC9C7','#FBF7F1','#C98F91','#A8B5A0'];for(let i=0;i<28;i++){const p=document.createElement('span');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.background=cols[i%5];p.style.animationDuration=(2.4+Math.random()*2.2)+'s';p.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),5500)}}
 

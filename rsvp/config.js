@@ -134,6 +134,8 @@ window.RSVP_CONFIG = {
   en: {
     nameA: 'Moth',
     nameB: 'Mon',
+    // ชื่อเล่นที่ตั้งไว้ในแอป → ชื่อภาษาอังกฤษ ใช้ในเกมทายใจ (game/) เช่นคำถาม "ใครบอกรักก่อน"
+    nicknames: { 'มอธ': 'Moth', 'มน': 'Mon' },
     fullA: 'Wachirapong Arpornpong',
     fullB: 'Monchanok Apichonpongpun',
     welcome: 'We would love you to be part of our big day. Thank you for taking a moment to reply, so we can save you a seat and plan the food just right.',
