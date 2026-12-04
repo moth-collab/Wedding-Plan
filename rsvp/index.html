@@ -613,10 +613,76 @@ body.preview .pg{padding-top:calc(66px + var(--demo-h,56px) + env(safe-area-inse
 .ty-card small{display:block;font-size:.74rem;color:var(--ink-3)}
 .ty-card b{font-family:var(--f-display);font-weight:500;font-size:1rem;color:var(--ink);line-height:1.4}
 @media (prefers-reduced-motion: reduce){.ty-seal,.ty-seal::after,.thanks.ty>*{animation:none!important}}
+/* ---- opening loader: rose in a ring that fills 0–100% ---- */
+.loader{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:var(--ink);background:radial-gradient(90% 70% at 50% 44%,#FFFBF9 0%,#FBEFEC 55%,#F3DCDA 100%);transition:opacity .75s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.loader.out{opacity:0;transform:scale(1.06);pointer-events:none}
+html.loading,html.loading body{overflow:hidden}
+.ld-names{font-family:var(--f-script);font-size:clamp(2rem,9vw,2.8rem);line-height:1.5;margin:0 0 4px;opacity:0;animation:ldUp .9s cubic-bezier(.16,1,.3,1) .15s forwards}
+.ld-names i{font-family:var(--f-display);font-style:italic;font-size:.55em;color:var(--gold);margin:0 .35em}
+.ld-ring{position:relative;width:min(232px,60vw);aspect-ratio:1}
+.ld-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.ld-track{fill:none;stroke:rgba(201,143,145,.2);stroke-width:5}
+.ld-arc{fill:none;stroke:url(#ldGrad);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 2px 4px rgba(158,98,102,.25))}
+.ld-tip{position:absolute;inset:0;pointer-events:none}
+.ld-tip svg{position:absolute;left:50%;top:0;width:20px;height:20px;margin:-8px 0 0 -10px;fill:#C7A46A;filter:drop-shadow(0 0 6px rgba(255,236,200,.9));animation:ldTwinkle 1.4s ease-in-out infinite}
+.ld-rose{position:absolute;inset:13%;width:74%;height:74%;object-fit:contain;opacity:0;transform:scale(.86);transition:opacity .8s ease,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.ld-rose.ok{opacity:1;transform:scale(1);animation:ldBreathe 3.2s ease-in-out 1.2s infinite}
+.ld-pct{font-family:var(--f-display);font-variant-numeric:lining-nums tabular-nums;color:var(--ink);margin:6px 0 0;line-height:1}
+.ld-pct b{font-weight:400;font-size:2.4rem}.ld-pct small{font-size:1rem;color:var(--ink-2);margin-left:2px}
+.ld-cap{font-size:.92rem;color:var(--ink-2);margin:0}
+.loader.done .ld-rose{animation:ldBloom .75s cubic-bezier(.34,1.56,.64,1) forwards}
+.loader.done .ld-tip svg{animation:ldBurst .7s ease-out forwards}
+.loader.done .ld-track{stroke:rgba(201,143,145,.35)}
+@keyframes ldUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ldBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035) rotate(-1.5deg)}}
+@keyframes ldTwinkle{0%,100%{transform:scale(.85) rotate(0)}50%{transform:scale(1.15) rotate(45deg)}}
+@keyframes ldBloom{0%{transform:scale(1)}60%{transform:scale(1.12)}100%{transform:scale(1.08)}}
+@keyframes ldBurst{0%{transform:scale(1);opacity:1}100%{transform:scale(3.2) rotate(90deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.loader,.ld-rose,.ld-names{transition:none;animation:none!important;opacity:1}.ld-tip svg{animation:none}}
+/* ---- watercolour petals and the closing rose ---- */
+.petals i.pi{background:center/contain no-repeat;border-radius:0;box-shadow:none;opacity:.95}
+.close-rose{width:clamp(120px,34vw,170px);height:auto;margin:0 auto 4px;filter:drop-shadow(0 14px 18px rgba(150,80,85,.18));transform-origin:50% 92%;animation:roseSway 6s ease-in-out infinite}
+@keyframes roseSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@media (prefers-reduced-motion: reduce){.close-rose{animation:none}}
 </style>
 <script src="config.js"></script>
 </head>
 <body>
+<div class="loader" id="loader" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <p class="ld-names" id="ldNames"></p>
+  <div class="ld-ring" id="ldRing">
+    <svg class="ld-svg" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="ldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBC2C1"/><stop offset="1" stop-color="#B26E72"/></linearGradient></defs><circle class="ld-track" cx="100" cy="100" r="88"/><circle class="ld-arc" id="ldArc" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="0 100"/></svg>
+    <span class="ld-tip" id="ldTip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.7 5.3 2.6 7.6 10.5 10.5C14.6 14.9 12.7 17.2 12 22.5c-.7-5.3-2.6-7.6-10.5-10.5C9.4 9.1 11.3 6.8 12 1.5z"/></svg></span>
+    <img class="ld-rose" src="img/rose-head.webp" width="360" height="360" alt="" decoding="async" fetchpriority="high" onload="this.classList.add('ok')">
+  </div>
+  <p class="ld-pct" aria-hidden="true"><b id="ldNum">0</b><small>%</small></p>
+  <p class="ld-cap" id="ldCap"></p>
+</div>
+<script>
+/* opening loader: real progress of the images and fonts the card needs, shown 0–100% around the rose.
+   Only on the first open in a session; reopening (language switch, coming back) goes straight in. */
+(function(){var L=document.getElementById('loader'),R=document.documentElement,seen=false;try{seen=sessionStorage.getItem('inv-open')==='1'}catch(e){}
+ if(seen||location.hash.length>1){L.remove();return}
+ R.classList.add('loading');
+ var C=window.RSVP_CONFIG||{},q=new URLSearchParams(location.search),lang=q.get('lang');if(!lang){try{lang=localStorage.getItem('inv-lang')}catch(e){}}lang=(lang||C.lang||'en')==='th'?'th':'en';
+ var en=(C.en||{}),A=(lang==='en'&&en.nameA)||C.nameA||'',B=(lang==='en'&&en.nameB)||C.nameB||'';
+ if(A&&B){var N=document.getElementById('ldNames'),amp=document.createElement('i');amp.textContent='&';N.append(A,amp,B)}
+ document.getElementById('ldCap').textContent=lang==='th'?'กำลังเตรียมการ์ดเชิญของคุณ':'Preparing your invitation';
+ L.setAttribute('aria-label',lang==='th'?'กำลังโหลดการ์ดเชิญ':'Loading the invitation');
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,MIN=reduce?250:1600,MAX=9000,t0=performance.now();
+ var urls=['img/rose-head.webp','img/envelope.webp','img/card.webp','img/roses-tl.webp','img/roses-br.webp','img/scene-sm.jpg','img/petal-1.webp','img/petal-2.webp','img/petal-3.webp'];
+ var total=urls.length+2,done=0,shown=0,finished=false;function tick(){done=Math.min(total,done+1)}
+ urls.forEach(function(u){var i=new Image();i.onload=i.onerror=tick;i.src=u});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tick,tick);else tick();
+ if(document.readyState==='complete')tick();else addEventListener('load',tick);
+ var arc=document.getElementById('ldArc'),tip=document.getElementById('ldTip'),num=document.getElementById('ldNum');
+ function frame(now){var el=now-t0,real=done/total*100,cap=Math.min(100,el/MIN*100),target=el>MAX?100:Math.min(real,cap);
+  shown+=Math.max(0,target-shown)*(reduce?1:.12);if(target-shown<.4)shown=target;
+  var p=Math.round(shown);arc.setAttribute('stroke-dasharray',shown.toFixed(2)+' 100');tip.style.transform='rotate('+(shown*3.6).toFixed(1)+'deg)';num.textContent=p;L.setAttribute('aria-valuenow',p);
+  if(p>=100&&!finished){finished=true;L.classList.add('done');setTimeout(function(){L.classList.add('out');R.classList.remove('loading')},reduce?0:750);setTimeout(function(){L.remove()},reduce?300:1500);return}
+  requestAnimationFrame(frame)}
+ requestAnimationFrame(frame)})();
+</script>
 <div class="topbar" id="topbar"><button type="button" class="music" id="musicBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l11-2.5v12.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button><span class="tb-mono" id="tbMono" aria-hidden="true"></span><div class="topbtns"><button type="button" class="tsz" id="tszBtn" aria-pressed="false"></button><button type="button" class="lang" id="langBtn"></button></div></div>
 <div class="env" id="env" hidden>
   <div class="env-stage">
@@ -765,7 +831,7 @@ body.preview .pg{padding-top:calc(66px + var(--demo-h,56px) + env(safe-area-inse
 
 </main>
 
-<footer id="closing"><p class="names-s" id="footNames"></p><p>ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา</p><div class="close-acts" id="closeActs"></div><button type="button" class="btn2 again" id="toTop">กลับไปหน้าแรกของการ์ด</button></footer>
+<footer id="closing"><img class="close-rose" src="img/rose.webp" width="529" height="560" alt="" loading="lazy" decoding="async"><p class="names-s" id="footNames"></p><p>ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา</p><div class="close-acts" id="closeActs"></div><button type="button" class="btn2 again" id="toTop">กลับไปหน้าแรกของการ์ด</button></footer>
 <a class="cta float away" href="#rsvp" id="floatCta">ตอบรับคำเชิญ</a>
 
 <dialog id="qrDlg" class="qrdlg" aria-labelledby="qrT"><h2 class="qr-t" id="qrT"></h2><div class="qrbox" id="qrBox"></div><p class="qr-s" id="qrS"></p><button type="button" class="btn2" id="qrClose">ปิด</button></dialog>
@@ -967,7 +1033,7 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElem
 const petalLayer=document.createElement('div');petalLayer.className='petals';petalLayer.setAttribute('aria-hidden','true');document.body.appendChild(petalLayer);
 const PC=['#EBC9C7','#F3DAD6','#C98F91','#FFFDFB','#E8D3B0'];
 function petal(fast){if(petalLayer.childElementCount>46)return;const p=document.createElement('i');if(!fast)p.className='amb';const z=8+Math.random()*11;
- p.style.cssText=`left:${(Math.random()*104-2).toFixed(1)}vw;width:${z.toFixed(1)}px;height:${(z*.78).toFixed(1)}px;background:${PC[Math.random()*PC.length|0]};--dx:${((Math.random()*2-1)*140).toFixed(0)}px;--r:${((Math.random()*2-1)*620).toFixed(0)}deg;animation-duration:${((fast?3.6:8)+Math.random()*4).toFixed(2)}s;animation-delay:${fast?(Math.random()*.7).toFixed(2):0}s`;
+ const pi=1+(Math.random()*3|0);p.classList.add('pi');p.style.cssText=`left:${(Math.random()*104-2).toFixed(1)}vw;width:${(z*1.25).toFixed(1)}px;height:${(z*1.05).toFixed(1)}px;background-image:url(img/petal-${pi}.webp);--dx:${((Math.random()*2-1)*140).toFixed(0)}px;--r:${((Math.random()*2-1)*620).toFixed(0)}deg;animation-duration:${((fast?3.6:8)+Math.random()*4).toFixed(2)}s;animation-delay:${fast?(Math.random()*.7).toFixed(2):0}s`;
  petalLayer.appendChild(p);p.addEventListener('animationend',()=>p.remove())}
 function celebrate(n){if(REDUCE)return;for(let i=0;i<(n||34);i++)petal(true)}
 let drift=0,onCover=true;function ambient(){if(REDUCE||drift)return;drift=setInterval(()=>{if(!document.hidden&&onCover)petal(false)},2200)}

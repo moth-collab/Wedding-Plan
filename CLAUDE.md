@@ -86,7 +86,9 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
 > The guest invitation (`rsvp/`) now wears a **rose stationery** layer on top (last block in its `<style>`): pink ribbon envelope with a
 > double-heart wax seal, the floral card on blurred satin as the cover, rose corners on pages. Art lives in `rsvp/img/`
 > (`envelope.webp`, `card.webp`, `roses-tl/br.webp` — divided by the paper tone, used with `mix-blend-mode:multiply`, `scene*.jpg`),
-> cut from the couple's two reference images. Song = official YouTube video via the IFrame API (`config.musicYouTube`), player kept visible.
+> cut from the couple's two reference images. `rose.webp`, `rose-head.webp` and `petal-1..3.webp` are cut from their watercolour
+> rose sheet: the opening loader (0–100% ring around the rose, first open per session only, inline script right after `<body>`),
+> the falling petals and the rose on the closing page. Song = official YouTube video via the IFrame API (`config.musicYouTube`), player kept visible.
 
 - **Palette:** Ivory `#FBF7F1` (background), Warm Cream `#F4EADF`, Blush `#EBC9C7`, Dusty Rose `#C98F91`,
   Champagne Gold `#C7A46A`, Sage `#A8B5A0`, Cocoa `#5B4944` (text), Soft Taupe `#B9AAA0`.
