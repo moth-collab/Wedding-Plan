@@ -118,6 +118,98 @@ body.embed::before,body.embed::after,body.bigboard::before,body.bigboard::after{
 .app{position:relative;z-index:1}
 .go,.prize b,.opt{font-weight:500}
 .qtext{font-weight:400}
+/* sliding cards, flying hearts and moving rows must never make the page scroll sideways */
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+/* ---- motion & play: shining rings, staggered intro, rose progress, card-like questions, hearts, medals, podium ---- */
+:root{--hm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z'/%3E%3C/svg%3E")}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.intro.stag>*{animation:rise .8s cubic-bezier(.16,1,.3,1) backwards}
+.intro.stag>:nth-child(2){animation-delay:.12s}.intro.stag>:nth-child(3){animation-delay:.22s}.intro.stag>:nth-child(4){animation-delay:.32s}.intro.stag>:nth-child(5){animation-delay:.42s}.intro.stag>:nth-child(6){animation-delay:.5s}.intro.stag>:nth-child(n+7){animation-delay:.58s}
+.ringbox{position:relative;width:min(240px,62vw);aspect-ratio:5/4;margin:0 auto 4px;border-radius:999px 999px 22px 22px;overflow:hidden;box-shadow:0 0 0 1px rgba(226,196,141,.55),0 0 0 7px rgba(251,247,241,.06),0 0 0 8px rgba(226,196,141,.28),0 26px 50px -22px rgba(0,0,0,.8)}
+.intro.stag>.ringbox{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards,float 6s ease-in-out 1s infinite}
+.ringbox img{display:block;width:100%;height:100%;object-fit:cover}
+.ringbox::after{content:"";position:absolute;inset:-10%;background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.5) 49%,transparent 60%);transform:translateX(-110%);animation:shine 5.5s ease-in-out 1.3s infinite;pointer-events:none}
+.spk{position:absolute;left:var(--x);top:var(--y);width:22px;height:22px;margin:-11px 0 0 -11px;background:#fff;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);opacity:0;animation:twinkle 3.4s ease-in-out var(--t,.5s) infinite;z-index:1}
+.spk.s{width:14px;height:14px;margin:-7px 0 0 -7px}
+@keyframes shine{0%{transform:translateX(-110%)}38%,100%{transform:translateX(110%)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes twinkle{0%,68%,100%{opacity:0;transform:scale(.2) rotate(0)}78%{opacity:1;transform:scale(1) rotate(45deg)}88%{opacity:.35;transform:scale(.55) rotate(90deg)}}
+.go.glow{animation:glow 2.8s ease-in-out 1.6s infinite}
+@keyframes glow{0%,100%{box-shadow:0 14px 30px -14px rgba(0,0,0,.6),0 0 0 0 rgba(226,196,141,0)}50%{box-shadow:0 14px 30px -14px rgba(0,0,0,.6),0 0 0 7px rgba(226,196,141,.16),0 0 30px 2px rgba(226,196,141,.38)}}
+.cdwrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cd-k{font-size:.88rem;color:var(--gold)}
+.cd{display:flex;gap:10px;justify-content:center}
+.cd div{min-width:84px;padding:12px 8px 10px;border-radius:16px;background:rgba(251,248,241,.08);border:1px solid rgba(226,196,141,.32);text-align:center}
+.cd b{display:block;font-family:var(--f-display);font-weight:400;font-size:2.1rem;line-height:1.15;color:var(--cream);font-variant-numeric:lining-nums tabular-nums}
+.cd small{font-size:.78rem;color:var(--cream-2)}
+
+.prog{display:flex;gap:4px;justify-content:center;align-items:center;min-height:30px}
+.rz{flex:0 1 28px;min-width:0;aspect-ratio:1;display:grid;place-items:center}
+.rz img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) brightness(1.7);opacity:.3;transform:scale(.55);transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .4s,filter .4s}
+.rz.done img{filter:none;opacity:.95;transform:scale(.84)}
+.rz.cur img{filter:drop-shadow(0 0 6px rgba(235,201,199,.75));opacity:1;transform:scale(1)}
+.rz.new img{animation:bloom .75s cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes bloom{from{filter:grayscale(1) brightness(1.7);opacity:.3;transform:scale(.35) rotate(-50deg)}}
+.qcard{display:flex;flex-direction:column;gap:18px}
+.qcard.in-r{animation:inR .45s cubic-bezier(.16,1,.3,1) backwards}
+.qcard.in-l{animation:inL .45s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes inR{from{opacity:0;transform:translateX(38px)}}
+@keyframes inL{from{opacity:0;transform:translateX(-38px)}}
+.qcard.out-l,.qcard.out-r{transition:opacity .19s ease-in,transform .19s ease-in;opacity:0}
+.qcard.out-l{transform:translateX(-38px)}.qcard.out-r{transform:translateX(38px)}
+.opt{position:relative}
+.qcard .opt{animation:optIn .5s cubic-bezier(.34,1.4,.64,1) backwards;animation-delay:calc(.12s + var(--i,0)*.07s)}
+@keyframes optIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.qcard .opt.picked{animation:pick .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pick{40%{transform:scale(1.045)}}
+.heart{position:absolute;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;pointer-events:none;background:#C98F91;-webkit-mask:var(--hm) center/contain no-repeat;mask:var(--hm) center/contain no-repeat;animation:fly .75s cubic-bezier(.2,.7,.3,1) forwards;z-index:3}
+.opt[aria-pressed="true"] .heart{background:#9E6266}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) scale(.3)}65%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(var(--s))}}
+.opts.two .opt .k svg{width:36px;height:36px}
+.k svg .f{fill:currentColor}
+.opt.who-groom .k{background:var(--ink);color:var(--gold)}
+.opt.who-bride .k{background:var(--sage-soft);color:var(--sage)}
+.opt.who-bride[aria-pressed="true"] .k{background:var(--card);color:var(--sage)}
+
+.medal{width:72px;height:96px;margin:0 auto -8px;transform-origin:50% 0;animation:drop 1s cubic-bezier(.34,1.56,.64,1) .2s backwards}
+.medal svg{display:block;width:100%;height:100%}
+@keyframes drop{0%{opacity:0;transform:translateY(-70px) rotate(-16deg)}55%{opacity:1;transform:translateY(5px) rotate(7deg)}78%{transform:rotate(-3deg)}100%{transform:none}}
+.score.land{animation:land .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes land{40%{transform:scale(1.12)}}
+.verdict{opacity:0;transform:translateY(10px) scale(.9)}
+.verdict.show{opacity:1;transform:none;transition:opacity .4s,transform .6s cubic-bezier(.34,1.56,.64,1)}
+.after{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;opacity:0;transform:translateY(12px)}
+.after.show{opacity:1;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1)}
+.sharebox{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.score-img{width:min(170px,44vw);aspect-ratio:9/16;object-fit:cover;border-radius:12px;box-shadow:0 18px 30px -16px rgba(0,0,0,.85);transform:rotate(-2deg)}
+.share-acts{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.share-acts .go{flex:1 1 160px;width:auto;display:grid;place-items:center;text-decoration:none}
+.board.anim li{animation:rise .5s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0)*.06s + .1s)}
+.board li.flash{animation:flashL 2.6s ease-out}
+@keyframes flashL{0%,25%{background:#F2DDB2}}
+
+body.bigboard .bb-t{text-align:center;font-size:clamp(2rem,5vw,3.4rem)}
+.bb-names{text-align:center;font-family:var(--f-script);font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.6;color:var(--rose);margin-top:-.3em}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(8px,2vw,22px);width:min(100%,900px);margin:6px auto 22px}
+.pod{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.pod-m{width:clamp(44px,6vw,66px);aspect-ratio:64/86;margin-bottom:4px}
+.pod-m svg{display:block;width:100%;height:100%}
+.pod-n{font-family:var(--f-display);font-size:clamp(1.1rem,2.4vw,2rem);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-s{font-family:var(--f-display);color:var(--gold);font-size:clamp(1.2rem,2.6vw,2.2rem);line-height:1.2;font-variant-numeric:lining-nums tabular-nums}
+.pod-s small{font-size:.6em;color:var(--cream-2)}
+.pod-b{width:100%;margin-top:10px;border-radius:18px 18px 4px 4px;background:linear-gradient(180deg,rgba(226,196,141,.38),rgba(226,196,141,.06));border:1px solid rgba(226,196,141,.45);border-bottom:0}
+.p1 .pod-b{height:clamp(110px,22vh,220px)}.p2 .pod-b{height:clamp(76px,15vh,150px)}.p3 .pod-b{height:clamp(52px,10vh,104px)}
+.pod.empty .pod-m{opacity:.25}
+.podium.first .pod{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards}.podium.first .p2{animation-delay:.2s}.podium.first .p1{animation-delay:.45s}.podium.first .p3{animation-delay:.7s}
+.pod.crowned .pod-m{animation:drop 1s cubic-bezier(.34,1.56,.64,1)}
+.pod.flash .pod-n{animation:flashT 2.6s ease-out}
+@keyframes flashT{0%,30%{color:var(--gold);text-shadow:0 0 18px rgba(226,196,141,.8)}}
+body.bigboard .board li{padding:clamp(6px,1.3vh,14px) 22px;font-size:clamp(1.05rem,2.4vh,1.5rem)}
+body.bigboard .board li:nth-child(-n+3) .n{width:auto;height:auto;background:none;color:var(--gold-d)}
+@media (min-width:900px){body.bigboard .board ol{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:1fr;column-gap:24px}body.bigboard .board li:nth-child(5),body.bigboard .board li:first-child{border-top:none}}
+@media (max-height:820px){body.bigboard .screen{padding:8px 0;gap:10px}body.bigboard .bb-t{font-size:clamp(1.8rem,6vh,2.6rem)}.bb-names{font-size:clamp(1.4rem,4.4vh,2rem);margin-top:-.2em}.podium{margin:0 auto 10px}.pod-m{width:clamp(36px,6.5vh,56px)}.p1 .pod-b{height:13vh}.p2 .pod-b{height:8.5vh}.p3 .pod-b{height:5vh}.pod-n{font-size:clamp(1.1rem,3.6vh,1.8rem)}.pod-s{font-size:clamp(1.1rem,3.6vh,1.9rem)}}
+@media (prefers-reduced-motion: reduce){.verdict,.after{opacity:1;transform:none}.spk{display:none}}
 </style>
 <script src="../rsvp/config.js"></script>
 </head>
@@ -135,6 +227,7 @@ const qs=new URLSearchParams(location.search);
 const LANG=(()=>{let l=qs.get('lang');if(!l){try{l=localStorage.getItem('game-lang')}catch(e){}}return l==='th'?'th':'en'})();
 const EN=LANG==='en';const T=(th,en)=>EN?en:th;document.documentElement.lang=LANG;
 const ENC=(window.RSVP_CONFIG||{}).en||{};
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // the app's nicknames (e.g. มอธ) in English: config.en.nicknames, or the card's own names
 const nameEn=n=>{if(!EN||!n)return n;const m=ENC.nicknames||{};if(m[n])return m[n];if(n===C.nameA&&ENC.nameA)return ENC.nameA;if(n===C.nameB&&ENC.nameB)return ENC.nameB;return n};
 const TOKEN=(qs.get('k')||'').trim();
@@ -154,8 +247,20 @@ const SAMPLE={open:true,title:'',prize:T('บัตรกำนัลร้า�
  {id:'s4',q:T('เราคบกันมากี่ปีแล้ว','How long have we been together?'),choices:T(['2 ปี','4 ปี','6 ปี','8 ปี'],['2 years','4 years','6 years','8 years']),answer:2},
  {id:'s5',q:T('ใครทำอาหารอร่อยกว่า','Who is the better cook?'),who:true,choices:['A','B'],answer:1},
  {id:'s6',q:T('ฮันนีมูนในฝันของเราอยู่ที่ไหน','Where is our dream honeymoon?'),choices:T(['ญี่ปุ่น','ไอซ์แลนด์','อิตาลี','มัลดีฟส์'],['Japan','Iceland','Italy','The Maldives']),answer:1}]};
-let GAME=null, names={A:nameEn(C.nameA),B:nameEn(C.nameB)}, answers=[], idx=0, t0=0, player='', demo=!LIVE, lastRank=null;
+let GAME=null, raw={A:C.nameA,B:C.nameB}, names={A:nameEn(C.nameA),B:nameEn(C.nameB)}, answers=[], idx=0, t0=0, player='', demo=!LIVE, lastRank=null, busy=false, cdT=0;
 const label=c=>c==='A'?names.A:c==='B'?names.B:c;
+const setNames=(a,b)=>{if(a){raw.A=a;names.A=nameEn(a)}if(b){raw.B=b;names.B=nameEn(b)}};
+
+/* "who" questions: a bow tie for the groom and a gown for the bride (config groom / bride list their names), else initials */
+const ROLES={groom:[].concat(C.groom||[]).map(x=>String(x).trim().toLowerCase()),bride:[].concat(C.bride||[]).map(x=>String(x).trim().toLowerCase())};
+const roleOf=k=>{const c=[raw[k],names[k]].filter(Boolean).map(x=>String(x).trim().toLowerCase());for(const r of ['groom','bride'])if(ROLES[r].some(x=>c.includes(x)))return r;return null};
+const ROLE_SVG={groom:'<svg viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M3.5 9.5 13.5 14.6v2.8L3.5 22.5zM28.5 9.5 18.5 14.6v2.8l10 5.1z"/><rect class="f" x="12.4" y="12.6" width="7.2" height="6.8" rx="2.2"/></svg>',
+ bride:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.6 3.5c.6 1.9 1.7 2.8 3.4 2.8s2.8-.9 3.4-2.8"/><path d="M12.6 3.5 11.6 12h8.8l-1-8.5"/><path d="M11.6 12C10.2 17 7.2 22.4 5 28.5h22C24.8 22.4 21.8 17 20.4 12"/><path d="M11 15.5c2.6 1.4 7.4 1.4 10 0" opacity=".55"/></svg>'};
+function whoKey(c,i){const r=roleOf(c);if(r)return ROLE_SVG[r];const a=String(label(c)).trim().charAt(0),b=String(label(c==='A'?'B':'A')).trim().charAt(0);return esc(a&&a!==b?a:KEYS[i])}
+
+const MEDAL=['','#E2C48D','#DCD6CF','#C9976C'];
+const medalSVG=n=>`<svg viewBox="0 0 64 86" aria-hidden="true"><path d="M17 1h13l6 25H23z" fill="#9E6266"/><path d="M47 1H34l-6 25h13z" fill="#C98F91"/><circle cx="32" cy="55" r="25" fill="${MEDAL[n]}"/><circle cx="32" cy="55" r="19" fill="none" stroke="rgba(91,73,68,.3)" stroke-width="1.5"/><text x="32" y="63.5" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="23" fill="#5B4944">${n}</text></svg>`;
+const RINGS=`<div class="ringbox" aria-hidden="true"><img src="img/rings.jpg" width="640" height="512" alt="" decoding="async"><i class="spk" style="--x:33.5%;--y:53%"></i><i class="spk" style="--x:66%;--y:41.5%;--t:1.5s"></i><i class="spk s" style="--x:57%;--y:60%;--t:2.6s"></i></div>`;
 
 async function rpc(fn,body){const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}if(r.status===404)return {ok:false,error:'notready'};if(!r.ok)return {ok:false,error:'server'};return j}
 const title=()=>{const t=GAME&&GAME.title;return !t||(EN&&t.trim()===DEF_TITLE)?T(DEF_TITLE,'How well do you know us?'):t};
@@ -163,39 +268,55 @@ function setTitle(){$('couple').textContent=names.A&&names.B?`${names.A} & ${nam
 {const b=$('langBtn');b.textContent=EN?'ภาษาไทย':'English';b.lang=EN?'th':'en';b.hidden=EMBED;b.onclick=()=>{const l=EN?'th':'en';try{localStorage.setItem('game-lang',l)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',l);location.replace(u)}}
 
 /* preview from the app: it posts the couple's current questions (with answers) to score locally */
-window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='ourday-game')return;GAME=normalize(e.data.game||{});if(e.data.nameA)names.A=nameEn(e.data.nameA);if(e.data.nameB)names.B=nameEn(e.data.nameB);demo=true;setTitle();intro()});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='ourday-game')return;GAME=normalize(e.data.game||{});setNames(e.data.nameA,e.data.nameB);demo=true;setTitle();intro()});
 
 function normalize(g){const q=(g.questions||[]).filter(x=>x&&x.q&&Array.isArray(x.choices)&&x.choices.length>=2).map(x=>({id:x.id,q:String(x.q),who:!!x.who,choices:x.who?['A','B']:x.choices.map(String).slice(0,6),answer:x.answer}));return {open:g.open!==false,title:g.title||'',prize:g.prize||'',questions:q}}
 
+const WAIT=[T('เกมยังไม่เปิด','The game opens on the day'),T('บ่าวสาวจะเปิดเกมในวันงาน ระหว่างนี้ไปตอบรับคำเชิญไว้ก่อนได้เลย','We’ll open the quiz at the wedding. In the meantime, please reply to the invitation.')];
 async function load(){
  if(BOARD){board();return}
- if(!LIVE){if(EMBED){view.innerHTML=`<p class="small">${T('กำลังโหลดตัวอย่าง…','Loading the preview…')}</p>`;setTimeout(()=>{if(!GAME){GAME=SAMPLE;setTitle();intro()}},900);return}GAME=SAMPLE;setTitle();intro();return}
+ if(!LIVE){if(qs.has('wait')){setTitle();msg(WAIT[0],WAIT[1],true);return}
+  if(EMBED){view.innerHTML=`<p class="small">${T('กำลังโหลดตัวอย่าง…','Loading the preview…')}</p>`;setTimeout(()=>{if(!GAME){GAME=SAMPLE;setTitle();intro()}},900);return}GAME=SAMPLE;setTitle();intro();return}
  view.innerHTML=`<p class="small">${T('กำลังเปิดเกม…','Opening the game…')}</p>`;
  let j;try{j=await rpc('get_game',{p_token:TOKEN})}catch(e){j={ok:false,error:'network'}}
  if(!j||!j.ok){msg(j&&j.error==='link'?T('ลิงก์ไม่ถูกต้อง','This link doesn’t work'):T('เกมยังไม่พร้อม','The game isn’t ready yet'),j&&j.error==='link'?T('กรุณาเปิดจากลิงก์ที่ได้รับจากบ่าวสาว','Please open the link the couple sent you.'):T('ลองเปิดใหม่อีกครั้งในอีกสักครู่','Please try again in a moment.'));return}
- if(j.nameA)names.A=nameEn(j.nameA);if(j.nameB)names.B=nameEn(j.nameB);GAME=normalize(j);setTitle();
- if(!j.open||!GAME.questions.length){msg(T('เกมยังไม่เปิด','The game opens on the day'),T('บ่าวสาวจะเปิดเกมในวันงาน ระหว่างนี้ไปตอบรับคำเชิญไว้ก่อนได้เลย','We’ll open the quiz at the wedding. In the meantime, please reply to the invitation.'),true);return}
+ setNames(j.nameA,j.nameB);GAME=normalize(j);setTitle();
+ if(!j.open||!GAME.questions.length){msg(WAIT[0],WAIT[1],true);return}
  intro()}
 
-function msg(h,p,withBoard){view.className='screen intro';view.innerHTML=`<img class="rings" src="img/rings.jpg" width="640" height="512" alt="" decoding="async"><h1>${esc(h)}</h1><p class="lead">${esc(p)}</p>${withBoard?'<div id="bd" style="width:100%"></div>':''}`;if(withBoard)fillBoard($('bd'))}
+/* a message screen; while the game is closed it counts down to the wedding and shows the scoreboard */
+function msg(h,p,wait){view.className='screen intro stag';view.innerHTML=`${RINGS}<h1>${esc(h)}</h1><p class="lead">${esc(p)}</p>${wait?`<div class="cdwrap" id="cdw" hidden><p class="cd-k">${T('นับถอยหลังถึงวันงาน','Counting down to the big day')}</p><div class="cd" id="cd" role="timer"></div></div><div id="bd" style="width:100%"></div>`:''}`;if(wait){countdown();fillBoard($('bd'))}}
+function countdown(){const w=$('cdw'),el=$('cd');const tm=/^\d\d:\d\d$/.test(C.ceremonyTime||'')?C.ceremonyTime:'09:00';const tgt=Date.parse(`${C.weddingDate}T${tm}:00+07:00`);if(!el||isNaN(tgt))return;
+ const draw=()=>{const ms=tgt-Date.now();if(ms<=0||!el.isConnected){w.hidden=true;clearInterval(cdT);return}w.hidden=false;const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+  el.innerHTML=[[d,T('วัน',d===1?'day':'days')],[h,T('ชั่วโมง',h===1?'hour':'hours')],[m,T('นาที','min')]].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')};
+ draw();clearInterval(cdT);cdT=setInterval(draw,20000)}
 
-function intro(){view.className='screen intro';const n=GAME.questions.length;
- view.innerHTML=`<img class="rings" src="img/rings.jpg" width="640" height="512" alt="" decoding="async">
+function intro(){view.className='screen intro stag';const n=GAME.questions.length;
+ view.innerHTML=`${RINGS}
  <h1>${esc(title())}</h1><p class="names">${esc(names.A)} &amp; ${esc(names.B)}</p>
  <p class="lead">${T(`${n} คำถามเกี่ยวกับเราสองคน ตอบตามที่คิด ระบบนับคะแนนให้ เล่นได้คนละหนึ่งครั้ง ถ้าคะแนนเท่ากัน คนที่ตอบเร็วกว่าได้อันดับดีกว่า`,`${n} questions about the two of us. Go with your gut and we’ll keep score. One play each; on a tie, the faster player ranks higher.`)}</p>
  ${GAME.prize?`<div class="prize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19v-3h-19zM12 6v14M12 6c-1.5-3-5.5-3.5-5.5-1S10 6 12 6zm0 0c1.5-3 5.5-3.5 5.5-1S14 6 12 6z"/></svg><div><b>${T('รางวัล','Prize')}</b><span>${esc(GAME.prize)}</span></div></div>`:''}
- <form class="namebox" id="nf" novalidate><label for="pn">${T('ชื่อที่จะแสดงบนกระดานคะแนน','Your name for the scoreboard')}</label><input id="pn" maxlength="40" autocomplete="nickname" placeholder="${T('เช่น ต้นกล้า โต๊ะ 4','e.g. Alex, table 4')}" value="${esc(player||localStorage.getItem('ourday-player')||'')}"><p class="err" id="pnErr" hidden></p><button class="go" type="submit">${T('เริ่มเล่น','Start')}</button></form>
+ <form class="namebox" id="nf" novalidate><label for="pn">${T('ชื่อที่จะแสดงบนกระดานคะแนน','Your name for the scoreboard')}</label><input id="pn" maxlength="40" autocomplete="nickname" placeholder="${T('เช่น ต้นกล้า โต๊ะ 4','e.g. Alex, table 4')}" value="${esc(player||localStorage.getItem('ourday-player')||'')}"><p class="err" id="pnErr" hidden></p><button class="go glow" type="submit">${T('เริ่มเล่น','Start')}</button></form>
  ${n?'':`<p class="err">${T('ยังไม่มีคำถาม','No questions yet')}</p>`}`;
- $('nf').onsubmit=e=>{e.preventDefault();const v=$('pn').value.trim();if(v.length<2){$('pnErr').textContent=T('ใส่ชื่ออย่างน้อย 2 ตัวอักษร','Please enter at least 2 characters');$('pnErr').hidden=false;$('pn').focus();return}if(!n)return;player=v;try{localStorage.setItem('ourday-player',v)}catch(x){}answers=new Array(n).fill(null);idx=0;t0=performance.now();question()}}
+ $('nf').onsubmit=e=>{e.preventDefault();const v=$('pn').value.trim();if(v.length<2){$('pnErr').textContent=T('ใส่ชื่ออย่างน้อย 2 ตัวอักษร','Please enter at least 2 characters');$('pnErr').hidden=false;$('pn').focus();return}if(!n)return;player=v;try{localStorage.setItem('ourday-player',v)}catch(x){}answers=new Array(n).fill(null);idx=0;t0=performance.now();question(1)}}
 
-function question(){const q=GAME.questions[idx];const n=GAME.questions.length;view.className='screen';
- const two=q.who;
- view.innerHTML=`<div class="prog" aria-hidden="true">${GAME.questions.map((_,i)=>`<i class="${i<=idx?'on':''}"></i>`).join('')}</div><p class="qnum">${T(`ข้อ ${idx+1} จาก ${n}`,`Question ${idx+1} of ${n}`)}</p><h2 class="qtext" id="qt">${esc(q.q)}</h2>
- <div class="opts ${two?'two':''}" role="group" aria-labelledby="qt">${q.choices.map((c,i)=>`<button type="button" class="opt" data-i="${i}" aria-pressed="${answers[idx]===i}"><span class="k" aria-hidden="true">${two?esc(String(label(c)).trim().charAt(0)):KEYS[i]}</span><span>${esc(label(c))}</span></button>`).join('')}</div>
+/* questions slide in like cards; going back slides the other way */
+function question(dir){const old=view.querySelector('.qcard');
+ if(old&&!REDUCE){busy=true;old.classList.add(dir>0?'out-l':'out-r');setTimeout(()=>{busy=false;drawQ(dir)},190)}else drawQ(dir)}
+function drawQ(dir){const q=GAME.questions[idx];const n=GAME.questions.length;const two=q.who;view.className='screen quiz';
+ view.innerHTML=`<div class="prog" aria-hidden="true">${GAME.questions.map((_,i)=>`<span class="rz${i<idx?' done':i===idx?' cur':''}${i===idx&&dir>0?' new':''}"><img src="../rsvp/img/rose-head.webp" alt=""></span>`).join('')}</div>
+ <div class="qcard ${dir<0?'in-l':'in-r'}"><p class="qnum">${T(`ข้อ ${idx+1} จาก ${n}`,`Question ${idx+1} of ${n}`)}</p><h2 class="qtext" id="qt">${esc(q.q)}</h2>
+ <div class="opts ${two?'two':''}" role="group" aria-labelledby="qt">${q.choices.map((c,i)=>`<button type="button" class="opt${two?' who-'+(roleOf(c)||'x'):''}" style="--i:${i}" data-i="${i}" aria-pressed="${answers[idx]===i}"><span class="k" aria-hidden="true">${two?whoKey(c,i):KEYS[i]}</span><span>${esc(label(c))}</span></button>`).join('')}</div></div>
  <div class="nav">${idx?`<button type="button" class="go ghost back" id="back">${T('ย้อนกลับ','Back')}</button>`:''}</div>`;
- view.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;answers[idx]=+b.dataset.i;view.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));setTimeout(()=>{if(idx<n-1){idx++;question()}else finish()},260)};
- const bk=$('back');if(bk)bk.onclick=()=>{idx--;question()};
+ view.querySelector('.opts').onclick=e=>{if(busy)return;const b=e.target.closest('[data-i]');if(!b)return;busy=true;answers[idx]=+b.dataset.i;
+  view.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));b.classList.add('picked');burst(b,e);try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}
+  setTimeout(()=>{busy=false;if(idx<n-1){idx++;question(1)}else finish()},REDUCE?220:430)};
+ const bk=$('back');if(bk)bk.onclick=()=>{if(busy)return;idx--;question(-1)};
  const first=view.querySelector('.opt');if(first)first.focus({preventScroll:true})}
+// little hearts fly out from where the answer was tapped
+function burst(b,e){if(REDUCE)return;const r=b.getBoundingClientRect();const x=e.detail?e.clientX-r.left:r.width/2,y=e.detail?e.clientY-r.top:r.height/2;
+ for(let i=0;i<8;i++){const h=document.createElement('i');h.className='heart';const a=i/8*Math.PI*2+Math.random()*.5,d=30+Math.random()*30;
+  h.style.cssText=`left:${x}px;top:${y}px;--dx:${(Math.cos(a)*d).toFixed(1)}px;--dy:${(Math.sin(a)*d-16).toFixed(1)}px;--s:${(.7+Math.random()*.6).toFixed(2)}`;b.appendChild(h);setTimeout(()=>h.remove(),800)}}
 
 async function finish(){view.className='screen result';view.innerHTML=`<p class="small">${T('กำลังนับคะแนน…','Counting your score…')}</p>`;const ms=Math.round(performance.now()-t0);let res;
  if(demo){const sc=GAME.questions.reduce((s,q,i)=>s+(q.answer!=null&&+q.answer===answers[i]?1:0),0);res={ok:true,score:sc,total:GAME.questions.length,rank:null,demo:true}}
@@ -203,15 +324,67 @@ async function finish(){view.className='screen result';view.innerHTML=`<p class=
  if(!res||!res.ok){const m={closed:T('เกมปิดรับคำตอบแล้ว','The game is closed now.'),busy:T('มีคนส่งพร้อมกันเยอะ ลองกดส่งอีกครั้ง','Lots of people are sending at once. Please try again.'),name:T('ชื่อสั้นเกินไป','That name is too short.'),notready:T('เกมยังไม่พร้อม','The game isn’t ready yet.'),network:T('ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง','Couldn’t send. Check your internet and try again.')};view.innerHTML=`<h2>${T('ส่งคะแนนไม่สำเร็จ','Your score wasn’t sent')}</h2><p class="lead">${esc(m[res&&res.error]||T('ลองอีกครั้งในอีกสักครู่','Please try again in a moment.'))}</p><button class="go" id="retry">${T('ลองส่งอีกครั้ง','Try again')}</button>`;$('retry').onclick=finish;return}
  const pct=res.total?res.score/res.total:0;
  const verdict=pct>=1?T('ตัวจริงของเรา!','You really know us!'):pct>=.7?T('รู้ใจเรามาก','You know us so well'):pct>=.4?T('รู้จักกันดีพอสมควร','Not bad at all'):T('งานนี้ต้องมาคุยกันเพิ่มแล้ว','Come and chat with us more!');
- view.innerHTML=`<p class="small">${esc(player)}</p><p class="score">${res.score}<small> / ${res.total}</small></p><p class="verdict">${verdict}</p>${res.again?`<p class="rank">${T('คุณเคยเล่นแล้ว นี่คือคะแนนรอบแรก','You’ve played already. This is your first score.')}</p>`:res.rank?`<p class="rank">${T(`ตอนนี้อยู่อันดับที่ ${res.rank}`,`You’re in place ${res.rank} right now`)}</p>`:''}${res.demo?`<p class="small">${T('ตัวอย่าง: คะแนนนี้ไม่ถูกบันทึก','Preview: this score isn’t saved')}</p>`:''}<div id="bd" style="width:100%"></div>${GAME.prize?`<p class="small">${T('ประกาศผู้ได้รางวัลในงาน','Winners announced at the wedding')} · ${esc(GAME.prize)}</p>`:''}${res.demo?`<button class="go ghost" id="again">${T('เล่นอีกครั้ง','Play again')}</button>`:''}`;
- lastRank=player;fillBoard($('bd'),res.demo?[{name:player,score:res.score,total:res.total}]:null);const ag=$('again');if(ag)ag.onclick=intro;if(pct>=.7)petals()}
+ const top3=!res.again&&res.rank&&res.rank<=3;
+ view.innerHTML=`${top3?`<div class="medal">${medalSVG(res.rank)}</div>`:''}<p class="small">${esc(player)}</p><p class="score" id="score" aria-label="${res.score} / ${res.total}"><span id="sc">${REDUCE?res.score:0}</span><small> / ${res.total}</small></p><p class="verdict" id="vd">${verdict}</p>
+ <div class="after" id="after">${res.again?`<p class="rank">${T('คุณเคยเล่นแล้ว นี่คือคะแนนรอบแรก','You’ve played already. This is your first score.')}</p>`:res.rank?`<p class="rank">${T(`ตอนนี้อยู่อันดับที่ ${res.rank}`,`You’re in place ${res.rank} right now`)}</p>`:''}${res.demo?`<p class="small">${T('ตัวอย่าง: คะแนนนี้ไม่ถูกบันทึก','Preview: this score isn’t saved')}</p>`:''}
+ <div class="sharebox" id="shareBox"><button type="button" class="go ghost" id="shareBtn">${T('ทำการ์ดคะแนนไว้แชร์','Make my score card')}</button></div>
+ <div id="bd" style="width:100%"></div>${GAME.prize?`<p class="small">${T('ประกาศผู้ได้รางวัลในงาน','Winners announced at the wedding')} · ${esc(GAME.prize)}</p>`:''}${res.demo?`<button class="go ghost" id="again">${T('เล่นอีกครั้ง','Play again')}</button>`:''}</div>`;
+ lastRank=player;$('shareBtn').onclick=()=>scoreCard(res,verdict);const ag=$('again');if(ag)ag.onclick=intro;
+ countUp($('sc'),res.score,()=>{$('score').classList.add('land');$('vd').classList.add('show');setTimeout(()=>{$('after').classList.add('show');fillBoard($('bd'),res.demo?[{name:player,score:res.score,total:res.total}]:null)},REDUCE?0:450);
+  if(pct>=.7||top3)petals(Math.round(14+pct*46+(top3?20:0)))})}
+function countUp(el,to,done){if(REDUCE||!to){el.textContent=to;done();return}let fin=false;const end=()=>{if(fin)return;fin=true;el.textContent=to;done()};const d=Math.min(1500,500+to*130),s=performance.now();
+ const f=t=>{if(fin)return;const p=Math.min(1,(t-s)/d);el.textContent=Math.round((1-Math.pow(1-p,3))*to);if(p<1)requestAnimationFrame(f);else end()};requestAnimationFrame(f);setTimeout(end,d+400)}
+
+/* score card: a 1080×1920 picture for stories, drawn on a canvas */
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+function arch(x,l,t,w,h){const r=w/2,c=26;x.beginPath();x.moveTo(l,t+h-c);x.lineTo(l,t+r);x.arc(l+r,t+r,r,Math.PI,0);x.lineTo(l+w,t+h-c);x.quadraticCurveTo(l+w,t+h,l+w-c,t+h);x.lineTo(l+c,t+h);x.quadraticCurveTo(l,t+h,l,t+h-c);x.closePath()}
+async function drawScore(res,verdict){const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const FD='"Playfair Display","Taviraj",Georgia,serif',FS='Allura,Charmonman,cursive',FB='"IBM Plex Sans Thai Looped","Noto Sans Thai",sans-serif';
+ try{await Promise.all([`400 90px ${FD}`,`400 90px ${FS}`,`400 40px ${FB}`].map(f=>document.fonts.load(f,EN?'Aa':'กขAa')))}catch(e){}
+ const g=x.createRadialGradient(W/2,-200,100,W/2,H*.35,H*1.1);g.addColorStop(0,'#7A5955');g.addColorStop(.4,'#4A3936');g.addColorStop(1,'#271D1B');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const [img,fl,fr]=await Promise.all([loadImg('img/rings.jpg'),loadImg('../assets/florals.svg').catch(()=>null),loadImg('../assets/florals-r.svg').catch(()=>null)]);
+ if(fl&&fr){x.globalAlpha=.5;x.drawImage(fl,0,40,400,400);x.drawImage(fr,W-400,40,400,400);x.globalAlpha=1}
+ const aw=620,ah=496,ax=(W-aw)/2,ay=230;x.save();arch(x,ax,ay,aw,ah);x.clip();x.drawImage(img,ax,ay,aw,ah);x.restore();
+ x.strokeStyle='rgba(226,196,141,.85)';x.lineWidth=3;arch(x,ax,ay,aw,ah);x.stroke();x.strokeStyle='rgba(226,196,141,.35)';x.lineWidth=2;arch(x,ax-18,ay-18,aw+36,ah+36);x.stroke();
+ const put=(t,font,size,color,y,max)=>{x.fillStyle=color;x.textAlign='center';x.textBaseline='alphabetic';let s=size;do{x.font=`400 ${s}px ${font}`;s-=2}while(x.measureText(t).width>max&&s>20);x.fillText(t,W/2,y)};
+ put(title(),FD,66,'#FBF7F1',850,900);put(`${names.A} & ${names.B}`,FS,92,'#EBC9C7',970,860);
+ put(player,FB,46,'rgba(251,247,241,.8)',1120,880);
+ x.font=`400 280px ${FD}`;const a=String(res.score);const aW=x.measureText(a).width;x.font=`400 96px ${FD}`;const b=` / ${res.total}`;const bW=x.measureText(b).width;const sx=(W-aW-bW)/2;
+ x.textAlign='left';x.fillStyle='#E2C48D';x.font=`400 280px ${FD}`;x.fillText(a,sx,1380);x.fillStyle='rgba(251,247,241,.7)';x.font=`400 96px ${FD}`;x.fillText(b,sx+aW,1380);
+ put(verdict,FD,70,'#FBF7F1',1500,900);
+ if(!res.again&&res.rank)put(T(`อันดับที่ ${res.rank} บนกระดานคะแนน`,`No. ${res.rank} on the scoreboard`),FB,40,'#E2C48D',1580,860);
+ x.strokeStyle='rgba(226,196,141,.5)';x.lineWidth=2;x.beginPath();x.moveTo(W/2-120,1720);x.lineTo(W/2+120,1720);x.stroke();
+ if(/^\d{4}-\d\d-\d\d$/.test(C.weddingDate||'')){const [yy,mm,dd]=C.weddingDate.split('-');put(`${dd} · ${mm} · ${yy}`,FD,40,'#E2C48D',1790,600)}
+ return cv}
+async function scoreCard(res,verdict){const box=$('shareBox'),btn=$('shareBtn');btn.disabled=true;btn.textContent=T('กำลังทำการ์ด…','Making your card…');
+ try{const cv=await drawScore(res,verdict);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)throw new Error('no image');const url=URL.createObjectURL(blob);const file=new File([blob],'our-day-quiz.png',{type:'image/png'});const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  box.innerHTML=`<img class="score-img" src="${url}" alt="${esc(T('การ์ดคะแนนของคุณ','Your score card'))}"><div class="share-acts">${canShare?`<button type="button" class="go" id="shareGo">${T('แชร์หรือบันทึกรูป','Share or save')}</button>`:''}<a class="go ${canShare?'ghost':''}" href="${url}" download="our-day-quiz.png">${T('ดาวน์โหลดรูป','Download image')}</a></div>`;
+  const sg=$('shareGo');if(sg)sg.onclick=()=>navigator.share({files:[file]}).catch(()=>{})}
+ catch(e){console.warn(e);btn.disabled=false;btn.textContent=T('ทำการ์ดไม่สำเร็จ ลองอีกครั้ง','Couldn’t make the card, try again')}}
 
 async function fillBoard(el,local){if(!el)return;let rows=local;if(!rows){if(!LIVE){rows=[];}else{try{const j=await rpc('game_board',{p_token:TOKEN});rows=Array.isArray(j)?j:[]}catch(e){rows=[]}}}
- el.innerHTML=`<div class="board"><h3>${T('กระดานคะแนน','Scoreboard')}</h3>${rows.length?`<ol>${rows.map((r,i)=>`<li class="${r.name===lastRank?'me':''}"><span class="n">${i+1}</span><span class="who">${esc(r.name)}</span><span class="pts">${r.score}/${r.total}</span></li>`).join('')}</ol>`:`<p class="empty">${T('ยังไม่มีใครเล่น เป็นคนแรกเลย','No one has played yet. Be the first!')}</p>`}</div>`}
+ el.innerHTML=`<div class="board anim"><h3>${T('กระดานคะแนน','Scoreboard')}</h3>${rows.length?`<ol>${rows.map((r,i)=>`<li class="${r.name===lastRank?'me':''}" style="--i:${i}"><span class="n">${i+1}</span><span class="who">${esc(r.name)}</span><span class="pts">${r.score}/${r.total}</span></li>`).join('')}</ol>`:`<p class="empty">${T('ยังไม่มีใครเล่น เป็นคนแรกเลย','No one has played yet. Be the first!')}</p>`}</div>`}
 
-function board(){view.className='screen';$('couple').textContent=`${names.A} & ${names.B}`;view.innerHTML=`<h1 style="text-align:center;font-size:clamp(2rem,5vw,3.4rem)">${T('กระดานคะแนนเกมทายใจ','Quiz scoreboard')}</h1><div id="bd"></div><p class="small">${T('อัปเดตทุก 10 วินาที','Updates every 10 seconds')}</p>`;const tick=()=>fillBoard($('bd'),LIVE?null:[]);tick();setInterval(tick,10000)}
+/* projector board: a podium for the top three, rows glide to their new place, new players flash, confetti for a new leader.
+   Without a link (?board=1 alone) it plays a pretend round so the couple can see it move. */
+let bPrev=null,bTop=null;const rowKey=r=>`${r.name}|${r.ms||0}`;
+function renderBig(rows){const el=$('bd');const first=bPrev===null;const before=new Map();el.querySelectorAll('[data-k]').forEach(n=>before.set(n.dataset.k,n.getBoundingClientRect()));
+ const top=rows.slice(0,3),rest=rows.slice(3);
+ const pod=[1,0,2].map(i=>{const r=top[i];return r?`<div class="pod p${i+1}" data-k="${esc(rowKey(r))}"><div class="pod-m">${medalSVG(i+1)}</div><p class="pod-n">${esc(r.name)}</p><p class="pod-s">${r.score}<small> / ${r.total}</small></p><div class="pod-b"></div></div>`:`<div class="pod p${i+1} empty"><div class="pod-m">${medalSVG(i+1)}</div><p class="pod-n">&nbsp;</p><p class="pod-s">&nbsp;</p><div class="pod-b"></div></div>`}).join('');
+ el.innerHTML=`<div class="podium${first?' first':''}">${pod}</div>${rest.length?`<div class="board${first?' anim':''}"><ol>${rest.map((r,i)=>`<li data-k="${esc(rowKey(r))}" style="--i:${i}"><span class="n">${i+4}</span><span class="who">${esc(r.name)}</span><span class="pts">${r.score}/${r.total}</span></li>`).join('')}</ol></div>`:''}${rows.length?'':`<p class="small">${T('ยังไม่มีใครเล่น สแกน QR บนโต๊ะเพื่อเริ่มเลย','No one has played yet. Scan the QR code on your table to start!')}</p>`}`;
+ if(!first&&!REDUCE)el.querySelectorAll('[data-k]').forEach(n=>{const o=before.get(n.dataset.k);if(o){const r=n.getBoundingClientRect();const dx=o.left-r.left,dy=o.top-r.top;if(Math.abs(dx)>1||Math.abs(dy)>1)n.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'})}else n.classList.add('flash')});
+ const k=rows[0]?rowKey(rows[0]):null;if(!first&&k&&k!==bTop){const p=el.querySelector('.pod.p1');if(p)p.classList.add('crowned');petals(70)}
+ bTop=k;bPrev=rows.length}
+const DEMO_N=T(['พลอย','ณัฐ','เบน','อ้อม','ตี๋','ฟ้า','เจ','มิ้นท์','เอิร์ธ','โบว์','ไอซ์','แป้ง'],['Ploy','Nat','Ben','Aom','Tee','Fah','Jay','Mint','Earth','Bow','Ice','Pang']);let demoRows=[];
+function demoBoard(){if(demoRows.length>=DEMO_N.length)demoRows=[];const add=demoRows.length<4?4-demoRows.length:1;
+ for(let i=0;i<add;i++){demoRows.push({name:DEMO_N[demoRows.length],score:Math.min(6,Math.floor(Math.random()*5)+(demoRows.length>3?2:0)),total:6,ms:15000+Math.floor(Math.random()*60000)})}
+ return demoRows.slice().sort((a,b)=>b.score-a.score||a.ms-b.ms).slice(0,10)}
+function board(){view.className='screen bb';$('couple').textContent=`${names.A} & ${names.B}`;
+ view.innerHTML=`<h1 class="bb-t">${T('กระดานคะแนนเกมทายใจ','Quiz scoreboard')}</h1><p class="bb-names">${esc(names.A)} &amp; ${esc(names.B)}</p><div id="bd"></div><p class="small">${LIVE?T('อัปเดตทุก 10 วินาที','Updates every 10 seconds'):T('ตัวอย่าง: ผู้เล่นสมมติ','Preview: pretend players')}</p>`;
+ const tick=async()=>{let rows=[];if(LIVE){try{const j=await rpc('game_board',{p_token:TOKEN});rows=Array.isArray(j)?j:[]}catch(e){return}}else rows=demoBoard();renderBig(rows)};
+ tick();setInterval(tick,LIVE?10000:4000)}
 
-function petals(){const cols=['#E2C48D','#EBC9C7','#FBF7F1','#C98F91','#A8B5A0'];for(let i=0;i<28;i++){const p=document.createElement('span');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.background=cols[i%5];p.style.animationDuration=(2.4+Math.random()*2.2)+'s';p.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),5500)}}
+function petals(n){if(REDUCE)return;const cols=['#E2C48D','#EBC9C7','#FBF7F1','#C98F91','#A8B5A0'];for(let i=0;i<(n||28);i++){const p=document.createElement('span');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.background=cols[i%5];p.style.animationDuration=(2.4+Math.random()*2.2)+'s';p.style.animationDelay=(Math.random()*.9)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),5800)}}
 
 setTitle();load();
 })();
