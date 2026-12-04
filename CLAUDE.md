@@ -77,8 +77,14 @@ UI language is **Thai**. Currency THB, timezone Asia/Bangkok, dates shown DD/MM/
   demo data lives in `startDemo()` and is never saved.
 - **Database changes:** add a new file under `supabase/migrations/` (or update `schema.sql` and apply as a new migration
   with the Supabase CLI or MCP). Run the security advisor afterwards. Never edit RLS to be looser without asking.
-- **Before pushing:** syntax-check the app script (extract the last `<script>` and `node --check`), and click through
-  every route in demo mode at desktop width and at ~390px phone width (no horizontal scroll).
+- **Before pushing:** run `node tests/smoke.mjs` (≈2.5 min; `node tests/smoke.mjs app` for the app only) and fix anything it lists.
+  No dependencies: Node 22+ plus a local Chrome/Edge (`BROWSER=` to pick one). It parses every inline script of the app,
+  `rsvp/`, `game/` and `team/`, serves the repo itself, and opens each page headless at 360, 390 and 1280px:
+  login, demo mode and every app route (plus seating and the add-guest form), the invitation (EN, TH, day-of; opens the
+  envelope and scrolls every page), the game (intro, countdown, projector board, a play-through) and the team sheet.
+  It fails on JS exceptions, console errors, same-site 404s and sideways scroll (naming the elements that stick out).
+  Requests to Supabase and Apps Script are blocked, so it can never touch real data. Add new routes to `APP_ROUTES`.
+  Still look at new UI yourself; the test catches breakage, not ugliness.
 - Commit to `main` only when asked; it deploys straight to the live site.
 
 ## Design system

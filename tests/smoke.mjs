@@ -1,0 +1,269 @@
+// Smoke test for OUR DAY. No dependencies: Node 22+ and a local Chrome or Edge.
+//
+//   node tests/smoke.mjs            all checks
+//   node tests/smoke.mjs app rsvp   only some groups (app, rsvp, game, team)
+//
+// What it checks:
+//   1. every inline <script> of index.html, rsvp/, game/, team/ parses
+//   2. each page loads in a headless browser at phone (360, 390) and desktop (1280) width
+//      - the app: login screen, then demo mode, then every route
+//      - the invitation, the quiz game (intro, countdown, projector board), the team sheet
+//      and reports JS exceptions, console errors, failed same-site files and sideways scroll.
+//
+// Safety: requests to Supabase and Apps Script are blocked, so nothing can reach the real
+// database or the Google Sheet. The app runs in demo mode, which never saves.
+// Exit code 1 when something fails.
+
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import vm from 'node:vm';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ONLY = process.argv.slice(2).filter(a => !a.startsWith('-'));
+const want = g => !ONLY.length || ONLY.includes(g);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const VIEWPORTS = [
+  { name: '360', width: 360, height: 780, mobile: true },
+  { name: '390', width: 390, height: 844, mobile: true },
+  { name: '1280', width: 1280, height: 800, mobile: false },
+];
+const APP_ROUTES = ['home', 'tasks', 'budget', 'gifts', 'ideas', 'pool', 'guests', 'gsum', 'checkin',
+  'vendors', 'invite', 'wishes', 'game', 'calendar', 'options', 'day', 'wall'];
+// Never let the test talk to the real backend or the sheet.
+const BLOCK = ['*supabase.co*', '*supabase.in*', '*script.google.com*', '*script.googleusercontent.com*'];
+// Console noise that is not a bug in our pages.
+const IGNORE = [/ERR_BLOCKED_BY_CLIENT/, /navigator\.vibrate/, /youtube|ytimg|doubleclick|googlevideo/i,
+  /Failed to load resource: net::ERR_(INTERNET_DISCONNECTED|NAME_NOT_RESOLVED|CONNECTION)/];
+
+const results = [];
+const fail = (where, what) => results.push({ ok: false, where, what });
+const pass = where => results.push({ ok: true, where });
+
+// ---------- 1. syntax ----------
+function syntax() {
+  for (const f of ['index.html', 'rsvp/index.html', 'game/index.html', 'team/index.html']) {
+    const p = path.join(ROOT, f);
+    if (!fs.existsSync(p)) continue;
+    const html = fs.readFileSync(p, 'utf8');
+    const re = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi;
+    let m, i = 0, bad = 0;
+    while ((m = re.exec(html))) {
+      const attrs = m[1] || '';
+      if (/\ssrc=/.test(attrs) || /type=["']?(module|application\/(ld\+)?json|text\/template)/i.test(attrs)) continue;
+      i++;
+      try { new vm.Script(m[2], { filename: `${f} <script #${i}>` }); }
+      catch (e) { bad++; fail(`syntax ${f}`, `script #${i}: ${e.message}`); }
+    }
+    if (!bad) pass(`syntax ${f} (${i} scripts)`);
+  }
+}
+
+// ---------- static server ----------
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript',
+  '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon',
+  '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary' };
+function serve() {
+  const srv = http.createServer((req, res) => {
+    let rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (rel.endsWith('/')) rel += 'index.html';
+    const file = path.resolve(ROOT, '.' + rel);
+    if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+      res.writeHead(404); return res.end('not found');
+    }
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise(r => srv.listen(0, '127.0.0.1', () => r(srv)));
+}
+
+// ---------- browser over the DevTools protocol ----------
+function findBrowser() {
+  const c = [process.env.BROWSER,
+    'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'];
+  return c.find(p => p && fs.existsSync(p));
+}
+async function launch() {
+  const exe = findBrowser();
+  if (!exe) throw new Error('No Chrome or Edge found. Set BROWSER=/path/to/chrome');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ourday-smoke-'));
+  const proc = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run',
+    '--no-default-browser-check', '--disable-extensions', '--mute-audio', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+  const portFile = path.join(dir, 'DevToolsActivePort');
+  for (let i = 0; i < 100 && !fs.existsSync(portFile); i++) await sleep(100);
+  if (!fs.existsSync(portFile)) throw new Error('Browser did not start: ' + exe);
+  const port = fs.readFileSync(portFile, 'utf8').split('\n')[0].trim();
+  const close = async () => { try { proc.kill(); } catch {} await sleep(500); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } catch {} };
+  return { port, close, exe };
+}
+async function openPage(port) {
+  const t = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
+  const ws = new WebSocket(t.webSocketDebuggerUrl);
+  await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+  let id = 0; const wait = new Map(); const subs = [];
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.id && wait.has(m.id)) { const w = wait.get(m.id); wait.delete(m.id); m.error ? w.j(new Error(m.error.message)) : w.r(m.result); }
+    else if (m.method) subs.forEach(f => f(m.method, m.params));
+  };
+  const send = (method, params = {}) => new Promise((r, j) => { const i = ++id; wait.set(i, { r, j }); ws.send(JSON.stringify({ id: i, method, params })); });
+  const on = f => subs.push(f);
+  const evaluate = async expr => {
+    const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
+    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+    return r.result.value;
+  };
+  const close = async () => { try { await fetch(`http://127.0.0.1:${port}/json/close/${t.id}`); } catch {} try { ws.close(); } catch {} };
+  return { send, on, evaluate, close };
+}
+
+// One tab per page group and viewport. Collects problems between marks.
+async function session(port, base, vp) {
+  const pg = await openPage(port);
+  let errs = [];
+  const origin = new URL(base).origin;
+  pg.on((m, p) => {
+    if (m === 'Runtime.exceptionThrown') errs.push('JS error: ' + (p.exceptionDetails.exception?.description || p.exceptionDetails.text).split('\n')[0]);
+    else if (m === 'Runtime.consoleAPICalled' && p.type === 'error') errs.push('console.error: ' + p.args.map(a => a.value ?? a.description ?? '').join(' ').slice(0, 200));
+    else if (m === 'Log.entryAdded' && p.entry.level === 'error' && !(p.entry.url || '').startsWith(origin)) errs.push('log: ' + p.entry.text.slice(0, 200));
+    else if (m === 'Network.responseReceived' && p.response.url.startsWith(origin) && p.response.status >= 400) errs.push(`missing file ${p.response.status}: ${p.response.url.slice(origin.length)}`);
+  });
+  await pg.send('Runtime.enable'); await pg.send('Log.enable'); await pg.send('Page.enable'); await pg.send('Network.enable');
+  await pg.send('Network.setBlockedURLs', { urls: BLOCK });
+  await pg.send('Network.setCacheDisabled', { cacheDisabled: true });
+  await pg.send('Emulation.setDeviceMetricsOverride', { width: vp.width, height: vp.height, deviceScaleFactor: 1, mobile: vp.mobile });
+  if (vp.mobile) await pg.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  const goto = async url => {
+    const loaded = new Promise(r => { const f = m => { if (m === 'Page.loadEventFired') r(); }; pg.on(f); });
+    await pg.send('Page.navigate', { url });
+    await Promise.race([loaded, sleep(15000)]);
+    await sleep(900);
+  };
+  // Sideways scroll: report the page width and the elements that stick out (outside scroll boxes).
+  const overflow = () => pg.evaluate(`(() => {
+    const W = document.documentElement.clientWidth;
+    const sw = Math.max(document.documentElement.scrollWidth, document.body ? document.body.scrollWidth : 0);
+    if (sw <= W + 1) return null;
+    const clipped = el => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o !== 'visible') return true; } return false; };
+    const name = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList.length ? '.' + [...el.classList].slice(0, 3).join('.') : '');
+    const out = [];
+    for (const el of document.body.querySelectorAll('*')) {
+      const r = el.getBoundingClientRect();
+      if (r.width && r.right > W + 1 && !clipped(el) && getComputedStyle(el).position !== 'fixed') out.push(name(el) + ' (right ' + Math.round(r.right) + ')');
+      if (out.length > 3) break;
+    }
+    return 'page is ' + sw + 'px wide on a ' + W + 'px screen' + (out.length ? ': ' + out.join(', ') : '');
+  })()`);
+  const check = async where => {
+    await sleep(150);
+    let ov = null; try { ov = await overflow(); } catch (e) { errs.push('check failed: ' + e.message); }
+    const list = [...new Set(errs.filter(e => !IGNORE.some(r => r.test(e)))), ...(ov ? ['sideways scroll: ' + ov] : [])];
+    errs = [];
+    if (list.length) list.forEach(w => fail(`${where} @${vp.name}`, w)); else pass(`${where} @${vp.name}`);
+  };
+  return { ...pg, goto, check, clear: () => { errs = []; } };
+}
+
+// ---------- 2. pages ----------
+async function app(s, base) {
+  await s.goto(base + '/index.html');
+  await s.check('app login');
+  const started = await s.evaluate(`(() => { const b = document.querySelector('[data-act="startDemo"]'); if (!b) return false; b.click(); return true; })()`);
+  if (!started) return fail('app demo', 'no "ลองดูโหมดตัวอย่าง" button on the login screen');
+  await sleep(900);
+  for (const r of APP_ROUTES) {
+    await s.evaluate(`location.hash = '#${r}'`);
+    await sleep(r === 'wall' || r === 'vendors' ? 1200 : 450);
+    const h = await s.evaluate(`(document.querySelector('#main h1, #main h2') || {}).textContent || ''`);
+    if (r !== 'wall' && !h.trim()) fail(`app #${r}`, 'nothing rendered (no heading)');
+    await s.check(`app #${r}`);
+  }
+  // a few views behind buttons
+  await s.evaluate(`location.hash = '#guests'`); await sleep(400);
+  await s.evaluate(`document.querySelector('[data-id="gview:seating"]')?.click()`); await sleep(400);
+  await s.check('app #guests seating');
+  await s.evaluate(`document.querySelector('[data-id="gview:list"]')?.click()`); await sleep(200);
+  await s.evaluate(`document.querySelector('[data-act="newGuest"]')?.click()`); await sleep(500);
+  await s.check('app add-guest form');
+  await s.evaluate(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+}
+
+async function rsvp(s, base) {
+  for (const [label, q] of [['card EN', '?pv=1'], ['card TH', '?pv=1&lang=th'], ['card day-of', '?pv=1&day=09:30']]) {
+    await s.goto(base + '/rsvp/' + q);
+    await sleep(1200); // rose loader
+    await s.evaluate(`document.getElementById('envOpen')?.click()`);
+    await sleep(1600);
+    // walk every page so lazy parts (map, 3D, gallery) get a chance to run
+    const n = await s.evaluate(`document.querySelectorAll('main section, section.page').length`);
+    for (let i = 0; i < n; i++) { await s.evaluate(`(document.querySelectorAll('main section, section.page')[${i}] || {}).scrollIntoView?.()`); await sleep(120); }
+    await sleep(400);
+    await s.check('rsvp ' + label);
+  }
+}
+
+async function game(s, base) {
+  for (const [label, q] of [['intro', ''], ['intro TH', '?lang=th'], ['countdown', '?wait=1'], ['board', '?board=1']]) {
+    await s.goto(base + '/game/' + q);
+    await sleep(label === 'board' ? 2500 : 600);
+    await s.check('game ' + label);
+  }
+  await s.goto(base + '/game/');
+  const started = await s.evaluate(`(() => { const b = [...document.querySelectorAll('button')].find(b => /start|เริ่ม/i.test(b.textContent)); if (!b) return false; b.click(); return true; })()`);
+  if (started) {
+    await sleep(800);
+    for (let i = 0; i < 12; i++) {
+      const more = await s.evaluate(`(() => { const o = document.querySelector('.opt:not([disabled])'); if (!o) return false; o.click(); const n = [...document.querySelectorAll('button')].find(b => /next|ถัดไป|finish|ดูผล|ส่ง/i.test(b.textContent) && !b.disabled); n && n.click(); return true; })()`);
+      await sleep(700);
+      if (!more) break;
+    }
+    await sleep(1500);
+    await s.check('game play-through');
+  }
+}
+
+async function team(s, base) {
+  await s.goto(base + '/team/');
+  await s.check('team no-token');
+}
+
+// ---------- main ----------
+const t0 = Date.now();
+syntax();
+const srv = await serve();
+const base = `http://127.0.0.1:${srv.address().port}`;
+let br;
+try {
+  br = await launch();
+  console.log(`Browser: ${path.basename(br.exe)} · site: ${base} · Supabase and Apps Script blocked`);
+  const groups = [['app', app], ['rsvp', rsvp], ['game', game], ['team', team]].filter(([g]) => want(g));
+  for (const vp of VIEWPORTS) {
+    for (const [g, fn] of groups) {
+      const s = await session(br.port, base, vp);
+      try { await fn(s, base); }
+      catch (e) { fail(`${g} @${vp.name}`, 'test crashed: ' + e.message); }
+      finally { await s.close(); }
+      process.stdout.write('.');
+    }
+  }
+  process.stdout.write('\n');
+} catch (e) {
+  fail('setup', e.message);
+} finally {
+  if (br) await br.close();
+  srv.close();
+}
+
+const bad = results.filter(r => !r.ok);
+const okN = results.length - bad.length;
+for (const r of bad) console.log(`✗ ${r.where}\n    ${r.what}`);
+console.log(`\n${bad.length ? 'FAIL' : 'PASS'}: ${okN} checks passed, ${bad.length} problems · ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+process.exit(bad.length ? 1 : 0);
