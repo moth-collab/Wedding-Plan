@@ -60,6 +60,8 @@ li.done .ti{text-decoration:line-through;color:var(--ink-2)}
 .msg h1{font-family:var(--f-display);font-weight:400;font-size:1.6rem;margin:0 0 8px}
 .msg p{color:var(--ink-2)}
 footer{margin-top:30px;text-align:center;font-size:.8rem;color:var(--ink-2)}
+.printbtn{margin-top:12px;border:1px solid var(--line,#e8dcd4);background:#fff;color:inherit;font:inherit;font-size:.88rem;padding:8px 16px;border-radius:999px;cursor:pointer}
+@media print{body{background:#fff}.printbtn,.now{display:none!important}.card{box-shadow:none!important;break-inside:avoid}section{break-inside:avoid}a{color:inherit;text-decoration:none}@page{size:A4;margin:12mm}}
 </style>
 </head>
 <body>
@@ -72,6 +74,7 @@ footer{margin-top:30px;text-align:center;font-size:.8rem;color:var(--ink-2)}
       <p class="date" id="date"></p>
       <div class="now" id="now" hidden aria-live="polite"></div>
       <p class="note" id="note" hidden></p>
+      <button type="button" class="printbtn" id="printBtn">พิมพ์ / บันทึกเป็น PDF</button>
     </header>
     <section aria-labelledby="h1s"><h2 id="h1s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>กำหนดการ</h2><div class="card"><ol class="tl" id="tl"></ol></div></section>
     <section aria-labelledby="h2s"><h2 id="h2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/></svg>ติดต่อด่วน</h2><div class="card"><ul class="list" id="contacts"></ul></div></section>
@@ -99,12 +102,12 @@ const tel=p=>{const d=String(p||'').replace(/[^\d+]/g,'');return d.length>=6?d:'
 const call=p=>tel(p)?`<a class="call" href="tel:${esc(tel(p))}" aria-label="โทร ${esc(p)}">${PHONE} โทร</a>`:'';
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
 function state(h,p){$('state').hidden=false;$('sheet').hidden=true;$('state').innerHTML=`<h1>${h}</h1><p>${p}</p>`}
-let data=null;
+let data=null,cachedAt=0;const CK='team-sheet-'+TOKEN;
 async function load(){if(!TOKEN){state('ต้องเปิดจากลิงก์ของบ่าวสาว','ขอลิงก์ตารางงานจากบ่าวสาว ลิงก์จะมี ?t= ต่อท้าย');return}
  if(!C.supabaseUrl||!C.supabaseKey){state('ยังเปิดไม่ได้','หน้านี้ยังไม่ได้เชื่อมกับระบบ');return}
  try{const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/team_sheet',{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify({p_token:TOKEN})});
   const j=await r.json();if(!r.ok||!j||!j.ok){if(!data)state('ลิงก์นี้ใช้ไม่ได้แล้ว','บ่าวสาวอาจเปลี่ยนลิงก์ใหม่ ขอลิงก์ล่าสุดจากบ่าวสาวได้เลย');return}
-  data=j;draw()}catch(e){if(!data)state('โหลดไม่สำเร็จ','ตรวจสอบอินเทอร์เน็ตแล้วลองเปิดใหม่อีกครั้ง')}}
+  data=j;cachedAt=0;try{localStorage.setItem(CK,JSON.stringify({at:Date.now(),d:j}))}catch(e){}draw()}catch(e){if(!data){let c=null;try{c=JSON.parse(localStorage.getItem(CK)||'null')}catch(x){}if(c&&c.d){data=c.d;cachedAt=c.at;draw()}else state('โหลดไม่สำเร็จ','ตรวจสอบอินเทอร์เน็ตแล้วลองเปิดใหม่อีกครั้ง')}else{cachedAt=cachedAt||Date.now();draw()}}}
 function draw(){const d=data;$('state').hidden=true;$('sheet').hidden=false;
  $('names').textContent=[d.nameA,d.nameB].filter(Boolean).join(' & ');document.title='ตารางงาน · '+$('names').textContent;
  $('date').textContent=isISO(d.weddingDate)?new Date(d.weddingDate+'T12:00:00').toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
@@ -118,7 +121,9 @@ function draw(){const d=data;$('state').hidden=true;$('sheet').hidden=false;
  const vs=d.vendors||[];$('vendors').innerHTML=vs.length?vs.map(v=>`<li><div class="g"><p class="ti">${esc(v.name)}</p><p class="m">${esc([CAT[v.cat]||'',v.contact,v.phone].filter(Boolean).join(' · '))}</p></div>${call(v.phone)}</li>`).join(''):'<li><p class="empty">ยังไม่มีผู้ให้บริการที่จองแล้ว</p></li>';
  const pl=by('place');$('places').innerHTML=pl.length?pl.map(x=>`<li><div class="g"><p class="ti">${esc(x.title)}</p>${x.note?`<p class="m">${esc(x.note)}</p>`:''}</div>${safeUrl(x.link)?`<a class="maplink" href="${esc(x.link)}" target="_blank" rel="noopener">เปิดแผนที่</a>`:''}</li>`).join(''):'<li><p class="empty">ยังไม่มีสถานที่</p></li>';
  const br=by('bring');$('bring').innerHTML=br.length?br.map(x=>`<li class="${x.done?'done':''}"><span class="chk ${x.done?'on':''}" role="img" aria-label="${x.done?'เตรียมแล้ว':'ยังไม่ได้เตรียม'}">${x.done?TICK:''}</span><div class="g"><p class="ti">${esc(x.title)}</p>${x.owner?`<p class="m">${esc(x.owner)}</p>`:''}</div></li>`).join(''):'<li><p class="empty">ยังไม่มีรายการ</p></li>';
- $('foot').textContent='อัปเดตล่าสุด '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น. · หน้านี้ดูได้อย่างเดียว บ่าวสาวแก้ไขได้จากแอป'}
+ $('foot').textContent=(cachedAt?'ออฟไลน์ · แสดงข้อมูลที่บันทึกไว้เมื่อ '+new Date(cachedAt).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'อัปเดตล่าสุด '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}))+' น. · หน้านี้ดูได้อย่างเดียว บ่าวสาวแก้ไขได้จากแอป'}
+$('printBtn').onclick=()=>window.print();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});
 load();setInterval(()=>{if(!document.hidden)load()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data)load()});
 })();
 </script>
