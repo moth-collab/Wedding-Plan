@@ -205,38 +205,42 @@ body.preview .pv{display:block;margin:24px auto 0;max-width:640px;padding:12px 1
 .tag{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:#FFF3D6;color:#6B5323;font:500 .72rem/1.6 var(--f-body);vertical-align:middle;letter-spacing:0}
 
 /* ---- hero ---- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--nav-h) + 20px) 0 64px;overflow:hidden}
+.hero{position:relative;display:flex;align-items:center;padding:calc(var(--nav-h) + clamp(28px,6vw,56px)) 0 clamp(48px,8vw,72px);overflow:hidden}
 /* section colours sit on ::before at z -2, so the falling petals (z -1) pass behind text and cards but over the paper */
 .hero::before,.sec.tone::before,.closing::before{content:'';position:absolute;inset:0;z-index:-2;background:var(--ivory)}
 .sec.tone::before,.closing::before{background:var(--cream)}
-body.preview .hero{padding-top:28px;min-height:calc(100svh - var(--nav-h))}
-.hero-fl{position:absolute;width:clamp(130px,24vw,300px);height:auto;mix-blend-mode:multiply;pointer-events:none;opacity:.92}
+body.preview .hero{padding-top:clamp(36px,6vw,56px)}
+/* a typography-first invitation: no photo up here, just type, a thin gold frame and two small watercolour corners */
+.hero-fl{position:absolute;width:clamp(108px,20vw,250px);height:auto;mix-blend-mode:multiply;pointer-events:none;opacity:.9;z-index:1}
 .hero-fl.fl-a{top:0;left:0}.hero-fl.fl-b{right:0;bottom:0}
-.hero-in{position:relative;z-index:1;width:min(100% - 40px,1160px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
-.hero-media{position:relative;margin:0 auto;width:min(74vw,340px);aspect-ratio:4/5;border-radius:999px 999px 16px 16px;overflow:hidden;background:var(--cream);box-shadow:var(--shadow)}
-.hero-media::after{content:'';position:absolute;inset:9px;border:1px solid rgba(199,164,106,.6);border-radius:999px 999px 10px 10px;pointer-events:none}
-.hero.has-photo .hero-media::after{border-color:rgba(255,253,250,.75)}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease)}
-.hero-img.ok{opacity:1}
-.hero-fb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18% 12% 10%}
-.hero-fb img{width:62%;height:auto;mix-blend-mode:multiply}
-.hero-fb b{font:400 clamp(2.2rem,8vw,3rem)/1.3 var(--f-script);color:var(--cocoa);cursor:default}
-.hero-fb b i{font:italic 400 .5em var(--f-display);color:var(--gold-ink);margin:0 .25em}
-.hero.has-photo .hero-fb{display:none}
+.hero-frame{position:absolute;inset:12px;border:1px solid rgba(199,164,106,.42);border-radius:4px;pointer-events:none}
+.hero-frame::after{content:'';position:absolute;inset:5px;border:1px solid rgba(199,164,106,.2);border-radius:2px}
+body.preview .hero-frame{top:4px}
+.hero-glow{position:absolute;left:50%;top:46%;width:min(120vw,980px);aspect-ratio:1.6;translate:-50% -50%;background:radial-gradient(closest-side,rgba(233,217,208,.7),rgba(233,217,208,0));pointer-events:none}
+.hero-in{position:relative;z-index:2;width:min(100% - 48px,760px);margin-inline:auto}
 .hero-copy{text-align:center;display:flex;flex-direction:column;align-items:center}
-.p-to{margin:0;font:400 clamp(2rem,1.6rem + 1.6vw,2.6rem)/1.4 var(--f-script);color:var(--burgundy)}
-html[lang=th] .p-to{margin-bottom:4px;font:400 1.1875rem/1.6 var(--f-body)}
+.hero-mono{position:relative;display:flex;align-items:center;justify-content:center;width:78px;height:78px;margin:0 0 clamp(20px,4vw,30px);border:1px solid rgba(199,164,106,.75);border-radius:50%;font:400 1.75rem/1 var(--f-script);color:var(--burgundy);cursor:default;user-select:none}
+.hero-mono::after{content:'';position:absolute;inset:4px;border:1px solid rgba(199,164,106,.32);border-radius:50%}
+.hero-mono i{font:italic 400 .52em var(--f-display);color:var(--gold-ink);margin:0 .14em}
+.p-to{margin:0 0 6px;font:400 clamp(2rem,1.6rem + 1.6vw,2.6rem)/1.4 var(--f-script);color:var(--burgundy)}
+html[lang=th] .p-to{margin-bottom:8px;font:400 1.1875rem/1.6 var(--f-body)}
 @media (prefers-reduced-motion:no-preference){.p-to.in,.hero-invite.in{animation:greetIn .9s var(--ease) both}.hero-invite.in{animation-delay:.12s}}
 @keyframes greetIn{from{opacity:0;transform:translateY(10px)}}
-.hero-invite{margin:0;font:italic 400 clamp(1.05rem,.95rem + .5vw,1.3rem)/1.5 var(--f-display);color:var(--ink-2)}
-html[lang=th] .hero-invite{font:300 clamp(1.05rem,1rem + .4vw,1.25rem)/1.6 var(--f-body)}
-.names{margin:.12em 0 .18em;font:400 clamp(3.4rem,2rem + 7vw,7.25rem)/1.08 var(--f-script);color:var(--cocoa);outline:none;cursor:default}
-.names i{display:block;font:italic 400 .3em/1.4 var(--f-display);color:var(--gold-ink)}
+.hero-invite{margin:0;font:italic 400 clamp(1.08rem,.98rem + .5vw,1.35rem)/1.5 var(--f-display);color:var(--ink-2)}
+html[lang=th] .hero-invite{font:400 clamp(1rem,.95rem + .4vw,1.2rem)/1.65 var(--f-body)}
+.names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.22em;margin:.1em 0 0;font:400 clamp(3.7rem,2.3rem + 6.4vw,7.6rem)/1.15 var(--f-script);color:var(--cocoa);outline:none;cursor:default}
+.names i{font:italic 400 .36em/1 var(--f-display);color:var(--gold-ink);translate:0 -.18em}
 html.th-names .names{font-size:clamp(2.4rem,1.5rem + 5.6vw,5.2rem);line-height:1.62;margin-top:.3em}
-.date-th{margin:0;font:400 clamp(1.2rem,1.05rem + .7vw,1.6rem)/1.45 var(--f-display);color:var(--cocoa)}
-html[lang=th] .date-th{font:400 clamp(1.1rem,1rem + .6vw,1.4rem)/1.6 var(--f-body)}
-.date-num{margin:4px 0 0;color:var(--ink-2);font-size:.9375rem}
-.count{display:flex;align-items:baseline;justify-content:center;gap:clamp(10px,3vw,22px);margin:26px 0 0;padding:14px clamp(18px,5vw,30px);border-top:1px solid rgba(199,164,106,.55);border-bottom:1px solid rgba(199,164,106,.55);color:var(--ink-2);font-size:.95rem;min-height:3.2em}
+.divider.hero-div{width:190px;margin:clamp(12px,2.4vw,18px) auto clamp(16px,3vw,22px)}
+.date-th{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--cocoa)}
+.date-th .wd{font:500 .8125rem/1.6 var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy)}
+.date-th .wd:lang(th){letter-spacing:0;text-transform:none;font-size:.9375rem}
+.date-th .dm{font:400 clamp(1.55rem,1.3rem + 1.1vw,2.15rem)/1.3 var(--f-display)}
+.date-th .dm:lang(th){font:500 clamp(1.3rem,1.15rem + .7vw,1.7rem)/1.5 var(--f-body)}
+.date-num{margin:6px 0 0;color:var(--ink-2);font-size:.9375rem}
+.hero-msg{max-width:34em;margin:clamp(16px,3vw,22px) 0 0;font:400 1.0625rem/1.75 var(--f-body);color:var(--ink-2);text-wrap:pretty}
+.hero-msg:empty{display:none}
+.count{display:flex;align-items:baseline;justify-content:center;gap:clamp(10px,3vw,22px);margin:clamp(22px,4vw,30px) 0 0;padding:14px clamp(18px,5vw,30px);border-top:1px solid rgba(199,164,106,.55);border-bottom:1px solid rgba(199,164,106,.55);color:var(--ink-2);font-size:.95rem;min-height:3.2em}
 .count .cd{display:flex;flex-direction:column;align-items:center;line-height:1.1}
 .count .cd b{font:400 clamp(1.7rem,1.4rem + 1.2vw,2.3rem)/1.1 var(--f-display);color:var(--cocoa);font-variant-numeric:lining-nums tabular-nums;display:flex}
 .count .cd small{font-size:.75rem;margin-top:4px;color:var(--ink-2)}
@@ -245,22 +249,28 @@ html[lang=th] .date-th{font:400 clamp(1.1rem,1rem + .6vw,1.4rem)/1.6 var(--f-bod
 @keyframes tick{from{opacity:.15;transform:translateY(-5px)}}
 .cover-by{margin:14px 0 0;font-size:.9rem;color:var(--ink-2)}
 .cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
-@media (min-width:900px){
-  .hero-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-  .hero-media{width:100%;max-width:470px;aspect-ratio:3/4}
+@media (min-width:760px){
+  .hero{min-height:94svh}
+  .hero-frame{inset:24px}
+  .hero-mono{width:88px;height:88px;font-size:2rem}
 }
+/* soft entrance: the lines rise in one after another, the gold rule draws itself */
 @media (prefers-reduced-motion:no-preference){
-  .hero.in .hero-media{animation:heroMedia 1.5s var(--ease) both}
-  .hero.in .hero-copy>*{animation:heroUp 1s var(--ease) both}
-  .hero.in .hero-copy>:nth-child(2){animation-delay:.08s}.hero.in .hero-copy>:nth-child(3){animation-delay:.16s}.hero.in .hero-copy>:nth-child(4){animation-delay:.26s}.hero.in .hero-copy>:nth-child(5){animation-delay:.34s}.hero.in .hero-copy>:nth-child(n+6){animation-delay:.42s}
+  .hero.in .hero-copy>*{animation:heroUp 1.05s var(--ease) both}
+  .hero.in .hero-copy>:nth-child(2){animation-delay:.1s}.hero.in .hero-copy>:nth-child(3){animation-delay:.2s}
+  .hero.in .names{animation:heroName 1.3s var(--ease) .3s both}
+  .hero.in .hero-div{animation:heroLine 1.2s var(--ease) .55s both}
+  .hero.in .hero-copy>:nth-child(6){animation-delay:.7s}.hero.in .hero-copy>:nth-child(7){animation-delay:.8s}.hero.in .hero-copy>:nth-child(8){animation-delay:.9s}.hero.in .hero-copy>:nth-child(n+9){animation-delay:1s}
+  .hero.in .hero-fl{animation:heroFl 1.8s var(--ease) both}
 }
-@keyframes heroMedia{from{opacity:0;transform:scale(1.03);filter:blur(6px)}}
 @keyframes heroUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes heroName{from{opacity:0;transform:translateY(18px);filter:blur(5px)}}
+@keyframes heroLine{from{opacity:0;clip-path:inset(0 50%)}}
+@keyframes heroFl{from{opacity:0}}
 
 /* ---- day-of box on the hero ---- */
 /* the wedding day: what's on now and how to get there come first; the countdown and the photo step aside on phones */
 body.dayof #count,body.dayof #coverBy{display:none}
-@media (max-width:899px){body.dayof .hero-media{display:none}}
 .today{margin-top:22px;width:min(100%,520px);background:var(--paper);border:1px solid rgba(199,164,106,.5);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
 .today-h{display:flex;flex-direction:column;align-items:center;gap:2px}
 .today-h b{font:500 1.15rem/1.45 var(--f-body)}
@@ -304,32 +314,44 @@ html[lang=th] .song-k{font-size:1.3rem;line-height:1.6}
 .song.nudge .song-pola{rotate:0deg;box-shadow:0 0 0 3px var(--rose),var(--shadow)}
 @media (min-width:900px){.letter{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}.song{margin-top:96px}}
 
-/* gallery: a staggered photo collage that bleeds past both edges of the screen.
-   Columns sit at different heights (margin-top) and drift at different speeds while scrolling (--py, set in JS). */
-#story{overflow-x:clip}
-#story .sec-head{margin-bottom:clamp(28px,5vw,48px)}
-.collage{--cg:10px;position:relative;left:50%;translate:-50% 0;width:136vw;display:flex;align-items:flex-start;gap:var(--cg);
-  -webkit-mask-image:linear-gradient(#000 calc(100% - 70px),transparent);mask-image:linear-gradient(#000 calc(100% - 70px),transparent)}
-.cl-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--cg);translate:0 var(--py,0px)}
-.cl-col:nth-child(2){margin-top:30px}.cl-col:nth-child(3){margin-top:92px}.cl-col:nth-child(4){margin-top:-18px}.cl-col:nth-child(5){display:none}
-.collage .tile{position:relative;display:block;width:100%;aspect-ratio:2/3;padding:0;border:0;border-radius:3px;overflow:hidden;background:var(--cream);cursor:zoom-in;isolation:isolate;box-shadow:0 1px 2px rgba(57,37,42,.08)}
-.collage .tile::before{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,transparent 30%,rgba(255,253,250,.6) 50%,transparent 70%) 0 0/250% 100%;animation:shimmer 1.6s linear infinite}
-.collage .tile.ld::before{display:none}
-.collage img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--ease),transform 1.1s var(--ease)}
-.collage img.ok{opacity:1}
-@media (hover:hover){.collage .tile:hover img{transform:scale(1.04)}}
-.collage .tile:focus-visible{outline:3px solid var(--burgundy);outline-offset:3px}
-.collage .ph .tile{cursor:default}
-.ph-frame{position:absolute;inset:10px;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px dashed rgba(199,164,106,.8);border-radius:10px;color:var(--ink-2);font-size:.875rem}
-.ph-frame svg{width:28px;height:28px;color:var(--gold-ink)}
-@keyframes shimmer{to{background-position:-250% 0}}
+/* ---- our journey: one featured photo, two beside it, the rest in a swipe row below.
+   Works for 1–10 photos; with none the section is hidden. Crops follow each photo's `pos`. ---- */
+.journey{--jg:clamp(12px,2.2vw,22px);max-width:1000px;margin-inline:auto}
+.j-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--jg);align-items:start}
+.j-fig{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.j-fig[hidden]{display:none}
+.j-ph{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:var(--r-sm);overflow:hidden;background:var(--blush);cursor:zoom-in;box-shadow:var(--shadow-sm)}
+.j-ph::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(57,37,42,.06);pointer-events:none}
+.j-ph img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease),transform 1.2s var(--ease)}
+.j-ph img.ok{opacity:1}
+@media (hover:hover){.j-ph:hover img{transform:scale(1.03)}}
+.j-ph:focus-visible{outline:3px solid var(--burgundy);outline-offset:4px}
+.j-fig figcaption{font:italic 400 .9375rem/1.5 var(--f-display);color:var(--ink-2);padding-inline:2px}
+.j-fig figcaption:lang(th){font:400 .9375rem/1.6 var(--f-body)}
+.j-n1 .j-lead{grid-template-columns:minmax(0,520px);justify-content:center}
+.j-n2 .j-sub{margin-top:clamp(28px,7vw,80px)}
+.j-n3 .j-main{grid-column:1/-1}
+.j-n3 .j-sub:last-child{margin-top:clamp(22px,6vw,40px)}
+.j-strip-wrap{margin-top:clamp(28px,5vw,52px)}
+.j-strip{display:flex;gap:var(--jg);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -20px;padding:4px 20px 8px;scroll-padding-inline:20px}
+.j-strip::-webkit-scrollbar{display:none}
+.j-s{flex:0 0 clamp(200px,58vw,280px);scroll-snap-align:start}
+.j-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+.j-nav[hidden]{display:none}
+.j-nb{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(199,164,106,.6);background:var(--paper);color:var(--cocoa);transition:background-color var(--dur-1),border-color var(--dur-1),opacity var(--dur-1)}
+.j-nb svg{width:20px;height:20px}
+.j-nb:disabled{opacity:.35;cursor:default}
+@media (hover:hover){.j-nb:not(:disabled):hover{background:var(--white);border-color:var(--gold)}}
 @media (min-width:760px){
-  .collage{--cg:16px;width:min(122vw,1760px)}
-  .collage .tile{aspect-ratio:4/5}
-  .cl-col:nth-child(4){margin-top:40px}.cl-col:nth-child(5){display:flex;margin-top:-24px}
-  .cl-col>:nth-child(n+3){display:none}   /* two rows are enough on a wide screen */
+  .j-n3 .j-lead{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:clamp(24px,4vw,56px);row-gap:var(--jg)}
+  .j-n3 .j-main{grid-column:1;grid-row:1/span 2}
+  .j-n3 .j-sub{grid-column:2}
+  .j-n3 .j-sub .j-ph{aspect-ratio:1/1}
+  .j-n3 .j-sub:last-child{margin-top:0}
+  .j-strip{margin:0;padding-inline:0;scroll-padding-inline:0}
+  .j-s{flex-basis:calc((100% - 3 * var(--jg)) / 4)}
+  .j-strip>:first-child{margin-left:auto}.j-strip>:last-child{margin-right:auto}   /* a short row sits centred, a long one still scrolls from the start */
 }
-@media (prefers-reduced-motion:reduce){.cl-col{translate:none}}
 
 /* schedule */
 .tl{--tc:58px;list-style:none;margin:0 auto;padding:0;max-width:780px;position:relative}
@@ -651,14 +673,27 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
 .qrbox{width:min(240px,70vw);aspect-ratio:1;margin:16px auto;display:grid;place-items:center}
 .qrbox svg{width:100%;height:100%}
 .qr-s{margin:0 0 16px;color:var(--ink-2);font-size:.9375rem}
-#lb{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;background:transparent;overflow:hidden}
-#lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
-#lbImg{max-width:min(94vw,1200px);max-height:calc(100dvh - 120px);object-fit:contain;border-radius:6px;touch-action:pan-y;user-select:none;-webkit-user-drag:none;transition:opacity .25s}
-#lbImg.sw{opacity:.2}
-.lb-bar{display:flex;align-items:center;gap:10px;color:#fff}
-.lb-bar button{min-height:46px;min-width:46px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font-size:.9rem}
-.lb-bar button:hover{background:rgba(255,255,255,.18)}
-#lbCap{min-width:64px;text-align:center;font-variant-numeric:tabular-nums;font-family:var(--f-display)}
+#lb{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;background:transparent;overflow:hidden;color:#fff}
+#lb::backdrop{background:rgba(42,14,22,.9)}
+#lb[open]{display:grid;place-items:center}
+.lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;padding:64px 16px 24px;max-width:100%}
+#lbImg{max-width:min(92vw,1100px);max-height:calc(100dvh - 170px);object-fit:contain;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.35);touch-action:pan-y;user-select:none;-webkit-user-drag:none;transition:opacity .28s var(--ease),transform .28s var(--ease)}
+#lbImg.sw{opacity:0;transform:translateX(calc(var(--dir,1) * 18px))}
+.lb-cap{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;max-width:min(92vw,640px)}
+#lbText{font:italic 400 1.0625rem/1.5 var(--f-display);color:#F7EFE9}
+#lbText:lang(th){font:400 1rem/1.6 var(--f-body)}
+#lbText:empty{display:none}
+#lbCap{font:400 .875rem var(--f-display);color:rgba(247,239,233,.7);font-variant-numeric:tabular-nums}
+.lb-x,.lb-nav{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;transition:background-color var(--dur-1)}
+.lb-x svg,.lb-nav svg{width:22px;height:22px}
+@media (hover:hover){.lb-x:hover,.lb-nav:hover{background:rgba(255,255,255,.2)}}
+.lb-x{top:max(14px,env(safe-area-inset-top));right:14px}
+.lb-nav{top:50%;translate:0 -50%}
+.lb-prev{left:max(12px,env(safe-area-inset-left))}.lb-next{right:max(12px,env(safe-area-inset-right))}
+#lb.one .lb-nav,#lb.one #lbCap{display:none}
+@media (max-width:759px){.lb-nav{top:auto;bottom:max(18px,env(safe-area-inset-bottom));translate:none}.lb-fig{padding-bottom:88px}#lbImg{max-height:calc(100dvh - 230px)}}
+@media (prefers-reduced-motion:no-preference){#lb[open] .lb-fig{animation:lbIn .38s var(--ease) both}}
+@keyframes lbIn{from{opacity:0;transform:scale(.97)}}
 
 /* ---- small things ---- */
 .np{position:fixed;left:50%;translate:-50% 0;z-index:165;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 28px);padding:8px 16px 8px 12px;border-radius:999px;background:var(--paper);border:1px solid rgba(199,164,106,.45);box-shadow:var(--shadow);font-size:.84rem;color:var(--cocoa);opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s var(--ease);pointer-events:none}
@@ -755,17 +790,18 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
 <header class="hero" id="cover">
   <img class="hero-fl fl-a" src="img/roses-tl.webp" width="380" height="381" alt="" decoding="async">
   <img class="hero-fl fl-b" src="img/roses-br.webp" width="361" height="379" alt="" decoding="async">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-frame" aria-hidden="true"></div>
   <div class="hero-in">
-    <figure class="hero-media" id="coverBg">
-      <img class="hero-img" id="heroImg" alt="" hidden fetchpriority="high" decoding="async">
-      <div class="hero-fb" aria-hidden="true"><img src="img/rose-head.webp" width="360" height="360" alt="" decoding="async"><b id="mono"></b></div>
-    </figure>
     <div class="hero-copy">
+      <p class="hero-mono" id="mono" aria-hidden="true"></p>
       <p class="p-to" id="pTo" hidden></p>
       <p class="hero-invite" id="heroInv">ขอเชิญร่วมงานมงคลสมรส</p>
       <h1 class="names" id="names" tabindex="-1"></h1>
+      <img class="divider hero-div" src="img/deco/divider.svg" width="220" height="28" alt="" aria-hidden="true">
       <p class="date-th" id="dateTh"></p>
       <p class="date-num" id="dateNum"></p>
+      <p class="hero-msg" id="heroMsg"></p>
       <div class="count" id="count"></div>
       <p class="cover-by" id="coverBy" hidden></p>
       <div class="today" id="today" hidden aria-live="polite"></div>
@@ -793,12 +829,11 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
     </div>
   </section>
 
-  <section class="sec tone" id="story" aria-labelledby="galT">
+  <section class="sec tone" id="story" aria-labelledby="galT" hidden>
     <div class="wrap">
-      <div class="sec-head"><h2 class="sec-title" id="galT">เรื่องราวของเรา</h2><p class="lead">ภาพพรีเวดดิ้งของเราสองคน แตะเพื่อดูภาพใหญ่</p></div>
-      <p class="pv pvnote" id="pvPhotos">ใส่รูปพรีเวดดิ้งใน rsvp/config.js › photos (รูปแรกจะเป็นภาพหน้าปก) กรอบลายนี้แขกจะไม่เห็น</p>
+      <div class="sec-head"><h2 class="sec-title" id="galT">เส้นทางของเรา</h2><p class="lead">เรื่องราวเล็ก ๆ ของเราสองคน</p></div>
+      <div class="journey" id="gallery"></div>
     </div>
-    <div class="collage" id="gallery"></div>
   </section>
 
   <section class="sec" id="schedule" aria-labelledby="schT">
@@ -936,7 +971,7 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
 <div class="rsvp-bar" id="rsvpBar"><p id="rbK"></p><a class="cta" href="#rsvp" id="floatCta">ตอบรับคำเชิญ</a></div>
 
 <dialog id="qrDlg" class="qrdlg" aria-labelledby="qrT"><h2 class="qr-t" id="qrT"></h2><div class="qrbox" id="qrBox"></div><p class="qr-s" id="qrS"></p><button type="button" class="btn2" id="qrClose">ปิด</button></dialog>
-<dialog id="lb" aria-label="รูปภาพ"><img id="lbImg" alt=""><div class="lb-bar"><button type="button" id="lbPrev">ก่อนหน้า</button><span id="lbCap"></span><button type="button" id="lbNext">ถัดไป</button><button type="button" id="lbClose">ปิด</button></div></dialog>
+<dialog id="lb" aria-label="รูปภาพ"><button type="button" class="lb-x" id="lbClose" aria-label="ปิด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><figure class="lb-fig"><img id="lbImg" alt=""><figcaption class="lb-cap"><span id="lbText"></span><span id="lbCap"></span></figcaption></figure><button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="รูปก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="lb-nav lb-next" id="lbNext" aria-label="รูปถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></dialog>
 
 <script>
 (function(){
@@ -973,7 +1008,7 @@ const LOC=EN?'en-GB':'th-TH';
 const thaiDate=s=>{try{return new Intl.DateTimeFormat(LOC,{dateStyle:'full',timeZone:'UTC'}).format(new Date(toUTC(s)))}catch(e){return s}};
 const thaiShort=s=>{try{return new Intl.DateTimeFormat(LOC,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(toUTC(s)))}catch(e){return s}};
 /* static wording: written in Thai in the markup, swapped to English here */
-const DICT={'ถึง แขกคนสำคัญของเรา':'To our dear guest','เปิดซองการ์ดเชิญ':'Open the invitation','ขอเชิญร่วมงานมงคลสมรส':'You are invited to the wedding of','แตะซองเพื่อเปิดการ์ด':'Tap the envelope to open',
+const DICT={'ถึง แขกคนสำคัญของเรา':'To our dear guest','เปิดซองการ์ดเชิญ':'Open the invitation','เส้นทางของเรา':'Our Journey','เรื่องราวเล็ก ๆ ของเราสองคน':'A little story of us','รูปก่อนหน้า':'Previous photo','รูปถัดไป':'Next photo','ขอเชิญร่วมงานมงคลสมรส':'You are invited to the wedding of','แตะซองเพื่อเปิดการ์ด':'Tap the envelope to open',
  'ตัวอย่างการ์ดเชิญ · คำตอบจากหน้านี้จะยังไม่ถูกส่ง กรอบสีครีมคือคำแนะนำที่แขกจะไม่เห็น':'Invitation preview · replies from this page are not sent. Cream-framed notes are hints guests won’t see.',
  'ตอบรับคำเชิญ':'RSVP','ดูกำหนดการ':'See the day','ถึงแขกคนสำคัญของเรา':'Dear friends & family','เรื่องราวของเรา':'Our story','ภาพพรีเวดดิ้งของเราสองคน แตะเพื่อดูภาพใหญ่':'A few of our pre-wedding photos. Tap one to see it larger.',
  'ใส่รูปพรีเวดดิ้งใน rsvp/config.js › photos (รูปแรกจะเป็นภาพหน้าปก) กรอบลายนี้แขกจะไม่เห็น':'Add pre-wedding photos in rsvp/config.js › photos (the first one becomes the cover). Guests won’t see this note.',
@@ -1024,46 +1059,40 @@ if(PREVIEW)document.body.classList.add('preview');
 /* ---- cover ---- */
 $('demo').hidden=LIVE;if(NOLINK)$('demo').textContent=T('หน้านี้เปิดโดยไม่มีรหัสการ์ดเชิญ จึงยังส่งคำตอบไม่ได้ กรุณาเปิดจากลิงก์ที่ได้รับจากบ่าวสาว','This page was opened without your invitation code, so replies can’t be sent yet. Please open the link the couple sent you.');else if(!LIVE&&TOKEN)$('demo').textContent=T('ลิงก์นี้ยังไม่ครบ กรุณาเปิดจากลิงก์ที่ได้รับจากเจ้าของงาน (หน้านี้แสดงเป็นตัวอย่าง)','This link is incomplete. Please open the one the couple sent you (showing a preview).');
 if(!LIVE){const dh=()=>document.body.style.setProperty('--demo-h',$('demo').offsetHeight+'px');dh();addEventListener('resize',dh)}
-$('names').innerHTML=`${esc(C.nameA)}<i>&amp;</i>${esc(C.nameB)}`;
+$('names').innerHTML=`<span>${esc(C.nameA)}</span><i>&amp;</i><span>${esc(C.nameB)}</span>`;
+// a short line under the date; the couple can write their own as config.heroMessage (and en.heroMessage)
+$('heroMsg').textContent=C.heroMessage||T('พร้อมด้วยครอบครัวของเรา ขอเรียนเชิญร่วมเป็นเกียรติ และร่วมแบ่งปันความสุขในวันสำคัญของเรา','Together with our families, we would be honoured to have you with us as we begin our life together.');
 const INI=`${esc((C.nameA||'').trim().charAt(0))}<i>&amp;</i>${esc((C.nameB||'').trim().charAt(0))}`;
 $('mono').innerHTML=INI;$('tbMono').innerHTML=`<span class="full">${esc(C.nameA)}<i>&amp;</i>${esc(C.nameB)}</span><span class="ini">${INI}</span>`;$('tbMono').setAttribute('aria-label',`${C.nameA} & ${C.nameB}`);
 $('footNames').textContent=`${C.nameA} & ${C.nameB}`;
 let bloomAt=0;const bloom=()=>{const n=Date.now();if(n-bloomAt<900)return;bloomAt=n;celebrate(16);try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}};['names','mono','footNames'].forEach(id=>$(id).addEventListener('click',bloom));
 $('sideA').textContent=C.nameA;$('sideB').textContent=C.nameB;
 document.title=`${C.nameA} & ${C.nameB} · ${T('การ์ดเชิญ','Wedding invitation')}`;
-if(isISO(C.weddingDate)){$('dateTh').textContent=thaiDate(C.weddingDate);const days=Math.round((toUTC(C.weddingDate)-toUTC(todayBKK()))/864e5);$('count').dataset.days=days>0?days:'';$('count').textContent=days>0?cntText(days):days===0?T('วันนี้คือวันของเรา','Today is our day'):T('ขอบคุณทุกคนที่มาร่วมงาน','Thank you for celebrating with us')}
+if(isISO(C.weddingDate)){{const d=new Date(toUTC(C.weddingDate)),f=o=>{try{return new Intl.DateTimeFormat(LOC,Object.assign({timeZone:'UTC'},o)).format(d)}catch(e){return ''}},el=$('dateTh'),wd=document.createElement('span'),dm=document.createElement('span');
+  wd.className='wd';wd.lang=EN?'en':'th';wd.textContent=f({weekday:'long'});dm.className='dm';dm.lang=EN?'en':'th';dm.textContent=f({dateStyle:'long'})||thaiDate(C.weddingDate);el.replaceChildren(wd,dm)}
+ const days=Math.round((toUTC(C.weddingDate)-toUTC(todayBKK()))/864e5);$('count').dataset.days=days>0?days:'';$('count').textContent=days>0?cntText(days):days===0?T('วันนี้คือวันของเรา','Today is our day'):T('ขอบคุณทุกคนที่มาร่วมงาน','Thank you for celebrating with us')}
 $('welcome').textContent=C.welcome||'';$('welcomeSec').hidden=!C.welcome;
 if(C.fullA&&C.fullB){const s=$('sign');s.hidden=false;s.innerHTML=`<span class="sg-k">${T('ด้วยรัก','With love,')}</span><span class="sg-n">${esc(C.fullA)}</span><i>&amp;</i><span class="sg-n">${esc(C.fullB)}</span><svg class="sg-line" viewBox="0 0 160 12" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M4 8c22-6 44 2 68-2s50-5 84 0"/></svg>`}
 
-/* ---- photos ---- */
-const photos=(C.photos||[]).filter(p=>p&&p.src);
-// an image fades in once it has loaded; until then its frame shows a soft shimmer
+/* ---- photos: "Our Journey" ---- */
+// config.photos: [{src, alt, caption, pos}], up to 10; config.en.photos only needs alt/caption, matched by position.
+// No photos = no section. Nothing up in the hero: the invitation opens with type, not a picture.
+const photos=(()=>{const en=(RAW.en&&RAW.en.photos)||[];return (RAW.photos||[]).map((p,i)=>p&&p.src?(EN&&en[i]?Object.assign({},p,en[i],{src:p.src}):p):null).filter(Boolean).slice(0,10)})();
+// an image fades in once it has loaded; a photo that fails to load is left out rather than shown broken
 const whenLoaded=(im,ok,bad)=>{if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok,{once:true});im.addEventListener('error',bad||ok,{once:true})}};
-if(photos.length){const hi=$('heroImg');hi.alt=photos[0].alt||'';hi.hidden=false;whenLoaded(hi,()=>hi.classList.add('ok'),()=>{hi.hidden=true;$('cover').classList.remove('has-photo')});if(photos[0].pos)hi.style.objectPosition=photos[0].pos;hi.src=photos[0].src;$('cover').classList.add('has-photo');
-  $('pvPhotos').remove()}
-// collage: 5 columns (4 on phones), at least 3 tiles each. Photos repeat to fill it; only the first copy of
-// each photo is a focusable button, the repeats are mouse/touch only and hidden from screen readers.
-{const g=$('gallery'),COLS=5;const ph=!photos.length;
- if(ph&&LIVE)$('story').hidden=true;
- else{const n=ph?6:photos.length,per=Math.max(3,Math.ceil(n/COLS));
-  // grid[c][r] = photo index. Each photo gets one focusable copy, picked where it is visible at every width:
-  // rows 1–2 first (row 3 is hidden on wide screens), and the middle columns first (the outer ones are cut off)
-  const grid=[...Array(COLS)].map((_,c)=>[...Array(per)].map((_,r)=>(c*per+r)%n)),main=new Set(),rank=(c,r)=>(r<2?0:100)+[3,0,1,2,4][c]*10+r;
-  const best={};grid.forEach((col,c)=>col.forEach((i,r)=>{if(best[i]==null||rank(c,r)<rank(...best[i]))best[i]=[c,r]}));Object.values(best).forEach(([c,r])=>main.add(c+'.'+r));
-  const tile=(i,c,r)=>{const first=main.has(c+'.'+r);
-   if(ph)return `<div class="tile ld" aria-hidden="true"><span class="ph-frame">${ic('image')}<span>${T('รูปพรีเวดดิ้ง','Pre-wedding photo')} ${i+1}</span></span></div>`;
-   const p=photos[i],img=`<img src="${esc(p.src)}" alt="${first?esc(p.alt||''):''}" loading="lazy" decoding="async"${p.pos?` style="object-position:${esc(p.pos)}"`:''}>`;
-   return first?`<button type="button" class="tile" data-i="${i}" aria-label="${T('ดูรูป','View photo')} ${i+1}${p.alt?': '+esc(p.alt):''}">${img}</button>`
-               :`<button type="button" class="tile" data-i="${i}" tabindex="-1" aria-hidden="true">${img}</button>`};
-  const html=grid.map((col,c)=>`<div class="cl-col">${col.map((i,r)=>tile(i,c,r)).join('')}</div>`).join('');
-  g.innerHTML=html;if(ph)g.classList.add('ph');
-  g.querySelectorAll('img').forEach(im=>whenLoaded(im,()=>{im.classList.add('ok');im.parentElement.classList.add('ld')},()=>im.parentElement.classList.add('ld')));
-  // columns drift a little at different speeds while the section scrolls past
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const cols=[...g.children],SPD=[-38,26,-52,30,-22];let on=false,raf=0;
-   const run=()=>{raf=0;const r=g.getBoundingClientRect(),t=(innerHeight-r.top)/(innerHeight+r.height)-.5;cols.forEach((c,i)=>c.style.setProperty('--py',(t*SPD[i%SPD.length]*2).toFixed(1)+'px'))};
-   const req=()=>{if(on&&!raf)raf=requestAnimationFrame(run)};
-   if('IntersectionObserver' in window)new IntersectionObserver(es=>{on=es[0].isIntersecting;req()},{rootMargin:'200px 0px'}).observe(g);else on=true;
-   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);req()}}}
+{const g=$('gallery'),n=photos.length;
+ if(n){$('story').hidden=false;
+  const CH=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const isTh=t=>/[฀-๿]/.test(t||'');
+  const fig=(p,i,cls)=>`<figure class="j-fig ${cls}"><button type="button" class="j-ph" data-i="${i}" aria-label="${esc((p.alt||T('รูปที่ '+(i+1),'Photo '+(i+1)))+' · '+T('ดูรูปใหญ่','view larger'))}"><img src="${esc(p.src)}" alt="" loading="lazy" decoding="async"${p.pos?` style="object-position:${esc(p.pos)}"`:''}></button>${p.caption?`<figcaption lang="${isTh(p.caption)?'th':'en'}">${esc(p.caption)}</figcaption>`:''}</figure>`;
+  const lead=photos.slice(0,3),rest=photos.slice(3);
+  g.classList.add('j-n'+lead.length);
+  g.innerHTML=`<div class="j-lead">${lead.map((p,i)=>fig(p,i,i?'j-sub':'j-main')).join('')}</div>`+(rest.length?`<div class="j-strip-wrap"><div class="j-strip" id="jStrip">${rest.map((p,k)=>fig(p,k+3,'j-s')).join('')}</div><div class="j-nav" id="jNav" hidden><button type="button" class="j-nb" data-d="-1" aria-label="${T('เลื่อนดูรูปก่อนหน้า','Scroll back')}">${CH('m15 6-6 6 6 6')}</button><button type="button" class="j-nb" data-d="1" aria-label="${T('เลื่อนดูรูปถัดไป','Scroll on')}">${CH('m9 6 6 6-6 6')}</button></div></div>`:'');
+  g.querySelectorAll('img').forEach(im=>whenLoaded(im,()=>im.classList.add('ok'),()=>{const f=im.closest('.j-fig');if(f)f.hidden=true}));
+  const st=$('jStrip');if(st){const nav=$('jNav'),[pb,nb]=nav.querySelectorAll('button');
+   const upd=()=>{nav.hidden=st.scrollWidth<=st.clientWidth+4;pb.disabled=st.scrollLeft<4;nb.disabled=st.scrollLeft+st.clientWidth>=st.scrollWidth-4};
+   let raf=0;st.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;upd()})},{passive:true});addEventListener('resize',upd);upd();
+   nav.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)st.scrollBy({left:+b.dataset.d*st.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}}}
 
 /* ---- schedule ---- */
 const SAMPLE=EN?[{time:'17:30',title:'Welcome drinks',zone:'garden',note:'Drinks and bites by the river'},{time:'18:30',title:'Ring exchange & vows',zone:'garden'},{time:'19:00',title:'Dinner reception',zone:'hall',main:true},{time:'20:30',title:'Cake & first dance',zone:'hall'},{time:'21:00',title:'After-party with a bridge view',zone:'rooftop'}]:[{time:'17:30',title:'ลงทะเบียนและค็อกเทลต้อนรับ',zone:'garden',note:'เครื่องดื่มและของว่างริมแม่น้ำ'},{time:'18:30',title:'พิธีแลกแหวนและกล่าวคำสัญญา',zone:'garden'},{time:'19:00',title:'งานเลี้ยงฉลอง',zone:'hall',main:true},{time:'20:30',title:'ตัดเค้กและเต้นรำ',zone:'hall'},{time:'21:00',title:'After party ชมวิวสะพาน',zone:'rooftop'}];
@@ -1205,7 +1234,7 @@ const RBY=isISO(C.rsvpBy)&&todayBKK()<=C.rsvpBy;   // the reply-by date is still
  if('IntersectionObserver' in window){const bar=$('rsvpBar'),st={};const io2=new IntersectionObserver(es=>{es.forEach(e=>st[e.target.id]=e.isIntersecting);bar.classList.toggle('away',!!(st.heroCta||st.rsvp||st.wishes||st.closing))},{threshold:0});['heroCta','rsvp','wishes','closing'].forEach(id=>{const el=$(id);if(el&&!el.hidden)io2.observe(el)})}}
 
 /* ---- scroll reveal: each block rises into place once as it comes into view ---- */
-const RV='.sec-head,.letter-body>p,.song,.cl-col,.tl li,.sch-acts,.venue-card,.v-sub>.v-h,.gt,.swatches .sw,.dress>div,.qa,.formcard,#closing>*';
+const RV='.sec-head,.letter-body>p,.song,.j-lead>.j-fig,.j-strip-wrap,.tl li,.sch-acts,.venue-card,.v-sub>.v-h,.gt,.swatches .sw,.dress>div,.qa,.formcard,#closing>*';
 document.querySelectorAll('main>section').forEach(sec=>{let i=0;sec.querySelectorAll(RV).forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',Math.min(i++,6))})});
 {let i=0;$('closing').querySelectorAll(':scope>*').forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',i++)})}
 $('toTop').onclick=()=>{$('cover').scrollIntoView({behavior:REDUCE?'auto':'smooth'});$('names').focus({preventScroll:true})};
@@ -1341,13 +1370,13 @@ if(LIVE&&GKEY)rpc('guest_card',{p_token:TOKEN,p_key:GKEY}).then(j=>{if(!j||!j.ok
 
 /* ---- lightbox ---- */
 const lb=$('lb');let cur=0;
-function show(i){cur=(i+photos.length)%photos.length;const im=$('lbImg');if(lb.open&&!REDUCE){im.classList.add('sw');whenLoaded(im,()=>{});setTimeout(()=>im.classList.remove('sw'),180)}im.src=photos[cur].src;$('lbImg').alt=photos[cur].alt||'';$('lbCap').textContent=`${cur+1} / ${photos.length}`}
+function show(i,dir){cur=(i+photos.length)%photos.length;const p=photos[cur],im=$('lbImg');const go=()=>{im.src=p.src;im.alt=p.alt||'';const t=$('lbText');t.textContent=p.caption||'';t.lang=/[฀-๿]/.test(p.caption||'')?'th':'en';$('lbCap').textContent=`${cur+1} / ${photos.length}`};lb.classList.toggle('one',photos.length<2);if(lb.open&&!REDUCE&&dir){im.style.setProperty('--dir',dir);im.classList.add('sw');setTimeout(()=>{go();whenLoaded(im,()=>im.classList.remove('sw'),()=>im.classList.remove('sw'))},200)}else go()}
 $('gallery').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||!photos.length)return;show(+b.dataset.i);if(lb.showModal)lb.showModal();else window.open(photos[cur].src,'_blank')});
-$('lbPrev').onclick=()=>show(cur-1);$('lbNext').onclick=()=>show(cur+1);$('lbClose').onclick=()=>lb.close();
-lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
-lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+$('lbPrev').onclick=()=>show(cur-1,-1);$('lbNext').onclick=()=>show(cur+1,1);$('lbClose').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-fig'))lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1,-1);if(e.key==='ArrowRight')show(cur+1,1)});
 // swipe left or right on the photo
-{let x0=null,y0=0;const im=$('lbImg');im.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});im.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)show(cur+(dx<0?1:-1))});im.addEventListener('pointercancel',()=>{x0=null})}
+{let x0=null,y0=0;const im=$('lbImg');im.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});im.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)show(cur+(dx<0?1:-1),dx<0?1:-1)});im.addEventListener('pointercancel',()=>{x0=null})}
 
 /* ---- RSVP form ---- */
 const form=$('form');
