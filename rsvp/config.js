@@ -87,19 +87,18 @@ window.RSVP_CONFIG = {
 
   // ---------- รูปในส่วน "เส้นทางของเรา" (Our Journey) ----------
   // ใส่ได้ 0–10 รูป ไม่มีรูปเลย = ซ่อนส่วนนี้ (หน้าแรกของการ์ดไม่ใช้รูป)
-  // รูปแรกเป็นรูปใหญ่ รูปที่ 2–3 อยู่ข้างๆ ที่เหลือเลื่อนดูเป็นแถวด้านล่าง แตะรูปเพื่อดูภาพใหญ่
+  // รูปจะวางกระจายแบบภาพพิมพ์เอียงซ้อนกันเล็กน้อย (จัดให้อัตโนมัติตามจำนวนรูป) แตะรูปเพื่อดูภาพใหญ่ ไม่มีคำบรรยาย
   // วางไฟล์ไว้ในโฟลเดอร์ rsvp/photos (.jpg กว้างราว 1200–1600px ไม่เกิน 500KB) แล้วแก้รายการนี้
   //   src     ไฟล์รูป
   //   alt     อธิบายรูปสั้นๆ สำหรับโปรแกรมอ่านหน้าจอ
-  //   caption คำบรรยายใต้รูป (ไม่บังคับ)
   //   pos     จุดที่ให้อยู่กลางกรอบเมื่อรูปถูกครอป เช่น 'center 30%' (ตัวเลขน้อย = เลื่อนขึ้นไปทางด้านบนของรูป)
-  // ภาษาอังกฤษ: ใส่แค่ alt/caption ใน en.photos ตามลำดับเดียวกัน
+  // ภาษาอังกฤษ: ใส่แค่ alt ใน en.photos ตามลำดับเดียวกัน
   photos: [
-    { src: 'photos/01.jpg', alt: 'มอธกับมนถือเหรียญหลังวิ่ง 10 กม.', caption: 'วิ่ง 10 กม. ด้วยกัน', pos: 'center 34%' },
-    { src: 'photos/02.jpg', alt: 'มอธกับมนหน้าป้ายเส้นชัยเทรล 11 กม.', caption: 'เส้นชัยเทรล 11 กม. ที่ระยอง', pos: 'center 42%' },
-    { src: 'photos/03.jpg', alt: 'เซลฟี่ในกระจกโค้งหน้าร้านช็อกโกแลต', caption: 'แวะร้านช็อกโกแลตในย่านเก่า', pos: 'center 40%' },
-    { src: 'photos/04.jpg', alt: 'เซลฟี่หลังเส้นชัยมาราธอนบางแสน', caption: 'หลังเส้นชัยที่บางแสน', pos: 'center 52%' },
-    { src: 'photos/05.jpg', alt: 'แมวสีส้มหูพับนอนพิงผนัง', caption: 'สมาชิกอีกตัวของบ้าน', pos: 'center 30%' },
+    { src: 'photos/01.jpg', alt: 'มอธกับมนถือเหรียญหลังวิ่ง 10 กม.', pos: 'center 34%' },
+    { src: 'photos/02.jpg', alt: 'มอธกับมนหน้าป้ายเส้นชัยเทรล 11 กม.', pos: 'center 42%' },
+    { src: 'photos/03.jpg', alt: 'เซลฟี่ในกระจกโค้งหน้าร้านช็อกโกแลต', pos: 'center 40%' },
+    { src: 'photos/04.jpg', alt: 'เซลฟี่หลังเส้นชัยมาราธอนบางแสน', pos: 'center 52%' },
+    { src: 'photos/05.jpg', alt: 'แมวสีส้มหูพับนอนพิงผนัง', pos: 'center 30%' },
   ],
 
   // ---------- เพลงประกอบ (แขกกดปุ่มโน้ตมุมซ้ายล่างเพื่อเปิดเอง ไม่เล่นอัตโนมัติ) ----------
@@ -184,12 +183,12 @@ window.RSVP_CONFIG = {
       avoid: ''
     },
     photos: [
-      // ลำดับเดียวกับด้านบน ใส่แค่ alt และ caption
-      { alt: 'Moth and Mon holding their medals after a 10 km run', caption: 'Our 10 km run together' },
-      { alt: 'Moth and Mon at the 11 km trail finish board', caption: 'Finishing an 11 km trail in Rayong' },
-      { alt: 'A selfie in a round mirror outside a chocolate bar', caption: 'A chocolate stop in the old town' },
-      { alt: 'A selfie after the Bangsaen marathon', caption: 'Past the finish line in Bangsaen' },
-      { alt: 'An orange Scottish Fold cat leaning on the wall', caption: 'The other member of our family' },
+      // ลำดับเดียวกับด้านบน ใส่แค่ alt
+      { alt: 'Moth and Mon holding their medals after a 10 km run' },
+      { alt: 'Moth and Mon at the 11 km trail finish board' },
+      { alt: 'A selfie in a round mirror outside a chocolate bar' },
+      { alt: 'A selfie after the Bangsaen marathon' },
+      { alt: 'An orange Scottish Fold cat leaning on the wall' },
     ]
   }
 };
