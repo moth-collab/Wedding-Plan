@@ -88,9 +88,14 @@ window.RSVP_CONFIG = {
   // ---------- รูปพรีเวดดิ้ง ----------
   // วางไฟล์ไว้ในโฟลเดอร์ photos แล้วเพิ่มรายการตามตัวอย่าง รูปแรกใช้เป็นภาพหน้าปก
   // แนะนำไฟล์ .jpg กว้างไม่เกิน 1600px ขนาดไม่เกิน 500KB ต่อรูป
+  // pos (ไม่บังคับ) = จุดที่จะให้อยู่กลางกรอบเมื่อรูปถูกครอป เช่น 'center 30%'
+  // เปลี่ยนรูปได้ภายหลัง: วางไฟล์ใหม่ทับชื่อเดิม หรือแก้รายการนี้ (และรายการภาษาอังกฤษด้านล่าง)
   photos: [
-    // { src: 'photos/01.jpg', alt: 'เราสองคนที่ทะเล' },
-    // { src: 'photos/02.jpg', alt: 'วันที่ขอแต่งงาน' },
+    { src: 'photos/01.jpg', alt: 'วิ่ง 10 กม. ด้วยกัน', pos: 'center 38%' },
+    { src: 'photos/02.jpg', alt: 'เส้นชัยเทรล 11 กม. ที่ระยอง', pos: 'center 42%' },
+    { src: 'photos/03.jpg', alt: 'แวะร้านช็อกโกแลตในย่านเก่า', pos: 'center 40%' },
+    { src: 'photos/04.jpg', alt: 'หลังเส้นชัยที่บางแสน', pos: 'center 52%' },
+    { src: 'photos/05.jpg', alt: 'สมาชิกอีกตัวของบ้าน', pos: 'center 32%' },
   ],
 
   // ---------- เพลงประกอบ (แขกกดปุ่มโน้ตมุมซ้ายล่างเพื่อเปิดเอง ไม่เล่นอัตโนมัติ) ----------
@@ -175,7 +180,12 @@ window.RSVP_CONFIG = {
       avoid: ''
     },
     photos: [
-      // เหมือนด้านบน แต่ใส่คำบรรยายภาษาอังกฤษ { src: 'photos/01.jpg', alt: 'Us by the sea' },
+      // เหมือนด้านบน แต่ใส่คำบรรยายภาษาอังกฤษ
+      { src: 'photos/01.jpg', alt: 'Our 10 km run together', pos: 'center 38%' },
+      { src: 'photos/02.jpg', alt: 'Finishing an 11 km trail in Rayong', pos: 'center 42%' },
+      { src: 'photos/03.jpg', alt: 'A chocolate stop in the old town', pos: 'center 40%' },
+      { src: 'photos/04.jpg', alt: 'Past the finish line in Bangsaen', pos: 'center 52%' },
+      { src: 'photos/05.jpg', alt: 'The other member of our family', pos: 'center 32%' },
     ]
   }
 };

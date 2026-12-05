@@ -330,7 +330,8 @@ const LANG=(()=>{let l=qs.get('lang');if(!l){try{l=localStorage.getItem('game-la
 const EN=LANG==='en';const T=(th,en)=>EN?en:th;document.documentElement.lang=LANG;
 const ENC=(window.RSVP_CONFIG||{}).en||{};
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const nameEn=n=>{if(!EN||!n)return n;const m=ENC.nicknames||{};if(m[n])return m[n];if(n===C.nameA&&ENC.nameA)return ENC.nameA;if(n===C.nameB&&ENC.nameB)return ENC.nameB;return n};
+// the couple's names (and their nicknames in config.en.nicknames) are always shown in English, in both languages
+const nameEn=n=>{if(!n)return n;const m=ENC.nicknames||{};if(m[n])return m[n];if(n===C.nameA&&ENC.nameA)return ENC.nameA;if(n===C.nameB&&ENC.nameB)return ENC.nameB;return n};
 const TOKEN=(qs.get('k')||'').trim();
 const LIVE=!!(TOKEN&&C.supabaseUrl&&C.supabaseKey);
 const EMBED=qs.has('embed'),BOARD=qs.has('board');
