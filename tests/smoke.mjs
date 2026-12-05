@@ -217,15 +217,18 @@ async function game(s, base) {
     await s.check('game ' + label);
   }
   await s.goto(base + '/game/');
-  const started = await s.evaluate(`(() => { const b = [...document.querySelectorAll('button')].find(b => /start|เริ่ม/i.test(b.textContent)); if (!b) return false; b.click(); return true; })()`);
+  // a full preview round: name, then for every question pick an answer, check it (feedback) and go on; ends on the result
+  const started = await s.evaluate(`(() => { sessionStorage.clear(); const f = document.getElementById('nf'); if (!f) return false; document.getElementById('pn').value = 'Smoke'; f.requestSubmit(); return true; })()`);
   if (started) {
     await sleep(800);
-    for (let i = 0; i < 12; i++) {
-      const more = await s.evaluate(`(() => { const o = document.querySelector('.opt:not([disabled])'); if (!o) return false; o.click(); const n = [...document.querySelectorAll('button')].find(b => /next|ถัดไป|finish|ดูผล|ส่ง/i.test(b.textContent) && !b.disabled); n && n.click(); return true; })()`);
-      await sleep(700);
+    for (let i = 0; i < 24; i++) {
+      const more = await s.evaluate(`(() => { const go = document.getElementById('go'); if (!go) return false; const o = document.querySelector('.opt:not([disabled])'); if (o) o.click(); if (!go.disabled) go.click(); return true; })()`);
+      await sleep(600);
       if (!more) break;
     }
     await sleep(1500);
+    const done = await s.evaluate(`!!document.querySelector('.result #dial')`);
+    if (!done) await s.evaluate(`console.error('game play-through did not reach the result screen')`);
     await s.check('game play-through');
   }
 }
