@@ -28,9 +28,9 @@ Guests of every age, from friends in their twenties to parents and grandparents.
 
 ## Invitation design direction: "Everlasting Love"
 
-Elegant romantic, romantic vintage luxury, premium editorial. No mascots.
+Burgundy Wine × luxury minimal × soft elegant motion (Dec 2026). Romantic botanical, premium editorial. No mascots.
 
-- Palette: Ivory `#FBF7F1` background, Cream `#F4E4D6` secondary surfaces, Blush `#EBC9C7`, Dusty Rose `#C98F91` primary action, Champagne Gold `#C7A46A` accents, Sage `#A8B5A0` decorative, Cocoa `#5B4944` text, White `#FFFFFF`.
+- Palette (tokens in `:root` of `rsvp/` and `game/`): Wine `#5B1725`, Burgundy `#7D2638` primary actions, Rose Red `#A34D5B` accent, Champagne Gold `#C7A46A` hairlines and details (sparingly), Dusty Nude `#D8B6A5`, Blush `#E9D9D0`, Ivory `#FBF7F1` main background, White `#FFFFFF` surfaces, Dark Cocoa `#39252A` text, Border `#E4D3C5`, Muted `#8A716B` (decorative only; secondary text uses `#6E5852` for contrast).
 - Type: Playfair Display for English headings, Allura for names and decorative script (Charmonman for Thai script), Prompt for Thai content and all UI.
-- Materials: ivory paper, gold hairlines, a rose wax seal, watercolour roses used sparingly.
+- Materials: ivory paper, gold hairlines, a wine wax seal, watercolour burgundy and blush roses used sparingly, a champagne-gold ribbon. The opening envelope sits in a wine room with a gold frame line; the rest of the page is ivory.
 - No heavy gradients, saturated colours or heavy shadows. Motion is subtle and honours reduced motion.
