@@ -33,7 +33,7 @@ const VIEWPORTS = [
   { name: '1280', width: 1280, height: 800, mobile: false },
 ];
 const APP_ROUTES = ['home', 'tasks', 'budget', 'gifts', 'ideas', 'pool', 'guests', 'gsum', 'checkin',
-  'vendors', 'invite', 'wishes', 'game', 'calendar', 'options', 'day', 'wall'];
+  'vendors', 'invite', 'wishes', 'game', 'calendar', 'options', 'day', 'wall', 'live'];
 // Never let the test talk to the real backend or the sheet.
 const BLOCK = ['*supabase.co*', '*supabase.in*', '*script.google.com*', '*script.googleusercontent.com*'];
 // Console noise that is not a bug in our pages.

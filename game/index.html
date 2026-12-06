@@ -297,6 +297,45 @@ body.embed .corner,body.playing .corner{opacity:.35}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.2}}
 
 body.embed .app{min-height:100vh}
+/* live room on the phone */
+.lg-eye{display:inline-flex;align-items:center;gap:8px;font-size:.875rem;color:var(--gold-ink);margin-bottom:6px}
+.lg-dot{width:9px;height:9px;border-radius:50%;background:var(--rose-red);box-shadow:0 0 0 0 rgba(163,77,91,.5);animation:lgPulse 1.6s infinite}
+@keyframes lgPulse{70%{box-shadow:0 0 0 9px rgba(163,77,91,0)}100%{box-shadow:0 0 0 0 rgba(163,77,91,0)}}
+.lg-now{color:var(--ink-2);font-size:.9375rem}.lg-now b{color:var(--burgundy);font:400 1.25rem var(--f-display)}
+.lg-name{font:400 clamp(2.2rem,9vw,2.8rem)/1.3 var(--f-display);color:var(--burgundy);overflow-wrap:anywhere}
+.lg-dots{display:flex;gap:8px;justify-content:center}.lg-dots i{width:10px;height:10px;border-radius:50%;background:var(--gold);animation:lgDot 1.2s infinite ease-in-out}.lg-dots i:nth-child(2){animation-delay:.15s}.lg-dots i:nth-child(3){animation-delay:.3s}
+@keyframes lgDot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:none}}
+.lg-clock{position:relative;width:52px;height:52px;flex:none;--p:1}.lg-clock svg{width:100%;height:100%;transform:rotate(-90deg)}.lg-clock circle{fill:none;stroke-width:10}.lg-clock .tr{stroke:var(--cream)}.lg-clock .ar{stroke:var(--burgundy);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p) * 100);transition:stroke-dashoffset .2s linear}
+.lg-clock.low .ar{stroke:var(--rose-red)}.lg-clock b{position:absolute;inset:0;display:grid;place-items:center;font:500 1.0625rem var(--f-display);color:var(--cocoa);font-variant-numeric:tabular-nums}
+.lg-ch{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lg-ch.one{grid-template-columns:1fr}
+.lg-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:118px;padding:14px 14px 16px;border:0;border-radius:18px;background:var(--c);color:#fff;text-align:left;font:500 1.0625rem/1.45 var(--f-body);box-shadow:0 14px 26px -18px rgba(57,37,42,.75);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s var(--ease),opacity .25s;animation:optIn .45s var(--ease) backwards;animation-delay:calc(.05s + var(--i,0)*.05s)}
+.lg-ch.one .lg-opt{min-height:64px;flex-direction:row;align-items:center}
+.lg-opt .k{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.6);font:500 1rem var(--f-display);flex:none}
+.lg-opt .t{overflow-wrap:anywhere}
+.lg-opt:active:not([disabled]){transform:scale(.96)}
+.lg-opt:focus-visible{outline:3px solid var(--cocoa);outline-offset:3px}
+.lg-opt[disabled]{cursor:default}
+.lg-ch.locked .lg-opt:not(.me){opacity:.3}
+.lg-opt.me{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--c),0 18px 30px -18px rgba(57,37,42,.8);animation:yes .5s var(--spring)}
+.lg-stat{display:flex;align-items:center;justify-content:center;gap:8px;min-height:24px;text-align:center;font-size:.9375rem;color:var(--ink-2)}
+.lg-stat .spin{border-color:rgba(57,37,42,.2);border-top-color:var(--burgundy)}
+.lg-foot{text-align:center}.lg-foot b{color:var(--cocoa)}
+.lg-res{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 20px;border-radius:var(--r);text-align:center;box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.lg-res.ok{background:var(--gold-soft);box-shadow:inset 0 0 0 1.5px var(--gold),var(--shadow)}.lg-res.miss{background:var(--miss-soft)}.lg-res.none{background:var(--paper)}
+.lg-res.in{animation:rise .6s var(--ease) backwards}
+.lg-heart{width:72px;animation:beat 1s var(--spring)}
+.lg-big{font:400 clamp(1.9rem,8vw,2.4rem)/1.2 var(--f-display);color:var(--cocoa)}.lg-res.ok .lg-big{color:var(--sage-ink)}.lg-res.miss .lg-big{color:var(--wine)}
+.lg-pts{font:500 1.5rem var(--f-display);color:var(--gold-ink);animation:pop .6s var(--spring)}
+.lg-ans{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.lg-key{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font:500 .875rem var(--f-display)}
+.lg-note{max-width:30em;padding-top:10px;border-top:1px solid rgba(199,164,106,.4);color:var(--ink-2);font-size:.9375rem}
+.lg-rank{display:flex;justify-content:center;gap:12px;width:100%}.lg-rank>div{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;padding:12px 10px;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.lg-rank small{font-size:.8125rem;color:var(--ink-2)}.lg-rank b{font:400 1.6rem/1.3 var(--f-display);color:var(--burgundy);font-variant-numeric:tabular-nums}
+.lg-top{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:6px;text-align:left}
+.lg-top li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}.lg-top li.me{box-shadow:inset 0 0 0 1.5px var(--burgundy);background:var(--rose-soft)}
+.lg-top .r{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--burgundy);color:#fff;font-size:.8125rem}.lg-top .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg-top .pt{color:var(--burgundy);font-variant-numeric:tabular-nums}
+.lg-trophy{width:150px}
+.lg-net{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));translate:-50% 0;z-index:70;margin:0;padding:8px 16px;border-radius:999px;background:var(--cocoa);color:#fff;font-size:.875rem}
+@media (min-width:640px){.lg-opt{min-height:132px;font-size:1.125rem}}
 @media (min-width:640px){.qcard{padding:34px 30px 28px}.opts:not(.two){grid-template-columns:1fr 1fr}.opts:not(.two) .opt{min-height:76px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.later{opacity:1;transform:none}.petals{display:none}}
 </style>
@@ -450,17 +489,114 @@ const WAIT=[T('เกมยังไม่เปิด','The game opens on the d
 async function load(){
  drawSound();
  if(BOARD){board();return}
+ if(LIVE_DEMO){GAME=normalize(SAMPLE);setTitle();liveStart(demoLive());return}
  if(!LIVE){if(qs.has('wait')){setTitle();msg(WAIT[0],WAIT[1],true);return}
   if(EMBED){view.innerHTML=`<p class="small">${T('กำลังโหลดตัวอย่าง…','Loading the preview…')}</p>`;setTimeout(()=>{if(!GAME){GAME=normalize(SAMPLE);setTitle();start()}},900);return}
   GAME=normalize(SAMPLE);setTitle();start();return}
  view.innerHTML=`<p class="small">${T('กำลังเปิดเกม…','Opening the game…')}</p>`;
+ if(!EMBED){let lj=null;try{lj=await liveFetch()}catch(e){}if(lj&&lj.ok&&lj.on){liveStart(lj);return}}
  let j;try{j=await rpc('get_game',{p_token:TOKEN})}catch(e){j={ok:false,error:'network'}}
  if(!j||!j.ok){msg(j&&j.error==='link'?T('ลิงก์ไม่ถูกต้อง','This link doesn’t work'):T('เกมยังไม่พร้อม','The game isn’t ready yet'),j&&j.error==='link'?T('กรุณาเปิดจากลิงก์ที่ได้รับจากบ่าวสาว','Please open the link the couple sent you.'):T('ลองเปิดใหม่อีกครั้งในอีกสักครู่','Please try again in a moment.'));return}
  setNames(j.nameA,j.nameB);GAME=normalize(j);setTitle();
+ watchLive();
  if(!j.open||!GAME.questions.length){msg(WAIT[0],WAIT[1],true);return}
  start()}
 // pick up where this device (preview: this tab) left off: mid-game resumes at the next question, a finished play shows its result again
 function start(){P=restore();if(P&&P.done){result(P.done);return}if(P&&P.idx<GAME.questions.length){question();return}if(P&&P.res.length){finish();return}P=null;intro()}
+
+/* =========================================================================================
+   LIVE ROOM: the couple runs the quiz from the big screen and everyone answers the same question at once.
+   The phone polls game_live (about every 1.5 s), joins with a name (game_live_join) and answers with one tap
+   (game_live_answer). The server owns the clock and the answers: the phone learns right or wrong only at the reveal.
+   One player per phone per round (the play id is kept in localStorage). ?live=1 without a link previews it with a made-up room.
+   ========================================================================================= */
+const LIVE_DEMO=!LIVE&&!EMBED&&!BOARD&&qs.has('live');
+const LG_COL=['#7D2638','#8F7038','#5E7357','#A34D5B','#5F5470','#3F6670'];
+const LKEY='ourday-live:'+(LIVE?TOKEN:'demo');
+const LG={st:null,off:0,poll:0,tick:0,key:'',busy:false,sent:{},bad:0};
+const lgMe=()=>{try{return JSON.parse(localStorage.getItem(LKEY)||'null')}catch(e){return null}};
+const lgKeep=v=>{try{localStorage.setItem(LKEY,JSON.stringify(v))}catch(e){}};
+const fmtN=n=>Number(n||0).toLocaleString(EN?'en-US':'th-TH');
+// preview room: waits in the lobby until you join, then 12 s per question and 6 s per reveal
+let LD=null;const LD_NAMES=T(['พลอย','ณัฐ','เบน','อ้อม','ฟ้า','มิ้นท์'],['Ploy','Nat','Ben','Aom','Fah','Mint']);
+function demoLive(){const g=GAME,n=g.questions.length,now=Date.now();if(!LD)LD={at:now,joinAt:0,name:'',locked:{},pts:{},points:0,score:0};
+ let ph='lobby',i=-1,t0=null,t1=null;
+ if(LD.joinAt){const el=now-LD.joinAt-4000;if(el>=0){const k=Math.floor(el/18000);if(k>=n){ph='end';i=n-1}else{i=k;t0=LD.joinAt+4000+k*18000;t1=t0+12000;ph=now<t1?'q':'reveal'}}}
+ const joined=17+Math.min(7,Math.floor((now-LD.at)/1500))+(LD.name?1:0);
+ const r={ok:true,on:true,session:'demo',phase:ph,i,n,secs:12,t0,t1,now,joined,title:g.title,prize:g.prize,nameA:raw.A,nameB:raw.B};
+ if(ph==='q'||ph==='reveal'){const q=g.questions[i];r.q={q:q.q,who:q.who?'true':'false',choices:q.choices};r.answered=Math.min(joined,Math.floor((now-t0)/450));if(ph==='reveal'){r.answer=+q.answer;r.note=q.note||''}}
+ const done=ph==='end'?n:ph==='reveal'?i+1:Math.max(0,i);const fake=LD_NAMES.map((nm,k)=>({name:nm,points:Math.round(done*(820-k*95))}));
+ const mine=LD.points-(ph==='q'?(LD.pts[i]||0):0);
+ if(ph==='reveal'||ph==='end')r.top=fake.concat(LD.name?[{name:LD.name,points:LD.points,score:LD.score}]:[]).sort((a,b)=>b.points-a.points).slice(0,ph==='end'?10:5);
+ if(LD.name)r.me={name:LD.name,points:mine,score:LD.score,rank:fake.filter(f=>f.points>mine).length+1,choice:ph==='end'?null:(LD.locked[i]??null),pts:ph==='reveal'?(LD.pts[i]||0):null};
+ return r}
+async function liveFetch(){if(LIVE_DEMO)return demoLive();const me=lgMe(),t=Date.now();const j=await rpc('game_live',{p_token:TOKEN,p_play:me&&me.play||null});if(j&&j.now)LG.off=j.now-Math.round((t+Date.now())/2);return j}
+function liveGame(j){setNames(j.nameA,j.nameB);GAME={open:true,title:j.title||'',prize:j.prize||'',questions:GAME&&LIVE_DEMO?GAME.questions:[]};setTitle()}
+function liveStart(j){liveGame(j);LG.st=j;LG.key='';document.body.classList.add('lg-on');if(!LG.poll)LG.poll=setInterval(livePoll,LIVE_DEMO?500:1500);if(!LG.tick)LG.tick=setInterval(lgClock,200);lgShow()}
+function liveStop(){clearInterval(LG.poll);clearInterval(LG.tick);LG.poll=LG.tick=0;LG.key='';LG.sent={};document.body.classList.remove('lg-on')}
+async function livePoll(){if(LG.busy)return;LG.busy=true;let j=null;try{j=await liveFetch()}catch(e){}LG.busy=false;
+ if(!j||!j.ok){LG.bad++;lgNet();return}LG.bad=0;lgNet();if(!j.on){liveStop();toast(T('ห้องเล่นพร้อมกันปิดแล้ว','The live game has closed'));load();return}LG.st=j;lgShow()}
+function lgNet(){let n=document.querySelector('.lg-net');if(LG.bad<3){if(n)n.remove();return}if(!n){n=document.createElement('p');n.className='lg-net';n.setAttribute('role','status');n.textContent=T('สัญญาณหลุด กำลังต่อใหม่…','Connection lost, reconnecting…');document.body.appendChild(n)}}
+// watch for the room from the waiting room or the welcome screen, so a guest who scanned early is pulled in when it opens
+let WL=0;function watchLive(){if(!LIVE||EMBED||BOARD||WL)return;WL=setInterval(async()=>{if(LG.poll||(P&&!P.done)){clearInterval(WL);WL=0;return}let j=null;try{j=await liveFetch()}catch(e){}if(j&&j.ok&&j.on&&!LG.poll&&!(P&&!P.done)){clearInterval(WL);WL=0;liveStart(j)}},6000)}
+function lgLabel(d,k){const q=d.q||{};if(q.who==='true')return label(k===0?'A':'B');return (q.choices||[])[k]||''}
+function lgShow(){const d=LG.st;if(!d)return;const joined=!!d.me;const locked=d.phase==='q'&&d.me&&d.me.choice!=null;
+ const key=[joined?d.phase:'join',d.session,d.i,locked?'L':''].join('|');if(key!==LG.key){const prev=LG.key;LG.key=key;lgPaint(joined?d.phase:'join',d,prev)}
+ const j=$('lgJ'),a=$('lgA');if(j)j.textContent=fmtN(d.joined);if(a)a.textContent=fmtN(d.answered);lgClock()}
+function lgTiles(d,mine,reveal){const q=d.q||{},nc=q.who==='true'?2:Math.max((q.choices||[]).length,2);
+ return `<div class="lg-ch ${mine!=null||reveal?'locked':''} ${nc>4?'one':''}" id="lgCh" role="group" aria-labelledby="qt">${Array.from({length:nc},(_,k)=>`<button type="button" class="lg-opt ${k===mine?'me':''}" style="--c:${LG_COL[k]};--i:${k}" data-i="${k}" ${mine!=null||reveal?'disabled':''} aria-pressed="${k===mine}"><span class="k" aria-hidden="true">${KEYS[k]}</span><span class="t">${esc(lgLabel(d,k))}</span></button>`).join('')}</div>`}
+function lgHead(d){return `<div class="qhead"><p class="qnum">${T(`ข้อ <b>${d.i+1}</b> จาก ${d.n}`,`Question <b>${d.i+1}</b> of ${d.n}`)}</p>${d.phase==='q'?`<div class="lg-clock" id="lgClock" role="timer" aria-label="${T('เวลาที่เหลือ','Time left')}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="50"/><circle class="ar" cx="60" cy="60" r="50" pathLength="100"/></svg><b id="lgSec"></b></div>`:`<span class="chip"><i class="hrt" aria-hidden="true"></i>${fmtN(d.me&&d.me.points)}</span>`}</div>`}
+function lgPaint(ph,d,prev){const me=d.me||{},n=d.n;
+ if(ph==='join'){if(d.phase==='end'){paint('screen center in lg',`${deco('trophy','lg-trophy',200,214)}<h1>${T('รอบนี้จบแล้ว','This round has finished')}</h1><p class="lead">${T('ไว้รอบหน้านะ ระหว่างนี้ดูผลบนจอใหญ่ได้เลย','Catch the next one! The results are on the big screen.')}</p>${backLink()?`<a class="btn2" href="${esc(backLink())}">${IC.back} ${T('กลับไปที่การ์ดเชิญ','Back to the invitation')}</a>`:''}`);return}
+  const old=lgMe();let saved=old&&old.name||'';if(!saved)try{saved=localStorage.getItem('ourday-player')||''}catch(e){}
+  paint('screen center in lg intro',`${seal()}<div><p class="lg-eye"><i class="lg-dot" aria-hidden="true"></i>${T('เล่นพร้อมกันทั้งงาน','Live · everyone plays together')}</p><h1>${esc(title())}</h1></div><div><p class="names">${esc(names.A)} &amp; ${esc(names.B)}</p>${SWASH}</div>
+  <p class="lead">${T('คำถามจะขึ้นบนจอใหญ่และบนมือถือทุกเครื่องพร้อมกัน แตะคำตอบให้ทันเวลา ตอบถูกและเร็วได้คะแนนมากกว่า','Questions appear on the big screen and on every phone at the same time. Tap your answer before time runs out: right and fast scores more.')}</p>
+  <p class="lg-now">${d.phase==='lobby'?T(`มี <b id="lgJ">${fmtN(d.joined)}</b> คนรออยู่ในห้อง`,`<b id="lgJ">${fmtN(d.joined)}</b> already in the room`):T('เกมเริ่มแล้ว เข้าห้องตอนนี้ได้ ตอบได้ตั้งแต่ข้อที่กำลังเล่น','The game has started. Join now and play from the current question.')}</p>
+  ${GAME.prize?`<div class="prize">${deco('gift','gift',254,269)}<div><b>${T('รางวัล','Prize')}</b><span>${esc(GAME.prize)}</span></div></div>`:''}
+  <form class="namebox" id="lj" novalidate><label for="pn">${T('ชื่อที่จะขึ้นบนจอ','Your name for the big screen')}</label><input id="pn" maxlength="40" autocomplete="nickname" enterkeyhint="go" placeholder="${T('เช่น ต้นกล้า โต๊ะ 4','e.g. Alex, table 4')}" value="${esc(saved)}" aria-describedby="pnErr"><p class="err" id="pnErr" hidden></p>
+  <div class="stack" style="margin-top:8px"><button class="cta wide" type="submit" id="ljGo">${T('เข้าห้อง','Join the game')}</button></div></form>`);
+  $('lj').onsubmit=e=>{e.preventDefault();lgJoin($('pn').value.trim())};return}
+ if(ph==='lobby'){paint('screen center in lg',`${seal()}<p class="lg-eye">${T('เข้าห้องแล้ว','You’re in!')}</p><h1 class="lg-name">${esc(me.name)}</h1><p class="lead">${T('ดูที่จอใหญ่ได้เลย เกมจะเริ่มในอีกสักครู่ คำถามจะขึ้นที่มือถือนี้เอง','Eyes on the big screen. The game starts soon and the questions will pop up on this phone.')}</p><p class="lg-now"><b id="lgJ">${fmtN(d.joined)}</b> ${T('คนในห้อง','in the room')}</p><div class="lg-dots" aria-hidden="true"><i></i><i></i><i></i></div>`);return}
+ if(ph==='q'){const mine=me.choice??null;
+  paint('screen quiz lg',`${lgHead(d)}<section class="qcard lg-card ${prev.split('|')[2]===String(d.i)?'':'in-r'}" aria-labelledby="qt"><h2 class="qtext" id="qt">${esc((d.q||{}).q||'')}</h2>${lgTiles(d,mine,false)}
+  <p class="lg-stat" id="lgStat" role="status">${mine!=null?`${T('ส่งคำตอบแล้ว รอเฉลยบนจอใหญ่','Answer locked in. Wait for the reveal on the big screen')}`:T('แตะคำตอบได้ครั้งเดียว','One tap, no take-backs')}</p></section>
+  <p class="small lg-foot"><b id="lgA">${fmtN(d.answered)}</b> / <span id="lgJ">${fmtN(d.joined)}</span> ${T('คนตอบแล้ว','have answered')}</p>`);
+  if(mine==null){const ch=$('lgCh');ch.onclick=e=>{const b=e.target.closest('[data-i]');if(b&&!b.disabled)lgAnswer(+b.dataset.i)}}return}
+ if(ph==='reveal'){const a=d.answer,mine=me.choice,ok=mine!=null&&mine===a,none=mine==null;const fresh=prev.split('|').slice(0,3).join('|')!==['reveal',d.session,d.i].join('|');
+  paint('screen quiz lg',`${lgHead(d)}<section class="lg-res ${ok?'ok':none?'none':'miss'} ${fresh?'in':''}" role="status">${ok?deco('heart','lg-heart',120,108):''}<p class="lg-big">${ok?T('ถูกต้อง!','Correct!'):none?T('หมดเวลา','Time’s up'):T('ยังไม่ใช่','Not this time')}</p>${ok?`<p class="lg-pts">+${fmtN(me.pts)}</p>`:''}
+  <p class="lg-ans">${T('คำตอบคือ','The answer is')} <span class="lg-key" style="--c:${LG_COL[a]||'#7D2638'}">${KEYS[a]||''}</span> <b>${esc(lgLabel(d,a))}</b></p>${!ok&&!none?`<p class="small">${T('คุณตอบ','You picked')} ${KEYS[mine]} · ${esc(lgLabel(d,mine))}</p>`:''}${d.note?`<p class="lg-note">${esc(d.note)}</p>`:''}</section>
+  <div class="lg-rank"><div><small>${T('อันดับตอนนี้','Your rank')}</small><b>${me.rank?'#'+me.rank:'–'}</b></div><div><small>${T('คะแนนรวม','Total points')}</small><b>${fmtN(me.points)}</b></div></div>
+  <p class="small lg-foot">${d.i+1>=n?T('ข้อสุดท้ายแล้ว รอดูผลรวมบนจอใหญ่','That was the last one. Final results are coming up on the big screen'):T('ข้อต่อไปจะขึ้นเมื่อพิธีกรกดบนจอใหญ่','The next question appears when the host moves on')}</p>`);
+  if(fresh){if(ok){sfx.right();burst(view.querySelector('.lg-res'))}else sfx.miss()}return}
+ if(ph==='end'){const top=d.top||[],r=me.rank||0,podium=r&&r<=3;
+  paint('screen center in lg',`${deco(podium?'trophy':'bouquet','lg-trophy',200,podium?214:236)}<p class="lg-eye">${T('จบเกมแล้ว','That’s a wrap!')}</p><h1>${podium?T(`อันดับ ${r} ของงาน!`,`You placed #${r}!`):T('ขอบคุณที่ร่วมเล่น','Thanks for playing')}</h1>
+  <div class="lg-rank"><div><small>${T('อันดับ','Rank')}</small><b>${r?'#'+r:'–'}</b></div><div><small>${T('คะแนนรวม','Points')}</small><b>${fmtN(me.points)}</b></div><div><small>${T('ตอบถูก','Correct')}</small><b>${fmtN(me.score)}/${n}</b></div></div>
+  ${top.length?`<ol class="lg-top">${top.slice(0,5).map((p,k)=>`<li class="${p.name===me.name?'me':''}"><span class="r">${k+1}</span><span class="nm">${esc(p.name)}</span><span class="pt">${fmtN(p.points)}</span></li>`).join('')}</ol>`:''}
+  ${GAME.prize&&podium?`<p class="lead">${T('รอรับรางวัลจากบ่าวสาวได้เลย','Come and collect your prize from the couple!')}</p>`:''}${backLink()?`<a class="btn2" href="${esc(backLink())}">${IC.back} ${T('กลับไปที่การ์ดเชิญ','Back to the invitation')}</a>`:''}`);
+  if(podium||(top.length&&me.points)){sfx.win();petals(podium?14:6)}}}
+function lgClock(){const d=LG.st;if(!d||d.phase!=='q'||!d.me)return;const rem=Math.max(0,(d.t1||0)-(Date.now()+LG.off)),span=Math.max(1,(d.t1||0)-(d.t0||0));const s=$('lgSec'),c=$('lgClock');
+ if(s)s.textContent=Math.ceil(rem/1000);if(c){c.style.setProperty('--p',(rem/span).toFixed(3));c.classList.toggle('low',rem<=5000)}
+ if(rem<=0&&d.me.choice==null){const ch=$('lgCh');if(ch&&!ch.classList.contains('locked')){ch.classList.add('locked');ch.querySelectorAll('button').forEach(b=>b.disabled=true);const st=$('lgStat');if(st)st.textContent=T('หมดเวลา รอเฉลยบนจอใหญ่','Time’s up! Wait for the reveal')}}}
+async function lgJoin(v){const err=$('pnErr'),inp=$('pn'),go=$('ljGo');const bad=t=>{err.textContent=t;err.hidden=false;inp.setAttribute('aria-invalid','true');inp.focus()};
+ if(v.length<2){bad(T('ใส่ชื่ออย่างน้อย 2 ตัวอักษร','Please enter at least 2 characters'));return}if(go.disabled)return;
+ try{localStorage.setItem('ourday-player',v)}catch(x){}audio();
+ const d=LG.st,old=lgMe();const play=old&&old.play||newPlayId();
+ if(LIVE_DEMO){LD.name=v;LD.joinAt=Date.now();lgKeep({session:'demo',play,name:v});LG.st=demoLive();lgShow();return}
+ go.disabled=true;go.innerHTML=`<span class="spin" aria-hidden="true"></span>${T('กำลังเข้าห้อง…','Joining…')}`;
+ let r=null;try{r=await rpc('game_live_join',{p_token:TOKEN,p_play:play,p_name:v})}catch(e){}
+ if(!r||!r.ok){go.disabled=false;go.textContent=T('เข้าห้อง','Join the game');const m={taken:T('ชื่อนี้มีคนใช้แล้ว ลองเติมชื่อเล่นหรือเลขโต๊ะ','That name is taken. Add a nickname or your table number.'),name:T('ใส่ชื่ออย่างน้อย 2 ตัวอักษร','Please enter at least 2 characters'),ended:T('รอบนี้จบแล้ว','This round has finished'),busy:T('มีคนเข้าห้องพร้อมกันเยอะ ลองอีกครั้ง','Lots of people are joining. Please try again.'),off:T('ห้องปิดแล้ว','The live game has closed')};bad(m[r&&r.error]||T('เข้าห้องไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง','Couldn’t join. Check your internet and try again.'));return}
+ lgKeep({session:d&&d.session,play,name:r.name||v});LG.key='';await livePoll()}
+async function lgAnswer(k){const d=LG.st;if(!d||d.phase!=='q'||!d.me||d.me.choice!=null||LG.sent[d.i]!=null)return;const i=d.i;
+ if((d.t1||0)<Date.now()+LG.off-1200){lgClock();return}
+ LG.sent[i]=k;sfx.tap();const ch=$('lgCh');if(ch){ch.classList.add('locked');ch.querySelectorAll('button').forEach(b=>{b.disabled=true;const me=+b.dataset.i===k;b.classList.toggle('me',me);b.setAttribute('aria-pressed',String(me))})}
+ const st=$('lgStat');if(st)st.innerHTML=`<span class="spin" aria-hidden="true"></span>${T('กำลังส่งคำตอบ…','Sending…')}`;
+ if(LIVE_DEMO){const q=GAME.questions[i],el=Math.max(0,Date.now()-d.t0),ok=k===+q.answer,pts=ok?Math.round(1000*(1-Math.min(1,el/(d.t1-d.t0))/2)):0;LD.locked[i]=k;LD.pts[i]=pts;LD.points+=pts;if(ok)LD.score++;d.me.choice=k;LG.key='';lgShow();return}
+ let r=null;try{r=await rpc('game_live_answer',{p_token:TOKEN,p_play:lgMe()&&lgMe().play,p_i:i,p_choice:k})}catch(e){}
+ if(r&&r.ok){if(LG.st&&LG.st.i===i&&LG.st.me){LG.st.me.choice=+r.choice;LG.key=''}lgShow();return}
+ const late=r&&(r.error==='late'||r.error==='closed');if(!late)delete LG.sent[i];
+ if(st)st.textContent=late?T('ช้าไปนิด หมดเวลาแล้ว','Too late, time was up'):T('ส่งไม่สำเร็จ แตะอีกครั้ง','Couldn’t send. Tap again');
+ if(!late&&ch){ch.classList.remove('locked');ch.querySelectorAll('button').forEach(b=>{b.disabled=false;b.classList.remove('me');b.setAttribute('aria-pressed','false')})}}
+document.addEventListener('keydown',e=>{if(!view.classList.contains('lg')||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea'))return;const k=e.key.toLowerCase();let i=-1;if(/^[1-6]$/.test(k))i=+k-1;else if(/^[a-f]$/.test(k))i=k.charCodeAt(0)-97;const b=i>=0&&view.querySelector(`.lg-opt[data-i="${i}"]`);if(b&&!b.disabled){e.preventDefault();lgAnswer(i)}});
 
 /* ---- message / waiting room: counts down to the wedding and shows the scoreboard ---- */
 function msg(h,p,wait){paint('screen center in',`${wait?deco('hourglass','hourglass',140,232):seal()}<h1 style="margin-top:8px">${esc(h)}</h1><p class="lead">${esc(p)}</p>${wait?`<div class="cdwrap" id="cdw" hidden><p class="cd-k">${T('นับถอยหลังถึงวันงาน','Counting down to the big day')}</p><div class="cd" id="cd" role="timer"></div></div><div id="bd" style="width:100%"></div>`:''}${backLink()?`<a class="btn2" href="${esc(backLink())}">${IC.back} ${T('กลับไปที่การ์ดเชิญ','Back to the invitation')}</a>`:''}`);if(wait){countdown();fillBoard($('bd'))}}
