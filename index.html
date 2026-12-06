@@ -668,6 +668,10 @@ body.wall-on .tabbar,body.wall-on .fab,body.wall-on .topbar,body.wall-on .side{d
 .wf-msg{margin:0;font-family:var(--f-display);font-size:clamp(1.8rem,1rem + 2.6vw,3.6rem);line-height:1.5;color:#3b2e2b;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .wf.mid .wf-msg{font-size:clamp(1.5rem,.9rem + 2vw,2.8rem)}.wf.long .wf-msg{font-size:clamp(1.25rem,.8rem + 1.5vw,2.2rem);-webkit-line-clamp:9}
 .wf.has-ph .wf-msg{font-size:clamp(1.3rem,.8rem + 1.6vw,2.4rem)}
+.wf.has-ph.long{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.wf.has-ph.long .wf-msg{font-size:clamp(1.1rem,.7rem + 1.05vw,1.85rem);line-height:1.6;-webkit-line-clamp:12}
+.wf.xlong .wf-msg{font-size:clamp(1rem,.65rem + .9vw,1.6rem);-webkit-line-clamp:16}
+.wf.has-ph.xlong .wf-msg{font-size:clamp(.95rem,.6rem + .8vw,1.45rem);-webkit-line-clamp:16}
 .wf-msg::before{content:"“";display:block;font-size:2.2em;line-height:.6;color:var(--rose,#c98f91);margin-bottom:.15em}
 .wf-by{margin-top:clamp(14px,2vw,24px);font-family:var(--f-script);font-size:clamp(1.8rem,1rem + 2vw,3rem);line-height:1.6;color:var(--sage,#9e6266)}
 .wf-by span{display:block;font-family:var(--f-body);font-size:clamp(.9rem,.7rem + .5vw,1.15rem);color:var(--ink-3);line-height:1.5}
@@ -677,9 +681,31 @@ body.wall-on .tabbar,body.wall-on .fab,body.wall-on .topbar,body.wall-on .side{d
 .wall-qr{width:100%;max-width:300px;aspect-ratio:1;background:#fff;border-radius:22px;padding:14px;box-shadow:0 20px 40px -24px rgba(91,73,68,.5)}.wall-qr svg{width:100%;height:100%;display:block}
 .wall-cta{margin:0;font-size:clamp(1rem,.8rem + .6vw,1.35rem);line-height:1.6;color:var(--ink)}
 .wall-count{margin:0;color:var(--ink-3);font-size:.95rem}
+/* the couple's chibi wedding art fills the wall; every wish and photo sits on its own opaque card so nothing is read through the art */
+.wall-bg{position:absolute;inset:0;z-index:0;display:block;pointer-events:none}
+.wall-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.wall-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,241,238,.08),rgba(250,241,238,.18))}
+.wall::before,.wall::after{display:none}
+.wall-feat:has(.wf-empty){align-items:flex-end}
+.wf:not(.wf-empty){height:auto;max-height:100%}
+.wf-txt{position:relative;padding:clamp(22px,3vw,52px) clamp(24px,3.4vw,60px);border-radius:32px;background:#FFFCFA;border:1px solid rgba(199,164,106,.35);box-shadow:0 34px 70px -40px rgba(57,37,42,.6)}
+.wf:not(.has-ph){max-width:1080px;margin-inline:auto}
+.wf.has-ph .wf-ph{justify-self:center;height:auto;max-width:100%;padding:clamp(10px,1vw,16px);border-radius:10px;background:#fff;rotate:-1.6deg;box-shadow:0 34px 70px -34px rgba(57,37,42,.65);overflow:visible}
+.wf.has-ph .wf-ph img{width:auto;height:auto;max-width:100%;max-height:min(66vh,820px);object-fit:contain;border-radius:4px}
+.wf.has-ph .wf-ph.demo{width:min(40vw,560px);aspect-ratio:4/5}
+.wf.no-msg{grid-template-columns:1fr;justify-items:center;gap:clamp(14px,1.6vw,22px)}
+.wf.no-msg .wf-ph img{max-height:min(60vh,740px)}
+.wf.no-msg .wf-txt{padding:12px 34px 14px;border-radius:999px;text-align:center}
+.wf.no-msg .wf-by{margin:0}
+.wf-empty{height:auto;width:auto;margin:0 auto clamp(4px,2vh,24px);padding:clamp(18px,2.4vw,34px) clamp(28px,4vw,64px);border-radius:32px;background:#FFFCFA;border:1px solid rgba(199,164,106,.35);box-shadow:0 34px 70px -40px rgba(57,37,42,.6)}
+.wf-empty .wf-msg{font-size:clamp(1.6rem,1rem + 1.8vw,2.8rem)}.wf-empty .wf-msg::before{display:none}.wf-empty .wf-by{margin-top:6px}
+.wall-side{align-self:center;padding:clamp(20px,2.4vw,34px) clamp(16px,2vw,28px);border-radius:32px;background:#FFFCFA;border:1px solid rgba(199,164,106,.35);box-shadow:0 34px 70px -40px rgba(57,37,42,.6)}
+.wall-tools .btn{background:#FFFCFA}
+.wall.is-demo .wall-tools{opacity:1}
+.wall-demo{position:absolute;top:14px;left:14px;z-index:2;margin:0;padding:8px 16px;border-radius:999px;background:#FFFCFA;border:1px solid rgba(199,164,106,.5);color:var(--gold-ink,#8A6A35);font-size:.9rem;box-shadow:0 10px 24px -16px rgba(57,37,42,.5)}
 @keyframes wfIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.wf{animation:none}}
-@media (max-width:760px){.wall{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;overflow:auto}.wf.has-ph{grid-template-columns:1fr}.wf-ph{height:40vh}.wall-side{flex-direction:row;flex-wrap:wrap}.wall-qr{max-width:120px;padding:8px}}
+@media (max-width:760px){.wall{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;overflow:auto;padding-top:64px}.wall-bg{position:fixed}.wall-feat{min-height:auto}.wf:not(.wf-empty){max-height:none}.wall-feat:has(.wf-empty){min-height:52vh}.wf.has-ph{grid-template-columns:1fr}.wf.has-ph .wf-ph img{max-height:36vh}.wf.has-ph .wf-ph.demo{width:70vw}.wall-demo{top:62px;right:14px;text-align:center}.wall.is-demo{padding-top:104px}.wall-side{flex-direction:row;flex-wrap:wrap}.wall-qr{max-width:120px;padding:8px}}
 #netpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;background:var(--ink,#5b4944);color:#fff;font-size:13px;padding:7px 14px;border-radius:999px;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#netpill.off{background:#8a5a2b}@media (min-width:900px){#netpill{bottom:20px}}
 .btn.warnb{background:var(--gold-ink,#8A6A2F);border-color:transparent;color:#fff}
 .gc-kinds{flex-wrap:wrap}
@@ -1011,6 +1037,7 @@ const DEFAULT_DATE='2027-10-27';
 const P={
  print:'<path d="M7 9V3.5h10V9M7 17H4.5V9h15v8H17"/><path d="M7 13.5h10V21H7z"/>',
  tv:'<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>',
+ eye:'<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
  plan:'<path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/>',
  vendors:'<path d="M4 9.5 5.2 4h13.6L20 9.5M4 9.5V20h16V9.5M4 9.5c0 1.4 1.1 2.5 2.7 2.5S9.3 10.9 9.3 9.5c0 1.4 1.2 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1.1 2.5 2.6 2.5S20 10.9 20 9.5M10 20v-5h4v5"/>',
@@ -1609,26 +1636,37 @@ function printRunSheet(){const w=arr('wday');const by=k=>w.filter(x=>x.type===k)
 function printCaterer(){printSheet('สรุปจำนวนแขกสำหรับร้านอาหาร',`<p class="pr-pre">${esc(catererText())}</p>`)}
 
 /* ================= WISHES WALL (projector) ================= */
-const WALL={i:-1,seen:null,queue:[],timer:0,tick:0};
-function wallList(){return arr('wishes').filter(x=>!x.hidden&&(x.message||(x.photos||[]).length)).sort((a,b)=>(b.at||b.createdAt||'').localeCompare(a.at||a.createdAt||''))}
+const WALL={i:-1,seen:null,queue:[],timer:0,tick:0,demo:false};
+/* preview: made-up wishes (the couple's own journey photos stand in for guest photos), shown only on this screen and never saved */
+const WALL_SAMPLES=[
+ {id:'wd1',name:'พี่แนน',side:'B',message:'ยินดีด้วยนะคะ ขอให้รักกันแบบนี้ไปนานๆ มีความสุขทุกวันเลย',photos:['url:rsvp/photos/01.jpg']},
+ {id:'wd2',name:'ต้นกล้า',side:'A',message:'จากเพื่อนวิ่งด้วยกัน สู่วันวิวาห์ ขอให้ทั้งคู่วิ่งเคียงข้างกันไปจนถึงเส้นชัยของชีวิต ดีใจด้วยมากๆ ครับ'},
+ {id:'wd3',name:'ครอบครัวสุขใจ',side:'both',message:'',photos:['url:rsvp/photos/02.jpg','url:rsvp/photos/03.jpg']},
+ {id:'wd4',name:'Jenny',side:'B',message:'Congratulations, you two! Wishing you a lifetime of love, laughter and long runs together.'},
+ {id:'wd5',name:'ลุงชัย',side:'A',message:'ขอให้ชีวิตคู่ราบรื่น อดทน ให้อภัยกัน และดูแลกันทั้งในวันที่ดีและวันที่เหนื่อย ครอบครัวเราดีใจที่ได้เห็นหลานมีคนที่รักและเข้าใจ ขอให้บ้านอบอุ่นเต็มไปด้วยเสียงหัวเราะ และมีแมวส้มเป็นสมาชิกอีกสักตัวนะ',photos:['url:rsvp/photos/05.jpg']},
+ {id:'wd6',name:'ปิ่น',side:'B',message:'ขอบคุณที่ชวนนะ ไปแน่นอน!'}];
+function wallList(){if(WALL.demo)return WALL_SAMPLES.slice();return arr('wishes').filter(x=>!x.hidden&&(x.message||(x.photos||[]).length)).sort((a,b)=>(b.at||b.createdAt||'').localeCompare(a.at||a.createdAt||''))}
 function wallLink(){const b=cardBase()||new URL('rsvp/',location.href.split('#')[0]).href;return b+'#wishes'}
-function vWall(){const st=S.settings||{};const n=wallList().length;
- return `<div class="wall" id="wall"><div class="wall-tools"><button type="button" class="btn sm ghost" data-act="wallFull">เต็มจอ</button><a class="btn sm ghost" href="#wishes">ออก</a></div>
+function vWall(){const st=S.settings||{};const n=wallList().length,demo=WALL.demo;
+ return `<div class="wall${demo?' is-demo':''}" id="wall"><picture class="wall-bg" aria-hidden="true"><source media="(prefers-reduced-motion: reduce)" srcset="assets/wall-chibi-still.webp"><img src="assets/wall-chibi.webp" alt="" width="508" height="336" decoding="async"></picture>
+ ${demo?'<p class="wall-demo">ตัวอย่างจอ · คำอวยพรและรูปสมมุติ ไม่ได้บันทึก</p>':''}
+ <div class="wall-tools">${demo?'<button type="button" class="btn sm ghost" data-act="wallStep" data-id="-1" aria-label="คำอวยพรก่อนหน้า">‹ ก่อนหน้า</button><button type="button" class="btn sm ghost" data-act="wallStep" data-id="1" aria-label="คำอวยพรถัดไป">ถัดไป ›</button>':''}<button type="button" class="btn sm ghost" data-act="wallFull">เต็มจอ</button><a class="btn sm ghost" href="#wishes">${demo?'ปิดตัวอย่าง':'ออก'}</a></div>
  <section class="wall-feat" id="wallFeat" aria-live="polite"></section>
  <aside class="wall-side"><p class="wall-names">${esc(st.nameA||'')} <span>&amp;</span> ${esc(st.nameB||'')}</p><div class="wall-qr" id="wallQR"></div><p class="wall-cta">สแกนเพื่อส่งคำอวยพร<br>และรูปความทรงจำ</p><p class="wall-count">${n} คำอวยพร</p></aside></div>`}
-function wallPhoto(p){if(String(p).startsWith('demo:'))return `<div class="wf-ph demo d${esc(String(p).slice(5))}"></div>`;const u=guestUrl(p);return u?`<div class="wf-ph"><img src="${esc(u)}" alt=""></div>`:''}
+function wallPhoto(p){if(String(p).startsWith('url:'))return `<div class="wf-ph"><img src="${esc(String(p).slice(4))}" alt=""></div>`;if(String(p).startsWith('demo:'))return `<div class="wf-ph demo d${esc(String(p).slice(5))}"></div>`;const u=guestUrl(p);return u?`<div class="wf-ph"><img src="${esc(u)}" alt=""></div>`:''}
 function wallShow(){const el=document.getElementById('wallFeat');if(!el)return;const l=wallList();
  if(!l.length){el.innerHTML=`<div class="wf wf-empty"><p class="wf-msg">ยังไม่มีคำอวยพร</p><p class="wf-by">สแกน QR ด้านข้างเพื่อเป็นคนแรก</p></div>`;return}
  if(WALL.i<0||WALL.i>=l.length)WALL.i=0;const x=l[WALL.i];const ph=(x.photos||[]);const pic=ph.length?wallPhoto(ph[WALL.tick%ph.length]):'';const m=String(x.message||'');
  const side=x.side==='A'?'ฝั่ง'+nameOf('A'):x.side==='B'?'ฝั่ง'+nameOf('B'):x.side==='both'?'เพื่อนของทั้งคู่':'';
- el.innerHTML=`<figure class="wf ${pic?'has-ph':''} ${m.length>160?'long':m.length>70?'mid':''}">${pic}<div class="wf-txt">${m?`<blockquote class="wf-msg">${esc(m)}</blockquote>`:''}<figcaption class="wf-by">${esc(x.name||'แขก')}${side?`<span>${esc(side)}</span>`:''}</figcaption></div></figure>`}
+ el.innerHTML=`<figure class="wf ${pic?'has-ph':''} ${m?'':'no-msg'} ${m.length>320?'long xlong':m.length>160?'long':m.length>70?'mid':''}">${pic}<div class="wf-txt">${m?`<blockquote class="wf-msg">${esc(m)}</blockquote>`:''}<figcaption class="wf-by">${esc(x.name||'แขก')}${side?`<span>${esc(side)}</span>`:''}</figcaption></div></figure>`}
 function wallNext(){const l=wallList();if(!l.length){wallShow();return}const ids=l.map(x=>x.id);WALL.tick++;
  if(WALL.queue.length){const id=WALL.queue.shift();const k=ids.indexOf(id);if(k>=0){WALL.i=k;wallShow();return}}WALL.i=(WALL.i+1)%l.length;wallShow()}
 function mountWall(){document.body.classList.add('wall-on');const l=wallList();const ids=l.map(x=>x.id);
  if(!WALL.seen)WALL.seen=new Set(ids);else{ids.filter(id=>!WALL.seen.has(id)).forEach(id=>{WALL.seen.add(id);WALL.queue.push(id)})}
  wallShow();if(!WALL.timer)WALL.timer=setInterval(()=>{if(route()==='wall')wallNext();else stopWall()},9000);
  const q=document.getElementById('wallQR');if(q)loadQR().then(Q=>{if(q.isConnected)q.innerHTML=qrSvg(qrMods(Q,wallLink()))}).catch(()=>{if(q.isConnected)q.innerHTML='<span class="help">สร้าง QR ไม่ได้</span>'})}
-function stopWall(){document.body.classList.remove('wall-on');if(WALL.timer){clearInterval(WALL.timer);WALL.timer=0}WALL.seen=null;WALL.queue=[];WALL.i=-1}
+function wallStep(d){const l=wallList();if(!l.length)return;WALL.tick++;WALL.i=((WALL.i<0?0:WALL.i)+d+l.length)%l.length;wallShow();if(WALL.timer){clearInterval(WALL.timer);WALL.timer=setInterval(()=>{if(route()==='wall')wallNext();else stopWall()},9000)}}
+function stopWall(){WALL.demo=false;document.body.classList.remove('wall-on');if(WALL.timer){clearInterval(WALL.timer);WALL.timer=0}WALL.seen=null;WALL.queue=[];WALL.i=-1}
 /* ================= TEAM RUN SHEET LINK ================= */
 function teamUrl(){const t=S.settings&&S.settings.teamToken;if(!t)return '';const u=new URL('team/',location.origin+location.pathname.replace(/[^/]*$/,''));u.searchParams.set('t',t);return u.toString()}
 function teamLinkHtml(){const u=teamUrl();const msg=`ตารางงานแต่ง ${nameOf('A')} & ${nameOf('B')} สำหรับทีมงาน\n${u}`;
@@ -1846,7 +1884,7 @@ const ACT={
  newVendor(){vendorForm(null)},editVendor(id){vendorForm(id)},
  vendorToExpense(id){const v=S.data.vendors.get(id);if(!v)return;const cat=CAT[v.cat]?v.cat:'misc';const pays=num(v.deposit)?[{id:uid(),kind:'deposit',amount:num(v.deposit),due:'',paid:false,paidDate:''}]:[];expenseForm(null,{name:v.name,cat,vendorId:v.id,estimated:num(v.negotiated)||num(v.quoted)||0,agreed:['booked','completed'].includes(v.status)?(num(v.negotiated)||num(v.quoted)||null):null,payments:pays,who:'Both'})},
  compare(){if(CMP.size>=2)compareModal()},clearCmp(){CMP.clear();schedule()},
- printReg(){printRegistration()},printRun(){printRunSheet()},printCater(){printCaterer()},wallFull(){const d=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){toast('เบราว์เซอร์นี้เปิดเต็มจอไม่ได้ กด F11 แทน','bad')}},
+ printReg(){printRegistration()},wallPreview(){stopWall();WALL.demo=true;if(route()==='wall')render();else location.hash='#wall'},wallStep(id){wallStep(+id||1)},printRun(){printRunSheet()},printCater(){printCaterer()},wallFull(){const d=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){toast('เบราว์เซอร์นี้เปิดเต็มจอไม่ได้ กด F11 แทน','bad')}},
  newProspect(){prospectForm(null)},editProspect(id){prospectForm(id)},
  okProspect(id){const x=S.data.prospects.get(id);if(!x)return;const n=clone(x);n.ok=Object.assign({},n.ok||{},{[S.me]:true});if(Store.put('prospects',n))toast(`${nameOf(S.me)}เห็นด้วยกับ ${x.name}`)},
  moveProspect(id){const x=S.data.prospects.get(id);if(!x)return;if(!poolAgreed(x)){const other=S.me==='A'?'B':'A';openConfirm(`${nameOf(other)}ยังไม่ได้กดเห็นด้วยกับ “${x.name}” ย้ายเข้ารายชื่อแขกเลยไหม`,()=>moveProspect(x),'ย้ายเลย');return}moveProspect(x)},
@@ -1979,9 +2017,9 @@ function photoTile(p){if(String(p).startsWith('demo:'))return `<button type="but
 function wishCard(x){const p=Array.isArray(x.photos)?x.photos.slice(0,3):[];const side=x.side==='A'?'ฝั่ง'+nameOf('A'):x.side==='B'?'ฝั่ง'+nameOf('B'):x.side==='both'?'เพื่อนของทั้งคู่':'';
  return `<article class="wish"><header><span class="wish-av" aria-hidden="true">${esc((x.name||'?').trim().charAt(0))}</span><div class="grow"><b>${esc(x.name||'แขก')}</b><span class="s muted">${esc([side,x.at?fmtTime(x.at):''].filter(Boolean).join(' · '))}</span></div><button type="button" class="icon-btn" data-act="delWish" data-id="${esc(x.id)}" aria-label="ลบคำอวยพรของ ${esc(x.name||'แขก')}">${icon('x')}</button></header>${x.message?`<p class="wish-msg">${esc(x.message)}</p>`:''}${p.length?`<div class="wish-ph n${p.length}">${p.map(photoTile).join('')}</div>`:''}</article>`}
 function vWishes(){const all=arr('wishes').sort((a,b)=>(b.at||b.createdAt||'').localeCompare(a.at||a.createdAt||''));const f=S.ui.wf||'all';const list=f==='photo'?all.filter(x=>(x.photos||[]).length):all;const nPh=all.reduce((s,x)=>s+((x.photos||[]).length),0);
- return ph('การ์ดเชิญ','คำอวยพรจากแขก',`<a class="btn ghost" href="#wall">${icon('tv','sm')} เปิดจอโปรเจกเตอร์</a>`+(all.length?`<button class="btn ghost" data-act="exportWishes">${icon('download','sm')} ส่งออก CSV</button>`:''))+inviteNav()+
+ return ph('การ์ดเชิญ','คำอวยพรจากแขก',`<a class="btn ghost" href="#wall">${icon('tv','sm')} เปิดจอโปรเจกเตอร์</a><button type="button" class="btn ghost" data-act="wallPreview">${icon('eye','sm')} ดูตัวอย่างจอ</button>`+(all.length?`<button class="btn ghost" data-act="exportWishes">${icon('download','sm')} ส่งออก CSV</button>`:''))+inviteNav()+
  (all.length?`<div class="toolbar wish-bar"><span class="muted">${all.length} คำอวยพร · ${nPh} รูปความทรงจำ</span><span class="seg" role="group" aria-label="กรองคำอวยพร"><button type="button" data-act="setUi" data-id="wf:all" aria-pressed="${f==='all'}">ทั้งหมด</button><button type="button" data-act="setUi" data-id="wf:photo" aria-pressed="${f==='photo'}">มีรูป</button></span></div>`+(list.length?`<section class="wishes">${list.map(wishCard).join('')}</section>`:`<div class="card">${empty('image','ยังไม่มีคำอวยพรที่แนบรูป','รูปที่แขกแนบมาจะแสดงที่นี่')}</div>`)
- :`<div class="card">${empty('heart','ยังไม่มีคำอวยพร','ส่งลิงก์การ์ดเชิญให้แขก ท้ายการ์ดมีช่องให้เขียนอวยพรและแนบรูปความทรงจำได้ 3 รูป',`<a class="btn primary" href="#invite">ไปที่ลิงก์การ์ดเชิญ</a>`)}${S.mode==='live'?'<p class="help" style="text-align:center">ต้องเปิดใช้ระบบรับคำอวยพรในฐานข้อมูลก่อน (migration guest_wishes_game) แขกจึงส่งได้</p>':''}</div>`)}
+ :`<div class="card">${empty('heart','ยังไม่มีคำอวยพร','ส่งลิงก์การ์ดเชิญให้แขก ท้ายการ์ดมีช่องให้เขียนอวยพรและแนบรูปความทรงจำได้ 3 รูป',`<a class="btn primary" href="#invite">ไปที่ลิงก์การ์ดเชิญ</a>`)}<p class="help" style="text-align:center">อยากเห็นว่าจอในงานจะเป็นแบบไหน กด “ดูตัวอย่างจอ” ด้านบน</p></div>`)}
 
 /* ---- game ---- */
 function gameCfg(){const g=(S.settings&&S.settings.game)||{};return {open:!!g.open,title:g.title||'รู้จักเราดีแค่ไหน',prize:g.prize||'',questions:Array.isArray(g.questions)?g.questions:[]}}
@@ -2007,7 +2045,7 @@ function questionForm(id,type){const g=gameCfg();const ex=id?g.questions.find(q=
  const ch=ex&&!who?ex.choices||[]:[];const values=ex?{q:ex.q,note:ex.note||'',answer:String(ex.answer),c0:ch[0]||'',c1:ch[1]||'',c2:ch[2]||'',c3:ch[3]||''}:{answer:'0'};
  openForm({title:ex?'แก้ไขคำถาม':who?'คำถาม “ใครมากกว่ากัน”':'คำถามหลายตัวเลือก',fields,values,
   validate(o){if(!who&&!o['c'+o.answer])return {answer:'ตัวเลือกที่เป็นคำตอบยังว่างอยู่'}},
-  onSave(o){let q;if(who)q={id:ex?ex.id:uid(),q:o.q,who:true,choices:['A','B'],answer:+o.answer};if((o.note||'').trim())q.note=o.note.trim();else{const kept=[0,1,2,3].filter(i=>o['c'+i]);q={id:ex?ex.id:uid(),q:o.q,who:false,choices:kept.map(i=>o['c'+i]),answer:kept.indexOf(+o.answer)};if((o.note||'').trim())q.note=o.note.trim()}
+  onSave(o){let q;if(who)q={id:ex?ex.id:uid(),q:o.q,who:true,choices:['A','B'],answer:+o.answer};else{const kept=[0,1,2,3].filter(i=>String(o['c'+i]||'').trim());q={id:ex?ex.id:uid(),q:o.q,who:false,choices:kept.map(i=>String(o['c'+i]).trim()),answer:kept.indexOf(+o.answer)}}if((o.note||'').trim())q.note=o.note.trim();
    const list=gameCfg().questions.slice();const i=list.findIndex(x=>x.id===q.id);if(i>=0)list[i]=q;else{if(list.length>=20){toast('ใส่ได้สูงสุด 20 คำถาม','bad');return false}list.push(q)}if(saveGame({questions:list}))toast(ex?'บันทึกคำถามแล้ว':'เพิ่มคำถามแล้ว')},
   onDelete:ex?()=>{saveGame({questions:gameCfg().questions.filter(x=>x.id!==ex.id)})&&toast('ลบคำถามแล้ว')}:null})}
 function pick(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}

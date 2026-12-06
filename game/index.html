@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>How Well Do You Know Us?</title>
 <meta name="description" content="How well do you know the couple? Answer a few questions at the wedding and see where you rank.">
-<meta name="theme-color" content="#FBF7F1">
+<meta name="theme-color" content="#FAF1EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charmonman:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Prompt:wght@300;400;500;600&display=swap">
@@ -17,9 +17,9 @@
 :root{
   /* Everlasting Love · Burgundy Wine — brand palette */
   --wine:#5B1725;--burgundy:#7D2638;--rose-red:#A34D5B;--gold:#C7A46A;--nude:#D8B6A5;--blush:#E9D9D0;
-  --ivory:#FBF7F1;--white:#FFFFFF;--cocoa:#39252A;--border:#E4D3C5;--muted:#8A716B;
+  --ivory:#FAF1EE;--white:#FFFFFF;--cocoa:#39252A;--border:#E4D3C5;--muted:#8A716B;
   /* roles (older names kept as aliases so every rule reads from the palette) */
-  --cream:#F3E7DE;--rose:var(--rose-red);--rose-deep:var(--burgundy);--rose-deeper:var(--wine);--rose-soft:#F7EEEA;
+  --cream:#F4E1DC;--rose:var(--rose-red);--rose-deep:var(--burgundy);--rose-deeper:var(--wine);--rose-soft:#F7EEEA;
   --gold-ink:#8A6A35;--gold-soft:#F7EFDF;--ink:var(--cocoa);--ink-2:#6E5852;--ph:#7A625C;--paper:#FFFDFA;
   --line:var(--border);--field:#D5BFB1;--err:#A3303F;
   /* answer states: right = champagne gold, miss = blush */
@@ -374,13 +374,15 @@ async function rpc(fn,body){const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+
 /* =========================================================================================
    GAME LOGIC: one play = a random play id, the player's name and each locked answer.
    Live: the server locks an answer (game_answer) before it says what was right, and scores the play (submit_game).
-   Preview: the same flow checked locally against the sample / the app's draft. Saved per tab so a reload resumes.
+   Preview: the same flow checked locally against the sample / the app's draft, saved per tab so a reload resumes.
+   Live: saved per device (localStorage), so one phone gets one play: a reload or a new tab resumes it, a finished play shows its result again.
    ========================================================================================= */
 const SKEY='ourday-game:'+(LIVE?TOKEN:'demo');
 let P=null; // {play, player, idx, res:[{c,a,ok,note}], start, done}
-const save=()=>{try{if(P&&!EMBED)sessionStorage.setItem(SKEY,JSON.stringify(P))}catch(e){}};
-const restore=()=>{try{const p=JSON.parse(sessionStorage.getItem(SKEY)||'null');if(p&&p.play&&Array.isArray(p.res)&&p.n===GAME.questions.length)return p}catch(e){}return null};
-const clearPlay=()=>{P=null;try{sessionStorage.removeItem(SKEY)}catch(e){}};
+const STORE=(()=>{try{return LIVE?localStorage:sessionStorage}catch(e){return null}})();
+const save=()=>{try{if(P&&!EMBED&&STORE)STORE.setItem(SKEY,JSON.stringify(P))}catch(e){}};
+const restore=()=>{try{const p=JSON.parse((STORE&&STORE.getItem(SKEY))||'null');if(p&&p.play&&Array.isArray(p.res)&&p.n===GAME.questions.length)return p}catch(e){}return null};
+const clearPlay=()=>{P=null;try{STORE&&STORE.removeItem(SKEY)}catch(e){}};
 const newPlayId=()=>{const a=new Uint8Array(20);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('')};
 const correctCount=()=>P?P.res.filter(r=>r&&r.ok).length:0;
 const streakNow=()=>{let s=0;if(!P)return 0;for(let i=P.res.length-1;i>=0;i--){const r=P.res[i];if(r&&r.ok)s++;else break}return s};
@@ -457,7 +459,7 @@ async function load(){
  setNames(j.nameA,j.nameB);GAME=normalize(j);setTitle();
  if(!j.open||!GAME.questions.length){msg(WAIT[0],WAIT[1],true);return}
  start()}
-// pick up where this tab left off: mid-game resumes at the next question, a finished play shows its result again
+// pick up where this device (preview: this tab) left off: mid-game resumes at the next question, a finished play shows its result again
 function start(){P=restore();if(P&&P.done){result(P.done);return}if(P&&P.idx<GAME.questions.length){question();return}if(P&&P.res.length){finish();return}P=null;intro()}
 
 /* ---- message / waiting room: counts down to the wedding and shows the scoreboard ---- */
@@ -475,7 +477,7 @@ function intro(){const n=GAME.questions.length,min=Math.max(1,Math.round(n*SEC_P
  <div><h1>${esc(title())}</h1>${custom?'':EN?`<p class="th-sub" lang="th">${DEF_TITLE}</p>`:`<p class="en-sub" lang="en">${EN_TITLE}</p>`}</div>
  <div><p class="names">${esc(names.A)} &amp; ${esc(names.B)}</p>${SWASH}</div>
  <p class="lead">${T('เรารวบรวมคำถามเล็กๆ เกี่ยวกับเราสองคนไว้ให้ ตอบตามที่ใจคิด แล้วดูว่าคุณรู้จักเราดีแค่ไหน ตอบแล้วเปลี่ยนไม่ได้นะ','A few little questions about the two of us. Go with your heart, see the answer after each one, and find out how well you really know us. Answers can’t be changed once you’ve checked them.')}</p>
- <ul class="meta"><li>${IC.q}${T(`${n} คำถาม`,`${n} ${n===1?'question':'questions'}`)}</li><li>${IC.time}${T(`ประมาณ ${min} นาที`,`About ${min} min`)}</li><li>${IC.one}${T('เล่นได้คนละครั้ง','One play each')}</li></ul>
+ <ul class="meta"><li>${IC.q}${T(`${n} คำถาม`,`${n} ${n===1?'question':'questions'}`)}</li><li>${IC.time}${T(`ประมาณ ${min} นาที`,`About ${min} min`)}</li><li>${IC.one}${T('เล่นได้เครื่องละครั้ง','One play per phone')}</li></ul>
  ${GAME.prize?`<div class="prize">${deco('gift','gift',254,269)}<div><b>${T('รางวัล','Prize')}</b><span>${esc(GAME.prize)}</span></div></div>`:''}
  <form class="namebox" id="nf" novalidate><label for="pn">${T('ชื่อที่จะแสดงบนกระดานคะแนน','Your name for the scoreboard')}</label><input id="pn" maxlength="40" autocomplete="nickname" enterkeyhint="go" placeholder="${T('เช่น ต้นกล้า โต๊ะ 4','e.g. Alex, table 4')}" value="${esc(saved)}" aria-describedby="pnHint pnErr"><p class="hint" id="pnHint">${T('ถ้าคะแนนเท่ากัน คนที่ตอบเร็วกว่าได้อันดับดีกว่า','On a tie, the faster player ranks higher.')}</p><p class="err" id="pnErr" hidden></p>
  <div class="stack" style="margin-top:8px"><button class="cta wide" type="submit">${T('เริ่มเล่นเลย','Let’s play')}</button>${backLink()?`<a class="btn2 wide" href="${esc(backLink())}">${IC.back} ${T('กลับไปที่การ์ดเชิญ','Back to the invitation')}</a>`:''}</div></form>
@@ -557,7 +559,7 @@ function result(res,fresh){const pct=res.total?Math.round(res.score/res.total*10
  <h2 class="rank-t">${esc(rkName)}<span class="sc" lang="${EN?'th':'en'}">${esc(rkSub)}</span></h2>
  <p class="rank-m">${esc(T(rk.msgTh,rk.msgEn))}</p>
  <div class="stack later" id="later">
-  ${res.again?`<p class="place">${T('คุณเคยเล่นด้วยชื่อนี้แล้ว นี่คือคะแนนรอบแรก','You’ve played under this name already. This is your first score.')}</p>`:res.rank?`<p class="place">${T(`ตอนนี้อยู่อันดับที่ ${res.rank}`,`You’re in place ${res.rank} right now`)}</p>`:''}
+  ${res.again?`<p class="place">${T('คุณเคยเล่นด้วยชื่อนี้แล้ว นี่คือคะแนนรอบแรก','You’ve played under this name already. This is your first score.')}</p>`:!fresh&&!res.demo?`<p class="place">${T('เกมนี้เล่นได้เครื่องละหนึ่งครั้ง นี่คือผลที่เล่นไว้บนเครื่องนี้','One play per phone: this is the result played on this device.')}</p>`:res.rank?`<p class="place">${T(`ตอนนี้อยู่อันดับที่ ${res.rank}`,`You’re in place ${res.rank} right now`)}</p>`:''}
   ${res.demo?`<p class="small">${T('ตัวอย่าง: คะแนนนี้ไม่ถูกบันทึก','Preview: this score isn’t saved')}</p>`:''}
   <button type="button" class="cta wide" id="shareBtn" aria-expanded="false" aria-controls="sharePanel">${IC.share} ${T('แชร์ผลคะแนน','Share my result')}</button>
   <div class="share" id="sharePanel" hidden></div>
@@ -600,7 +602,7 @@ function arch(x,l,t,w,h){const r=w/2,c=26;x.beginPath();x.moveTo(l,t+h-c);x.line
 async function drawScore(res,pct,rk){const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  const FD='"Playfair Display",Prompt,Georgia,serif',FS='Allura,Charmonman,cursive',FB='Prompt,sans-serif';
  try{await Promise.all([`400 90px ${FD}`,`400 90px ${FS}`,`400 40px ${FB}`].map(f=>document.fonts.load(f,EN?'Aa':'กขAa')))}catch(e){}
- x.fillStyle='#FBF7F1';x.fillRect(0,0,W,H);
+ x.fillStyle='#FAF1EE';x.fillRect(0,0,W,H);
  const [img,tl,br,bow]=await Promise.all([loadImg('img/rings.jpg'),loadImg('../rsvp/img/roses-tl.webp').catch(()=>null),loadImg('../rsvp/img/roses-br.webp').catch(()=>null),loadImg(DECO+'bow.webp').catch(()=>null)]);
  x.globalCompositeOperation='multiply';if(tl)x.drawImage(tl,0,0,440,440*tl.height/tl.width);if(br)x.drawImage(br,W-440,H-440*br.height/br.width,440,440*br.height/br.width);x.globalCompositeOperation='source-over';
  x.strokeStyle='rgba(199,164,106,.55)';x.lineWidth=2;x.strokeRect(46,46,W-92,H-92);

@@ -12,7 +12,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FBF7F1">
+<meta name="theme-color" content="#FAF1EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charmonman:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Prompt:wght@300;400;500;600&display=swap">
@@ -23,9 +23,9 @@
 :root{
   /* Everlasting Love · Burgundy Wine — brand palette */
   --wine:#5B1725;--burgundy:#7D2638;--rose-red:#A34D5B;--gold:#C7A46A;--nude:#D8B6A5;--blush:#E9D9D0;
-  --ivory:#FBF7F1;--white:#FFFFFF;--cocoa:#39252A;--border:#E4D3C5;--muted:#8A716B;
+  --ivory:#FAF1EE;--white:#FFFFFF;--cocoa:#39252A;--border:#E4D3C5;--muted:#8A716B;
   /* roles (older names kept as aliases so every rule reads from the palette) */
-  --cream:#F3E7DE;--rose:var(--rose-red);--rose-deep:var(--burgundy);--rose-deeper:var(--wine);--rose-soft:#F7EEEA;
+  --cream:#F4E1DC;--rose:var(--rose-red);--rose-deep:var(--burgundy);--rose-deeper:var(--wine);--rose-soft:#F7EEEA;
   --gold-ink:#8A6A35;--gold-soft:#F7EFDF;--ink:var(--cocoa);--ink-2:#6E5852;--ph:#7A625C;--paper:#FFFDFA;
   --line:var(--border);--field:#D5BFB1;--err:#A3303F;
   --sage:var(--gold);--sage-ink:#6E5852;
@@ -333,15 +333,12 @@ html[lang=th] .song-k{font-size:1.3rem;line-height:1.6}
   background:linear-gradient(90deg,rgba(255,255,255,.28),transparent 30%,transparent 70%,rgba(255,255,255,.22)),rgba(233,201,199,.78);
   clip-path:polygon(2% 0,98% 0,100% 25%,97% 50%,100% 75%,98% 100%,2% 100%,0 75%,3% 50%,0 25%);pointer-events:none}
 .jp.tape.tr::before{left:auto;right:-6%;top:calc(clamp(8px,1.4vw,14px) * -1);translate:0 0;rotate:38deg;width:clamp(48px,26%,96px)}
-.j-deco{position:absolute;pointer-events:none;height:auto;opacity:.85}
 @media (hover:hover){.jp:hover{rotate:0deg;translate:0 -6px;z-index:40}}
 .jp:focus-within{rotate:0deg;z-index:40}
 @media (prefers-reduced-motion:no-preference){
   html.rv-on .jp:not(.in) .j-ph{opacity:0;scale:.9;rotate:var(--rin,6deg)}
   .jp .j-ph{transition:opacity .9s var(--ease) var(--d,0s),scale 1.1s var(--ease) var(--d,0s),rotate 1.1s var(--ease) var(--d,0s)}
-  .j-deco{animation:jTw 4.5s ease-in-out infinite;animation-delay:var(--d,0s)}
-}
-@keyframes jTw{50%{opacity:.35;scale:.8}}
+  }
 
 /* schedule */
 .tl{--tc:58px;list-style:none;margin:0 auto;padding:0;max-width:780px;position:relative}
@@ -426,6 +423,21 @@ html[lang=en] .qa summary{font:400 1.25rem/1.4 var(--f-display)}
 .qa p{margin:0;padding:0 4px 24px;max-width:62ch;color:var(--ink-2)}
 .qa::details-content{block-size:0;overflow:hidden;transition:block-size .4s var(--ease),content-visibility .4s allow-discrete}
 .qa[open]::details-content{block-size:auto}
+/* emergency contacts: a quiet card under the questions, one row per person with a big call button */
+.sos{margin-top:40px;padding:24px clamp(18px,4vw,28px) 10px;border-radius:var(--r);background:var(--paper);border:1px solid rgba(199,164,106,.45);box-shadow:var(--shadow-sm)}
+.sos-h{margin:0;font:500 1.25rem/1.4 var(--f-body);color:var(--wine)}
+html[lang=en] .sos-h{font:400 1.5rem/1.3 var(--f-display)}
+.sos-sub{margin:4px 0 8px;color:var(--ink-2);font-size:.9375rem}
+.sos-list{list-style:none;margin:0;padding:0}
+.sos-c{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.sos-c:first-child{border-top:0}
+.sos-who{display:flex;flex-direction:column;min-width:0}
+.sos-who b{font-weight:500;color:var(--cocoa)}
+.sos-who small{color:var(--ink-2);font-size:.875rem}
+.sos-num{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:.9375rem}
+.sos-acts{display:flex;gap:8px}
+.sos-acts .cta,.sos-acts .btn2{min-height:46px;padding:0 18px;font-size:.875rem}
+.sos-acts svg{width:18px;height:18px}
 
 /* ---- the essentials: date, time, venue, map and calendar in one card ---- */
 .ess{position:relative;padding:clamp(56px,9vw,96px) 0 0;text-align:center}
@@ -531,6 +543,17 @@ fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
 .choice:has(input:focus-visible){outline:2px solid var(--rose-deep);outline-offset:3px}
 .choice:has(input:checked){border-color:var(--rose-deep);background:var(--rose-soft);box-shadow:inset 0 0 0 1px var(--rose-deep)}
 .choice b{font-weight:500}
+fieldset.field{border:0;padding:0;min-width:0}
+fieldset.diet .legend{margin:0 0 2px}
+.choices.diet{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.choices.diet .choice{min-height:44px;padding:8px 16px;border-radius:999px;gap:6px;font-size:.9375rem}
+.choices.diet .choice .tick{display:none;width:16px;height:16px;flex:none;color:var(--rose-deep)}
+.choices.diet .choice:has(input:checked) .tick{display:block}
+.choices.diet .choice.none{flex-basis:100%}
+.diet-more{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.diet-more label{font:500 .9375rem/1.5 var(--f-body);color:var(--cocoa)}
+fieldset.diet[aria-invalid="true"]{border:0!important;box-shadow:none!important}
+fieldset.diet[aria-invalid="true"] .choice:not(:has(input:checked)){border-color:var(--err)}
 .recap{margin:0 0 26px;padding:4px 18px 8px;border-radius:16px;background:var(--ivory);border:1px solid var(--line)}
 .recap-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px dashed rgba(199,164,106,.5)}
 .recap-h+.recap-h,.recap dl+.recap-h{margin-top:4px}
@@ -646,6 +669,10 @@ html.th-names .pc-names{font-size:clamp(1.35rem,1.2rem + .8vw,1.7rem);line-heigh
 .card-bow{position:absolute;left:50%;top:-62px;width:128px;height:auto;translate:-46% 0;pointer-events:none;z-index:2}
 .sec-art{display:block;width:104px;height:auto;margin:0 auto 10px}
 .ty-env{display:block;width:132px;height:auto;margin:0 auto 14px}
+.ty-wish{margin:26px 0 4px;padding:22px 20px 24px;border-radius:var(--r);background:var(--ivory);border:1px solid rgba(199,164,106,.45);text-align:center}
+.ty-wish img{display:block;width:96px;height:auto;margin:0 auto 8px}
+.ty-wish p{margin:0 auto 16px;max-width:40ch;color:var(--ink-2)}
+.ty-wish .cta svg{width:18px;height:18px}
 .names-s{margin:0;font:400 clamp(2.8rem,2.2rem + 3vw,4.25rem)/1.3 var(--f-script);color:var(--cocoa);cursor:default}
 html.th-names .names-s{font-size:clamp(1.9rem,1.6rem + 1.6vw,2.8rem);line-height:1.6}
 .close-thanks{margin:10px auto 30px;max-width:40ch;font:italic 400 1.15rem/1.6 var(--f-display);color:var(--ink-2)}
@@ -858,6 +885,12 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
       <div class="sec-head"><h2 class="sec-title" id="faqT">คำถามที่แขกมักถาม</h2></div>
       <div class="faq" id="faqList"></div>
       <p class="pv pvnote" id="pvFaq">ใส่คำตอบเรื่องที่จอดรถ เด็ก หรืออื่นๆ ใน rsvp/config.js › faq คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น</p>
+      <div class="sos" id="sos" hidden>
+        <h3 class="sos-h" id="sosH">ติดต่อฉุกเฉินในวันงาน</h3>
+        <p class="sos-sub" id="sosSub">หลงทาง มาสาย หรือมีเรื่องด่วน โทรหาคนเหล่านี้ได้เลย</p>
+        <ul class="sos-list" id="sosList"></ul>
+      </div>
+      <p class="pv pvnote" id="pvSos">ใส่ชื่อและเบอร์ผู้ติดต่อฉุกเฉินใน rsvp/config.js › contacts (ใส่เบอร์แล้วจึงจะแสดง)</p>
     </div>
   </section>
 
@@ -891,10 +924,13 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
             <p class="step-sub" id="s2s">เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดี</p>
             <div class="field"><label for="name">ชื่อ-นามสกุล <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="name_err"><p class="err" id="name_err" hidden></p></div>
             <div id="attendBlock" hidden>
-              <div class="row2">
-                <div class="field"><label for="plus">มากับผู้ติดตามกี่คน</label><select id="plus" name="plus"></select></div>
-                <div class="field"><label for="diet">ข้อจำกัดด้านอาหาร</label><input id="diet" name="diet" type="text" maxlength="200" placeholder="เช่น มังสวิรัติ แพ้กุ้ง"></div>
-              </div>
+              <div class="field"><label for="plus">มากับผู้ติดตามกี่คน</label><select id="plus" name="plus"></select></div>
+              <fieldset class="field diet" id="diet" aria-describedby="diet_hint diet_err"><legend class="legend">ข้อจำกัดด้านอาหาร <span class="req" aria-hidden="true">*</span></legend>
+                <p class="hint" id="diet_hint">เลือกได้มากกว่าหนึ่งข้อ รวมถึงผู้ติดตามของคุณ</p>
+                <div class="choices diet" id="dietOpts"></div>
+                <div class="diet-more" id="dietMoreBox" hidden><label for="dietMore" id="dietMoreL">แพ้อะไร หรือมีอะไรอยากบอกเราเพิ่ม</label><input id="dietMore" name="dietMore" type="text" maxlength="120" placeholder="เช่น แพ้กุ้ง ไม่ทานเผ็ด"></div>
+                <p class="err" id="diet_err" hidden></p>
+              </fieldset>
               <div class="field"><label for="email">อีเมล</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="email_hint email_err"><p class="hint" id="email_hint">ใส่อีเมลเพื่อรับคำเชิญในปฏิทิน Google พร้อมวัน เวลา และสถานที่</p><p class="err" id="email_err" hidden></p></div>
             </div>
             <div class="field" id="phoneField"><label for="phone">เบอร์โทร</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="08x-xxx-xxxx" aria-describedby="phone_err"><p class="err" id="phone_err" hidden></p></div>
@@ -1002,13 +1038,13 @@ const DICT={'ถึง แขกคนสำคัญของเรา':'To our
  'กำหนดการ':'The day','นี่คือกำหนดการตัวอย่าง ใส่กำหนดการจริงใน rsvp/config.js › schedule':'This is a sample schedule. Put the real one in rsvp/config.js › schedule','สถานที่จัดงาน':'The venue','ธีมงาน':'Theme & dress code',
  'ตั้งชื่อธีม บรรยากาศ และโทนสีได้ใน rsvp/config.js › theme':'Set the theme name, mood and colours in rsvp/config.js › theme','ชื่อ-นามสกุล':'Full name','จะมาร่วมงานไหม':'Will you join us?',
  'ไปร่วมงาน':'Joyfully accept','ยินดีมาก':'Wouldn’t miss it','ยังไม่แน่ใจ':'Not sure yet','จะแจ้งอีกครั้ง':'Will confirm later','ไม่สะดวก':'Regretfully decline','ขอส่งใจไปร่วมยินดี':'Celebrating from afar',
- 'มากับผู้ติดตามกี่คน':'Guests coming with you','ข้อจำกัดด้านอาหาร':'Dietary needs','เช่น มังสวิรัติ แพ้กุ้ง':'e.g. vegetarian, shellfish allergy','อีเมล':'Email',
+ 'มากับผู้ติดตามกี่คน':'Guests coming with you','ข้อจำกัดด้านอาหาร':'Dietary requirements','เลือกได้มากกว่าหนึ่งข้อ รวมถึงผู้ติดตามของคุณ':'Choose all that apply, for you and anyone coming with you','แพ้อะไร หรือมีอะไรอยากบอกเราเพิ่ม':'What are you allergic to, or anything else we should know?','เช่น แพ้กุ้ง ไม่ทานเผ็ด':'e.g. shellfish, no spicy food','อีเมล':'Email',
  'ใส่อีเมลเพื่อรับคำเชิญในปฏิทิน Google พร้อมวัน เวลา และสถานที่':'Add your email to get a calendar invite with the date, time and place.','เบอร์โทร':'Phone','คุณเป็นแขกของ':'You are a guest of','ทั้งสองคน':'Both of us',
  'ข้อความถึงเรา':'A note for us','ไม่บังคับ':'Optional','อยากฝากรูปความทรงจำด้วย ส่งได้ในส่วน “ฝากคำอวยพร” ด้านล่าง':'Want to share photos too? Use “Wishes & memories” on the next page.','รหัสจากการ์ดเชิญ':'Code from your invitation','เว็บไซต์':'Website',
  'ยินยอมให้ใช้ข้อมูลนี้เพื่อการจัดงานแต่งงานครั้งนี้เท่านั้น ข้อมูลเห็นได้เฉพาะเจ้าของงาน และขอให้ลบได้ทุกเมื่อ':'I agree this information is used only for this wedding. Only the couple can see it, and you can ask for it to be deleted at any time.',
  'ส่งคำตอบ':'Send my reply','ฝากคำอวยพรและรูปความทรงจำ':'Wishes & memories','มีรูปที่เคยถ่ายด้วยกัน หรืออยากบอกอะไรถึงเรา ฝากไว้ตรงนี้ได้เลย ส่งถึงเราสองคนโดยตรง ไม่แสดงต่อสาธารณะ':'Have a photo of us together, or something you’d like to tell us? Leave it here. It goes straight to the two of us and is never shown publicly.',
  'ชื่อของคุณ':'Your name','คำอวยพร':'Your wishes','เช่น ขอให้รักกันแบบนี้ไปนานๆ':'e.g. Wishing you a lifetime of this kind of love','รูปความทรงจำ':'Memory photos','(ไม่บังคับ สูงสุด 3 รูป)':'(optional, up to 3)','ส่งคำอวยพร':'Send my wishes',
- 'ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา':'Thank you for being part of our story','กลับไปหน้าแรกของการ์ด':'Back to the beginning','รูปภาพ':'Photo','ก่อนหน้า':'Previous','ถัดไป':'Next','ปิด':'Close','คำถามที่แขกมักถาม':'Good to know','การเดินทาง':'Getting there','เขียนรายละเอียดที่จอดรถ รถไฟฟ้า เรือ หรือที่พัก ได้ใน rsvp/config.js › venue › getThere ช่องที่เว้นว่างจะไม่แสดง':'Add parking, train, boat or hotel details in rsvp/config.js › venue › getThere. Empty ones stay hidden.',
+ 'ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา':'Thank you for being part of our story','กลับไปหน้าแรกของการ์ด':'Back to the beginning','รูปภาพ':'Photo','ก่อนหน้า':'Previous','ถัดไป':'Next','ปิด':'Close','ติดต่อฉุกเฉินในวันงาน':'Emergency contacts on the day','หลงทาง มาสาย หรือมีเรื่องด่วน โทรหาคนเหล่านี้ได้เลย':'Lost, running late or need a hand? Call one of us here.','คำถามที่แขกมักถาม':'Good to know','การเดินทาง':'Getting there','เขียนรายละเอียดที่จอดรถ รถไฟฟ้า เรือ หรือที่พัก ได้ใน rsvp/config.js › venue › getThere ช่องที่เว้นว่างจะไม่แสดง':'Add parking, train, boat or hotel details in rsvp/config.js › venue › getThere. Empty ones stay hidden.',
  'ข้ามไปที่การ์ด':'Skip intro','เมนู':'Menu','ส่วนต่างๆ ของการ์ด':'Sections of the invitation','ธีมและการแต่งกาย':'Theme & dress code','เดินชมสถานที่แบบ 3 มิติ':'Walk through the venue in 3D',
  'ดูว่าแต่ละช่วงของงานจัดที่มุมไหน แตะชื่อโซนเพื่อเข้าไปเดินชมด้านใน':'See where each part of the day happens. Tap a zone to walk inside.','ขั้นตอนการตอบรับ':'Reply steps','คำตอบ':'Reply','รายละเอียด':'Details','ยืนยัน':'Confirm',
  'ข้อมูลของคุณ':'Your details','อีกนิดเดียว':'Almost done','การตอบรับ':'Attendance','แตะเลือกคำตอบของคุณ':'Tap to choose your reply','เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดี':'So we can save you a seat and plan the food','ตรวจอีกครั้ง แล้วส่งคำตอบถึงเรา':'Check it over, then send it to us','การ์ดเชิญพิเศษสำหรับคุณ':'A special invitation for you','เปิดการ์ดเชิญ':'Open invitation','ข้อมูลงาน':'The essentials','ย้อนกลับ':'Back','ต่อไป':'Continue','กำลังส่งคำตอบของคุณ…':'Sending your reply…','กลับขึ้นด้านบน':'Back to top'};
@@ -1071,24 +1107,20 @@ const whenLoaded=(im,ok,bad)=>{if(im.complete&&im.naturalWidth)ok();else{im.addE
  // Scatter layouts in "wall units": x, y and w are % of the wall's width; ar = width/height of the photo.
  // A cluster is a little composition; every other one is mirrored so the wall zig-zags down the page.
  const WIDE={step:56,cl:[{x:3,y:2,w:40,ar:.8,r:-3.5,t:1},{x:49,y:0,w:27,ar:1,r:4},{x:64,y:22,w:31,ar:.8,r:-2,t:2}],
-   d:[{x:84,y:5,w:4.5,s:'star'},{x:51,y:38,w:6,s:'sparkle'}],
-   one:[{x:29,y:2,w:42,ar:.8,r:-2.5,t:1}],tail:[{x:22,y:4,w:33,ar:.8,r:-2.5,t:1}],two:[{x:10,y:2,w:38,ar:.8,r:-3,t:1},{x:52,y:10,w:35,ar:1,r:3.5}],
-   d1:[{x:78,y:10,w:5,s:'star'},{x:17,y:44,w:6,s:'sparkle'}],d2:[{x:88,y:3,w:4.5,s:'star'},{x:61,y:52,w:6,s:'sparkle'}]};
+   one:[{x:29,y:2,w:42,ar:.8,r:-2.5,t:1}],tail:[{x:22,y:4,w:33,ar:.8,r:-2.5,t:1}],two:[{x:10,y:2,w:38,ar:.8,r:-3,t:1},{x:52,y:10,w:35,ar:1,r:3.5}]};
  const NARROW={step:98,cl:[{x:2,y:2,w:64,ar:.8,r:-3,t:1},{x:44,y:52,w:52,ar:1,r:4,t:2}],
-   d:[{x:78,y:14,w:9,s:'star'},{x:10,y:88,w:10,s:'sparkle'}],
-   one:[{x:16,y:4,w:68,ar:.8,r:-2.5,t:1}],tail:[{x:12,y:4,w:60,ar:.8,r:-2.5,t:1}],two:null,d1:[{x:84,y:6,w:9,s:'star'},{x:4,y:70,w:10,s:'sparkle'}],d2:null};
+   one:[{x:16,y:4,w:68,ar:.8,r:-2.5,t:1}],tail:[{x:12,y:4,w:60,ar:.8,r:-2.5,t:1}],two:null};
  const mq=matchMedia('(min-width:700px)');
- function plan(n,L){const per=L.cl.length,out=[],deco=[];let y=0,k=0,left=n;
-  const put=(set,ds,mir,y0)=>{set.forEach(s=>out.push({x:mir?100-s.x-s.w:s.x,y:y0+s.y,w:s.w,ar:s.ar,r:mir?-s.r:s.r,t:s.t?(mir?3-s.t:s.t):0}));(ds||[]).forEach(d=>deco.push({x:mir?100-d.x-d.w:d.x,y:y0+d.y,w:d.w,s:d.s}))};
+ function plan(n,L){const per=L.cl.length,out=[];let y=0,k=0,left=n;
+  const put=(set,mir,y0)=>set.forEach(s=>out.push({x:mir?100-s.x-s.w:s.x,y:y0+s.y,w:s.w,ar:s.ar,r:mir?-s.r:s.r,t:s.t?(mir?3-s.t:s.t):0}));
   while(left>0){const mir=k%2===1;
-   if(left>=per){put(L.cl,L.d,mir,y);left-=per;y+=L.step;k++;continue}
-   const two=left===2&&L.two;put(two?L.two:(n===1?L.one:L.tail),two?L.d2:L.d1,mir,y);left-=two?2:1;if(left>0){y+=L.step*.82;k++}}
-  const H=Math.max(...out.map(o=>o.y+o.w/o.ar))+4;return{out,deco,H}}
+   if(left>=per){put(L.cl,mir,y);left-=per;y+=L.step;k++;continue}
+   const two=left===2&&L.two;put(two?L.two:(n===1?L.one:L.tail),mir,y);left-=two?2:1;if(left>0){y+=L.step*.82;k++}}
+  const H=Math.max(...out.map(o=>o.y+o.w/o.ar))+4;return{out,H}}
  function build(){const n=photos.length;$('story').hidden=!n;if(!n){g.innerHTML='';return}
-  const L=mq.matches?WIDE:NARROW,{out,deco,H}=plan(n,L),pc=v=>(v/H*100).toFixed(3)+'%';
+  const L=mq.matches?WIDE:NARROW,{out,H}=plan(n,L),pc=v=>(v/H*100).toFixed(3)+'%';
   g.innerHTML=`<div class="j-wall" style="aspect-ratio:100/${H.toFixed(2)}">`+out.map((o,i)=>{const p=photos[i];
-    return `<figure class="jp${o.t?' tape'+(o.t===2?' tr':''):''}" style="left:${o.x}%;top:${pc(o.y)};width:${o.w}%;--ar:${o.ar};--rot:${o.r}deg;--rin:${(o.r>0?7:-7)}deg;--trot:${(i%3-1)*3}deg;--z:${i+1};--d:${(i%3)*.12}s"><button type="button" class="j-ph" data-i="${i}" aria-label="${esc((p.alt||T('รูปที่ '+(i+1),'Photo '+(i+1)))+' · '+T('ดูรูปใหญ่','view larger'))}"><span class="j-im"><img src="${esc(p.src)}" alt="" loading="lazy" decoding="async"${p.pos?` style="object-position:${esc(p.pos)}"`:''}></span></button></figure>`}).join('')
-   +deco.map((d,i)=>`<img class="j-deco" src="img/deco/${d.s}.svg" alt="" aria-hidden="true" style="left:${d.x}%;top:${pc(d.y)};width:${d.w}%;--d:${(i*.9).toFixed(1)}s">`).join('')+'</div>';
+    return `<figure class="jp${o.t?' tape'+(o.t===2?' tr':''):''}" style="left:${o.x}%;top:${pc(o.y)};width:${o.w}%;--ar:${o.ar};--rot:${o.r}deg;--rin:${(o.r>0?7:-7)}deg;--trot:${(i%3-1)*3}deg;--z:${i+1};--d:${(i%3)*.12}s"><button type="button" class="j-ph" data-i="${i}" aria-label="${esc((p.alt||T('รูปที่ '+(i+1),'Photo '+(i+1)))+' · '+T('ดูรูปใหญ่','view larger'))}"><span class="j-im"><img src="${esc(p.src)}" alt="" loading="lazy" decoding="async"${p.pos?` style="object-position:${esc(p.pos)}"`:''}></span></button></figure>`}).join('')+'</div>';
   g.querySelectorAll('.j-ph img').forEach(im=>whenLoaded(im,()=>im.classList.add('ok'),()=>{const i=+im.closest('.j-ph').dataset.i;photos.splice(i,1);build()}));
   const figs=g.querySelectorAll('.jp');
   if(document.documentElement.classList.contains('rv-on')&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});figs.forEach(f=>io.observe(f))}
@@ -1203,7 +1235,12 @@ const hasTheme=TH.name||TH.mood||pal.length||TH.dressCode||TH.avoid;if(!hasTheme
  if(first&&!sampleUsed)qa.push([T('ควรมาถึงกี่โมง','What time should I arrive?'),T(`เริ่มต้อนรับแขก ${esc(first.time)} น.`,`We start welcoming guests at ${esc(first.time)}`)+(main&&main!==first&&isTime(main.time)?T(` · ${esc(main.title)} เวลา ${esc(main.time)} น.`,` · ${esc(main.title)} at ${esc(main.time)}`):'')]);
  (Array.isArray(RAW.faq)?RAW.faq:[]).forEach(f=>{if(!f)return;const q=EN?(f.qEn||f.q||''):(f.q||''),a=EN?(f.aEn||f.a||''):(f.a||'');if(String(q).trim()&&String(a).trim())qa.push([esc(q),esc(a).replace(/\n/g,'<br>')])});
  $('faqList').innerHTML=qa.map(([q,a])=>`<details class="qa"><summary>${q}</summary><p>${a}</p></details>`).join('');
- if(LIVE){$('pvFaq').remove();if(!qa.length)$('faqSec').hidden=true}}
+ /* emergency contacts for the day: only people with a phone number are shown */
+ const sos=(Array.isArray(RAW.contacts)?RAW.contacts:[]).filter(c=>c&&String(c.phone||'').replace(/\D/g,'').length>=9);
+ const PH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+ if(sos.length){$('sos').hidden=false;$('sosList').innerHTML=sos.map(c=>{const tel=String(c.phone).replace(/[^\d+]/g,''),nm=String(c.name||'').trim(),role=EN?(c.roleEn||c.role||''):(c.role||''),line=String(c.line||'').trim().replace(/^@?/,'');
+  return `<li class="sos-c"><div class="sos-who"><b>${esc(nm||role)}</b>${nm&&role?`<small>${esc(role)}</small>`:''}<span class="sos-num">${esc(String(c.phone).trim())}</span></div><div class="sos-acts"><a class="cta sm" href="tel:${esc(tel)}" aria-label="${esc(T('โทรหา','Call')+' '+(nm||role))}">${PH}${T('โทร','Call')}</a>${line?`<a class="btn2 sm" href="https://line.me/ti/p/~${encodeURIComponent(line)}" target="_blank" rel="noopener" aria-label="${esc('LINE '+(nm||role))}">LINE</a>`:''}</div></li>`}).join('')}
+ if(LIVE){$('pvFaq').remove();$('pvSos').remove();if(!qa.length&&!sos.length)$('faqSec').hidden=true}}
 
 if(!C.wishes)$('wishes').hidden=true;
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1368,7 +1405,7 @@ if(LIVE&&GKEY)rpc('guest_card',{p_token:TOKEN,p_key:GKEY}).then(j=>{if(!j||!j.ok
  if(j.name)$('name').value=j.name;
  if(j.plusMax!=null)plusOpts(j.plusMax);
  if(j.side){const r=form.querySelector(`[name=side][value="${j.side}"]`);if(r)r.checked=true}
- if(j.rsvp){const r=form.querySelector(`[name=rsvp][value="${j.rsvp}"]`);if(r){r.checked=true;setAttend(j.rsvp)}$('plus').value=String(Math.min(j.plus||0,$('plus').options.length-1));if(j.diet)$('diet').value=j.diet;showAnswered()}
+ if(j.rsvp){const r=form.querySelector(`[name=rsvp][value="${j.rsvp}"]`);if(r){r.checked=true;setAttend(j.rsvp)}$('plus').value=String(Math.min(j.plus||0,$('plus').options.length-1));if(j.diet)setDiet(j.diet);showAnswered()}
 }).catch(()=>{});
 
 /* ---- lightbox ---- */
@@ -1386,9 +1423,28 @@ const form=$('form');
 {const ATT={yes:['ยินดีไปร่วมงาน','Joyfully accept'],no:['ไม่สามารถไปร่วมงานได้','Regretfully decline'],maybe:['ยังไม่แน่ใจ','Not sure yet']};
  document.querySelectorAll('[data-att]').forEach(b=>{const [th,en]=ATT[b.dataset.att];b.textContent=EN?en:th;b.lang=EN?'en':'th';const sm=form.querySelector(`[data-att-alt="${b.dataset.att}"]`);sm.textContent=EN?th:en;sm.lang=EN?'th':'en'})}
 function setAttend(v){$('attendBlock').hidden=v==='no'||!v;$('phoneField').hidden=v==='no';$('s2h').textContent=v==='no'?T('ขอทราบชื่อของคุณ','May we have your name?'):T('ข้อมูลของคุณ','Your details');$('s2s').textContent=v==='no'?T('เพื่อให้เรารู้ว่าใครส่งใจมาร่วมยินดี','So we know who sent their love'):T('เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดี','So we can save you a seat and plan the food')}
+/* dietary requirements: tap chips (several allowed), "no restrictions" stands alone, an allergy or "something else" asks for a word more.
+   The reply still sends one Thai text in `diet` (what the couple's app and sheet read), e.g. "มังสวิรัติ, แพ้อาหาร: กุ้ง" or "ไม่มี" */
+const DIET=[['none','ไม่มีข้อจำกัด','No restrictions','ไม่มี'],['veg','มังสวิรัติ','Vegetarian'],['vegan','วีแกน / เจ','Vegan'],['halal','ฮาลาล','Halal'],['nopork','ไม่ทานหมู','No pork'],['nobeef','ไม่ทานเนื้อวัว','No beef'],['noseafood','ไม่ทานอาหารทะเล','No seafood'],['allergy','แพ้อาหาร','Food allergy'],['other','อื่นๆ','Something else']];
+const DTICK='<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+$('dietOpts').innerHTML=DIET.map(([v,th,en])=>`<label class="choice${v==='none'?' none':''}"><input type="checkbox" name="dietOpt" value="${v}">${DTICK}<span lang="${EN?'en':'th'}">${esc(EN?en:th)}</span></label>`).join('');
+const dietOn=()=>[...form.querySelectorAll('[name=dietOpt]:checked')].map(i=>i.value);
+const dietNeedsMore=()=>dietOn().some(v=>v==='allergy'||v==='other');
+function dietSync(){$('dietMoreBox').hidden=!dietNeedsMore()}
+function dietText(local){const on=dietOn(),more=$('dietMore').value.trim().replace(/\s+/g,' ');if(!on.length)return '';
+ const lab=v=>{const o=DIET.find(x=>x[0]===v);return local?(EN?o[2]:o[1]):(o[3]||o[1])};if(on.includes('none'))return lab('none');
+ const parts=on.filter(v=>v!=='allergy'&&v!=='other').map(lab);if(on.includes('allergy'))parts.push(lab('allergy')+(more?': '+more:''));else if(more)parts.push(more);return parts.join(', ').slice(0,200)}
+function setDiet(s){s=String(s||'').trim();form.querySelectorAll('[name=dietOpt]').forEach(i=>i.checked=false);$('dietMore').value='';if(!s)return dietSync();
+ const box=v=>form.querySelector(`[name=dietOpt][value="${v}"]`);if(/^(ไม่มี|ไม่มีข้อจำกัด|-|no|none|no restrictions)$/i.test(s)){box('none').checked=true;return dietSync()}
+ let rest=s;const al=rest.match(/(?:แพ้อาหาร|Food allergy)\s*:?\s*([^,]*)/i);if(al){box('allergy').checked=true;$('dietMore').value=al[1].trim();rest=rest.replace(al[0],'')}
+ DIET.forEach(([v,th,en])=>{if(v==='none'||v==='allergy'||v==='other')return;[th,en].forEach(w=>{if(rest.toLowerCase().includes(w.toLowerCase())){box(v).checked=true;rest=rest.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&'),'i'),'')}})});
+ rest=rest.replace(/^[\s,·]+|[\s,·]+$/g,'').replace(/(\s*,\s*)+/g,', ');if(rest){if(!al)box('other').checked=true;$('dietMore').value=[$('dietMore').value,rest].filter(Boolean).join(', ')}dietSync()}
+form.addEventListener('change',e=>{if(e.target.name!=='dietOpt')return;const i=e.target;
+ if(i.checked&&i.value==='none')form.querySelectorAll('[name=dietOpt]').forEach(x=>{if(x!==i)x.checked=false});else if(i.checked)form.querySelector('[name=dietOpt][value=none]').checked=false;
+ setErr('diet','');dietSync();if(i.checked&&dietNeedsMore()&&(i.value==='allergy'||i.value==='other'))$('dietMore').focus({preventScroll:true})});
 /* three steps in one form, so every value stays put when a guest goes back and forth:
    1 the reply · 2 name, guests, food, email, phone · 3 side, a note, the card code, consent */
-const STEPS={1:['rsvp'],2:['name','email','phone'],3:['code','consent']};let step=1,sending=false;
+const STEPS={1:['rsvp'],2:['name','diet','email','phone'],3:['code','consent']};let step=1,sending=false;
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 function drawSteps(){document.querySelectorAll('#steps li').forEach(li=>{const n=+li.dataset.s,done=n<step;li.classList.toggle('done',done);li.querySelector('.st-n').innerHTML=done?CHECK:String(n);if(n===step)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
  $('steps').style.setProperty('--p',(step-1)/2);$('stepCount').textContent=T(`ขั้นตอนที่ ${step} จาก 3`,`Step ${step} of 3`);$('stepBack').hidden=step===1;$('stepNext').hidden=step===3;$('submitBtn').hidden=step!==3}
@@ -1399,21 +1455,21 @@ $('stepBack').onclick=()=>goStep(Math.max(1,step-1),true);
 /* step 3 opens with the reply so far, so a guest can check it (and jump back to fix it) before sending */
 function drawRecap(){const d=collect();const ed=(go,k)=>`<button type="button" class="linkbtn" data-go="${go}" aria-label="${esc(T('แก้ไข','Edit')+' '+k)}">${T('แก้ไข','Edit')}</button>`;
  const party=d.plus?(EN?`You + ${d.plus} ${d.plus===1?'guest':'guests'}`:`${1+d.plus} คน (รวมคุณ)`):T('มาคนเดียว','Just me');
- const rows=[[T('ชื่อ','Name'),d.name],d.rsvp!=='no'&&[T('มาด้วยกัน','Party'),party],d.diet&&[T('อาหาร','Food'),d.diet],d.email&&[T('อีเมล','Email'),d.email],d.phone&&d.rsvp!=='no'&&[T('โทร','Phone'),d.phone]].filter(Boolean);
+ const rows=[[T('ชื่อ','Name'),d.name],d.rsvp!=='no'&&[T('มาด้วยกัน','Party'),party],d.diet&&[T('อาหาร','Food'),dietText(true)],d.email&&[T('อีเมล','Email'),d.email],d.phone&&d.rsvp!=='no'&&[T('โทร','Phone'),d.phone]].filter(Boolean);
  $('recap').innerHTML=`<div class="recap-h"><p><small>${T('ตรวจคำตอบก่อนส่ง','Please check your reply')}</small><b>${esc(rsvpWord(d.rsvp))}</b></p>${ed(1,T('คำตอบ','reply'))}</div><div class="recap-h"><p>${T('ข้อมูลของคุณ','Your details')}</p>${ed(2,T('ข้อมูล','details'))}</div><dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`}
 $('recap').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goStep(+b.dataset.go,true)});
 drawSteps();
-form.addEventListener('input',e=>{const id=e.target.id||e.target.name;const er=$(id+'_err');if(er&&!er.hidden){er.hidden=true;e.target.removeAttribute('aria-invalid')}});
+form.addEventListener('input',e=>{if(e.target.id==='dietMore')setErr('diet','');const id=e.target.id||e.target.name;const er=$(id+'_err');if(er&&!er.hidden){er.hidden=true;e.target.removeAttribute('aria-invalid')}});
 form.addEventListener('change',e=>{if(e.target.id==='consent'&&e.target.checked)setErr('consent','');if(e.target.name==='rsvp'){setErr('rsvp','');setAttend(e.target.value)}});
 function setErr(id,msg){const e=$(id+'_err');if(!e)return;const el=$(id)||document.querySelector(`[name="${id}"]`);if(msg){e.textContent=msg;e.hidden=false;el&&el.setAttribute('aria-invalid','true')}else{e.hidden=true;el&&el.removeAttribute('aria-invalid')}}
-function validate(d,keys){const errs={};if(d.name.length<2)errs.name=ERRS.name;if(!d.rsvp)errs.rsvp=T('กรุณาเลือกว่าจะมาร่วมงานหรือไม่','Please let us know if you can come');if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))errs.email=ERRS.email;if(d.phone&&d.rsvp!=='no'&&d.phone.replace(/\D/g,'').length<9)errs.phone=T('เบอร์โทรควรมีอย่างน้อย 9 หลัก','A phone number needs at least 9 digits');if(C.askInviteCode&&!d.code)errs.code=T('กรุณากรอกรหัสจากการ์ด','Please enter the code from your card');if(!$('consent').checked)errs.consent=T('กรุณายินยอมการใช้ข้อมูลก่อนส่ง','Please tick the consent box before sending');const ks=keys||['name','rsvp','email','phone','code','consent'];ks.forEach(k=>setErr(k,errs[k]));const out={};ks.forEach(k=>{if(errs[k])out[k]=errs[k]});return out}
+function validate(d,keys){const errs={};if(d.name.length<2)errs.name=ERRS.name;if(!d.rsvp)errs.rsvp=T('กรุณาเลือกว่าจะมาร่วมงานหรือไม่','Please let us know if you can come');if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))errs.email=ERRS.email;if(d.phone&&d.rsvp!=='no'&&d.phone.replace(/\D/g,'').length<9)errs.phone=T('เบอร์โทรควรมีอย่างน้อย 9 หลัก','A phone number needs at least 9 digits');if(C.askInviteCode&&!d.code)errs.code=T('กรุณากรอกรหัสจากการ์ด','Please enter the code from your card');if(d.rsvp&&d.rsvp!=='no'){if(!dietOn().length)errs.diet=T('กรุณาเลือกเรื่องอาหาร ถ้าไม่มีข้อจำกัด เลือก “ไม่มีข้อจำกัด”','Please choose one. If you can eat anything, pick “No restrictions”');else if(dietNeedsMore()&&!$('dietMore').value.trim())errs.diet=T('บอกเราอีกนิดว่าแพ้อะไร หรือมีข้อจำกัดอะไร','Please tell us a little more, e.g. what you’re allergic to')}if(!$('consent').checked)errs.consent=T('กรุณายินยอมการใช้ข้อมูลก่อนส่ง','Please tick the consent box before sending');const ks=keys||['name','rsvp','diet','email','phone','code','consent'];ks.forEach(k=>setErr(k,errs[k]));const out={};ks.forEach(k=>{if(errs[k])out[k]=errs[k]});return out}
 async function rpc(fn,body){const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}if(r.status===404)return {ok:false,error:'notready'};if(!r.ok||!j)return {ok:false,error:'server'};return j}
 async function submitAll(d){const j=await rpc('submit_rsvp',{p_token:TOKEN,p:d});if(!j.ok)return j;let invited=false;const cal=C.calendarEndpoint||C.endpoint;if(cal){try{const k=await Promise.race([send(d,cal),new Promise(r=>setTimeout(()=>r(null),9000))]);invited=!!(k&&k.invited)}catch(e){}}return {ok:true,invited}}   // every reply also goes to the couple's Google Sheet
 async function send(payload,url){const body=JSON.stringify(payload);try{const r=await fetch(url,{method:'POST',body,headers:{'Content-Type':'text/plain;charset=utf-8'},redirect:'follow'});return await r.json()}catch(e){await fetch(url,{method:'POST',body,mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'}});return {ok:true,unknown:true}}}
 const ERRS=EN?{link:'This form link isn’t valid. Please open the link the couple sent you.',busy:'Lots of replies are arriving at once. Please try again in a moment.',server:'Couldn’t send. Please try again in a moment.',code:'That code doesn’t match. Please check your card.',name:'Please enter your name',email:'That email doesn’t look right',rsvp:'Please choose a reply',network:'Couldn’t send. Check your connection and try again.',notready:'This isn’t switched on yet. Please try later or message the couple directly.',empty:'Write a wish or add at least one photo.',upload:'A photo couldn’t upload. Try a smaller one, or send just the message.'}:{link:'ลิงก์ฟอร์มไม่ถูกต้อง กรุณาเปิดจากลิงก์ที่ได้รับจากเจ้าของงาน',busy:'ตอนนี้มีคนส่งพร้อมกันเยอะ ลองใหม่ในอีกสักครู่',server:'ส่งไม่สำเร็จ ลองอีกครั้งในอีกสักครู่',code:'รหัสจากการ์ดไม่ถูกต้อง ลองตรวจสอบอีกครั้ง',name:'กรุณากรอกชื่อ',email:'รูปแบบอีเมลไม่ถูกต้อง',rsvp:'กรุณาเลือกการตอบรับ',network:'ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง',notready:'ระบบส่วนนี้ยังไม่เปิดใช้ ลองใหม่ภายหลัง หรือส่งข้อความถึงบ่าวสาวโดยตรง',empty:'เขียนคำอวยพรหรือเลือกรูปอย่างน้อยหนึ่งอย่าง',upload:'อัปโหลดรูปไม่สำเร็จ ลองใช้รูปที่เล็กลงหรือส่งเฉพาะข้อความ'};
 function collect(){const f=form.elements;const rs=(form.querySelector('[name=rsvp]:checked')||{}).value||'';
- return {name:f.name.value.trim(),rsvp:rs,plus:rs==='no'?0:+f.plus.value||0,diet:rs==='no'?'':f.diet.value.trim(),email:rs==='no'?'':f.email.value.trim().toLowerCase(),phone:f.phone.value.trim(),side:(form.querySelector('[name=side]:checked')||{}).value||'',message:f.message.value.trim(),code:f.code.value.trim(),website:f.website.value,key:GKEY}}
-const fieldOf=k=>k==='rsvp'?(form.querySelector('[name=rsvp]:checked')||form.querySelector('[name=rsvp]')):$(k);
+ return {name:f.name.value.trim(),rsvp:rs,plus:rs==='no'?0:+f.plus.value||0,diet:rs==='no'?'':dietText(false),email:rs==='no'?'':f.email.value.trim().toLowerCase(),phone:f.phone.value.trim(),side:(form.querySelector('[name=side]:checked')||{}).value||'',message:f.message.value.trim(),code:f.code.value.trim(),website:f.website.value,key:GKEY}}
+const fieldOf=k=>k==='rsvp'?(form.querySelector('[name=rsvp]:checked')||form.querySelector('[name=rsvp]')):k==='diet'?(dietOn().length&&dietNeedsMore()?$('dietMore'):form.querySelector('[name=dietOpt]')):$(k);
 const stepOf=k=>+Object.keys(STEPS).find(n=>STEPS[n].includes(k));
 form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;$('formErr').hidden=true;const d=collect();
  if(step<3){const k=Object.keys(validate(d,STEPS[step]))[0];if(k){const el=fieldOf(k);el&&el.focus();return}goStep(step+1,true);return}
@@ -1461,10 +1517,12 @@ async function storyCard(d,box){const btn=box.querySelector('button');btn.disabl
   const sb=box.querySelector('.story-share');if(sb)sb.onclick=()=>navigator.share({files:[file]}).catch(()=>{})}
  catch(e){console.warn(e);btn.disabled=false;btn.textContent=T('ทำการ์ดไม่สำเร็จ ลองอีกครั้ง','Could not make the card, try again')}}
 function thanks(d,res){form.hidden=true;celebrate();const t=$('thanks');const yes=d.rsvp==='yes';const who=(ME&&ME.callName)||d.name;const t0=(sched.find(x=>isTime(x.time))||{}).time;
+ /* the wishes form sits right below, but many guests stop after replying: invite them here, while they are still with us */
+ const wishBox=$('wishes')&&!$('wishes').hidden?`<div class="ty-wish"><img src="img/deco/envelope.webp" width="267" height="178" alt="" aria-hidden="true" loading="lazy"><p>${d.rsvp==='no'?T('ไม่ได้มาร่วมงานก็ฝากความรักถึงเราได้ เขียนคำอวยพรหรือส่งรูปที่เคยถ่ายด้วยกันไว้ตรงนี้','Even from afar, you can still send your love: leave us a wish or a photo we took together.'):T('มีรูปที่เคยถ่ายด้วยกัน หรืออยากฝากอะไรถึงเรา เขียนคำอวยพรไว้ได้เลย เราจะเปิดอ่านและฉายขึ้นจอในวันงาน','Have a photo of us together, or something you’d like to say? Leave us a wish. We’ll read every one and show them on the big screen on the day.')}</p><a class="cta" href="#wishes" id="tyWish">${ic('heart')}${T('เขียนคำอวยพรและแนบรูป','Write a wish & add photos')}</a></div>`:'';
  const ticket=yes&&isISO(C.weddingDate)?`<div class="ty-card"><div><small>${T('วันงาน','Date')}</small><b>${esc(thaiShort(C.weddingDate))}</b></div>${t0?`<div><small>${T('เริ่ม','From')}</small><b>${esc(t0)}${T(' น.','')}</b></div>`:''}${V.name?`<div><small>${T('สถานที่','Venue')}</small><b>${esc(V.name)}</b></div>`:''}<div><small>${T('มาด้วยกัน','Party of')}</small><b>${EN?`${1+(d.plus||0)}`:`${1+(d.plus||0)} คน`}</b></div></div>`:'';
  const calNote=yes&&isISO(C.weddingDate)?(res.invited?(EN?`<p>We’ve sent a calendar invite to <b>${esc(d.email)}</b>. Tap “Yes” in that email to put the day in your calendar.</p>`:`<p>เราส่งคำเชิญในปฏิทินไปที่ <b>${esc(d.email)}</b> แล้ว กด “ตอบรับ” ในอีเมลเพื่อให้วันงานขึ้นในปฏิทินของคุณ</p>`):`<p>${T('บันทึกวันงานไว้ในปฏิทินของคุณได้เลย','Save the date in your calendar.')}</p><div class="cal-btns"><a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${T('เพิ่มใน Google Calendar','Add to Google Calendar')}</a><a class="btn2" href="${icsUrl()}" download="our-day.ics">${T('ปฏิทินอื่น (.ics)','Other calendars (.ics)')}</a></div>`):'';
- t.className='thanks ty';t.innerHTML=`<div class="ty-mark">${sealSVG()}${SPARKS}</div><h2 class="ty-h">${T(`ขอบคุณ ${esc(thName(who))}`,`Thank you, ${esc(who)}`)}</h2><img class="divider ty-div" src="img/deco/divider.svg" width="220" height="28" alt="" aria-hidden="true"><p class="ty-th" lang="th">ขอบคุณที่เป็นส่วนหนึ่งในวันสำคัญของเรา</p><p class="lead">${yes?T(`เราตั้งตารอที่จะได้ฉลองวันพิเศษนี้ร่วมกับคุณ${d.plus?` และผู้ติดตามอีก ${d.plus} คน`:''}`,`We look forward to celebrating this special day with you${d.plus?` and your ${d.plus===1?'guest':`${d.plus} guests`}`:''}.`):d.rsvp==='maybe'?T('ถ้าตัดสินใจได้แล้ว กลับมาที่หน้านี้แล้วส่งคำตอบใหม่ได้เลย ระบบจะอัปเดตให้','Once you know, come back to this page and send a new reply. We’ll update it.'):T('เสียดายที่ไม่ได้เจอกัน ขอบคุณที่ส่งความรักและคำอวยพรมาให้เรา','We’ll miss you, and we’re so grateful for your love and kind wishes.')}</p><p class="ty-sum">${T('คำตอบของคุณ','Your reply')}: <b>${rsvpWord(d.rsvp)}</b>${d.rsvp!=='no'&&d.diet?` · ${esc(d.diet)}`:''}</p>${ticket}${yes?`<div class="story" id="tyStory"><button type="button" class="btn2" id="storyBtn">${T('ทำการ์ดของฉันไว้เก็บหรือลงสตอรี่','Make my card for photos & stories')}</button></div>`:''}${calNote}${res.demo?`<p class="hint">${T('(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)','(Preview: nothing was actually sent)')}</p>`:''}<p class="ty-sign">${T('ด้วยรัก','With love,')}<b>${esc(C.nameA)} &amp; ${esc(C.nameB)}</b></p><button type="button" class="linkbtn" id="again">${T('แก้ไขคำตอบ','Change my reply')}</button>`;
- t.hidden=false;if($('storyBtn'))$('storyBtn').onclick=()=>storyCard(d,$('tyStory'));t.focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'center'});$('again').onclick=()=>{t.hidden=true;form.hidden=false;goStep(1,true)};
+ t.className='thanks ty';t.innerHTML=`<div class="ty-mark">${sealSVG()}${SPARKS}</div><h2 class="ty-h">${T(`ขอบคุณ ${esc(thName(who))}`,`Thank you, ${esc(who)}`)}</h2><img class="divider ty-div" src="img/deco/divider.svg" width="220" height="28" alt="" aria-hidden="true"><p class="ty-th" lang="th">ขอบคุณที่เป็นส่วนหนึ่งในวันสำคัญของเรา</p><p class="lead">${yes?T(`เราตั้งตารอที่จะได้ฉลองวันพิเศษนี้ร่วมกับคุณ${d.plus?` และผู้ติดตามอีก ${d.plus} คน`:''}`,`We look forward to celebrating this special day with you${d.plus?` and your ${d.plus===1?'guest':`${d.plus} guests`}`:''}.`):d.rsvp==='maybe'?T('ถ้าตัดสินใจได้แล้ว กลับมาที่หน้านี้แล้วส่งคำตอบใหม่ได้เลย ระบบจะอัปเดตให้','Once you know, come back to this page and send a new reply. We’ll update it.'):T('เสียดายที่ไม่ได้เจอกัน ขอบคุณที่ส่งความรักและคำอวยพรมาให้เรา','We’ll miss you, and we’re so grateful for your love and kind wishes.')}</p><p class="ty-sum">${T('คำตอบของคุณ','Your reply')}: <b>${rsvpWord(d.rsvp)}</b>${d.rsvp!=='no'&&d.diet?` · ${esc(d.diet)}`:''}</p>${ticket}${yes?`<div class="story" id="tyStory"><button type="button" class="btn2" id="storyBtn">${T('ทำการ์ดของฉันไว้เก็บหรือลงสตอรี่','Make my card for photos & stories')}</button></div>`:''}${calNote}${res.demo?`<p class="hint">${T('(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)','(Preview: nothing was actually sent)')}</p>`:''}${wishBox}<p class="ty-sign">${T('ด้วยรัก','With love,')}<b>${esc(C.nameA)} &amp; ${esc(C.nameB)}</b></p><button type="button" class="linkbtn" id="again">${T('แก้ไขคำตอบ','Change my reply')}</button>`;
+ t.hidden=false;if($('storyBtn'))$('storyBtn').onclick=()=>storyCard(d,$('tyStory'));if($('tyWish'))$('tyWish').onclick=e=>{e.preventDefault();$('wishes').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});setTimeout(()=>$('w_msg').focus({preventScroll:true}),REDUCE?0:700)};t.focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'center'});$('again').onclick=()=>{t.hidden=true;form.hidden=false;goStep(1,true)};
  if(!$('w_name').value)$('w_name').value=d.name}
 
 /* ---- the essentials card (only what the couple's config really has; nothing is made up) ---- */

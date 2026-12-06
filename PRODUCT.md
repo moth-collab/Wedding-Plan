@@ -30,7 +30,7 @@ Guests of every age, from friends in their twenties to parents and grandparents.
 
 Burgundy Wine × luxury minimal × soft elegant motion (Dec 2026). Romantic botanical, premium editorial. No mascots.
 
-- Palette (tokens in `:root` of `rsvp/` and `game/`): Wine `#5B1725`, Burgundy `#7D2638` primary actions, Rose Red `#A34D5B` accent, Champagne Gold `#C7A46A` hairlines and details (sparingly), Dusty Nude `#D8B6A5`, Blush `#E9D9D0`, Ivory `#FBF7F1` main background, White `#FFFFFF` surfaces, Dark Cocoa `#39252A` text, Border `#E4D3C5`, Muted `#8A716B` (decorative only; secondary text uses `#6E5852` for contrast).
+- Palette (tokens in `:root` of `rsvp/` and `game/`): Wine `#5B1725`, Burgundy `#7D2638` primary actions, Rose Red `#A34D5B` accent, Champagne Gold `#C7A46A` hairlines and details (sparingly), Dusty Nude `#D8B6A5`, Blush `#E9D9D0`, Rose ivory `#FAF1EE` main background (warmed from #FBF7F1 in Dec 2026; tone sections `--cream` #F4E1DC), White `#FFFFFF` surfaces, Dark Cocoa `#39252A` text, Border `#E4D3C5`, Muted `#8A716B` (decorative only; secondary text uses `#6E5852` for contrast).
 - Type: Playfair Display for English headings, Allura for names and decorative script (Charmonman for Thai script), Prompt for Thai content and all UI.
 - Materials: ivory paper, gold hairlines, a wine wax seal, watercolour burgundy and blush roses used sparingly, a champagne-gold ribbon. The opening envelope sits in a wine room with a gold frame line; the rest of the page is ivory.
 - No heavy gradients, saturated colours or heavy shadows. Motion is subtle and honours reduced motion.

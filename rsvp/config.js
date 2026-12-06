@@ -132,11 +132,34 @@ window.RSVP_CONFIG = {
   // ---------- คำถามที่แขกมักถาม ----------
   // เรื่องการแต่งกายและเวลาที่ควรมาถึง การ์ดสร้างให้เองจากธีมและกำหนดการ
   // ใส่คำตอบ (a / aEn) เมื่อพร้อม คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น
+  // (ข้อที่มีคำตอบแล้วเขียนจากข้อมูลในไฟล์นี้ ถ้าแก้วัน เวลา หรือสถานที่ อย่าลืมแก้คำตอบด้วย)
   faq: [
+    { q: 'งานจัดในร่มหรือกลางแจ้ง', a: 'พิธีช่วงเช้าและเลี้ยงอาหารกลางวันจัดใน Rarin Hall ส่วนสวนเป็นมุมถ่ายรูป',
+      qEn: 'Is it indoors or outdoors?', aEn: 'The morning ceremony and lunch are in Rarin Hall. The garden is our photo spot.' },
+    { q: 'งานเลิกกี่โมง', a: 'เลี้ยงอาหารกลางวันตั้งแต่ 11:00 น. และจบงานประมาณ 13:00 น.',
+      qEn: 'What time does it finish?', aEn: 'Lunch starts at 11:00 and we expect to wrap up around 1 pm.' },
+    { q: 'พาผู้ติดตามมาด้วยได้ไหม', a: 'ในฟอร์มตอบรับจะเลือกจำนวนผู้ติดตามได้ตามที่เราเตรียมที่นั่งไว้ให้ ถ้าอยากพามาเพิ่ม ทักเรามาก่อนได้เลย',
+      qEn: 'Can I bring a guest?', aEn: 'The reply form lets you choose as many guests as we’ve saved seats for. If you’d like to bring more, just message us first.' },
+    { q: 'แจ้งเรื่องอาหารที่ทานไม่ได้อย่างไร', a: 'เลือกในฟอร์มตอบรับ ข้อ “ข้อจำกัดด้านอาหาร” แพ้อาหารอะไรพิมพ์บอกเราได้เลย เราจะแจ้งทีมอาหารให้',
+      qEn: 'How do I tell you about dietary needs?', aEn: 'Choose them under “Dietary requirements” in the reply form, and type in any allergies. We’ll pass them on to the caterers.' },
+    { q: 'ตอบไปแล้ว เปลี่ยนคำตอบได้ไหม', a: 'ได้ เปิดลิงก์เดิมแล้วส่งคำตอบใหม่ได้เลย ระบบจะใช้คำตอบล่าสุด ขอให้แจ้งภายใน 15/09/2027',
+      qEn: 'Can I change my reply?', aEn: 'Yes. Open the same link and send a new reply; we keep the latest one. Please do it by 15/09/2027.' },
+    // ข้อด้านล่างรอคำตอบจากเรา (เว้นว่าง = ยังไม่แสดง)
     { q: 'มีที่จอดรถไหม', a: '', qEn: 'Is there parking?', aEn: '' },
     { q: 'พาลูกหลานมาด้วยได้ไหม', a: '', qEn: 'Can I bring my children?', aEn: '' },
     { q: 'เดินทางด้วยรถสาธารณะได้อย่างไร', a: '', qEn: 'How do I get there by public transport?', aEn: '' },
+    { q: 'ถ่ายรูปและโพสต์ลงโซเชียลได้ไหม', a: '', qEn: 'Can I take photos and post them?', aEn: '' },
+    { q: 'เรื่องของขวัญหรือซองช่วยงาน', a: '', qEn: 'What about gifts?', aEn: '' },
     { q: 'ถ้ามาร่วมงานไม่ได้ แต่อยากร่วมยินดี', a: '', qEn: 'I can’t come but would love to send my best', aEn: '' },
+  ],
+
+  // ---------- ติดต่อฉุกเฉินในวันงาน (Emergency contact) ----------
+  // แสดงใต้คำถามที่แขกมักถาม ใส่เบอร์แล้วจึงจะแสดง (เว้นว่าง = ซ่อน) แขกกดโทรหรือเปิด LINE ได้ทันที
+  //   name ชื่อที่แขกเรียก · role หน้าที่ (roleEn ภาษาอังกฤษ) · phone เบอร์โทร · line LINE ID (ไม่บังคับ)
+  // แนะนำให้เป็นเพื่อนหรือญาติที่ไม่ใช่บ่าวสาว เพราะวันงานเราสองคนคงรับสายไม่ได้
+  contacts: [
+    { name: '', role: 'ฝั่งเจ้าบ่าว', roleEn: 'Groom’s side', phone: '', line: '' },
+    { name: '', role: 'ฝั่งเจ้าสาว', roleEn: 'Bride’s side', phone: '', line: '' },
   ],
 
   // ---------- ข้อความภาษาอังกฤษ ----------
