@@ -834,11 +834,11 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
 <script>
 /* opening loader: real progress of what the envelope needs (its fonts, this rose, the card drawn by the main script), shown 0–100%
    around the rose. Same rule as the envelope (main script, "envelope"): every time the link is opened, never on the wedding day or with a
-   section link; not again in the same tab (a language switch or coming back from the game goes straight in). Everything else (hero roses, petals, the pop-up
+   section link; a refresh plays it again, but a language switch or coming back from the game in the same tab goes straight in. Everything else (hero roses, petals, the pop-up
    art, the 3D venue, the song) keeps loading behind the envelope, so a slow phone gets to the envelope sooner. */
 (function(){var L=document.getElementById('loader'),R=document.documentElement,C=window.RSVP_CONFIG||{},q=new URLSearchParams(location.search),seen=false;
  var today=new Date(Date.now()+7*36e5).toISOString().slice(0,10);
- try{seen=sessionStorage.getItem('inv-open')==='1'}catch(e){}
+ try{seen=sessionStorage.getItem('inv-open')==='1'&&(performance.getEntriesByType('navigation')[0]||{}).type!=='reload'}catch(e){}
  if(seen||location.hash.length>1||q.has('day')||today===C.weddingDate){L.remove();return}
  R.classList.add('loading');
  var lang=q.get('lang');if(!lang){try{lang=localStorage.getItem('inv-lang')}catch(e){}}lang=(lang||C.lang||'en')==='th'?'th':'en';
@@ -1523,10 +1523,10 @@ const makeFX=getCv=>{let cv=null,cx=null,ps=[],raf=0,last=0;
 const pageFX=makeFX(()=>{let c=$('fxPage');if(!c){c=document.createElement('canvas');c.id='fxPage';c.className='fx-page';c.setAttribute('aria-hidden','true');document.body.appendChild(c)}return c});
 
 /* envelope: opens on a tap (or Enter); "Skip intro" goes straight in. Shown every time the link is opened (the couple asked
-   for it on every visit), but not again in the same tab: a language switch or coming back from the game goes straight in ("Open the
+   for it on every visit), and on a refresh; only a language switch or coming back from the game in the same tab goes straight in ("Open the
    envelope again" at the end of the page brings it back, #envAgain). Never on the wedding day, when the day's box and the check-in QR
    come first, nor with a section link. The loader at the top of the page follows the same rule. */
-let seen=false;try{seen=sessionStorage.getItem('inv-open')==='1';localStorage.removeItem('inv-seen')}catch(e){}   // inv-seen: the old once-per-phone flag
+let seen=false;try{seen=sessionStorage.getItem('inv-open')==='1'&&(performance.getEntriesByType('navigation')[0]||{}).type!=='reload';localStorage.removeItem('inv-seen')}catch(e){}   // inv-seen: the old once-per-phone flag
 const markSeen=()=>{try{sessionStorage.setItem('inv-open','1')}catch(e){}};
 const shell=[document.querySelector('main'),$('cover'),$('closing'),$('rsvpBar'),$('demo')];
 const lockShell=on=>shell.forEach(x=>{if(x)x.inert=on});
