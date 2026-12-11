@@ -51,7 +51,7 @@ const STR = {
 
 /* ---------------- styles (injected once, themed from the host page's tokens) ---------------- */
 const CSS = `
-.v3d{--v3d-acc:var(--sage,#6C8466);--v3d-gold:var(--champ,var(--gold,#B4935A));--v3d-ink:var(--ink,#2C2823);--v3d-ink2:var(--ink-2,#6A6157);--v3d-ink3:var(--ink-3,#9B9184);--v3d-line:var(--hair,var(--line,#E3D9C8));--v3d-card:var(--surface,var(--card,#FFFDF8));display:flex;flex-direction:column;gap:14px;min-width:0}
+.v3d{--v3d-acc:var(--sage,#6C8466);--v3d-gold:var(--champ,var(--gold,#B4935A));--v3d-ink:var(--ink,#2C2823);--v3d-ink2:var(--ink-2,#6A6157);--v3d-ink3:var(--ink-3,#6E6559);--v3d-line:var(--hair,var(--line,#E3D9C8));--v3d-card:var(--surface,var(--card,#FFFDF8));display:flex;flex-direction:column;gap:14px;min-width:0}
 .v3d-stage{position:relative;aspect-ratio:16/10;min-height:300px;border-radius:24px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#DCE7E6 0%,#EEF0E8 46%,#F6F1E7 100%);box-shadow:0 1px 1px rgba(70,55,30,.04),0 18px 40px -22px rgba(70,55,30,.35);transition:background .9s ease}
 .v3d-stage::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(120,100,70,.12);pointer-events:none;z-index:4}
 .v3d[data-mode="night"] .v3d-stage{background:radial-gradient(1px 1px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 32% 9%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 14%,#fffb 50%,transparent 51%),radial-gradient(1px 1px at 76% 6%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 88% 22%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 46% 26%,#fff5 50%,transparent 51%),linear-gradient(180deg,#111827 0%,#1E2638 45%,#3A3A4C 100%)}
@@ -62,7 +62,7 @@ const CSS = `
 .v3d-wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--v3d-ink2);font-size:.9rem;padding:20px;z-index:1}
 .v3d-wait svg{width:120px;height:70px;color:var(--v3d-gold);margin:0 auto 10px;display:block}
 .v3d-labels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
-.v3d-lab{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;transform:translate(-50%,-100%);font:inherit;font-size:.8rem;line-height:1.2;white-space:nowrap;padding:6px 11px 6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,253,248,.86);color:#2C2823;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 18px -8px rgba(40,30,15,.45);transition:opacity .25s,background .2s;will-change:transform}
+.v3d-lab{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;transform:translate(-50%,-100%);font:inherit;font-size:.8rem;line-height:1.2;white-space:nowrap;padding:8px 13px 8px 10px;min-height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,253,248,.86);color:#2C2823;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 18px -8px rgba(40,30,15,.45);transition:opacity .25s,background .2s;will-change:transform}
 .v3d-lab::after{content:"";position:absolute;left:50%;bottom:-7px;width:1px;height:7px;background:rgba(255,253,248,.9)}
 .v3d-lab i{width:8px;height:8px;border-radius:50%;background:var(--v3d-gold);flex:none;box-shadow:0 0 0 3px rgba(199,164,106,.24)}
 .v3d-lab.used i{background:var(--v3d-acc);box-shadow:0 0 0 3px rgba(201,143,145,.28)}
@@ -73,7 +73,7 @@ const CSS = `
 .v3d-lab:focus-visible{outline:2px solid var(--v3d-acc);outline-offset:2px}
 .v3d-tools{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:8px;align-items:center}
 .v3d-seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,253,248,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px -6px rgba(40,30,15,.35)}
-.v3d-seg button,.v3d-btn{font:inherit;font-size:.8rem;border:none;background:transparent;color:#4A443C;border-radius:999px;padding:6px 11px;min-height:32px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.v3d-seg button,.v3d-btn{font:inherit;font-size:.8rem;border:none;background:transparent;color:#4A443C;border-radius:999px;padding:6px 11px;min-height:40px;min-width:40px;justify-content:center;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .v3d-seg button[aria-pressed="true"]{background:#2C2823;color:#FBF8F1}
 .v3d-seg svg,.v3d-btn svg{width:15px;height:15px}
 .v3d-btn{background:rgba(255,253,248,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px -6px rgba(40,30,15,.35);padding:6px 9px}

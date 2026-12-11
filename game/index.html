@@ -549,12 +549,14 @@ function lgHead(d){return `<div class="qhead"><p class="qnum">${T(`ข้อ <b>
 function lgPaint(ph,d,prev){const me=d.me||{},n=d.n;
  if(ph==='join'){if(d.phase==='end'){paint('screen center in lg',`${deco('trophy','lg-trophy',200,214)}<h1>${T('รอบนี้จบแล้ว','This round has finished')}</h1><p class="lead">${T('ไว้รอบหน้านะ ระหว่างนี้ดูผลบนจอใหญ่ได้เลย','Catch the next one! The results are on the big screen.')}</p>${backLink()?`<a class="btn2" href="${esc(backLink())}">${IC.back} ${T('กลับไปที่การ์ดเชิญ','Back to the invitation')}</a>`:''}`);return}
   const old=lgMe();let saved=old&&old.name||'';if(!saved)try{saved=localStorage.getItem('ourday-player')||''}catch(e){}
-  paint('screen center in lg intro',`${seal()}<div><p class="lg-eye"><i class="lg-dot" aria-hidden="true"></i>${T('เล่นพร้อมกันทั้งงาน','Live · everyone plays together')}</p><h1>${esc(title())}</h1></div><div><p class="names">${esc(names.A)} &amp; ${esc(names.B)}</p>${SWASH}</div>
-  <p class="lead">${T('คำถามจะขึ้นบนจอใหญ่และบนมือถือทุกเครื่องพร้อมกัน แตะคำตอบให้ทันเวลา ตอบถูกและเร็วได้คะแนนมากกว่า','Questions appear on the big screen and on every phone at the same time. Tap your answer before time runs out: right and fast scores more.')}</p>
-  <p class="lg-now">${d.phase==='lobby'?T(`มี <b id="lgJ">${fmtN(d.joined)}</b> คนรออยู่ในห้อง`,`<b id="lgJ">${fmtN(d.joined)}</b> already in the room`):T('เกมเริ่มแล้ว เข้าห้องตอนนี้ได้ ตอบได้ตั้งแต่ข้อที่กำลังเล่น','The game has started. Join now and play from the current question.')}</p>
-  ${GAME.prize?`<div class="prize">${deco('gift','gift',254,269)}<div><b>${T('รางวัล','Prize')}</b><span>${esc(GAME.prize)}</span></div></div>`:''}
+  // name and Join come first so they sit in the first screen of a phone; the explanation, prize and names follow
+  paint('screen center in lg intro lg-joinp',`${seal()}<div><p class="lg-eye"><i class="lg-dot" aria-hidden="true"></i>${T('เล่นพร้อมกันทั้งงาน','Live · everyone plays together')}</p><h1>${esc(title())}</h1></div>
   <form class="namebox" id="lj" novalidate><label for="pn">${T('ชื่อที่จะขึ้นบนจอ','Your name for the big screen')}</label><input id="pn" maxlength="40" autocomplete="nickname" enterkeyhint="go" placeholder="${T('เช่น ต้นกล้า โต๊ะ 4','e.g. Alex, table 4')}" value="${esc(saved)}" aria-describedby="pnErr"><p class="err" id="pnErr" hidden></p>
-  <div class="stack" style="margin-top:8px"><button class="cta wide" type="submit" id="ljGo">${T('เข้าห้อง','Join the game')}</button></div></form>`);
+  <div class="stack" style="margin-top:8px"><button class="cta wide" type="submit" id="ljGo">${T('เข้าห้อง','Join the game')}</button></div></form>
+  <p class="lg-now">${d.phase==='lobby'?T(`มี <b id="lgJ">${fmtN(d.joined)}</b> คนรออยู่ในห้อง`,`<b id="lgJ">${fmtN(d.joined)}</b> already in the room`):T('เกมเริ่มแล้ว เข้าห้องตอนนี้ได้ ตอบได้ตั้งแต่ข้อที่กำลังเล่น','The game has started. Join now and play from the current question.')}</p>
+  <p class="lead">${T('คำถามขึ้นบนจอใหญ่และมือถือพร้อมกัน ตอบถูกและเร็วได้คะแนนมากกว่า','Questions show on the big screen and your phone at once. Right and fast scores more.')}</p>
+  ${GAME.prize?`<div class="prize">${deco('gift','gift',254,269)}<div><b>${T('รางวัล','Prize')}</b><span>${esc(GAME.prize)}</span></div></div>`:''}
+  <div><p class="names">${esc(names.A)} &amp; ${esc(names.B)}</p>${SWASH}</div>`);
   $('lj').onsubmit=e=>{e.preventDefault();lgJoin($('pn').value.trim())};return}
  if(ph==='lobby'){paint('screen center in lg',`${seal()}<p class="lg-eye">${T('เข้าห้องแล้ว','You’re in!')}</p><h1 class="lg-name">${esc(me.name)}</h1><p class="lead">${T('ดูที่จอใหญ่ได้เลย เกมจะเริ่มในอีกสักครู่ คำถามจะขึ้นที่มือถือนี้เอง','Eyes on the big screen. The game starts soon and the questions will pop up on this phone.')}</p><p class="lg-now"><b id="lgJ">${fmtN(d.joined)}</b> ${T('คนในห้อง','in the room')}</p><div class="lg-dots" aria-hidden="true"><i></i><i></i><i></i></div>`);return}
  if(ph==='q'){const mine=me.choice??null;

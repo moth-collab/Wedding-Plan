@@ -36,7 +36,7 @@
   --r-sm:12px;--r:18px;--r-lg:28px;--r-pill:999px;
   --shadow-sm:0 6px 14px -10px rgba(57,37,42,.35),0 1px 2px rgba(57,37,42,.05);
   --shadow:0 14px 28px -22px rgba(57,37,42,.42),0 1px 3px rgba(57,37,42,.06);
-  --shadow-lg:0 28px 56px -34px rgba(91,23,37,.45),0 2px 6px rgba(57,37,42,.06);
+  --shadow-lg:0 20px 40px -28px rgba(91,23,37,.42),0 2px 6px rgba(57,37,42,.06);
   --shadow-cta:0 12px 24px -16px rgba(91,23,37,.85);
   --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--dur-1:.2s;--dur-2:.45s;--dur-3:.7s;
   --tap:44px;--btn-h:52px;--form-w:720px;--nav-h:64px;
@@ -569,6 +569,7 @@ fieldset.diet[aria-invalid="true"] .choice:not(:has(input:checked)){border-color
 .consent input:checked{background:var(--rose-deep);border-color:var(--rose-deep)}
 .consent input:checked::after{content:'';width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;rotate:45deg;translate:0 -1px}
 .consent input:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px}
+.w-wall{margin:4px 0 18px}
 .hp{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden}
 .alert{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:#F8EBEA;border:1px solid #E3BFC3;color:#8C2B38;font-size:.9375rem;line-height:1.6}
 .closed{margin:0 0 22px;padding:14px 16px;border-radius:12px;background:var(--ivory);border:1px solid var(--line);color:var(--ink-2);font-size:.9375rem}
@@ -866,7 +867,7 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
         <div class="venue-info"><p class="venue-name" id="vName"></p><p class="venue-sub" id="vSub"></p><div class="addr" id="addr"></div></div>
         <div class="map" id="map" hidden></div>
       </div>
-      <div class="v-sub" id="travel"><h3 class="v-h">การเดินทาง</h3><div class="getthere" id="gtList"></div><p class="pv pvnote" id="pvTravel">เขียนรายละเอียดที่จอดรถ รถไฟฟ้า เรือ หรือที่พัก ได้ใน rsvp/config.js › venue › getThere ช่องที่เว้นว่างจะไม่แสดง</p></div>
+      <div class="v-sub" id="travel"><h3 class="v-h">การเดินทาง</h3><div class="getthere" id="gtList"></div><p class="pv pvnote" id="pvTravel">เขียนรายละเอียดที่จอดรถ รถไฟฟ้า เรือ หรือที่พัก ได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด ช่องที่เว้นว่างจะไม่แสดง</p></div>
       <div class="v-sub" id="vp-3d"><h3 class="v-h">เดินชมสถานที่แบบ 3 มิติ</h3><p class="lead">ดูว่าแต่ละช่วงของงานจัดที่มุมไหน แตะชื่อโซนเพื่อเข้าไปเดินชมด้านใน</p><div id="venue3d"></div></div>
     </div>
   </section>
@@ -876,7 +877,7 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
       <div class="sec-head"><h2 class="sec-title" id="thT">ธีมและการแต่งกาย</h2><p class="theme-name" id="thName"></p><p class="lead" id="thMood"></p></div>
       <div class="swatches" id="swatches"></div><p class="sw-names" id="swNames"></p>
       <div class="dress" id="dress"></div>
-      <p class="pv pvnote" id="pvTheme">ตั้งชื่อธีม บรรยากาศ และโทนสีได้ใน rsvp/config.js › theme</p>
+      <p class="pv pvnote" id="pvTheme">ตั้งชื่อธีม บรรยากาศ และการแต่งกายได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด</p>
     </div>
   </section>
 
@@ -884,13 +885,13 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
     <div class="narrow">
       <div class="sec-head"><h2 class="sec-title" id="faqT">คำถามที่แขกมักถาม</h2></div>
       <div class="faq" id="faqList"></div>
-      <p class="pv pvnote" id="pvFaq">ใส่คำตอบเรื่องที่จอดรถ เด็ก หรืออื่นๆ ใน rsvp/config.js › faq คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น</p>
+      <p class="pv pvnote" id="pvFaq">ใส่คำตอบเรื่องที่จอดรถ เด็ก หรืออื่นๆ ได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น</p>
       <div class="sos" id="sos" hidden>
         <h3 class="sos-h" id="sosH">ติดต่อฉุกเฉินในวันงาน</h3>
         <p class="sos-sub" id="sosSub">หลงทาง มาสาย หรือมีเรื่องด่วน โทรหาคนเหล่านี้ได้เลย</p>
         <ul class="sos-list" id="sosList"></ul>
       </div>
-      <p class="pv pvnote" id="pvSos">ใส่ชื่อและเบอร์ผู้ติดต่อฉุกเฉินใน rsvp/config.js › contacts (ใส่เบอร์แล้วจึงจะแสดง)</p>
+      <p class="pv pvnote" id="pvSos">ใส่ชื่อและเบอร์ผู้ติดต่อฉุกเฉินได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด (ใส่เบอร์แล้วจึงจะแสดง)</p>
     </div>
   </section>
 
@@ -966,12 +967,13 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
 
   <section class="sec tone" id="wishes" aria-labelledby="wishT">
     <div class="narrow">
-      <div class="sec-head"><h2 class="sec-title" id="wishT">ฝากคำอวยพรและรูปความทรงจำ</h2><p class="lead">มีรูปที่เคยถ่ายด้วยกัน หรืออยากบอกอะไรถึงเรา ฝากไว้ตรงนี้ได้เลย ส่งถึงเราสองคนโดยตรง ไม่แสดงต่อสาธารณะ</p></div>
+      <div class="sec-head"><h2 class="sec-title" id="wishT">ฝากคำอวยพรและรูปความทรงจำ</h2><p class="lead">มีรูปที่เคยถ่ายด้วยกัน หรืออยากบอกอะไรถึงเรา ฝากไว้ตรงนี้ได้เลย ถ้าคุณอนุญาต เราจะขึ้นคำอวยพรบนจอในวันงานด้วย</p></div>
       <div class="formcard">
         <form id="wform" novalidate>
           <div class="field"><label for="w_name">ชื่อของคุณ <span class="req" aria-hidden="true">*</span></label><input id="w_name" type="text" autocomplete="name" maxlength="80" aria-describedby="w_name_err"><p class="err" id="w_name_err" hidden></p></div>
           <div class="field"><label for="w_msg">คำอวยพร</label><textarea id="w_msg" maxlength="800" placeholder="เช่น ขอให้รักกันแบบนี้ไปนานๆ" aria-describedby="w_msg_err"></textarea><p class="err" id="w_msg_err" hidden></p></div>
           <div class="field"><span class="legend" id="w_ph_l">รูปความทรงจำ <span class="hint">(ไม่บังคับ สูงสุด 3 รูป)</span></span><div class="picker" id="picker" aria-labelledby="w_ph_l"></div><p class="err" id="w_ph_err" hidden></p></div>
+          <label class="consent w-wall"><input type="checkbox" id="w_wall" checked><span>แสดงคำอวยพรและรูปนี้บนจอในวันงาน</span></label>
           <div class="hp" aria-hidden="true"><label for="w_web">เว็บไซต์</label><input id="w_web" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="progress" id="wprog" hidden><span></span></div>
           <div class="alert" id="wErr" role="alert" hidden></div>
@@ -997,9 +999,30 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
 <dialog id="lb" aria-label="รูปภาพ"><button type="button" class="lb-x" id="lbClose" aria-label="ปิด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><figure class="lb-fig"><img id="lbImg" alt=""><figcaption class="lb-cap"><span id="lbCap"></span></figcaption></figure><button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="รูปก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="lb-nav lb-next" id="lbNext" aria-label="รูปถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></dialog>
 
 <script>
-(function(){
+(async function(){
 "use strict";
-const RAW=window.RSVP_CONFIG||{};
+/* Wording the couple edits in the app (settings.invite: opening line, letter, FAQ, emergency contacts, getting there,
+   dress code) is laid over config.js. It comes from invite_content(token); the last copy is kept per link so a slow
+   network waits at most 1.2 s. A preview without a link (this computer, &pv=1) uses what the app's demo mode saved. */
+const RAW=await (async()=>{const base=window.RSVP_CONFIG||{};
+ const applyInvite=(raw,I)=>{if(!I||typeof I!=='object')return raw;const has=(o,k)=>!!o&&Object.prototype.hasOwnProperty.call(o,k),obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+  const o=Object.assign({},raw),IE=obj(I.en)?I.en:{},en=Object.assign({},raw.en||{});
+  ['heroMessage','welcome'].forEach(k=>{if(has(I,k))o[k]=String(I[k]||'');if(has(IE,k))en[k]=String(IE[k]||'')});
+  ['faq','contacts'].forEach(k=>{if(Array.isArray(I[k]))o[k]=I[k]});
+  if(obj(I.getThere))o.venue=Object.assign({},raw.venue||{},{getThere:Object.assign({},(raw.venue||{}).getThere||{},I.getThere)});
+  if(obj(I.theme))o.theme=Object.assign({},raw.theme||{},I.theme);
+  if(obj(IE.getThere))en.venue=Object.assign({},en.venue||{},{getThere:Object.assign({},(en.venue||{}).getThere||{},IE.getThere)});
+  if(obj(IE.theme))en.theme=Object.assign({},en.theme||{},IE.theme);
+  o.en=en;return o};
+ const qs=new URLSearchParams(location.search),tok=(qs.get('k')||base.rsvpToken||'').trim();
+ if(!tok||!base.supabaseUrl||!base.supabaseKey){
+  if(!(qs.has('pv')||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))return base;
+  try{const p=JSON.parse(localStorage.getItem('inv-content:preview')||'null');if(p&&p.at>Date.now()-6*36e5)return applyInvite(base,p.invite)}catch(e){}return base}
+ const ck='inv-content:'+tok.toLowerCase();let inv=null;try{inv=JSON.parse(localStorage.getItem(ck)||'null')}catch(e){}
+ try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),inv?1200:3000);
+  const r=await fetch(base.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/invite_content',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:base.supabaseKey,Authorization:'Bearer '+base.supabaseKey},body:JSON.stringify({p_token:tok})});
+  clearTimeout(t);const j=r.ok?await r.json():null;if(j&&j.ok&&j.invite&&typeof j.invite==='object'){inv=j.invite;try{localStorage.setItem(ck,JSON.stringify(inv))}catch(e){}}}catch(e){}
+ return applyInvite(base,inv)})();
 // The card is English by default; guests can switch to Thai. Order: ?lang= › the guest's last choice › config.lang › English.
 const LANG=(()=>{let l=new URLSearchParams(location.search).get('lang');if(!l){try{l=localStorage.getItem('inv-lang')}catch(e){}}l=l||RAW.lang||'en';return l==='th'?'th':'en'})();
 const EN=LANG==='en';const T=(th,en)=>EN?en:th;
@@ -1036,16 +1059,16 @@ const DICT={'ถึง แขกคนสำคัญของเรา':'To our
  'ตอบรับคำเชิญ':'RSVP','ดูกำหนดการ':'See the day','ถึงแขกคนสำคัญของเรา':'Dear friends & family','เรื่องราวของเรา':'Our story','ภาพพรีเวดดิ้งของเราสองคน แตะเพื่อดูภาพใหญ่':'A few of our pre-wedding photos. Tap one to see it larger.',
  'ใส่รูปพรีเวดดิ้งใน rsvp/config.js › photos (รูปแรกจะเป็นภาพหน้าปก) กรอบลายนี้แขกจะไม่เห็น':'Add pre-wedding photos in rsvp/config.js › photos (the first one becomes the cover). Guests won’t see this note.',
  'กำหนดการ':'The day','นี่คือกำหนดการตัวอย่าง ใส่กำหนดการจริงใน rsvp/config.js › schedule':'This is a sample schedule. Put the real one in rsvp/config.js › schedule','สถานที่จัดงาน':'The venue','ธีมงาน':'Theme & dress code',
- 'ตั้งชื่อธีม บรรยากาศ และโทนสีได้ใน rsvp/config.js › theme':'Set the theme name, mood and colours in rsvp/config.js › theme','ชื่อ-นามสกุล':'Full name','จะมาร่วมงานไหม':'Will you join us?',
+ 'ตั้งชื่อธีม บรรยากาศ และการแต่งกายได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด':'Set the theme name, mood and dress code in the app › Invitation › Card wording','ชื่อ-นามสกุล':'Full name','จะมาร่วมงานไหม':'Will you join us?',
  'ไปร่วมงาน':'Joyfully accept','ยินดีมาก':'Wouldn’t miss it','ยังไม่แน่ใจ':'Not sure yet','จะแจ้งอีกครั้ง':'Will confirm later','ไม่สะดวก':'Regretfully decline','ขอส่งใจไปร่วมยินดี':'Celebrating from afar',
  'มากับผู้ติดตามกี่คน':'Guests coming with you','ข้อจำกัดด้านอาหาร':'Dietary requirements','เลือกได้มากกว่าหนึ่งข้อ รวมถึงผู้ติดตามของคุณ':'Choose all that apply, for you and anyone coming with you','แพ้อะไร หรือมีอะไรอยากบอกเราเพิ่ม':'What are you allergic to, or anything else we should know?','เช่น แพ้กุ้ง ไม่ทานเผ็ด':'e.g. shellfish, no spicy food','อีเมล':'Email',
  'ใส่อีเมลเพื่อรับคำเชิญในปฏิทิน Google พร้อมวัน เวลา และสถานที่':'Add your email to get a calendar invite with the date, time and place.','เบอร์โทร':'Phone','คุณเป็นแขกของ':'You are a guest of','ทั้งสองคน':'Both of us',
  'ข้อความถึงเรา':'A note for us','ไม่บังคับ':'Optional','อยากฝากรูปความทรงจำด้วย ส่งได้ในส่วน “ฝากคำอวยพร” ด้านล่าง':'Want to share photos too? Use “Wishes & memories” on the next page.','รหัสจากการ์ดเชิญ':'Code from your invitation','เว็บไซต์':'Website',
  'ยินยอมให้ใช้ข้อมูลนี้เพื่อการจัดงานแต่งงานครั้งนี้เท่านั้น ข้อมูลเห็นได้เฉพาะเจ้าของงาน และขอให้ลบได้ทุกเมื่อ':'I agree this information is used only for this wedding. Only the couple can see it, and you can ask for it to be deleted at any time.',
- 'ส่งคำตอบ':'Send my reply','ฝากคำอวยพรและรูปความทรงจำ':'Wishes & memories','มีรูปที่เคยถ่ายด้วยกัน หรืออยากบอกอะไรถึงเรา ฝากไว้ตรงนี้ได้เลย ส่งถึงเราสองคนโดยตรง ไม่แสดงต่อสาธารณะ':'Have a photo of us together, or something you’d like to tell us? Leave it here. It goes straight to the two of us and is never shown publicly.',
- 'ชื่อของคุณ':'Your name','คำอวยพร':'Your wishes','เช่น ขอให้รักกันแบบนี้ไปนานๆ':'e.g. Wishing you a lifetime of this kind of love','รูปความทรงจำ':'Memory photos','(ไม่บังคับ สูงสุด 3 รูป)':'(optional, up to 3)','ส่งคำอวยพร':'Send my wishes',
- 'ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา':'Thank you for being part of our story','กลับไปหน้าแรกของการ์ด':'Back to the beginning','รูปภาพ':'Photo','ก่อนหน้า':'Previous','ถัดไป':'Next','ปิด':'Close','ติดต่อฉุกเฉินในวันงาน':'Emergency contacts on the day','หลงทาง มาสาย หรือมีเรื่องด่วน โทรหาคนเหล่านี้ได้เลย':'Lost, running late or need a hand? Call one of us here.','คำถามที่แขกมักถาม':'Good to know','การเดินทาง':'Getting there','เขียนรายละเอียดที่จอดรถ รถไฟฟ้า เรือ หรือที่พัก ได้ใน rsvp/config.js › venue › getThere ช่องที่เว้นว่างจะไม่แสดง':'Add parking, train, boat or hotel details in rsvp/config.js › venue › getThere. Empty ones stay hidden.',
- 'ข้ามไปที่การ์ด':'Skip intro','เมนู':'Menu','ส่วนต่างๆ ของการ์ด':'Sections of the invitation','ธีมและการแต่งกาย':'Theme & dress code','เดินชมสถานที่แบบ 3 มิติ':'Walk through the venue in 3D',
+ 'ส่งคำตอบ':'Send my reply','ฝากคำอวยพรและรูปความทรงจำ':'Wishes & memories','มีรูปที่เคยถ่ายด้วยกัน หรืออยากบอกอะไรถึงเรา ฝากไว้ตรงนี้ได้เลย ถ้าคุณอนุญาต เราจะขึ้นคำอวยพรบนจอในวันงานด้วย':'Have a photo of us together, or something you’d like to tell us? Leave it here. If you’re happy for us to, we’ll show it on the screen at the wedding.',
+ 'ชื่อของคุณ':'Your name','คำอวยพร':'Your wishes','เช่น ขอให้รักกันแบบนี้ไปนานๆ':'e.g. Wishing you a lifetime of this kind of love','รูปความทรงจำ':'Memory photos','(ไม่บังคับ สูงสุด 3 รูป)':'(optional, up to 3)','ส่งคำอวยพร':'Send my wishes','แสดงคำอวยพรและรูปนี้บนจอในวันงาน':'Show my wishes and photos on the screen at the wedding',
+ 'ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา':'Thank you for being part of our story','กลับไปหน้าแรกของการ์ด':'Back to the beginning','รูปภาพ':'Photo','ก่อนหน้า':'Previous','ถัดไป':'Next','ปิด':'Close','ติดต่อฉุกเฉินในวันงาน':'Emergency contacts on the day','หลงทาง มาสาย หรือมีเรื่องด่วน โทรหาคนเหล่านี้ได้เลย':'Lost, running late or need a hand? Call one of us here.','คำถามที่แขกมักถาม':'Good to know','การเดินทาง':'Getting there','เขียนรายละเอียดที่จอดรถ รถไฟฟ้า เรือ หรือที่พัก ได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด ช่องที่เว้นว่างจะไม่แสดง':'Add parking, train, boat or hotel details in the app › Invitation › Card wording. Empty ones stay hidden.',
+ 'ข้ามไปที่การ์ด':'Skip intro','ใส่คำตอบเรื่องที่จอดรถ เด็ก หรืออื่นๆ ได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น':'Answer parking, children and other questions in the app › Invitation › Card wording. Questions without an answer stay hidden from guests.','ใส่ชื่อและเบอร์ผู้ติดต่อฉุกเฉินได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด (ใส่เบอร์แล้วจึงจะแสดง)':'Add emergency contacts in the app › Invitation › Card wording (shown once a phone number is in).','เมนู':'Menu','ส่วนต่างๆ ของการ์ด':'Sections of the invitation','ธีมและการแต่งกาย':'Theme & dress code','เดินชมสถานที่แบบ 3 มิติ':'Walk through the venue in 3D',
  'ดูว่าแต่ละช่วงของงานจัดที่มุมไหน แตะชื่อโซนเพื่อเข้าไปเดินชมด้านใน':'See where each part of the day happens. Tap a zone to walk inside.','ขั้นตอนการตอบรับ':'Reply steps','คำตอบ':'Reply','รายละเอียด':'Details','ยืนยัน':'Confirm',
  'ข้อมูลของคุณ':'Your details','อีกนิดเดียว':'Almost done','การตอบรับ':'Attendance','แตะเลือกคำตอบของคุณ':'Tap to choose your reply','เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดี':'So we can save you a seat and plan the food','ตรวจอีกครั้ง แล้วส่งคำตอบถึงเรา':'Check it over, then send it to us','การ์ดเชิญพิเศษสำหรับคุณ':'A special invitation for you','เปิดการ์ดเชิญ':'Open invitation','ข้อมูลงาน':'The essentials','ย้อนกลับ':'Back','ต่อไป':'Continue','กำลังส่งคำตอบของคุณ…':'Sending your reply…','กลับขึ้นด้านบน':'Back to top'};
 function translatePage(){if(!EN)return;const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
@@ -1059,7 +1082,6 @@ const thName=n=>/^(คุณ|พี่|น้อง|ป้า|ลุง|น้�
 const enName=n=>/^(mr|mrs|ms|miss|mx|dr|prof|khun|k\.)\b/i.test(n)?n:'Khun '+n;
 function greet(n){const th=thName(n),en=enName(n);
  $('envTo').textContent=T(`การ์ดเชิญพิเศษสำหรับ${th}`,`A special invitation for ${en}`);
- $('welcomeT').textContent=T(`ถึง ${th}`,`Dear ${en}`);
  const pt=$('pTo');pt.textContent=T(`เรียน ${th}`,`Dear ${en}`);pt.hidden=false;pt.classList.add('in');
  const hi=$('heroInv');hi.textContent=T('ด้วยความยินดียิ่ง ขอเรียนเชิญร่วมเป็นเกียรติในงานมงคลสมรสของ','We are delighted to invite you to the wedding of');hi.classList.add('in');
  $('name').value=n;$('w_name').value=n}
@@ -1169,7 +1191,7 @@ $('vName').textContent=V.name||T('สถานที่จัดงาน','The 
 const q=[V.name,V.address].filter(Boolean).join(' ');
 const mapLink=safeUrl(V.mapUrl)||(q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q):'');
 const dirLink=q?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q):'';
-$('addr').innerHTML=`${V.address?`<p>${esc(V.address)}</p>`:''}<div class="addr-acts">${mapLink?`<a class="cta" href="${esc(mapLink)}" target="_blank" rel="noopener">${ic('map')} ${T('เปิดใน Google Maps','Open in Google Maps')}</a>`:''}${dirLink?`<a class="btn2" href="${esc(dirLink)}" target="_blank" rel="noopener">${ic('pin')} ${T('นำทาง','Directions')}</a>`:''}${V.address?`<button type="button" class="btn2" id="copyAddr">${ic('copy')} ${T('คัดลอกที่อยู่','Copy address')}</button>`:''}${safeUrl(V.tour3dUrl)?`<a class="btn2" href="${esc(V.tour3dUrl)}" target="_blank" rel="noopener">${ic('cube')} ${T('ทัวร์เสมือนจริง','Virtual tour')}</a>`:''}</div>${(V.travel||[]).filter(Boolean).length?`<ul class="travel">${V.travel.filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`;
+$('addr').innerHTML=`${V.address?`<p>${esc(V.address)}</p>`:''}<div class="addr-acts">${mapLink?`<a class="cta" href="${esc(mapLink)}" target="_blank" rel="noopener">${ic('map')} ${T('เปิดใน Google Maps','Open in Google Maps')}</a>`:''}${V.address?`<button type="button" class="btn2" id="copyAddr">${ic('copy')} ${T('คัดลอกที่อยู่','Copy address')}</button>`:''}${safeUrl(V.tour3dUrl)?`<a class="btn2" href="${esc(V.tour3dUrl)}" target="_blank" rel="noopener">${ic('cube')} ${T('ทัวร์เสมือนจริง','Virtual tour')}</a>`:''}</div>${(V.travel||[]).filter(Boolean).length?`<ul class="travel">${V.travel.filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`;
 let mapLoad=null;
 if(q){const m=$('map');m.hidden=false;const load=mapLoad=()=>{if(m.firstChild)return;m.innerHTML=`<iframe title="${T('แผนที่','Map of')} ${esc(V.name||'')}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed"></iframe>`};if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){load();io.disconnect()}},{rootMargin:'300px'});io.observe(m)}else load()}
 const ca=$('copyAddr');if(ca)ca.onclick=async()=>{try{await navigator.clipboard.writeText([V.name,V.address].filter(Boolean).join(' '));ca.lastChild.textContent=' '+T('คัดลอกแล้ว','Copied')}catch(e){ca.lastChild.textContent=' '+T('คัดลอกไม่ได้','Couldn’t copy')}};
@@ -1532,7 +1554,7 @@ function thanks(d,res){form.hidden=true;celebrate();const t=$('thanks');const ye
  if(V.name||V.address)rows.push(['pin',T('สถานที่','Venue'),esc(V.name||V.address),V.name&&V.address?esc(V.address):'']);
  if(rows.length){const acts=[];
   if(mapLink)acts.push(`<a class="cta" href="${esc(mapLink)}" target="_blank" rel="noopener">${ic('map')} ${T('ดูแผนที่','View location')}</a>`);
-  if(isISO(C.weddingDate)&&isTime(t0)){acts.push(`<a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${ic('cal')} ${T('เพิ่มใน Google Calendar','Add to Google Calendar')}</a>`);acts.push(`<a class="btn2" href="${icsUrl()}" download="wedding.ics">${ic('cal')} ${T('ไฟล์ปฏิทิน (.ics)','Calendar file (.ics)')}</a>`)}
+  if(isISO(C.weddingDate)&&isTime(t0)){acts.push(`<a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${ic('cal')} ${T('เพิ่มใน Google Calendar','Add to Google Calendar')}</a>`);acts.push(`<a class="btn2" href="${icsUrl()}" download="wedding.ics">${ic('cal')} ${T('ปฏิทิน iPhone และอื่นๆ','iPhone & other calendars')}</a>`)}
   $('essCard').innerHTML=`<div class="ess-rows">${rows.map(([i,k,v,sub])=>`<div class="ess-r"><span class="ess-ic">${ic(i)}</span><p class="ess-k">${k}</p><p class="ess-v">${v}${sub?`<small>${sub}</small>`:''}</p></div>`).join('')}</div>${acts.length?`<div class="ess-acts">${acts.join('')}</div>`:''}`;
   $('essentials').hidden=false}}
 
@@ -1568,7 +1590,7 @@ wform.addEventListener('submit',async e=>{e.preventDefault();if(wSending)return;
   if(NOLINK)res={ok:false,error:'link'};
   else if(!LIVE){btn.innerHTML=`<span class="spin" aria-hidden="true"></span>${T('กำลังส่ง…','Sending…')}`;await new Promise(r=>setTimeout(r,700));res={ok:true,demo:true}}
   else{const paths=[];if(picks.length){prog.hidden=false;for(let i=0;i<picks.length;i++){btn.textContent=`${T('กำลังส่งรูป','Uploading photo')} ${i+1}/${picks.length}…`;bar.style.width=(i/picks.length*100)+'%';try{paths.push(await upload(picks[i].blob))}catch(err){res={ok:false,error:'upload'};break}}bar.style.width='100%'}
-   if(!res){btn.innerHTML=`<span class="spin" aria-hidden="true"></span>${T('กำลังส่ง…','Sending…')}`;res=await rpc('submit_wish',{p_token:TOKEN,p:{name,message:msg,photos:paths,website:$('w_web').value}})}}
+   if(!res){btn.innerHTML=`<span class="spin" aria-hidden="true"></span>${T('กำลังส่ง…','Sending…')}`;res=await rpc('submit_wish',{p_token:TOKEN,p:{name,message:msg,photos:paths,wall:$('w_wall').checked,website:$('w_web').value}})}}
  }catch(err){res={ok:false,error:'network'}}
  wSending=false;btn.disabled=false;btn.textContent=T('ส่งคำอวยพร','Send my wishes');prog.hidden=true;bar.style.width='0';
  if(!res||!res.ok){const x=$('wErr');x.textContent=ERRS[res&&res.error]||ERRS.server;x.hidden=false;return}
