@@ -200,8 +200,14 @@ async function rsvp(s, base) {
   for (const [label, q] of [['card EN', '?pv=1'], ['card TH', '?pv=1&lang=th'], ['card day-of', '?pv=1&day=09:30']]) {
     await s.goto(base + '/rsvp/' + q);
     await sleep(1200); // rose loader
-    await s.evaluate(`document.getElementById('envOpen')?.click()`);
-    await sleep(1600);
+    // first visit in the tab: the letter leaves the envelope and opens as a pop-up card, then "Enter the invitation" lifts the
+    // overlay. Later visits in the same session skip the envelope, so they check that path instead.
+    if (await s.evaluate(`!!document.getElementById('envOpen')`)) {
+      await s.evaluate(`document.getElementById('envOpen').click()`);
+      for (let i = 0; i < 70 && !(await s.evaluate(`!!document.querySelector('#puUi.on')`)); i++) await sleep(100);
+      await s.evaluate(`document.querySelector('#puUi.on') ? document.getElementById('puGo').click() : console.error('the pop-up card never opened')`);
+      await sleep(1100);
+    } else await sleep(400);
     // walk every page so lazy parts (map, 3D, gallery) get a chance to run
     const n = await s.evaluate(`document.querySelectorAll('main section, section.page').length`);
     for (let i = 0; i < n; i++) { await s.evaluate(`(document.querySelectorAll('main section, section.page')[${i}] || {}).scrollIntoView?.()`); await sleep(120); }

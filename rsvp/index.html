@@ -158,13 +158,14 @@ html[lang=th] .env-to{font:300 1.125rem/1.6 var(--f-body)}
 .env-card:focus-visible{outline:2px solid var(--gold);outline-offset:12px}
 .envl{position:relative;display:block;width:100%;aspect-ratio:1.42;perspective:1400px}
 .envl-back{position:absolute;inset:0;border-radius:6px;background:#EEDBC9;box-shadow:0 40px 60px -30px rgba(20,4,9,.75),0 3px 10px -2px rgba(20,4,9,.3),inset 0 0 0 1px rgba(199,164,106,.45)}
-.envl-letter{position:absolute;left:5%;right:5%;top:5%;height:90%;z-index:2;border-radius:3px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:7% 8% 0;text-align:center;box-shadow:inset 0 0 0 1px rgba(199,164,106,.55),inset 0 0 0 7px var(--paper),inset 0 0 0 8px rgba(199,164,106,.3)}
-.envl-letter i.ek{font:italic 400 clamp(.7rem,2.4vw,.9rem)/1.4 var(--f-display);color:var(--ink-2)}
-html[lang=th] .envl-letter i.ek{font:400 clamp(.72rem,2.4vw,.9rem)/1.5 var(--f-body);font-style:normal}
-.envl-letter b{display:flex;flex-direction:column;align-items:center;font:400 clamp(1.7rem,7.4vw,2.8rem)/1.2 var(--f-script);color:var(--cocoa);margin-top:.3em}
-.envl-letter b i{font:italic 400 .45em/1.3 var(--f-display);color:var(--gold-ink)}
-html[lang=th] .envl-letter b{font-size:clamp(1.25rem,5.4vw,2rem);line-height:1.55}
-.envl-letter small{margin-top:.6em;font:400 clamp(.7rem,2.2vw,.85rem) var(--f-display);color:var(--gold-ink);letter-spacing:.18em}
+.envl-letter{container-type:inline-size;position:absolute;left:5%;right:5%;top:5%;height:90%;z-index:2;border-radius:3px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:7% 8% 0;text-align:center;box-shadow:inset 0 0 0 1px rgba(199,164,106,.55),inset 0 0 0 7px var(--paper),inset 0 0 0 8px rgba(199,164,106,.3)}
+/* letter text follows the letter's width (cqw); the vw size before it is for browsers without container units */
+.envl-letter i.ek,.pu-out i.ek{font:italic 400 clamp(.7rem,2.4vw,.9rem)/1.4 var(--f-display);font-size:clamp(.7rem,3.4cqw,.9rem);color:var(--ink-2)}
+html[lang=th] .envl-letter i.ek,html[lang=th] .pu-out i.ek{font:400 clamp(.72rem,2.4vw,.9rem)/1.5 var(--f-body);font-size:clamp(.72rem,3.4cqw,.9rem);font-style:normal}
+.envl-letter b,.pu-out b{display:flex;flex-direction:column;align-items:center;font:400 clamp(1.7rem,7.4vw,2.8rem)/1.2 var(--f-script);font-size:clamp(1.1rem,9.7cqw,2.8rem);color:var(--cocoa);margin-top:.3em}
+.envl-letter b i,.pu-out b i{font:italic 400 .45em/1.3 var(--f-display);color:var(--gold-ink)}
+html[lang=th] .envl-letter b,html[lang=th] .pu-out b{font-size:clamp(1.25rem,5.4vw,2rem);font-size:clamp(.95rem,7cqw,2rem);line-height:1.55}
+.envl-letter small,.pu-out small{margin-top:.6em;font:400 clamp(.7rem,2.2vw,.85rem) var(--f-display);font-size:clamp(.7rem,3.1cqw,.85rem);color:var(--gold-ink);letter-spacing:.18em}
 .envl-pocket{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;filter:drop-shadow(0 -1px 1px rgba(57,37,42,.06))}
 .envl-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d}
 .envl-flap svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:visible}
@@ -177,7 +178,7 @@ html[lang=en] .env-go{letter-spacing:.02em}
 @media (hover:hover){.env-go:hover{background:#fff;transform:translateY(-1px)}}
 .env-go:active{transform:translateY(1px)}
 .env-go:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.env-skip{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));translate:-50% 0;min-height:44px;padding:0 18px;border:0;background:none;color:rgba(251,247,241,.8);font-size:.9375rem;text-decoration:underline;text-underline-offset:.3em;border-radius:999px;z-index:1}
+.env-skip{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));translate:-50% 0;min-height:44px;padding:0 18px;border:0;background:none;color:rgba(251,247,241,.8);font-size:.9375rem;text-decoration:underline;text-underline-offset:.3em;border-radius:999px;z-index:5}
 .env-skip:hover{color:#fff}
 .env-skip:focus-visible{outline-color:var(--gold)}
 @media (prefers-reduced-motion:no-preference){
@@ -185,18 +186,94 @@ html[lang=en] .env-go{letter-spacing:.02em}
   .env-card:hover .envl{animation:nudge .9s var(--ease)}
   .env.open .envl-seal{animation:sealOff .45s var(--ease) forwards}
   .env.open .envl-flap{animation:flapOpen .8s cubic-bezier(.45,0,.2,1) .22s forwards}
-  .env.open .envl-letter{animation:cardUp 1s var(--ease) .8s forwards}
-  .env.open .env-go,.env.open .env-skip,.env.open .env-to{transition:opacity .4s;opacity:0}
+  .env.open .envl-letter{animation:cardUp .95s cubic-bezier(.45,0,.2,1) .7s forwards}
+  .env.open .env-card{animation:envSink 1s var(--ease) .7s forwards}
+  .env.pop .env-card{animation:envAway .6s cubic-bezier(.5,0,.75,.3) forwards}
+  .env.open .env-stage>.env-go,.env.open .env-to{transition:opacity .4s;opacity:0}
+  .env.ready .env-skip{transition:opacity .4s;opacity:0;pointer-events:none}
   .env.done .env-stage{transition:transform .8s var(--ease);transform:scale(1.05)}
 }
 .env.done{opacity:0;pointer-events:none}
 .env.skip{transition-duration:.35s}
-.env.skip .envl *{animation:none!important}
+.env.skip .envl *,.env.skip:not(.pop) .env-card{animation:none!important}
 @keyframes sealBreath{0%,100%{scale:1}50%{scale:1.045}}
 @keyframes nudge{40%{transform:translateY(-4px) rotate(-.6deg)}}
 @keyframes sealOff{to{opacity:0;scale:1.25;translate:-50% -80%}}
 @keyframes flapOpen{0%{transform:rotateX(0);z-index:4}49%{z-index:4}50%{z-index:1}100%{transform:rotateX(180deg);z-index:1}}
-@keyframes cardUp{to{transform:translateY(-52%)}}
+@keyframes cardUp{to{transform:translateY(-107%)}}
+@keyframes envSink{to{transform:translateY(24%)}}
+@keyframes envAway{from{transform:translateY(24%)}to{transform:translateY(62%);opacity:0}}
+
+/* ---- pop-up card: once the letter is out of the envelope it lies back on the table and opens, and a paper wedding scene stands up
+   inside (#pu, drawn by puScene()). One 3D scene: .pu (perspective; placed and scaled by script) > .pu-zoom > .pu-sway (idle drift)
+   > .pu-cam (tilt; --el while dragging) > .pu-spin (turn on the table; --orb) > .pu-base (the card). Every standing layer turns on
+   its own fold line together with the cover, like a real parallel-fold pop-up, and folds flat under it when the card closes. ---- */
+.pu{position:absolute;left:0;top:0;z-index:2;width:var(--w);height:var(--h);transform-origin:0 0;perspective:calc(var(--w) * 2.4);perspective-origin:50% 45%;transition:transform .95s var(--ease);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.pu[hidden]{display:none}
+.pu.ready{cursor:grab}.pu.drag{cursor:grabbing}
+.pu-zoom,.pu-sway,.pu-cam,.pu-spin,.pu-base,.pu-cover{position:absolute;inset:0;transform-style:preserve-3d}
+.pu-zoom{transition:transform .8s var(--ease)}
+.env.done .pu-zoom{transform:scale(1.07)}
+.pu.ready .pu-sway{animation:puSway 11s ease-in-out infinite}
+.pu.drag .pu-sway{animation-play-state:paused}
+.pu-cam{transition:transform 1.05s cubic-bezier(.3,.75,.25,1)}
+.pu.tilt .pu-cam{transform:translateY(calc(var(--h) * .4)) rotateX(calc(56deg + var(--el,0deg)))}
+.pu-spin{transform:rotateZ(var(--orb,0deg))}
+.pu.ready .pu-cam,.pu.ready .pu-spin{transition:transform .9s cubic-bezier(.22,1.2,.36,1)}
+.pu.drag .pu-cam,.pu.drag .pu-spin{transition:none}
+.pu-shadow{position:absolute;inset:-12% -9%;transform:translate3d(0,8%,-2px);background:radial-gradient(closest-side,rgba(16,2,7,.55),rgba(16,2,7,.25) 62%,rgba(16,2,7,0));transition:transform 1.05s var(--ease)}
+.pu.tilt .pu-shadow{transform:translate3d(0,2%,-2px)}
+/* the inside of the card: ivory paper, an aisle runner with petals, a pool of light, soft shadows where the paper stands */
+.pu-floor{position:absolute;inset:0;overflow:hidden;border-radius:3px;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(199,164,106,.55),inset 0 0 0 7px var(--paper),inset 0 0 0 8px rgba(199,164,106,.3)}
+.pu-floor i{position:absolute;display:block}
+.pu-aisle{left:41%;width:18%;top:8%;bottom:0;background:linear-gradient(90deg,rgba(199,164,106,.8) 0 1px,transparent 1px calc(100% - 1px),rgba(199,164,106,.8) calc(100% - 1px)),linear-gradient(#E6C3BF,#EDD3CF 70%,#F1DCD8)}
+.pu-pt{width:5%;aspect-ratio:1.2;background:center/contain no-repeat;rotate:var(--r);opacity:.92}
+.pu-pool{left:10%;right:10%;top:0;height:50%;background:radial-gradient(50% 55% at 50% 22%,rgba(255,226,186,.62),rgba(255,226,186,0) 72%);opacity:0;transition:opacity 1.2s .45s}
+.pu-ao{left:0;right:0;top:0;height:15%;background:linear-gradient(rgba(70,18,30,.24),rgba(70,18,30,0));opacity:0;transition:opacity .8s}
+.pu-cs{top:calc(var(--d) * 100% - 5.5%);height:5.5%;background:radial-gradient(50% 100% at 50% 100%,rgba(70,18,30,.32),rgba(70,18,30,0) 72%);opacity:0;transition:opacity .6s}
+.pu.open .pu-pool,.pu.open .pu-ao,.pu.open .pu-cs{opacity:1}
+.pu.open .pu-cs{transition:opacity .9s calc(var(--i) * 80ms + .45s)}
+/* standing layers: lie flat toward the front edge while closed, turn up on their fold line as the card opens */
+.pu-l{position:absolute;left:calc(50% - var(--lw) * 50%);width:calc(var(--lw) * 100%);top:calc(var(--d) * 100%);height:calc(var(--la) * 100%);transform-origin:50% 0;transform-style:preserve-3d;transform:translateZ(calc(var(--i) * .7px + .7px)) rotateX(0deg);transition:transform .5s cubic-bezier(.55,0,.8,.3) calc((3 - var(--i)) * 40ms)}
+.pu.open .pu-l{transform:translateZ(calc(var(--i) * .7px + .7px)) rotateX(96deg);transition:transform 1.05s cubic-bezier(.3,1.1,.5,1) calc(var(--i) * 80ms + .14s)}
+.pu-f{position:absolute;inset:0;transform:rotateX(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pu-f img{position:absolute;display:block;height:auto;pointer-events:none;-webkit-user-drag:none}
+.pu-f svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pu-nm{position:absolute;left:4%;right:4%;top:38%;margin:0;text-align:center;white-space:nowrap;font:400 calc(var(--w) * .068)/1.25 var(--f-script);color:var(--cocoa)}
+.pu-nm i{font:italic 400 .5em var(--f-display);color:var(--gold-ink);vertical-align:.2em}
+html.th-names .pu-nm{top:33%;font-size:calc(var(--w) * .05);line-height:1.55}
+.pu-dt{position:absolute;left:0;right:0;top:74%;margin:0;text-align:center;font:400 calc(var(--w) * .029)/1 var(--f-display);letter-spacing:.2em;color:var(--gold-ink)}
+/* the cover: the letter's face outside, a blush backdrop with warm string lights inside */
+.pu-cover{transform-origin:50% 0;transform:translateZ(4px) rotateX(0deg);transition:transform .62s cubic-bezier(.5,0,.75,.25) .14s}
+.pu.open .pu-cover{transform:translateZ(4px) rotateX(96deg);transition:transform 1.15s cubic-bezier(.3,1.06,.45,1)}
+.pu-out,.pu-in{position:absolute;inset:0;overflow:hidden;border-radius:3px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pu-out{container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(var(--w) * .0778) calc(var(--w) * .0889) 0;text-align:center;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(199,164,106,.55),inset 0 0 0 7px var(--paper),inset 0 0 0 8px rgba(199,164,106,.3)}
+.pu-in{transform:rotateX(180deg);background:linear-gradient(#EECFC9,#F6E3DD 45%,#FFF9F4);box-shadow:inset 0 0 0 1px rgba(199,164,106,.6),inset 0 0 0 8px rgba(255,249,244,.35),inset 0 0 0 9px rgba(199,164,106,.3)}
+.pu-in::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(44,9,17,.55),rgba(44,9,17,.3));transition:opacity .6s .1s}
+.pu.open .pu-in::after{opacity:0;transition:opacity 1.1s .2s}
+.pu-glow{position:absolute;left:6%;right:6%;top:16%;bottom:-12%;background:radial-gradient(50% 55% at 50% 64%,rgba(255,236,204,.95),rgba(255,236,204,0) 70%);opacity:0;transition:opacity 1.2s .4s}
+.pu.open .pu-glow{opacity:1}
+.pu-in svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pu-bulb{position:absolute;width:2.6%;aspect-ratio:1;translate:-50% -12%}
+.pu-bulb::before,.pu-bulb::after{content:'';position:absolute;border-radius:50%}
+.pu-bulb::before{inset:-170%;background:radial-gradient(closest-side,rgba(255,214,145,.75),rgba(255,214,145,0));opacity:0;transition:opacity .8s .55s}
+.pu-bulb::after{inset:0;background:radial-gradient(circle at 42% 38%,#FFFDF2,#F7D896 58%,#C9A363);box-shadow:0 1px 1px rgba(90,50,10,.3)}
+.pu.open .pu-bulb::before{opacity:1}
+.pu.ready .pu-bulb::before{animation:puTwinkle 3.4s ease-in-out var(--dl) infinite}
+.pu-fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+/* once the card stands open: enter, open it again, and a quiet hint that it can be turned */
+.pu-ui{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;width:min(100% - 40px,420px);translate:-50% 10px;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),translate .4s var(--ease),visibility 0s .4s}
+.pu-ui.on{translate:-50% 0;opacity:1;visibility:visible;transition:opacity .6s var(--ease),translate .6s var(--ease),visibility 0s}
+.pu-again{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:var(--r-pill);background:none;color:rgba(251,247,241,.88);font:400 .9375rem/1.2 var(--f-body);cursor:pointer}
+.pu-again svg{width:18px;height:18px;flex:none}
+@media (hover:hover){.pu-again:hover{color:#fff}}
+.pu-again:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pu-hint{margin:0;color:rgba(251,247,241,.66);font-size:.8125rem;line-height:1.5;text-align:center;transition:opacity .6s}
+.pu-hint.gone{opacity:0}
+@media (max-height:520px){.pu-ui{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 12px;bottom:calc(8px + env(safe-area-inset-bottom))}.pu-hint{display:none}}
+@keyframes puSway{0%,100%{transform:none}25%{transform:rotateY(2deg) rotateX(-.5deg)}75%{transform:rotateY(-2deg) rotateX(.5deg)}}
+@keyframes puTwinkle{0%,100%{opacity:1}50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.pu,.pu *{transition:none!important;animation:none!important}}
 
 /* ---- preview banner and notes the couple sees, guests never do ---- */
 .demo{margin-top:var(--nav-h);padding:10px 20px;background:#FFF6E2;color:#6B5323;font-size:.875rem;line-height:1.55;text-align:center;border-bottom:1px solid #EAD8A6;position:relative;z-index:2}
@@ -796,13 +873,20 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
         <span class="envl-back"></span>
         <span class="envl-letter"><i class="ek">ขอเชิญร่วมงานมงคลสมรส</i><b id="envNames"></b><small id="envDate"></small></span>
         <svg class="envl-pocket" viewBox="0 0 142 100" preserveAspectRatio="none"><path d="M0 1.5 68 56 0 100Z" fill="#F3E7DE"/><path d="M142 1.5 74 56 142 100Z" fill="#F3E7DE"/><path d="M0 100 71 45 142 100Z" fill="#F8ECE1"/><path d="M1 99.5 71 45.5 141 99.5" fill="none" stroke="#C7A46A" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".75"/><path d="M1 2 67.5 55.5M141 2 74.5 55.5" fill="none" stroke="#C7A46A" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".35"/></svg>
-        <span class="envl-flap"><svg class="f-out" viewBox="0 0 142 60" preserveAspectRatio="none"><path d="M0 0H142L74 57.5Q71 60 68 57.5Z" fill="#F1DFCE"/><path d="M1 .5 68 57.5Q71 60 74 57.5L141 .5" fill="none" stroke="#C7A46A" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".8"/></svg><svg class="f-in" viewBox="0 0 142 60" preserveAspectRatio="none"><path d="M0 0H142L74 57.5Q71 60 68 57.5Z" fill="#E9D2BE"/></svg></span>
+        <span class="envl-flap"><svg class="f-out" viewBox="0 0 142 60" preserveAspectRatio="none"><path d="M0 0H142L74 57.5Q71 60 68 57.5Z" fill="#F1DFCE"/><path d="M1 .5 68 57.5Q71 60 74 57.5L141 .5" fill="none" stroke="#C7A46A" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".8"/></svg><svg class="f-in" viewBox="0 0 142 60" preserveAspectRatio="none"><path d="M0 60H142L74 2.5Q71 0 68 2.5Z" fill="#E9D2BE"/></svg></span>
         <span class="envl-seal" id="envSeal"></span>
       </span>
     </button>
     <button type="button" class="env-go" id="envGo">เปิดการ์ดเชิญ</button>
   </div>
   <button type="button" class="env-skip" id="envSkip">ข้ามไปที่การ์ด</button>
+  <div class="pu" id="pu" aria-hidden="true" hidden></div>
+  <canvas class="pu-fx" id="puFx" aria-hidden="true"></canvas>
+  <div class="pu-ui" id="puUi">
+    <button type="button" class="env-go" id="puGo">เข้าสู่การ์ดเชิญ</button>
+    <button type="button" class="pu-again" id="puAgain"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>เปิดการ์ดอีกครั้ง</span></button>
+    <p class="pu-hint" id="puHint">ลากการ์ดเพื่อเอียงดูได้รอบด้าน</p>
+  </div>
 </div>
 <div class="demo" id="demo" hidden>ตัวอย่างการ์ดเชิญ · คำตอบจากหน้านี้จะยังไม่ถูกส่ง กรอบสีครีมคือคำแนะนำที่แขกจะไม่เห็น</div>
 
@@ -1076,7 +1160,7 @@ const DICT={'ถึง แขกคนสำคัญของเรา':'To our
  'ส่งคำตอบ':'Send my reply','ฝากคำอวยพรและรูปความทรงจำ':'Wishes & memories','มีรูปที่เคยถ่ายด้วยกัน หรืออยากบอกอะไรถึงเรา ฝากไว้ตรงนี้ได้เลย ถ้าคุณอนุญาต เราจะขึ้นคำอวยพรบนจอในวันงานด้วย':'Have a photo of us together, or something you’d like to tell us? Leave it here. If you’re happy for us to, we’ll show it on the screen at the wedding.',
  'ชื่อของคุณ':'Your name','คำอวยพร':'Your wishes','เช่น ขอให้รักกันแบบนี้ไปนานๆ':'e.g. Wishing you a lifetime of this kind of love','รูปความทรงจำ':'Memory photos','(ไม่บังคับ สูงสุด 3 รูป)':'(optional, up to 3)','ส่งคำอวยพร':'Send my wishes','แสดงคำอวยพรและรูปนี้บนจอในวันงาน':'Show my wishes and photos on the screen at the wedding',
  'ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา':'Thank you for being part of our story','กลับไปหน้าแรกของการ์ด':'Back to the beginning','รูปภาพ':'Photo','ก่อนหน้า':'Previous','ถัดไป':'Next','ปิด':'Close','ติดต่อฉุกเฉินในวันงาน':'Emergency contacts on the day','หลงทาง มาสาย หรือมีเรื่องด่วน โทรหาคนเหล่านี้ได้เลย':'Lost, running late or need a hand? Call one of us here.','คำถามที่แขกมักถาม':'Good to know','การเดินทาง':'Getting there','เขียนรายละเอียดที่จอดรถ รถไฟฟ้า เรือ หรือที่พัก ได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด ช่องที่เว้นว่างจะไม่แสดง':'Add parking, train, boat or hotel details in the app › Invitation › Card wording. Empty ones stay hidden.',
- 'ข้ามไปที่การ์ด':'Skip intro','ใส่คำตอบเรื่องที่จอดรถ เด็ก หรืออื่นๆ ได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น':'Answer parking, children and other questions in the app › Invitation › Card wording. Questions without an answer stay hidden from guests.','ใส่ชื่อและเบอร์ผู้ติดต่อฉุกเฉินได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด (ใส่เบอร์แล้วจึงจะแสดง)':'Add emergency contacts in the app › Invitation › Card wording (shown once a phone number is in).','เมนู':'Menu','ส่วนต่างๆ ของการ์ด':'Sections of the invitation','ธีมและการแต่งกาย':'Theme & dress code','เดินชมสถานที่แบบ 3 มิติ':'Walk through the venue in 3D',
+ 'ข้ามไปที่การ์ด':'Skip intro','เข้าสู่การ์ดเชิญ':'Enter the invitation','เปิดการ์ดอีกครั้ง':'Open it again','ลากการ์ดเพื่อเอียงดูได้รอบด้าน':'Drag the card to look around','ใส่คำตอบเรื่องที่จอดรถ เด็ก หรืออื่นๆ ได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น':'Answer parking, children and other questions in the app › Invitation › Card wording. Questions without an answer stay hidden from guests.','ใส่ชื่อและเบอร์ผู้ติดต่อฉุกเฉินได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด (ใส่เบอร์แล้วจึงจะแสดง)':'Add emergency contacts in the app › Invitation › Card wording (shown once a phone number is in).','เมนู':'Menu','ส่วนต่างๆ ของการ์ด':'Sections of the invitation','ธีมและการแต่งกาย':'Theme & dress code','เดินชมสถานที่แบบ 3 มิติ':'Walk through the venue in 3D',
  'ดูว่าแต่ละช่วงของงานจัดที่มุมไหน แตะชื่อโซนเพื่อเข้าไปเดินชมด้านใน':'See where each part of the day happens. Tap a zone to walk inside.','ขั้นตอนการตอบรับ':'Reply steps','คำตอบ':'Reply','รายละเอียด':'Details','ยืนยัน':'Confirm',
  'ข้อมูลของคุณ':'Your details','อีกนิดเดียว':'Almost done','การตอบรับ':'Attendance','แตะเลือกคำตอบของคุณ':'Tap to choose your reply','เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดี':'So we can save you a seat and plan the food','ตรวจอีกครั้ง แล้วส่งคำตอบถึงเรา':'Check it over, then send it to us','การ์ดเชิญพิเศษสำหรับคุณ':'A special invitation for you','เปิดการ์ดเชิญ':'Open invitation','ข้อมูลงาน':'The essentials','ย้อนกลับ':'Back','ต่อไป':'Continue','กำลังส่งคำตอบของคุณ…':'Sending your reply…','กลับขึ้นด้านบน':'Back to top'};
 function translatePage(){if(!EN)return;const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
@@ -1411,12 +1495,92 @@ else{
  // no auto-focus (it drew a box round the envelope on load); the first Tab or Enter goes to the envelope instead
  const envKey=e=>{if(!env.isConnected||env.classList.contains('open')){removeEventListener('keydown',envKey,true);return}if(env.contains(document.activeElement))return;if(e.key==='Tab'){e.preventDefault();btn.focus({preventScroll:true})}else if(e.key==='Enter'||e.key===' '){e.preventDefault();btn.click()}};
  addEventListener('keydown',envKey,true);
- const openEnv=skip=>{if(env.classList.contains('open'))return;const fast=REDUCE||skip;env.classList.add('open');if(skip)env.classList.add('skip');
-  try{MUSIC.auto()}catch(e){}try{if(!fast&&navigator.vibrate)navigator.vibrate([12,60,20])}catch(e){}try{sessionStorage.setItem('inv-open','1')}catch(e){}
-  if(!fast)setTimeout(()=>celebrate(26),1150);
-  setTimeout(()=>{env.classList.add('done');root.classList.remove('env-lock');lockShell(false);scrollTo(0,0);startPages();$('names').focus({preventScroll:true})},fast?0:1700);
-  setTimeout(()=>env.remove(),fast?450:2500)};
- btn.onclick=()=>openEnv(false);$('envGo').onclick=()=>openEnv(false);$('envSkip').onclick=()=>openEnv(true)}
+ /* after the envelope: the letter becomes a pop-up card (#pu) that lies back on the table and opens; a paper wedding scene stands up
+    inside and gold foil and paper hearts burst (FX). "Enter the invitation" lifts the overlay, "Open it again" closes and reopens the
+    card, dragging turns it on the table. "Skip intro" works at any point; reduced motion goes straight in, as before. */
+ const pu=$('pu'),puUi=$('puUi'),timers=[],later=(f,ms)=>timers.push(setTimeout(f,ms));let W=0,H=0,entered=false,busy=false,drag=null;
+ const puScene=letter=>{
+  const im=(f,css)=>`<img src="img/${f}" alt="" draggable="false" decoding="async" style="${css}">`;
+  const L=(i,d,a,w,body)=>`<div class="pu-l" style="--i:${i};--d:${d};--la:${a};--lw:${w}"><div class="pu-f">${body}</div></div>`;
+  const cs=(i,d,x,w)=>`<i class="pu-cs" style="--i:${i};--d:${d};left:${x}%;width:${w}%"></i>`;
+  const bulbs=[];[[5,8,27.5,24,50,8],[50,8,72.5,24,95,8]].forEach(([x0,y0,qx,qy,x1,y1],j)=>{for(let k=1;k<6;k++){const t=k/6,u=1-t;
+   bulbs.push(`<i class="pu-bulb" style="left:${(u*u*x0+2*u*t*qx+t*t*x1).toFixed(2)}%;top:${(u*u*y0+2*u*t*qy+t*t*y1).toFixed(2)}%;--dl:${(-(j*5+k)*.61).toFixed(2)}s"></i>`)}});
+  const petals=[[44,30,-20,2],[52,41,35,1],[46,53,-60,3],[53,64,15,2],[43,75,80,1],[51,87,-35,3],[33,60,40,3],[63,48,-10,1],[60,82,55,2]]
+   .map(([x,y,r,p])=>`<i class="pu-pt" style="left:${x}%;top:${y}%;--r:${r}deg;background-image:url(img/petal-${p}.webp)"></i>`).join('');
+  const paper=id=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF9"/><stop offset="1" stop-color="#F2E4D9"/></linearGradient></defs>`;
+  const line='stroke="#C7A46A" vector-effect="non-scaling-stroke"';
+  // a rose arch at the back, flower stands at the sides, the names on a plaque with the rings, roses along the front
+  const arch=`<svg viewBox="0 0 142 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${paper('puPA')}<path d="M18 100V52A53 40 0 0 1 124 52V100ZM29 100V52A42 30 0 0 1 113 52V100Z" fill="url(#puPA)" fill-rule="evenodd" ${line} stroke-width="1"/><path d="M23.5 100V52A47.5 35 0 0 1 118.5 52V100" fill="none" ${line} stroke-width=".7" opacity=".6"/></svg>`
+   +im('rose-head.webp','width:22%;left:39%;top:1.4%')+im('rose-head.webp','width:15%;left:16.9%;top:18.8%;rotate:-14deg')+im('rose-head.webp','width:15%;left:68.1%;top:18.8%;rotate:14deg')
+   +im('rose.webp','width:17%;left:8%;top:59%')+im('rose.webp','width:17%;left:75%;top:59%;scale:-1 1');
+  const stands=im('deco/bouquet.webp','width:24.8%;left:5%;top:3%;transform-origin:50% 100%;rotate:-4deg')+im('deco/bouquet.webp','width:24.8%;right:5%;top:3%;transform-origin:50% 100%;scale:-1 1;rotate:4deg');
+  const dt=isISO(C.weddingDate)?C.weddingDate.split('-').reverse().join(' · '):'';
+  const plaque=`<svg viewBox="0 0 206 100" preserveAspectRatio="none" aria-hidden="true">${paper('puPP')}<path d="M10 100V36Q10 27 19 27H76Q88 27 94 19Q103 8 112 19Q118 27 130 27H187Q196 27 196 36V100Z" fill="url(#puPP)" ${line} stroke-width="1"/><path d="M16 100V39Q16 33 22 33H78Q91 33 97 25Q103 17 109 25Q115 33 128 33H184Q190 33 190 39V100" fill="none" ${line} stroke-width=".7" opacity=".6"/></svg>`
+   +im('deco/rings.webp','width:22%;left:39%;top:2%')+`<p class="pu-nm"><span>${esc(C.nameA)}</span> <i>&amp;</i> <span>${esc(C.nameB)}</span></p>`+(dt?`<p class="pu-dt">${dt}</p>`:'');
+  const front=im('rose-head.webp','width:11.5%;left:3%;top:6%')+im('rose-head.webp','width:8%;left:11.5%;top:34%')+im('petal-2.webp','width:3%;left:18.5%;top:66%;rotate:30deg')
+   +im('rose-head.webp','width:11.5%;right:3%;top:6%;scale:-1 1')+im('rose-head.webp','width:8%;right:11.5%;top:34%;scale:-1 1')+im('petal-3.webp','width:3%;right:18.5%;top:66%;rotate:-40deg');
+  return `<div class="pu-zoom"><div class="pu-sway"><div class="pu-cam"><div class="pu-spin"><div class="pu-base"><i class="pu-shadow"></i>
+   <div class="pu-floor"><i class="pu-pool"></i><i class="pu-aisle"></i>${petals}<i class="pu-ao"></i>${cs(0,.12,12,76)}${cs(1,.32,1,26)}${cs(1,.32,73,26)}${cs(2,.52,22,56)}${cs(3,.78,3,22)}${cs(3,.78,75,22)}</div>
+   ${L(0,.12,.8,.8,arch)}${L(1,.32,.6,1,stands)}${L(2,.52,.4,.58,plaque)}${L(3,.78,.18,1,front)}
+   <div class="pu-cover"><div class="pu-out">${letter}</div><div class="pu-in"><i class="pu-glow"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M5 8Q27.5 24 50 8Q72.5 24 95 8" fill="none" stroke="#B48E55" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".85"/></svg>${bulbs.join('')}</div></div>
+  </div></div></div></div></div>`};
+ /* confetti: gold foil that flashes as it turns, paper hearts and squares in the card's colours; one canvas, stops when the last piece lands */
+ const FX=(()=>{const cv=$('puFx');let cx=null,ps=[],raf=0,last=0;
+  const PAPER=['#7D2638','#A34D5B','#E9C3C0','#FFFDFA'],HEART=['#7D2638','#A34D5B','#C98F91'];
+  const heart=(c,s)=>{c.beginPath();c.moveTo(0,s*.3);c.bezierCurveTo(-s*.55,-s*.05,-s*.5,-s*.55,0,-s*.25);c.bezierCurveTo(s*.5,-s*.55,s*.55,-s*.05,0,s*.3);c.fill()};
+  const step=now=>{const dt=Math.min(.05,(now-last)/1000),w=innerWidth,h=innerHeight;last=now;cx.clearRect(0,0,w,h);
+   ps=ps.filter(p=>p.t<p.life&&p.y<h+30);
+   for(const p of ps){p.t+=dt;const k=Math.exp(-3.1*dt);p.vx*=k;p.vy=p.vy*k+760*dt;p.x+=(p.vx+Math.sin(p.t*p.w+p.ph)*42)*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;p.fl+=p.vf*dt;
+    const f=Math.cos(p.fl);cx.save();cx.globalAlpha=Math.max(0,Math.min(1,(p.life-p.t)/.6,p.t/.06));cx.translate(p.x,p.y);cx.rotate(p.rot);cx.scale(1,f||.02);
+    if(p.k===0){const a=Math.abs(f);cx.fillStyle=a>.7?'#F8E6B0':a>.35?'#D8B571':'#A98242';cx.fillRect(-p.s/2,-p.s*.32,p.s,p.s*.64)}
+    else{cx.fillStyle=p.c;if(p.k===1)heart(cx,p.s);else cx.fillRect(-p.s/2,-p.s*.4,p.s,p.s*.8)}
+    cx.restore()}
+   raf=ps.length?requestAnimationFrame(step):0;if(!raf)cx.clearRect(0,0,w,h)};
+  return{burst(el){if(REDUCE||!cv||!cv.getContext)return;const d=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;
+    if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+    cx=cv.getContext('2d');if(!cx)return;cx.setTransform(d,0,0,d,0,0);
+    const r=el.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height*.45,n=w<640?72:120,sc=Math.max(.75,Math.min(1.25,h/820));
+    for(let i=0;i<n;i++){const wide=Math.random()<.3,a=(-90+(Math.random()*2-1)*(wide?62:30))*Math.PI/180,v=(560+Math.random()*640)*sc,k=Math.random()<.5?0:Math.random()<.55?1:2;
+     ps.push({k,x:ox+(Math.random()*2-1)*r.width*.2,y:oy+(Math.random()*2-1)*r.height*.08,vx:Math.cos(a)*v,vy:Math.sin(a)*v,rot:Math.random()*6.3,vr:(Math.random()*2-1)*6,
+      fl:Math.random()*6.3,vf:5+Math.random()*9,w:2+Math.random()*3,ph:Math.random()*6.3,s:(k===1?9:7)+Math.random()*4,c:(k===1?HEART:PAPER)[Math.random()*(k===1?3:4)|0],life:3.4+Math.random()*1.2,t:0})}
+    if(!raf){last=performance.now();raf=requestAnimationFrame(step)}},
+   stop(){ps=[];if(raf)cancelAnimationFrame(raf);raf=0;if(cx)cx.clearRect(0,0,innerWidth,innerHeight)}}})();
+ pu.innerHTML=puScene(env.querySelector('.envl-letter').innerHTML.replace(/ id="[^"]*"/g,''));
+ // the open card sits between the top bar and the buttons, as large as the screen allows
+ const place=()=>{if(!W)return;const vw=innerWidth,vh=innerHeight,nav=parseFloat(getComputedStyle(root).getPropertyValue('--nav-h'))||64,
+   top=nav+16,bot=vh-(puUi.offsetHeight||120)-Math.max(18,vh*.03),s=Math.max(.45,Math.min(1.3,(vw-24)/(W*1.15),(bot-top)/(H*1.63)));
+  pu.style.transform=`translate(${((vw-W*s)/2).toFixed(1)}px,${(top+(bot-top-H*s)/2).toFixed(1)}px) scale(${s.toFixed(3)})`};
+ const keyEsc=e=>{if(e.key==='Escape'&&env.classList.contains('ready'))enter(false)};
+ const enter=fast=>{if(entered)return;entered=true;timers.forEach(clearTimeout);FX.stop();removeEventListener('resize',place);removeEventListener('keydown',keyEsc);
+  env.classList.add('open','done');if(fast)env.classList.add('skip');
+  root.classList.remove('env-lock');lockShell(false);scrollTo(0,0);startPages();$('names').focus({preventScroll:true});
+  if(!fast)setTimeout(()=>celebrate(16),200);
+  setTimeout(()=>env.remove(),fast?450:900)};
+ const fit=()=>{const n=pu.querySelector('.pu-nm');if(n&&n.scrollWidth>n.clientWidth+1)n.style.fontSize=(parseFloat(getComputedStyle(n).fontSize)*n.clientWidth/n.scrollWidth).toFixed(1)+'px'};
+ // the letter has just cleared the envelope: the card takes its exact place, then glides to the middle, lies back and opens
+ const popUp=()=>{const L=env.querySelector('.envl-letter'),r=L&&L.getBoundingClientRect();if(!r||!r.width){enter(false);return}
+  W=r.width;H=r.height;pu.style.cssText=`--w:${W}px;--h:${H}px;transition:none;transform:translate(${r.left}px,${r.top}px)`;
+  pu.hidden=false;L.style.visibility='hidden';env.classList.add('pop');env.querySelector('.env-stage').inert=true;fit();pu.getBoundingClientRect();
+  pu.style.transition='';place();addEventListener('resize',place);pu.classList.add('tilt');
+  later(()=>pu.classList.add('open'),650);
+  later(()=>{FX.burst(pu);try{navigator.vibrate&&navigator.vibrate(14)}catch(e){}},1350);
+  later(()=>{pu.classList.add('ready');env.classList.add('ready');puUi.classList.add('on');$('envSkip').inert=true;$('puGo').focus({preventScroll:true});later(()=>$('puHint').classList.add('gone'),7000)},1750)};
+ const openEnv=skip=>{if(env.classList.contains('open'))return;
+  try{MUSIC.auto()}catch(e){}try{sessionStorage.setItem('inv-open','1')}catch(e){}
+  if(REDUCE||skip){enter(true);return}
+  env.classList.add('open');try{navigator.vibrate&&navigator.vibrate([12,60,20])}catch(e){}
+  later(popUp,1700)};
+ $('puAgain').onclick=()=>{if(busy||entered||!pu.classList.contains('ready'))return;busy=true;pu.classList.remove('open');
+  later(()=>pu.classList.add('open'),720);later(()=>FX.burst(pu),1420);later(()=>{busy=false},1900)};
+ // drag the open card to turn it on the table (--orb) and look from higher or lower (--el); it settles back when let go
+ pu.addEventListener('pointerdown',e=>{if(!pu.classList.contains('ready')||e.button>0)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};try{pu.setPointerCapture(e.pointerId)}catch(_){}pu.classList.add('drag')});
+ pu.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  pu.style.setProperty('--orb',Math.max(-34,Math.min(34,-dx*.22)).toFixed(2)+'deg');pu.style.setProperty('--el',Math.max(-14,Math.min(10,-dy*.09)).toFixed(2)+'deg');
+  if(Math.abs(dx)+Math.abs(dy)>12)$('puHint').classList.add('gone')});
+ const drop=e=>{if(!drag||e.pointerId!==drag.id)return;drag=null;pu.classList.remove('drag');pu.style.removeProperty('--orb');pu.style.removeProperty('--el')};
+ pu.addEventListener('pointerup',drop);pu.addEventListener('pointercancel',drop);addEventListener('keydown',keyEsc);
+ btn.onclick=()=>openEnv(false);$('envGo').onclick=()=>openEnv(false);$('puGo').onclick=()=>enter(false);
+ $('envSkip').onclick=()=>env.classList.contains('open')?enter(true):openEnv(true)}
 
 if(isISO(C.rsvpBy)&&todayBKK()<=C.rsvpBy){const b=$('coverBy');b.hidden=false;b.textContent=T(`กรุณาตอบรับภายใน ${thaiShort(C.rsvpBy)}`,`Kindly reply by ${thaiShort(C.rsvpBy)}`)}
 if(isISO(C.rsvpBy)){$('rsvpBy').textContent=T(`รบกวนตอบภายใน ${thaiShort(C.rsvpBy)} เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดี`,`Kindly reply by ${thaiShort(C.rsvpBy)} so we can plan seats and food just right.`);if(todayBKK()>C.rsvpBy){const n=$('closedNote');n.hidden=false;n.textContent=T('เลยกำหนดตอบรับแล้ว แต่ยังส่งคำตอบได้ หากมีการเปลี่ยนแปลงรบกวนแจ้งเราโดยตรงด้วย','The RSVP date has passed, but you can still reply. If anything changes, please also tell us directly.')}}else $('rsvpBy').hidden=true;
