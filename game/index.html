@@ -532,8 +532,20 @@ function demoLive(){const g=GAME,n=g.questions.length,now=Date.now();if(!LD)LD={
  return r}
 async function liveFetch(){if(LIVE_DEMO)return demoLive();const me=lgMe(),t=Date.now();const j=await rpc('game_live',{p_token:TOKEN,p_play:me&&me.play||null});if(j&&j.now)LG.off=j.now-Math.round((t+Date.now())/2);return j}
 function liveGame(j){setNames(j.nameA,j.nameB);GAME={open:true,title:j.title||'',prize:j.prize||'',questions:GAME&&LIVE_DEMO?GAME.questions:[]};setTitle()}
-function liveStart(j){liveGame(j);LG.st=j;LG.key='';document.body.classList.add('lg-on');if(!LG.poll)LG.poll=setInterval(livePoll,LIVE_DEMO?500:1500);if(!LG.tick)LG.tick=setInterval(lgClock,200);lgShow()}
+function liveStart(j){liveGame(j);LG.st=j;LG.key='';document.body.classList.add('lg-on');if(!LG.poll)lgSched(LIVE_DEMO?500:1500);if(!LG.tick)LG.tick=setInterval(lgClock,200);lgShow()}
 function liveStop(){clearInterval(LG.poll);clearInterval(LG.tick);LG.poll=LG.tick=0;LG.key='';LG.sent={};document.body.classList.remove('lg-on')}
+/* Polling paces itself so a full room stays light on the server: every 1.5 s in the lobby and on the reveal (the next
+   question must reach every phone at once, speed earns points), every 3 s while a question runs and then right when its
+   time is up, 5 s on the final screen or when the guest switches to another app, and slower after errors. ±15% jitter
+   keeps phones from asking in step. LG.poll holds the timer and doubles as the "live mode on" flag. */
+function lgNext(){if(LIVE_DEMO)return 500;const s=LG.st;let ms=1500;
+ if(LG.bad)ms=LG.bad>1?6000:3000;
+ else if(document.hidden)ms=5000;
+ else if(s&&s.phase==='q'){const left=(s.t1||0)-(Date.now()+LG.off);ms=left>3500?3000:left>0?left+250:1000}
+ else if(s&&s.phase==='end')ms=5000;
+ return Math.round(ms*(.85+Math.random()*.3))}
+function lgSched(ms){clearTimeout(LG.poll);LG.poll=setTimeout(async()=>{await livePoll();if(LG.poll)lgSched(lgNext())},ms)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&LG.poll)lgSched(60)});
 async function livePoll(){if(LG.busy)return;LG.busy=true;let j=null;try{j=await liveFetch()}catch(e){}LG.busy=false;
  if(!j||!j.ok){LG.bad++;lgNet();return}LG.bad=0;lgNet();if(!j.on){liveStop();toast(T('ห้องเล่นพร้อมกันปิดแล้ว','The live game has closed'));load();return}LG.st=j;lgShow()}
 function lgNet(){let n=document.querySelector('.lg-net');if(LG.bad<3){if(n)n.remove();return}if(!n){n=document.createElement('p');n.className='lg-net';n.setAttribute('role','status');n.textContent=T('สัญญาณหลุด กำลังต่อใหม่…','Connection lost, reconnecting…');document.body.appendChild(n)}}

@@ -81,7 +81,7 @@ window.RSVP_CONFIG = {
       { hex: '#C7A46A', name: 'แชมเปญโกลด์' },
       { hex: '#A8B5A0', name: 'เขียวเสจ' }
     ],
-    dressCode: 'โทนชมพูอ่อน ครีม หรือพาสเทล',
+    dressCode: 'Smart chic โทนพาสเทลหรือสีกลางๆ เช่น ชมพูอ่อน ครีม แชมเปญ',
     avoid: '',             // เช่น 'ขอเลี่ยงชุดสีขาวล้วนและสีดำล้วน'
     // ภาพตัวอย่างการแต่งกาย (เว้นว่าง = ใช้ภาพวาดชุดแบบเดิม) imageNarrow = ภาพที่ครอปให้พอดีจอมือถือ
     image: 'img/dress-code.webp',
@@ -98,11 +98,12 @@ window.RSVP_CONFIG = {
   //   pos     จุดที่ให้อยู่กลางกรอบเมื่อรูปถูกครอป เช่น 'center 30%' (ตัวเลขน้อย = เลื่อนขึ้นไปทางด้านบนของรูป)
   // ภาษาอังกฤษ: ใส่แค่ alt ใน en.photos ตามลำดับเดียวกัน
   photos: [
-    { src: 'photos/01.jpg', alt: 'มอธกับมนถือเหรียญหลังวิ่ง 10 กม.', pos: 'center 34%' },
-    { src: 'photos/02.jpg', alt: 'มอธกับมนหน้าป้ายเส้นชัยเทรล 11 กม.', pos: 'center 42%' },
-    { src: 'photos/03.jpg', alt: 'เซลฟี่ในกระจกโค้งหน้าร้านช็อกโกแลต', pos: 'center 40%' },
-    { src: 'photos/04.jpg', alt: 'เซลฟี่หลังเส้นชัยมาราธอนบางแสน', pos: 'center 52%' },
-    { src: 'photos/05.jpg', alt: 'แมวสีส้มหูพับนอนพิงผนัง', pos: 'center 30%' },
+    // thumb = ภาพย่อกว้าง 800px (WebP) สำหรับผนังรูป ภาพเต็ม (src, กว้าง 1200px) โหลดตอนแขกกดดูรูปใหญ่
+    { src: 'photos/01.jpg', thumb: 'photos/w800/01.webp', alt: 'มอธกับมนถือเหรียญหลังวิ่ง 10 กม.', pos: 'center 34%' },
+    { src: 'photos/02.jpg', thumb: 'photos/w800/02.webp', alt: 'มอธกับมนหน้าป้ายเส้นชัยเทรล 11 กม.', pos: 'center 42%' },
+    { src: 'photos/03.jpg', thumb: 'photos/w800/03.webp', alt: 'เซลฟี่ในกระจกโค้งหน้าร้านช็อกโกแลต', pos: 'center 40%' },
+    { src: 'photos/04.jpg', thumb: 'photos/w800/04.webp', alt: 'เซลฟี่หลังเส้นชัยมาราธอนบางแสน', pos: 'center 52%' },
+    { src: 'photos/05.jpg', thumb: 'photos/w800/05.webp', alt: 'แมวสีส้มหูพับนอนพิงผนัง', pos: 'center 30%' },
   ],
 
   // ---------- เพลงประกอบ (แขกกดปุ่มโน้ตมุมซ้ายล่างเพื่อเปิดเอง ไม่เล่นอัตโนมัติ) ----------
@@ -206,7 +207,7 @@ window.RSVP_CONFIG = {
         { hex: '#C7A46A', name: 'Champagne gold' },
         { hex: '#A8B5A0', name: 'Sage' }
       ],
-      dressCode: 'Soft pink, cream or pastels',
+      dressCode: 'Smart chic in pastel or neutral tones, such as soft pink, cream or champagne',
       avoid: '',
       imageAlt: 'Dress code: smart chic in pastel or neutral tones, shown as blush and champagne gowns with dusty-rose and ivory jackets'
     },

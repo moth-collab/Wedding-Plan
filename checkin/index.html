@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>โต๊ะลงทะเบียน</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FBF7F1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charmonman:wght@400;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=Playfair+Display:wght@400;500&family=Taviraj:wght@400;500&display=swap">
+<style>
+/* The registration desk on the wedding day: a helper's own phone, a queue of guests, often weak signal.
+   Search a name, one tap checks the guest in, a stepper fixes the head count. Same ivory paper as the team sheet.
+   Shows names, side, table and party size only: never phone, email, diet or notes. */
+:root{--paper:#FBF7F1;--card:#FFFDFA;--cream:#F4EADF;--ink:#5B4944;--ink-2:#6E5952;--line:#EADDD3;--rose:#9E6266;--rose-ink:#7E4549;--rose-soft:#F6E4E2;--gold:#C7A46A;
+  --leaf:#5F7657;--leaf-soft:#E6ECE2;--champ:#F3E9D8;--champ-ink:#7A5A2E;--bad:#9A3F38;--ok:#4E6747;
+  --f-display:"Playfair Display","Taviraj","Noto Serif Thai",Georgia,serif;--f-body:"IBM Plex Sans Thai Looped","Noto Sans Thai Looped","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;--f-script:"Allura","Charmonman",cursive}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:10px}
+.wrap{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.msg{margin:60px auto;max-width:400px;text-align:center}
+.msg h1{font-family:var(--f-display);font-weight:400;font-size:1.6rem;margin:0 0 8px}
+.msg p{color:var(--ink-2);margin:0 0 14px}
+.demo{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#FFF6DC;border:1px dashed #D9BE7C;color:#6B5320;font-size:.9rem;text-align:center}
+header{text-align:center;padding:6px 0 12px}
+.eyebrow{margin:0 0 10px;font-size:.85rem;color:var(--ink-2)}
+.names{margin:0;font-family:var(--f-script);font-weight:400;font-size:2.3rem;line-height:1.55;color:var(--rose)}
+.date{margin:0;font-family:var(--f-display);font-size:1rem}
+.stats{margin:12px auto 0;max-width:520px;padding:12px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.stats p{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stats b{font-family:var(--f-display);font-weight:400;font-size:1.9rem;line-height:1.2;color:var(--rose-ink);font-variant-numeric:tabular-nums}
+.stats .of{font-size:.9rem;color:var(--ink-2)}
+.bar{height:8px;margin-top:8px;border-radius:99px;background:var(--cream);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--rose));transition:width .4s ease}
+.net{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:3px 12px;border-radius:99px;font-size:.82rem;background:var(--leaf-soft);color:var(--ok)}
+.net.off{background:#F8E3DF;color:var(--bad)}
+.net::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.tools{position:sticky;top:0;z-index:5;margin:6px -14px 0;padding:10px 14px;background:rgba(251,247,241,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.srow{display:flex;gap:8px}
+.sbox{flex:1;min-width:0;position:relative}
+.sbox svg{position:absolute;left:14px;top:50%;width:18px;height:18px;translate:0 -50%;color:var(--ink-2);pointer-events:none}
+#q{width:100%;min-height:50px;padding:0 14px 0 42px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:1.05rem;color:var(--ink)}
+#q:focus{border-color:var(--rose);outline:none;box-shadow:0 0 0 3px var(--rose-soft)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-weight:500;font-size:.98rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.b svg{width:20px;height:20px;flex:none}
+.b.primary{background:var(--rose);border-color:var(--rose);color:#fff}
+.b.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.b.ghost{background:transparent}
+.b.sm{min-height:40px;padding:0 14px;border-radius:12px;font-size:.9rem}
+.seg{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:.9rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg span{font-variant-numeric:tabular-nums;opacity:.8;margin-left:4px}
+#found{margin-top:12px}
+.fd{position:relative;padding:16px 18px;border-radius:20px;background:var(--card);border:2px solid var(--rose);box-shadow:0 12px 30px -20px rgba(91,23,37,.5)}
+.fd.done{border-color:var(--leaf)}
+.fd.miss{border-color:var(--line);padding-right:56px}
+.fd .k{margin:0;font-size:.82rem;color:var(--ink-2)}
+.fd h2{margin:2px 48px 6px 0;font-family:var(--f-display);font-weight:400;font-size:1.6rem;line-height:1.35}
+.fd .ok{display:flex;align-items:center;gap:8px;margin:10px 0 0;color:var(--ok);font-weight:500}
+.fd .ok svg{width:20px;height:20px}
+.fd p{margin:0}
+.fa{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.fa .b.primary{flex:1;min-width:180px}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:none;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink-2)}
+.x svg{width:20px;height:20px}
+ul.list{list-style:none;margin:12px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.g{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-bottom:1px solid var(--line);min-height:68px}
+.g:last-child{border-bottom:none}
+.g.in{background:#F7FAF5}
+.g.hit{animation:hit 1.6s ease}
+@keyframes hit{0%,40%{background:var(--rose-soft)}100%{background:transparent}}
+.ck{flex:none;width:50px;height:50px;border-radius:50%;border:2px solid #CDBCB1;background:#fff;display:grid;place-items:center;cursor:pointer;color:transparent}
+.ck svg{width:24px;height:24px}
+.g.in .ck{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.gm{flex:1;min-width:0}
+.gn{margin:0;font-weight:500;font-size:1.06rem;line-height:1.45;overflow-wrap:anywhere}
+.gx{margin:2px 0 0;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.86rem;color:var(--ink-2)}
+.sd{display:inline-block;padding:0 9px;border-radius:99px;font-size:.78rem;line-height:1.7;background:var(--champ);color:var(--champ-ink)}
+.sd.A{background:var(--rose-soft);color:var(--rose-ink)}
+.sd.B{background:var(--leaf-soft);color:var(--leaf)}
+.tb{display:inline-block;padding:0 9px;border-radius:99px;font-size:.78rem;line-height:1.7;background:var(--ink);color:#fff}
+.rs{font-size:.78rem;color:var(--bad)}
+.pd{font-size:.76rem;padding:0 8px;border-radius:99px;background:#FFF1D6;color:#7A5418}
+.st{flex:none;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:#fff}
+.st b{min-width:30px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+.sb{width:42px;height:42px;border:none;background:transparent;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--rose-ink)}
+.st.big .sb{width:50px;height:50px}
+.st.big b{font-size:1.2rem;min-width:36px}
+.cf{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 4px 62px;padding:10px 12px;border-radius:12px;background:#FBEDEA;font-size:.92rem}
+#scan.nocam .vid{display:none}
+#scan.nocam #scanMsg{margin:0;text-align:left;font-size:1rem;color:var(--ink)}
+.cf span{flex-basis:100%}
+.empty{margin:0;padding:22px 16px;text-align:center;color:var(--ink-2)}
+.more{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer{margin-top:26px;text-align:center;font-size:.82rem;color:var(--ink-2)}
+footer p{margin:4px 0}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:30;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 28px);padding:10px 10px 10px 16px;border-radius:16px;background:var(--ink);color:#fff;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);font-size:.95rem}
+#toast button{flex:none;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+dialog{border:none;border-radius:22px;padding:0;width:min(440px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(57,37,42,.45)}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 8px 4px 18px}
+.dh h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.3rem}
+.dh .x{position:static}
+.db{padding:4px 18px 18px}
+.vid{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#2B2124}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid i{position:absolute;inset:16%;border:3px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+#scanMsg{margin:10px 0 0;font-size:.92rem;color:var(--ink-2);text-align:center}
+label.f{display:block;margin:10px 0 6px;font-weight:500;font-size:.92rem}
+.in-t{width:100%;min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:1.02rem;color:var(--ink)}
+.in-t:focus{border-color:var(--rose);outline:none;box-shadow:0 0 0 3px var(--rose-soft)}
+.err{margin:6px 0 0;color:var(--bad);font-size:.88rem}
+.sides{display:flex;gap:6px;flex-wrap:wrap}
+.sides button{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.92rem}
+.sides button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.dacts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+#print{display:none}
+@media (max-width:420px){.b .lbl{display:none}.b.scan{padding:0 14px}.names{font-size:2rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}.wrap>*:not(#print){display:none!important}#print{display:block}#print h1{font-family:var(--f-display);font-weight:400;font-size:18pt;margin:0 0 4pt}#print p{margin:0 0 10pt;font-size:10pt}
+  #print table{width:100%;border-collapse:collapse;font-size:10.5pt}#print th,#print td{border-bottom:1px solid #ccc;padding:5pt 4pt;text-align:left;vertical-align:top}#print th{font-weight:600}#print td.c{width:18pt}#print .bx{display:inline-block;width:11pt;height:11pt;border:1px solid #555}@page{size:A4;margin:12mm}}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="msg" id="state" aria-live="polite"><p>กำลังโหลดรายชื่อแขก…</p></div>
+  <div id="desk" hidden>
+    <p class="demo" id="demo" hidden>ตัวอย่าง: รายชื่อสมมติ กดได้ทุกปุ่ม แต่ไม่ได้บันทึกจริง</p>
+    <header>
+      <p class="eyebrow">โต๊ะลงทะเบียน</p>
+      <h1 class="names" id="names"></h1>
+      <p class="date" id="date"></p>
+      <div class="stats" aria-live="polite"><p><span>มาแล้ว <b id="nArr">0</b> คน</span><span class="of" id="nOf"></span></p><div class="bar" aria-hidden="true"><i id="bar"></i></div></div>
+      <span class="net" id="net" role="status"></span>
+    </header>
+    <div class="tools">
+      <div class="srow">
+        <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><label class="sr" for="q" hidden>ค้นหาแขก</label><input type="search" id="q" placeholder="พิมพ์ชื่อหรือเลขโต๊ะ" autocomplete="off" enterkeyhint="search" aria-label="ค้นหาแขกด้วยชื่อหรือเลขโต๊ะ"></div>
+        <button type="button" class="b scan" id="scanBtn" aria-label="สแกน QR เช็กอินของแขก"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 13v3"/></svg><span class="lbl">สแกน QR</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="แสดงแขก" id="seg">
+        <button type="button" data-v="all" aria-pressed="true">ทั้งหมด<span id="cAll"></span></button>
+        <button type="button" data-v="wait" aria-pressed="false">ยังไม่มา<span id="cWait"></span></button>
+        <button type="button" data-v="in" aria-pressed="false">มาแล้ว<span id="cIn"></span></button>
+      </div>
+    </div>
+    <div id="found" hidden aria-live="polite"></div>
+    <ul class="list" id="list"></ul>
+    <div class="more"><button type="button" class="b ghost sm" id="walkBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>แขกที่ไม่มีในรายชื่อ</button><button type="button" class="b ghost sm" id="printBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><path d="M7 14h10v6H7z"/></svg>พิมพ์รายชื่อสำรอง</button></div>
+    <footer><p id="upd"></p><p>หน้านี้แสดงแค่ชื่อ ฝั่ง โต๊ะ และจำนวนคน ไม่มีเบอร์โทรหรืออีเมลของแขก</p><p>เปิดลิงก์นี้ใน Safari หรือ Chrome ไว้ แล้วใช้กล้องของมือถือสแกน QR ของแขกได้เหมือนกัน</p></footer>
+  </div>
+  <div id="print"></div>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="scan" aria-labelledby="scanT">
+  <div class="dh"><h2 id="scanT">สแกน QR ของแขก</h2><button type="button" class="x" data-close aria-label="ปิด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="db"><div class="vid"><video id="scanVid" playsinline muted></video><i aria-hidden="true"></i></div><p id="scanMsg">เล็ง QR ของแขกให้อยู่ในกรอบ</p></div>
+</dialog>
+
+<dialog id="walk" aria-labelledby="walkT">
+  <form id="walkF" novalidate>
+    <div class="dh"><h2 id="walkT">แขกที่ไม่มีในรายชื่อ</h2><button type="button" class="x" data-close aria-label="ปิด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="db">
+      <label class="f" for="wName">ชื่อแขก</label><input class="in-t" id="wName" maxlength="80" autocomplete="off" required><p class="err" id="wErr" hidden>ใส่ชื่อแขกก่อน</p>
+      <label class="f" id="wHl">มากี่คน</label><span class="st big" role="group" aria-labelledby="wHl"><button type="button" class="sb" data-w="-1" aria-label="ลดจำนวน">−</button><b id="wHeads">1</b><button type="button" class="sb" data-w="1" aria-label="เพิ่มจำนวน">+</button></span>
+      <label class="f" id="wSl">แขกฝั่งไหน</label><div class="sides" role="group" aria-labelledby="wSl" id="wSide"></div>
+      <div class="dacts"><button type="button" class="b ghost sm" data-close>ยกเลิก</button><button type="submit" class="b primary sm">เช็กอินแขกคนนี้</button></div>
+    </div>
+  </form>
+</dialog>
+
+<script src="../rsvp/config.js"></script>
+<script>
+(function(){
+"use strict";
+const C=window.RSVP_CONFIG||{};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qs=new URLSearchParams(location.search);
+const DEMO=qs.has('demo');
+const TOKEN=DEMO?'demo':(qs.get('t')||'').trim();
+const API=String(C.supabaseUrl||'').replace(/\/$/,'')+'/rest/v1/rpc/';
+const CK='desk-'+TOKEN,QK='desk-q-'+TOKEN;
+const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const XI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const RS={pending:'ยังไม่ได้ตอบ',maybe:'ตอบว่ายังไม่แน่ใจ',no:'ตอบว่าไม่สะดวกมา'};
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const isISO=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const hhmm=iso=>{const d=new Date(iso||'');return isNaN(d)?'':d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})};
+const heads=x=>1+Math.max(0,Math.floor(+x.plus||0));
+const came=x=>+x.heads||heads(x);
+const nq=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
+const rid=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);return 'w'+Array.from(a,x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('')};
+
+let D=null,G=[],cachedAt=0,Q=(DEMO?[]:ls.get(QK))||[],flushing=false,offline=false,filter='all',query='',found=null,confirmId=null,wSide='Both',wHeads=1,ciWait=(qs.get('ci')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,40);
+
+function state(h,p){$('state').hidden=false;$('desk').hidden=true;$('state').innerHTML=`<h1>${h}</h1><p>${p}</p>`}
+async function rpc(fn,args){const r=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify(args)});
+ if(r.status>=500||r.status===0)throw new Error('server '+r.status);let j=null;try{j=await r.json()}catch(e){}return j&&typeof j==='object'?j:{ok:false}}
+const saveQ=()=>{if(!DEMO)ls.set(QK,Q)};
+
+/* the server's list with this phone's unsent taps laid on top, so a refresh never undoes them */
+function overlay(list){const g=(list||[]).map(x=>Object.assign({},x));
+ Q.forEach(o=>{if(o.k==='in'){const x=g.find(y=>y.id===o.id);if(x){x.in=o.on;x.at=o.on?(x.at||o.at):'';x.heads=o.on?o.heads:0}}
+  else if(o.k==='walk'&&!g.some(y=>y.id===o.id))g.push({id:o.id,name:o.name,side:o.side,table:'',rsvp:'yes',plus:o.heads-1,in:true,at:o.at,heads:o.heads,kh:'',walk:true})});return g}
+function badLink(){ls.del('ourday-desk');ls.del(CK);Q=[];saveQ();state('ลิงก์นี้ใช้ไม่ได้แล้ว','บ่าวสาวอาจเปลี่ยนหรือปิดลิงก์โต๊ะลงทะเบียน ขอลิงก์ล่าสุดจากบ่าวสาวได้เลย')}
+
+async function load(){
+ if(DEMO){if(!D){D=await demoData();G=D.guests}draw();ciCheck();return}
+ if(!TOKEN){state('ต้องเปิดจากลิงก์ของบ่าวสาว','ขอ “ลิงก์โต๊ะลงทะเบียน” จากบ่าวสาว แล้วเปิดลิงก์นั้นบนมือถือเครื่องนี้');return}
+ if(!C.supabaseUrl||!C.supabaseKey){state('ยังเปิดไม่ได้','หน้านี้ยังไม่ได้เชื่อมกับระบบ');return}
+ try{const j=await rpc('desk_list',{p_token:TOKEN});
+  if(!j.ok){if(j.error==='link'||!D){badLink();return}throw new Error('list')}
+  offline=false;cachedAt=0;D=j;ls.set(CK,{at:Date.now(),d:j});ls.set('ourday-desk',{t:TOKEN,at:Date.now()});G=overlay(j.guests)}
+ catch(e){offline=true;if(!D){const c=ls.get(CK);if(c&&c.d){D=c.d;cachedAt=c.at;G=overlay(c.d.guests)}else{state('โหลดรายชื่อไม่สำเร็จ','ตรวจสอบอินเทอร์เน็ต แล้วเปิดหน้านี้อีกครั้ง');return}}}
+ draw();ciCheck()}
+/* opened from a guest's check-in QR (?ci=<key>): show that guest once, then drop ci from the address so a reload doesn't */
+function ciCheck(){if(!ciWait)return;const k=ciWait;ciWait='';findKey(k);try{const u=new URL(location.href);u.searchParams.delete('ci');history.replaceState(null,'',u.pathname+u.search)}catch(e){}}
+
+/* send unsent taps one by one; a lost connection keeps them on this phone and tries again */
+async function flush(){if(DEMO){Q=[];return}if(flushing||!Q.length)return;flushing=true;
+ while(Q.length){const o=Q[0];let j;
+  try{j=o.k==='walk'?await rpc('desk_walkin',{p_token:TOKEN,p_id:o.id,p_name:o.name,p_heads:o.heads,p_side:o.side,p_at:o.at}):await rpc('desk_checkin',{p_token:TOKEN,p_id:o.id,p_on:o.on,p_heads:o.heads,p_at:o.at})}
+  catch(e){offline=true;flushing=false;drawNet();setTimeout(flush,8000);return}
+  offline=false;if(j.ok===false&&j.error==='link'){flushing=false;badLink();return}
+  Q.shift();saveQ()}
+ flushing=false;drawNet();load()}
+function enqueue(op){const keep=flushing?1:0;Q=Q.filter((o,i)=>i<keep||!(op.k==='in'&&o.k==='in'&&o.id===op.id));Q.push(op);saveQ();flush()}
+
+function setIn(x,on,h){x.in=on;x.at=on?(x.at||new Date().toISOString()):'';x.heads=on?Math.max(1,Math.min(30,h||heads(x))):0;
+ enqueue({k:'in',id:x.id,on,heads:x.heads,at:x.at});draw()}
+
+const sideName=k=>k==='A'?'ฝั่ง'+(D.nameA||'เจ้าบ่าว'):k==='B'?'ฝั่ง'+(D.nameB||'เจ้าสาว'):'ทั้งสองฝ่าย';
+const sidePill=k=>`<span class="sd ${k==='A'||k==='B'?k:''}">${esc(sideName(k))}</span>`;
+const pendIds=()=>new Set(Q.map(o=>o.id));
+
+function draw(){if(!D)return;$('state').hidden=true;$('desk').hidden=false;$('demo').hidden=!DEMO;
+ const nm=[D.nameA,D.nameB].filter(Boolean).join(' & ');$('names').textContent=nm;document.title='โต๊ะลงทะเบียน'+(nm?' · '+nm:'');
+ $('date').textContent=isISO(D.weddingDate)?new Date(D.weddingDate+'T12:00:00').toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+ const exp=G.filter(x=>x.rsvp==='yes').reduce((s,x)=>s+heads(x),0),arr=G.filter(x=>x.in).reduce((s,x)=>s+came(x),0),nIn=G.filter(x=>x.in).length;
+ $('nArr').textContent=arr.toLocaleString('th-TH');$('nOf').textContent=exp?`จากที่ตอบรับ ${exp.toLocaleString('th-TH')} คน`:'';$('bar').style.width=(exp?Math.min(100,arr/exp*100):0)+'%';
+ $('cAll').textContent=G.length;$('cWait').textContent=G.length-nIn;$('cIn').textContent=nIn;
+ drawNet();drawFound();drawList();
+ $('upd').textContent=DEMO?'':cachedAt?'ออฟไลน์ · แสดงรายชื่อที่บันทึกไว้เมื่อ '+hhmm(new Date(cachedAt).toISOString()):'อัปเดตล่าสุด '+hhmm(new Date().toISOString())}
+function drawNet(){const n=$('net'),p=Q.length;n.className='net'+(offline?' off':'');n.textContent=DEMO?'โหมดตัวอย่าง':(offline?'ออฟไลน์':'ออนไลน์')+(p?` · รอส่ง ${p} รายการ`:'');}
+
+function drawList(){const ae=document.activeElement,fl=ae&&ae.closest&&ae.closest('.g'),fid=fl&&fl.dataset.id,fa=ae&&ae.dataset&&ae.dataset.a;
+ const q=nq(query).replace(/^คุณ/,''),pend=pendIds();
+ let rows=G.filter(x=>(!q||nq(x.name).includes(q)||nq(x.table)===q||nq('โต๊ะ'+x.table)===q)&&(filter==='all'||(filter==='in'?x.in:!x.in)));
+ const rank=x=>x.in?2:x.rsvp==='no'?1:0;/* not arrived first (guests who declined at the end of them), arrived last */
+ rows=filter==='in'?rows.sort((a,b)=>String(b.at).localeCompare(String(a.at))):rows.sort((a,b)=>rank(a)-rank(b)||String(a.name).localeCompare(String(b.name),'th'));
+ const L=$('list');
+ if(!G.length)L.innerHTML='<li><p class="empty">ยังไม่มีรายชื่อแขก บ่าวสาวเพิ่มรายชื่อได้ในแอป ระหว่างนี้กด “แขกที่ไม่มีในรายชื่อ” เพื่อเช็กอินได้</p></li>';
+ else if(!rows.length)L.innerHTML=`<li><p class="empty">${query?`ไม่พบ “${esc(query)}” ลองพิมพ์แค่ชื่อเล่นหรือบางส่วนของชื่อ หรือเพิ่มเป็นแขกหน้างาน`:filter==='in'?'ยังไม่มีใครเช็กอิน':'เช็กอินครบทุกคนแล้ว'}</p></li>`;
+ else L.innerHTML=rows.slice(0,400).map(x=>{const ck=confirmId===x.id;
+  return `<li class="g${x.in?' in':''}" data-id="${esc(x.id)}"><button type="button" class="ck" data-a="tog" aria-pressed="${!!x.in}" aria-label="${x.in?'ยกเลิกเช็กอิน':'เช็กอิน'} ${esc(x.name)}">${TICK}</button>
+  <div class="gm"><p class="gn">${esc(x.name)}</p><p class="gx">${sidePill(x.side)}${x.table?`<span class="tb">โต๊ะ ${esc(x.table)}</span>`:''}${x.rsvp!=='yes'&&RS[x.rsvp]?`<span class="rs">${RS[x.rsvp]}</span>`:''}<span>${x.in?`มาถึง ${hhmm(x.at)}`:heads(x)>1?`มา ${heads(x)} คน`:'มาคนเดียว'}</span>${pend.has(x.id)?'<span class="pd">รอส่ง</span>':''}</p>
+  </div>
+  ${x.in?`<span class="st" role="group" aria-label="จำนวนที่มาของ ${esc(x.name)}"><button type="button" class="sb" data-a="minus" aria-label="ลดจำนวน">−</button><b>${came(x)}</b><button type="button" class="sb" data-a="plus" aria-label="เพิ่มจำนวน">+</button></span>`:''}${ck?`<div class="cf"><span>ยกเลิกเช็กอินของ ${esc(x.name)}?</span><button type="button" class="b sm danger" data-a="undo">ยกเลิกเช็กอิน</button><button type="button" class="b sm ghost" data-a="keep">ไม่ยกเลิก</button></div>`:''}</li>`}).join('');
+ if(fid&&fa){const b=L.querySelector(`.g[data-id="${CSS.escape(fid)}"] [data-a="${fa}"]`)||L.querySelector(`.g[data-id="${CSS.escape(fid)}"] [data-a="tog"]`);if(b)b.focus({preventScroll:true})}}
+
+function drawFound(){const el=$('found');if(!found){el.hidden=true;el.innerHTML='';return}el.hidden=false;
+ if(found.miss){el.innerHTML=`<div class="fd miss"><p>${found.notci?'QR นี้ไม่ใช่ QR เช็กอินของแขก':'ไม่พบแขกจาก QR นี้'} ลองค้นด้วยชื่อแทน</p><button type="button" class="x" data-f="close" aria-label="ปิด">${XI}</button></div>`;return}
+ const x=G.find(g=>g.id===found.id);if(!x){found=null;el.hidden=true;return}const h=found.h||heads(x);
+ el.innerHTML=`<div class="fd${x.in?' done':''}"><p class="k">สแกน QR ของแขก</p><h2>${esc(x.name)}</h2><p class="gx">${sidePill(x.side)}${x.table?`<span class="tb">โต๊ะ ${esc(x.table)}</span>`:''}${x.rsvp!=='yes'&&RS[x.rsvp]?`<span class="rs">${RS[x.rsvp]}</span>`:''}</p>
+ ${x.in?`<p class="ok">${TICK} เช็กอินแล้วเมื่อ ${hhmm(x.at)} · ${came(x)} คน</p>`:`<div class="fa"><span class="st big" role="group" aria-label="จำนวนที่มา"><button type="button" class="sb" data-f="minus" aria-label="ลดจำนวน">−</button><b>${h}</b><button type="button" class="sb" data-f="plus" aria-label="เพิ่มจำนวน">+</button></span><button type="button" class="b primary" data-f="in">${TICK} ยืนยันว่ามาถึงแล้ว</button></div>`}
+ <button type="button" class="x" data-f="close" aria-label="ปิด">${XI}</button></div>`}
+
+let tt=0;function toast(msg,undo){const t=$('toast');clearTimeout(tt);t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button" id="tUndo">เลิกทำ</button>':''}`;t.hidden=false;
+ if(undo)$('tUndo').onclick=()=>{t.hidden=true;undo()};tt=setTimeout(()=>{t.hidden=true},undo?6000:3000)}
+
+function checkIn(x,h){setIn(x,true,h);if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}
+ toast(`${x.name} มาถึงแล้ว${x.table?' · โต๊ะ '+x.table:''}`,()=>{const y=G.find(g=>g.id===x.id);if(y)setIn(y,false)})}
+
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const li=b.closest('.g');const x=li&&G.find(g=>g.id===li.dataset.id);if(!x)return;const a=b.dataset.a;
+ if(a==='tog'){if(!x.in){confirmId=null;checkIn(x)}else{confirmId=x.id;drawList();const u=$('list').querySelector('[data-a="undo"]');if(u)u.focus()}}
+ else if(a==='undo'){confirmId=null;setIn(x,false);toast(`ยกเลิกเช็กอินของ ${x.name} แล้ว`)}
+ else if(a==='keep'){confirmId=null;drawList()}
+ else if(a==='minus'||a==='plus'){const n=Math.max(1,Math.min(30,came(x)+(a==='plus'?1:-1)));if(n!==came(x))setIn(x,true,n)}});
+
+$('found').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const a=b.dataset.f;
+ if(a==='close'){found=null;drawFound();return}const x=found&&G.find(g=>g.id===found.id);if(!x)return;
+ if(a==='minus'||a==='plus'){found.h=Math.max(1,Math.min(30,(found.h||heads(x))+(a==='plus'?1:-1)));drawFound()}
+ else if(a==='in'){checkIn(x,found.h||heads(x));drawFound();const li=$('list').querySelector(`.g[data-id="${CSS.escape(x.id)}"]`);if(li){li.classList.add('hit')}}});
+
+let qt=0;$('q').addEventListener('input',e=>{query=e.target.value;confirmId=null;clearTimeout(qt);qt=setTimeout(drawList,80)});
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;filter=b.dataset.v;$('seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));confirmId=null;drawList()});
+
+/* ---- a guest's check-in QR (from their personal invitation link) holds ?ci=<key>; the list carries a short hash of each key ---- */
+async function kh(key){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(key).toLowerCase()));return Array.from(new Uint8Array(b)).slice(0,8).map(v=>v.toString(16).padStart(2,'0')).join('')}
+async function findKey(key){let h='';try{h=await kh(key)}catch(e){}const x=h&&G.find(g=>g.kh&&g.kh===h);found=x?{id:x.id}:{miss:true};drawFound();
+ if(navigator.vibrate)try{navigator.vibrate(x?60:[40,60,40])}catch(e){}$('found').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function openDlg(d){if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','')}
+function closeDlg(d){if(d.close&&d.open)d.close();else d.removeAttribute('open')}
+document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))closeDlg(d)})});
+
+let stream=null,timer=0,det=null,cv=null;
+const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function openScan(){const msg=$('scanMsg'),noCam=t=>{msg.textContent=t;$('scan').classList.add('nocam')};msg.textContent='เล็ง QR ของแขกให้อยู่ในกรอบ';$('scan').classList.remove('nocam');openDlg($('scan'));
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){noCam('เบราว์เซอร์นี้เปิดกล้องในหน้าเว็บไม่ได้ ใช้แอปกล้องของมือถือสแกน QR ของแขกแทน หน้านี้จะเปิดชื่อแขกให้เอง');return}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})}catch(e){noCam('เปิดกล้องไม่ได้ อนุญาตให้หน้านี้ใช้กล้องในการตั้งค่าเบราว์เซอร์ หรือใช้แอปกล้องของมือถือสแกน QR ของแขกแทน หน้านี้จะเปิดชื่อแขกให้เอง');return}
+ if(!$('scan').open){stopScan();return}
+ const v=$('scanVid');v.srcObject=stream;try{await v.play()}catch(e){}
+ if(!det&&'BarcodeDetector' in window){try{const f=await window.BarcodeDetector.getSupportedFormats();if(f.includes('qr_code'))det=new window.BarcodeDetector({formats:['qr_code']})}catch(e){}}
+ if(!det&&!window.jsQR){msg.textContent='กำลังเตรียมตัวอ่าน QR…';try{await loadJs('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js')}catch(e){stopScan();noCam('โหลดตัวอ่าน QR ไม่สำเร็จ ใช้แอปกล้องของมือถือสแกน QR ของแขกแทน หน้านี้จะเปิดชื่อแขกให้เอง');return}msg.textContent='เล็ง QR ของแขกให้อยู่ในกรอบ'}
+ scanTick()}
+function scanTick(){timer=setTimeout(async()=>{if(!stream)return;const v=$('scanVid');let txt='';
+  try{if(det){const r=await det.detect(v);if(r&&r[0])txt=r[0].rawValue||''}
+   else if(window.jsQR&&v.videoWidth){const w=Math.min(640,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth);cv=cv||document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(v,0,0,w,h);const r=window.jsQR(c.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});if(r)txt=r.data||''}}catch(e){}
+  if(txt)gotCode(txt);else scanTick()},180)}
+function stopScan(){clearTimeout(timer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}const v=$('scanVid');v.srcObject=null}
+function gotCode(txt){stopScan();closeDlg($('scan'));const m=/[?&]ci=([a-z0-9]{4,40})/i.exec(txt);if(m)findKey(m[1].toLowerCase());else{found={miss:true,notci:true};drawFound()}}
+$('scan').addEventListener('close',stopScan);
+$('scanBtn').addEventListener('click',openScan);
+
+/* ---- a guest who is not on the list ---- */
+function drawSides(){$('wSide').innerHTML=[['A',sideName('A')],['B',sideName('B')],['Both','ไม่ระบุ']].map(([k,l])=>`<button type="button" data-s="${k}" aria-pressed="${wSide===k}">${esc(l)}</button>`).join('')}
+$('walkBtn').addEventListener('click',()=>{wSide='Both';wHeads=1;$('wName').value=query.trim();$('wHeads').textContent='1';$('wErr').hidden=true;drawSides();openDlg($('walk'));setTimeout(()=>$('wName').focus(),60)});
+$('wSide').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){wSide=b.dataset.s;drawSides()}});
+$('walk').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){wHeads=Math.max(1,Math.min(20,wHeads+(+b.dataset.w)));$('wHeads').textContent=wHeads}});
+$('walkF').addEventListener('submit',e=>{e.preventDefault();const name=$('wName').value.trim().replace(/\s+/g,' ').slice(0,80);if(!name){$('wErr').hidden=false;$('wName').focus();return}
+ const x={id:rid(),name,side:wSide,table:'',rsvp:'yes',plus:wHeads-1,in:true,at:new Date().toISOString(),heads:wHeads,kh:'',walk:true};G.push(x);
+ Q=Q.concat(DEMO?[]:[{k:'walk',id:x.id,name,heads:wHeads,side:wSide,at:x.at}]);saveQ();flush();closeDlg($('walk'));query='';$('q').value='';draw();toast(`เพิ่ม ${name} และเช็กอินแล้ว`)});
+
+/* ---- a paper copy for when phones fail ---- */
+$('printBtn').addEventListener('click',()=>{const rows=G.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'th'));
+ $('print').innerHTML=`<h1>รายชื่อลงทะเบียน · ${esc([D.nameA,D.nameB].filter(Boolean).join(' & '))}</h1><p>${esc($('date').textContent)} · ${rows.length} รายชื่อ · พิมพ์เมื่อ ${esc(hhmm(new Date().toISOString()))}</p><table><thead><tr><th></th><th>ชื่อ</th><th>ฝั่ง</th><th>โต๊ะ</th><th>จำนวน</th><th>มาแล้ว</th></tr></thead><tbody>${rows.map(x=>`<tr><td class="c"><span class="bx"></span></td><td>${esc(x.name)}</td><td>${esc(sideName(x.side))}</td><td>${esc(x.table||'')}</td><td>${heads(x)}</td><td>${x.in?esc(hhmm(x.at))+' · '+came(x)+' คน':''}</td></tr>`).join('')}</tbody></table>`;
+ setTimeout(()=>window.print(),60)});
+
+/* ---- preview with made-up guests: ?demo=1 (add &ci=demokey01 to try a scanned QR) ---- */
+async function demoData(){const nA=C.nameA||'มอธ',nB=C.nameB||'มน',t=new Date(Date.now()-35*6e4).toISOString(),t2=new Date(Date.now()-12*6e4).toISOString();
+ const g=[['คุณสมชาย ใจดี','A','1','yes',1,1,t],['คุณวิภา รักษ์ไทย','B','1','yes',0,0,''],['ป้าเพ็ญศรี','A','2','yes',2,0,''],['ลุงประยูร','A','2','yes',1,1,t2],['คุณนภัสสร','B','3','yes',0,0,''],['พี่ต้น ทีมงาน','B','3','yes',1,0,''],
+  ['คุณอรอุมา','Both','4','maybe',0,0,''],['น้องแพรว','B','4','yes',0,0,''],['คุณกิตติพงษ์','A','5','yes',1,0,''],['คุณมาลัย','B','5','pending',0,0,''],['คุณธีรเดช','A','6','yes',3,0,''],['คุณจันทร์เพ็ญ','B','6','no',0,0,'']];
+ const guests=await Promise.all(g.map(async([name,side,table,rsvp,plus,on,at],i)=>{const k='demokey'+String(i+1).padStart(2,'0');let h='';try{h=await kh(k)}catch(e){}return {id:'d'+i,name,side,table,rsvp,plus,in:!!on,at,heads:on?1+plus:0,kh:h}}));
+ return {ok:true,nameA:nA,nameB:nB,weddingDate:C.weddingDate||'',guests}}
+
+window.addEventListener('online',()=>{offline=false;flush();load()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D&&!DEMO){flush();load()}});
+setInterval(()=>{if(!document.hidden&&D&&!DEMO&&!flushing)load()},20000);
+if(!DEMO&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});
+load().then(()=>{if(Q.length)flush()});
+})();
+</script>
+</body>
+</html>

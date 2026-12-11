@@ -46,7 +46,7 @@ const pass = where => results.push({ ok: true, where });
 
 // ---------- 1. syntax ----------
 function syntax() {
-  for (const f of ['index.html', 'rsvp/index.html', 'game/index.html', 'team/index.html']) {
+  for (const f of ['index.html', 'rsvp/index.html', 'game/index.html', 'team/index.html', 'checkin/index.html']) {
     const p = path.join(ROOT, f);
     if (!fs.existsSync(p)) continue;
     const html = fs.readFileSync(p, 'utf8');
@@ -238,6 +238,21 @@ async function team(s, base) {
   await s.check('team no-token');
 }
 
+async function desk(s, base) {
+  await s.goto(base + '/checkin/');
+  await s.check('desk no-token');
+  // made-up guests: a scanned QR (?ci=), one-tap check-in, head count, filter, search and a walk-in; nothing is sent
+  await s.goto(base + '/checkin/?demo=1&ci=demokey03');
+  await sleep(600);
+  await s.evaluate(`(() => { document.querySelector('#found [data-f="in"]')?.click(); document.querySelector('.g:not(.in) [data-a="tog"]')?.click(); document.querySelector('.g.in [data-a="plus"]')?.click(); document.querySelector('#seg [data-v="in"]')?.click(); const q = document.getElementById('q'); q.value = 'ป้า'; q.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await sleep(400);
+  await s.evaluate(`(() => { document.getElementById('walkBtn').click(); document.getElementById('wName').value = 'แขกหน้างาน'; document.getElementById('walkF').requestSubmit(); })()`);
+  await sleep(400);
+  const ok = await s.evaluate(`(() => { const n = [...document.querySelectorAll('.g.in .gn')].map(e => e.textContent).join('|'); return n.includes('ป้าเพ็ญศรี') && n.includes('แขกหน้างาน'); })()`);
+  if (!ok) await s.evaluate(`console.error('desk demo: scanned guest or walk-in was not checked in')`);
+  await s.check('desk demo');
+}
+
 // ---------- main ----------
 const t0 = Date.now();
 syntax();
@@ -247,7 +262,7 @@ let br;
 try {
   br = await launch();
   console.log(`Browser: ${path.basename(br.exe)} · site: ${base} · Supabase and Apps Script blocked`);
-  const groups = [['app', app], ['rsvp', rsvp], ['game', game], ['team', team]].filter(([g]) => want(g));
+  const groups = [['app', app], ['rsvp', rsvp], ['game', game], ['team', team], ['desk', desk]].filter(([g]) => want(g));
   for (const vp of VIEWPORTS) {
     for (const [g, fn] of groups) {
       const s = await session(br.port, base, vp);
