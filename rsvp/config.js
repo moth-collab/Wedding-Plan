@@ -82,7 +82,11 @@ window.RSVP_CONFIG = {
       { hex: '#A8B5A0', name: 'เขียวเสจ' }
     ],
     dressCode: 'โทนชมพูอ่อน ครีม หรือพาสเทล',
-    avoid: ''              // เช่น 'ขอเลี่ยงชุดสีขาวล้วนและสีดำล้วน'
+    avoid: '',             // เช่น 'ขอเลี่ยงชุดสีขาวล้วนและสีดำล้วน'
+    // ภาพตัวอย่างการแต่งกาย (เว้นว่าง = ใช้ภาพวาดชุดแบบเดิม) imageNarrow = ภาพที่ครอปให้พอดีจอมือถือ
+    image: 'img/dress-code.webp',
+    imageNarrow: 'img/dress-code-m.webp',
+    imageAlt: 'การแต่งกาย Smart chic โทนพาสเทลหรือสีกลางๆ: ชุดราตรีสีชมพูอ่อนและสีแชมเปญ สูทสีชมพูหม่นและสีงาช้าง'
   },
 
   // ---------- รูปในส่วน "เส้นทางของเรา" (Our Journey) ----------
@@ -203,7 +207,8 @@ window.RSVP_CONFIG = {
         { hex: '#A8B5A0', name: 'Sage' }
       ],
       dressCode: 'Soft pink, cream or pastels',
-      avoid: ''
+      avoid: '',
+      imageAlt: 'Dress code: smart chic in pastel or neutral tones, shown as blush and champagne gowns with dusty-rose and ivory jackets'
     },
     photos: [
       // ลำดับเดียวกับด้านบน ใส่แค่ alt

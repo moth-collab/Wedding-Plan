@@ -398,6 +398,10 @@ html[lang=th] .v-h{font:400 clamp(1.35rem,1.2rem + .8vw,1.7rem)/1.5 var(--f-body
 .sw small{font-size:.8125rem;line-height:1.45;color:var(--ink-2)}
 .sw-names{display:none}
 .dress{display:grid;gap:16px;margin:clamp(40px,6vw,56px) auto 0;max-width:820px}
+.dress-art{margin:clamp(32px,5vw,48px) auto 0;max-width:820px;border-radius:var(--r);overflow:hidden;background:#FCF4EE;box-shadow:var(--shadow-sm)}
+.dress-art img{display:block;width:100%;height:auto}
+.dress-art+.dress{margin-top:16px}
+.dc.has-art{display:flex;flex-direction:column;justify-content:center}.dc.has-art h3{margin-top:0}
 .dress.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .dc{position:relative;padding:30px 26px 28px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);text-align:center}
 .dc.dont{background:transparent;border-style:dashed;border-color:#D7C3B2}
@@ -876,6 +880,7 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
     <div class="wrap">
       <div class="sec-head"><h2 class="sec-title" id="thT">ธีมและการแต่งกาย</h2><p class="theme-name" id="thName"></p><p class="lead" id="thMood"></p></div>
       <div class="swatches" id="swatches"></div><p class="sw-names" id="swNames"></p>
+      <figure class="dress-art" id="dressArt" hidden></figure>
       <div class="dress" id="dress"></div>
       <p class="pv pvnote" id="pvTheme">ตั้งชื่อธีม บรรยากาศ และการแต่งกายได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด</p>
     </div>
@@ -1245,11 +1250,15 @@ $('swatches').innerHTML=pal.map(p=>`<div class="sw"><span style="background:${p.
 {const SIL={dress:'<path d="M15.5 3h9l-.8 7.5 3.8 5-1.8 6.5L36 61H4l10.3-39-1.8-6.5 3.8-5z"/>',suit:'<path d="M13 3.5h14l9.5 6.5-2.5 51H6L3.5 10z"/><path d="M15.5 3.5 20 19l4.5-15.5M20 19v20" fill="none" stroke="rgba(57,37,42,.3)" stroke-width="1.1"/>'};
  const fig=(k,c)=>`<svg class="fig ${k}" viewBox="0 0 40 64" aria-hidden="true"><g fill="${c}" stroke="rgba(57,37,42,.28)" stroke-width="1" stroke-linejoin="round">${SIL[k]}</g></svg>`;
  const pc=i=>(pal[i%Math.max(pal.length,1)]||{hex:'#E9D9D0'}).hex;
+ /* the couple's dress-code picture (config.theme.image, a narrower crop for phones in imageNarrow); it already shows the outfits,
+    so the silhouettes in the "dress code" card step aside */
+ const okImg=u=>/^(img|photos)\/[\w./-]+\.(webp|jpe?g|png)$/i.test(u||'')||!!safeUrl(u);const art=okImg(TH.image)?TH.image:'';
+ if(art){const n=okImg(TH.imageNarrow)?TH.imageNarrow:'';const fa=$('dressArt');fa.hidden=false;fa.innerHTML=`<picture>${n?`<source media="(max-width:640px)" srcset="${esc(n)}" width="1340" height="680">`:''}<img src="${esc(art)}" alt="${esc(TH.imageAlt||T('ภาพตัวอย่างการแต่งกาย','Dress code examples'))}" width="2000" height="680" loading="lazy" decoding="async"></picture>`}
  const avoid=TH.avoid||(!LIVE?T('ขอเลี่ยงชุดสีขาวล้วนและสีดำล้วน','Please avoid all-white or all-black outfits'):'');
- $('dress').innerHTML=(TH.dressCode?`<div class="dc do"><div class="figs">${fig('dress',pc(1))}${fig('suit',pc(2))}${fig('dress',pc(3))}${fig('suit',pc(0))}</div><h3>${T('แต่งกายแบบนี้','Dress code')}</h3><p>${esc(TH.dressCode)}</p></div>`:'')+(avoid?`<div class="dc dont"><div class="figs">${fig('dress','#3A302D')}${fig('dress','#FFFFFF')}<span class="no" aria-hidden="true">${ic('avoid')}</span></div><h3>${T('ขอความร่วมมือ','A small request')}${TH.avoid?'':`<span class="tag">${T('ตัวอย่าง','sample')}</span>`}</h3><p>${esc(avoid)}</p></div>`:'');
+ $('dress').innerHTML=(TH.dressCode?`<div class="dc do${art?' has-art':''}">${art?'':`<div class="figs">${fig('dress',pc(1))}${fig('suit',pc(2))}${fig('dress',pc(3))}${fig('suit',pc(0))}</div>`}<h3>${T('แต่งกายแบบนี้','Dress code')}</h3><p>${esc(TH.dressCode)}</p></div>`:'')+(avoid?`<div class="dc dont"><div class="figs">${fig('dress','#3A302D')}${fig('dress','#FFFFFF')}<span class="no" aria-hidden="true">${ic('avoid')}</span></div><h3>${T('ขอความร่วมมือ','A small request')}${TH.avoid?'':`<span class="tag">${T('ตัวอย่าง','sample')}</span>`}</h3><p>${esc(avoid)}</p></div>`:'');
  $('dress').classList.toggle('two',!!(TH.dressCode&&avoid))}
 if(TH.name&&TH.mood)$('pvTheme').remove();
-const hasTheme=TH.name||TH.mood||pal.length||TH.dressCode||TH.avoid;if(!hasTheme&&LIVE)$('theme').hidden=true;
+const hasTheme=TH.name||TH.mood||pal.length||TH.dressCode||TH.avoid||TH.image;if(!hasTheme&&LIVE)$('theme').hidden=true;
 
 /* ---- good to know: dress code and arrival time come from the card itself, the rest from config.faq ---- */
 {const qa=[];const th=C.theme||{};
