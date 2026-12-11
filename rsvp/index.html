@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Moth &amp; Mon · You’re invited to our wedding">
 <meta property="og:description" content="27 October 2027 · RARIN, Bangkok · Please RSVP so we can save you a seat">
-<meta property="og:image" content="https://moth-collab.github.io/Wedding-Plan/rsvp/img/og-v2.jpg">
+<meta property="og:image" content="https://moth-collab.github.io/Wedding-Plan/rsvp/img/og-v3.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -243,6 +243,10 @@ html[lang=en] .env-go{letter-spacing:.02em}
 .pu-nm i{font:italic 400 .5em var(--f-display);color:var(--gold-ink);vertical-align:.2em}
 html.th-names .pu-nm{top:33%;font-size:calc(var(--w) * .05);line-height:1.55}
 .pu-dt{position:absolute;left:0;right:0;top:74%;margin:0;text-align:center;font:400 calc(var(--w) * .029)/1 var(--f-display);letter-spacing:.2em;color:var(--gold-ink)}
+/* the guest's place card standing at the front; only once their name is known */
+.pu:not(.named) .pu-pcx{display:none}
+.pu-pc{position:absolute;left:8%;right:8%;top:50%;translate:0 -50%;margin:0;text-align:center;white-space:nowrap;font:400 calc(var(--w) * .052)/1.3 var(--f-script);color:var(--cocoa)}
+html[lang=th] .pu-pc{font-size:calc(var(--w) * .042);line-height:1.6}
 /* the cover: the letter's face outside, a blush backdrop with warm string lights inside */
 .pu-cover{transform-origin:50% 0;transform:translateZ(4px) rotateX(0deg);transition:transform .62s cubic-bezier(.5,0,.75,.25) .14s}
 .pu.open .pu-cover{transform:translateZ(4px) rotateX(96deg);transition:transform 1.15s cubic-bezier(.3,1.06,.45,1)}
@@ -261,6 +265,7 @@ html.th-names .pu-nm{top:33%;font-size:calc(var(--w) * .05);line-height:1.55}
 .pu.open .pu-bulb::before{opacity:1}
 .pu.ready .pu-bulb::before{animation:puTwinkle 3.4s ease-in-out var(--dl) infinite}
 .pu-fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.fx-page{position:fixed;inset:0;width:100%;height:100%;z-index:155;pointer-events:none}   /* a "yes" reply's foil and hearts, over the page */
 /* once the card stands open: enter, open it again, and a quiet hint that it can be turned */
 .pu-ui{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;width:min(100% - 40px,420px);translate:-50% 10px;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),translate .4s var(--ease),visibility 0s .4s}
 .pu-ui.on{translate:-50% 0;opacity:1;visibility:visible;transition:opacity .6s var(--ease),translate .6s var(--ease),visibility 0s}
@@ -673,7 +678,7 @@ html[lang=th] .ans-k{font:400 1.35rem/1.5 var(--f-body)}
 .ans-v b{color:var(--rose-deeper);font-weight:500}
 .ans-s{margin:4px 0 0;color:var(--ink-2)}
 .answered>.btn2,.answered>.linkbtn{margin-top:18px}
-.thanks{text-align:center;outline:none}
+.thanks{text-align:center;outline:none;scroll-margin-top:28px}   /* lands clear of the top bar, wax seal and all (it slides up 12px as it comes in) */
 @media (prefers-reduced-motion:no-preference){.thanks.ty{animation:tyIn .8s var(--ease) both}}
 @keyframes tyIn{from{opacity:0;transform:translateY(12px)}}
 .ty-div{margin:6px auto 4px;width:170px}
@@ -827,27 +832,34 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
   <p class="ld-cap" id="ldCap"></p>
 </div>
 <script>
-/* opening loader: real progress of the images and fonts the card needs, shown 0–100% around the rose.
-   Only on the first open in a session; reopening (language switch, coming back) goes straight in. */
-(function(){var L=document.getElementById('loader'),R=document.documentElement,seen=false;try{seen=sessionStorage.getItem('inv-open')==='1'}catch(e){}
- if(seen||location.hash.length>1){L.remove();return}
+/* opening loader: real progress of what the envelope needs (its fonts, this rose, the card drawn by the main script), shown 0–100%
+   around the rose. Same rule as the envelope (main script, "envelope"): a guest's phone shows it the first time only, never on the
+   wedding day or with a section link; a preview (&pv=1, this computer) once per tab. Everything else (hero roses, petals, the pop-up
+   art, the 3D venue, the song) keeps loading behind the envelope, so a slow phone gets to the envelope sooner. */
+(function(){var L=document.getElementById('loader'),R=document.documentElement,C=window.RSVP_CONFIG||{},q=new URLSearchParams(location.search),seen=false;
+ var pv=q.has('pv')||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname),today=new Date(Date.now()+7*36e5).toISOString().slice(0,10);
+ try{seen=sessionStorage.getItem('inv-open')==='1'||(!pv&&localStorage.getItem('inv-seen')==='1')}catch(e){}
+ if(seen||location.hash.length>1||q.has('day')||today===C.weddingDate){L.remove();return}
  R.classList.add('loading');
- var C=window.RSVP_CONFIG||{},q=new URLSearchParams(location.search),lang=q.get('lang');if(!lang){try{lang=localStorage.getItem('inv-lang')}catch(e){}}lang=(lang||C.lang||'en')==='th'?'th':'en';
+ var lang=q.get('lang');if(!lang){try{lang=localStorage.getItem('inv-lang')}catch(e){}}lang=(lang||C.lang||'en')==='th'?'th':'en';
  var en=(C.en||{}),A=en.nameA||C.nameA||'',B=en.nameB||C.nameB||'';   // the couple's names stay in English in both languages
  if(A&&B){var N=document.getElementById('ldNames'),amp=document.createElement('i');amp.textContent='&';N.append(A,amp,B)}
  document.getElementById('ldCap').textContent=lang==='th'?'กำลังเตรียมการ์ดเชิญของคุณ':'Preparing your invitation';
  L.setAttribute('aria-label',lang==='th'?'กำลังโหลดการ์ดเชิญ':'Loading the invitation');
- var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,MIN=reduce?150:700,MAX=8000,t0=performance.now();
- var urls=['img/rose-head.webp','img/roses-tl.webp','img/roses-br.webp','img/petal-1.webp','img/petal-2.webp','img/petal-3.webp'];
- var total=urls.length+2,done=0,shown=0,finished=false;function tick(){done=Math.min(total,done+1)}
- urls.forEach(function(u){var i=new Image();i.onload=i.onerror=tick;i.src=u});
- if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tick,tick);else tick();
- if(document.readyState==='complete')tick();else addEventListener('load',tick);
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,MIN=reduce?150:700,MAX=6000,t0=performance.now();
+ // the envelope's type: Playfair (the line above it, the date), Allura (the names), Prompt (buttons; Thai text when the card is in Thai)
+ var faces=['italic 400 16px "Playfair Display"','400 16px "Playfair Display"','400 16px Allura','400 16px Prompt','500 16px Prompt'],sample=lang==='th'?'กขคAa&':'Aa&';
+ if(lang==='th')faces.push('300 16px Prompt');
+ var total=faces.length+2,done=0,shown=0,finished=false;function tick(){done=Math.min(total,done+1)}
+ if(document.fonts&&document.fonts.load)faces.forEach(function(f){document.fonts.load(f,sample).then(tick,tick)});else done+=faces.length;
+ var rose=L.querySelector('.ld-rose');if(rose.complete)tick();else{rose.addEventListener('load',tick);rose.addEventListener('error',tick)}
+ if(window.__invReady)tick();else addEventListener('inv-ready',tick);   // sent by the main script once the envelope is drawn
+ ['img/roses-tl.webp','img/roses-br.webp','img/petal-1.webp','img/petal-2.webp','img/petal-3.webp'].forEach(function(u){new Image().src=u});   // warmed, not waited for
  var arc=document.getElementById('ldArc'),tip=document.getElementById('ldTip'),num=document.getElementById('ldNum');
  function frame(now){var el=now-t0,real=done/total*100,cap=Math.min(100,el/MIN*100),target=el>MAX?100:Math.min(real,cap);
   shown+=Math.max(0,target-shown)*(reduce?1:.18);if(target-shown<.4)shown=target;
   var p=Math.round(shown);arc.setAttribute('stroke-dasharray',shown.toFixed(2)+' 100');tip.style.transform='rotate('+(shown*3.6).toFixed(1)+'deg)';num.textContent=p;L.setAttribute('aria-valuenow',p);
-  if(p>=100&&!finished){finished=true;setTimeout(function(){L.classList.add('out');R.classList.remove('loading')},reduce?0:250);setTimeout(function(){L.remove()},reduce?200:1000);return}
+  if(p>=100&&!finished){finished=true;window.__invLoaded=1;dispatchEvent(new Event('inv-loaded'));setTimeout(function(){L.classList.add('out');R.classList.remove('loading')},reduce?0:250);setTimeout(function(){L.remove()},reduce?200:1000);return}
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame)})();
 </script>
@@ -1079,7 +1091,7 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
   <p class="names-s" id="footNames"></p>
   <p class="close-thanks">ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา</p>
   <div class="close-acts" id="closeActs"></div>
-  <div class="close-foot"><p class="foot-date" id="footDate"></p><button type="button" class="linkbtn" id="toTop">กลับขึ้นด้านบน</button></div>
+  <div class="close-foot"><p class="foot-date" id="footDate"></p><button type="button" class="linkbtn" id="envAgain">เปิดซองการ์ดอีกครั้ง</button><button type="button" class="linkbtn" id="toTop">กลับขึ้นด้านบน</button></div>
 </footer>
 
 <div class="rsvp-bar" id="rsvpBar"><p id="rbK"></p><a class="cta" href="#rsvp" id="floatCta">ตอบรับคำเชิญ</a></div>
@@ -1160,7 +1172,7 @@ const DICT={'ถึง แขกคนสำคัญของเรา':'To our
  'ส่งคำตอบ':'Send my reply','ฝากคำอวยพรและรูปความทรงจำ':'Wishes & memories','มีรูปที่เคยถ่ายด้วยกัน หรืออยากบอกอะไรถึงเรา ฝากไว้ตรงนี้ได้เลย ถ้าคุณอนุญาต เราจะขึ้นคำอวยพรบนจอในวันงานด้วย':'Have a photo of us together, or something you’d like to tell us? Leave it here. If you’re happy for us to, we’ll show it on the screen at the wedding.',
  'ชื่อของคุณ':'Your name','คำอวยพร':'Your wishes','เช่น ขอให้รักกันแบบนี้ไปนานๆ':'e.g. Wishing you a lifetime of this kind of love','รูปความทรงจำ':'Memory photos','(ไม่บังคับ สูงสุด 3 รูป)':'(optional, up to 3)','ส่งคำอวยพร':'Send my wishes','แสดงคำอวยพรและรูปนี้บนจอในวันงาน':'Show my wishes and photos on the screen at the wedding',
  'ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา':'Thank you for being part of our story','กลับไปหน้าแรกของการ์ด':'Back to the beginning','รูปภาพ':'Photo','ก่อนหน้า':'Previous','ถัดไป':'Next','ปิด':'Close','ติดต่อฉุกเฉินในวันงาน':'Emergency contacts on the day','หลงทาง มาสาย หรือมีเรื่องด่วน โทรหาคนเหล่านี้ได้เลย':'Lost, running late or need a hand? Call one of us here.','คำถามที่แขกมักถาม':'Good to know','การเดินทาง':'Getting there','เขียนรายละเอียดที่จอดรถ รถไฟฟ้า เรือ หรือที่พัก ได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด ช่องที่เว้นว่างจะไม่แสดง':'Add parking, train, boat or hotel details in the app › Invitation › Card wording. Empty ones stay hidden.',
- 'ข้ามไปที่การ์ด':'Skip intro','เข้าสู่การ์ดเชิญ':'Enter the invitation','เปิดการ์ดอีกครั้ง':'Open it again','ลากการ์ดเพื่อเอียงดูได้รอบด้าน':'Drag the card to look around','ใส่คำตอบเรื่องที่จอดรถ เด็ก หรืออื่นๆ ได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น':'Answer parking, children and other questions in the app › Invitation › Card wording. Questions without an answer stay hidden from guests.','ใส่ชื่อและเบอร์ผู้ติดต่อฉุกเฉินได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด (ใส่เบอร์แล้วจึงจะแสดง)':'Add emergency contacts in the app › Invitation › Card wording (shown once a phone number is in).','เมนู':'Menu','ส่วนต่างๆ ของการ์ด':'Sections of the invitation','ธีมและการแต่งกาย':'Theme & dress code','เดินชมสถานที่แบบ 3 มิติ':'Walk through the venue in 3D',
+ 'ข้ามไปที่การ์ด':'Skip intro','เปิดซองการ์ดอีกครั้ง':'Open the envelope again','เข้าสู่การ์ดเชิญ':'Enter the invitation','เปิดการ์ดอีกครั้ง':'Open it again','ลากการ์ดเพื่อเอียงดูได้รอบด้าน':'Drag the card to look around','ใส่คำตอบเรื่องที่จอดรถ เด็ก หรืออื่นๆ ได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น':'Answer parking, children and other questions in the app › Invitation › Card wording. Questions without an answer stay hidden from guests.','ใส่ชื่อและเบอร์ผู้ติดต่อฉุกเฉินได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด (ใส่เบอร์แล้วจึงจะแสดง)':'Add emergency contacts in the app › Invitation › Card wording (shown once a phone number is in).','เมนู':'Menu','ส่วนต่างๆ ของการ์ด':'Sections of the invitation','ธีมและการแต่งกาย':'Theme & dress code','เดินชมสถานที่แบบ 3 มิติ':'Walk through the venue in 3D',
  'ดูว่าแต่ละช่วงของงานจัดที่มุมไหน แตะชื่อโซนเพื่อเข้าไปเดินชมด้านใน':'See where each part of the day happens. Tap a zone to walk inside.','ขั้นตอนการตอบรับ':'Reply steps','คำตอบ':'Reply','รายละเอียด':'Details','ยืนยัน':'Confirm',
  'ข้อมูลของคุณ':'Your details','อีกนิดเดียว':'Almost done','การตอบรับ':'Attendance','แตะเลือกคำตอบของคุณ':'Tap to choose your reply','เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดี':'So we can save you a seat and plan the food','ตรวจอีกครั้ง แล้วส่งคำตอบถึงเรา':'Check it over, then send it to us','การ์ดเชิญพิเศษสำหรับคุณ':'A special invitation for you','เปิดการ์ดเชิญ':'Open invitation','ข้อมูลงาน':'The essentials','ย้อนกลับ':'Back','ต่อไป':'Continue','กำลังส่งคำตอบของคุณ…':'Sending your reply…','กลับขึ้นด้านบน':'Back to top'};
 function translatePage(){if(!EN)return;const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
@@ -1172,8 +1184,10 @@ const TO=(new URLSearchParams(location.search).get('to')||'').replace(/[<>]/g,''
 /* Thai names get คุณ unless they already carry a title; English adds "Khun" unless there is an English title */
 const thName=n=>/^(คุณ|พี่|น้อง|ป้า|ลุง|น้า|อา|ปู่|ย่า|ตา|ยาย|พ่อ|แม่|ครู|อาจารย์|ดร\.|หมอ|ท่าน)/.test(n)?n:'คุณ'+n;
 const enName=n=>/^(mr|mrs|ms|miss|mx|dr|prof|khun|k\.)\b/i.test(n)?n:'Khun '+n;
-function greet(n){const th=thName(n),en=enName(n);
- $('envTo').textContent=T(`การ์ดเชิญพิเศษสำหรับ${th}`,`A special invitation for ${en}`);
+let GNAME='',onName=null;   // the guest's name once known (&to= or their own link); onName also writes it on the pop-up card's place card
+const envFor=()=>GNAME?T(`การ์ดเชิญพิเศษสำหรับ${thName(GNAME)}`,`A special invitation for ${enName(GNAME)}`):'';
+function greet(n){GNAME=n;const th=thName(n),en=enName(n);
+ if($('envTo'))$('envTo').textContent=envFor();if(onName)onName();
  const pt=$('pTo');pt.textContent=T(`เรียน ${th}`,`Dear ${en}`);pt.hidden=false;pt.classList.add('in');
  const hi=$('heroInv');hi.textContent=T('ด้วยความยินดียิ่ง ขอเรียนเชิญร่วมเป็นเกียรติในงานมงคลสมรสของ','We are delighted to invite you to the wedding of');hi.classList.add('in');
  $('name').value=n;$('w_name').value=n}
@@ -1303,7 +1317,10 @@ let venue=null;const pendingZone={z:null};
 if(V.model3d!==false){
   const night=isTime(C.partyTime)&&+C.partyTime.split(':')[0]>=17;
   const usage=Object.assign({},V.zones||{});if(sampleUsed){usage.garden=usage.garden||T('ค็อกเทลต้อนรับและพิธีแลกแหวน (ตัวอย่าง)','Welcome drinks and the ring exchange (sample)');usage.hall=usage.hall||T('งานเลี้ยงฉลอง (ตัวอย่าง)','Dinner reception (sample)');usage.rooftop=usage.rooftop||T('After party (ตัวอย่าง)','After-party (sample)')}
-  import('../venue3d.js').then(m=>{venue=m.createVenue({usage,schedule:sched,mode:night?'night':'day',venueName:V.name,venueSub:V.sub,lang:LANG});$('venue3d').appendChild(venue.el);if(pendingZone.z)venue.focus(pendingZone.z)}).catch(e=>{console.warn(e);$('vp-3d').hidden=true});
+  // the 3D venue (82 KB) loads when the guest scrolls near it, not during the opening, so slow phones get the card first
+  let asked=false;const load3d=()=>{if(asked)return;asked=true;
+   import('../venue3d.js').then(m=>{venue=m.createVenue({usage,schedule:sched,mode:night?'night':'day',venueName:V.name,venueSub:V.sub,lang:LANG});$('venue3d').appendChild(venue.el);if(pendingZone.z)venue.focus(pendingZone.z)}).catch(e=>{console.warn(e);$('vp-3d').hidden=true})};
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load3d()}},{rootMargin:'900px 0px'});io.observe($('vp-3d'))}else load3d();
 }else $('vp-3d').hidden=true;
 /* ---- day-of mode: on the wedding day (Bangkok time) the cover shows what is on now, what is next and quick links.
    Preview any time with ?day=1, or a clock time such as ?day=09:30 ---- */
@@ -1481,13 +1498,46 @@ function startPages(){if(started)return;started=true;$('cover').classList.add('i
 function waxSVG(mark){let p='';for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,r=48+2.4*Math.sin(a*9)+1.3*Math.sin(a*4+1);p+=(i?'L':'M')+(60+r*Math.cos(a)).toFixed(1)+' '+(60+r*Math.sin(a)).toFixed(1)}
  return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="envWax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#C46877"/><stop offset=".55" stop-color="#7D2638"/><stop offset="1" stop-color="#4E1220"/></radialGradient></defs><path d="${p}Z" fill="url(#envWax)"/><circle cx="60" cy="60" r="36" fill="none" stroke="rgba(231,205,160,.55)" stroke-width="1.5"/><circle cx="60" cy="60" r="31" fill="none" stroke="rgba(40,8,15,.25)" stroke-width="1"/><text x="60" y="${EN?72:70}" text-anchor="middle" font-family="Allura, Charmonman, cursive" font-size="${EN?38:26}" fill="#F1DDB4">${esc(mark)}</text></svg>`}
 
-/* envelope: opens on a tap (or Enter); "Skip intro" goes straight in. Seen once per session. */
-const env=$('env');let seen=false;try{seen=sessionStorage.getItem('inv-open')==='1'}catch(e){}
+/* confetti: gold foil that flashes as it turns, paper hearts and squares in the card's colours; one canvas, stops when the last piece
+   lands. The pop-up card bursts on its own canvas (#puFx); a "yes" reply bursts on one laid over the page (pageFX) */
+const makeFX=getCv=>{let cv=null,cx=null,ps=[],raf=0,last=0;
+ const PAPER=['#7D2638','#A34D5B','#E9C3C0','#FFFDFA'],HEART=['#7D2638','#A34D5B','#C98F91'];
+ const heart=(c,s)=>{c.beginPath();c.moveTo(0,s*.3);c.bezierCurveTo(-s*.55,-s*.05,-s*.5,-s*.55,0,-s*.25);c.bezierCurveTo(s*.5,-s*.55,s*.55,-s*.05,0,s*.3);c.fill()};
+ const step=now=>{const dt=Math.min(.05,(now-last)/1000),w=innerWidth,h=innerHeight;last=now;cx.clearRect(0,0,w,h);
+  ps=ps.filter(p=>p.t<p.life&&p.y<h+30);
+  for(const p of ps){p.t+=dt;const k=Math.exp(-3.1*dt);p.vx*=k;p.vy=p.vy*k+760*dt;p.x+=(p.vx+Math.sin(p.t*p.w+p.ph)*42)*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;p.fl+=p.vf*dt;
+   const f=Math.cos(p.fl);cx.save();cx.globalAlpha=Math.max(0,Math.min(1,(p.life-p.t)/.6,p.t/.06));cx.translate(p.x,p.y);cx.rotate(p.rot);cx.scale(1,f||.02);
+   if(p.k===0){const a=Math.abs(f);cx.fillStyle=a>.7?'#F8E6B0':a>.35?'#D8B571':'#A98242';cx.fillRect(-p.s/2,-p.s*.32,p.s,p.s*.64)}
+   else{cx.fillStyle=p.c;if(p.k===1)heart(cx,p.s);else cx.fillRect(-p.s/2,-p.s*.4,p.s,p.s*.8)}
+   cx.restore()}
+  raf=ps.length?requestAnimationFrame(step):0;if(!raf)cx.clearRect(0,0,w,h)};
+ return{burst(el){if(REDUCE||!el)return;cv=getCv();if(!cv||!cv.getContext)return;const d=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;
+   if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+   cx=cv.getContext('2d');if(!cx)return;cx.setTransform(d,0,0,d,0,0);
+   const r=el.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const ox=r.left+r.width/2,oy=r.top+r.height*.45,n=w<640?72:120,sc=Math.max(.75,Math.min(1.25,h/820));
+   for(let i=0;i<n;i++){const wide=Math.random()<.3,a=(-90+(Math.random()*2-1)*(wide?62:30))*Math.PI/180,v=(560+Math.random()*640)*sc,k=Math.random()<.5?0:Math.random()<.55?1:2;
+    ps.push({k,x:ox+(Math.random()*2-1)*r.width*.2,y:oy+(Math.random()*2-1)*r.height*.08,vx:Math.cos(a)*v,vy:Math.sin(a)*v,rot:Math.random()*6.3,vr:(Math.random()*2-1)*6,
+     fl:Math.random()*6.3,vf:5+Math.random()*9,w:2+Math.random()*3,ph:Math.random()*6.3,s:(k===1?9:7)+Math.random()*4,c:(k===1?HEART:PAPER)[Math.random()*(k===1?3:4)|0],life:3.4+Math.random()*1.2,t:0})}
+   if(!raf){last=performance.now();raf=requestAnimationFrame(step)}},
+  stop(){ps=[];if(raf)cancelAnimationFrame(raf);raf=0;if(cx)cx.clearRect(0,0,innerWidth,innerHeight)}}};
+const pageFX=makeFX(()=>{let c=$('fxPage');if(!c){c=document.createElement('canvas');c.id='fxPage';c.className='fx-page';c.setAttribute('aria-hidden','true');document.body.appendChild(c)}return c});
+
+/* envelope: opens on a tap (or Enter); "Skip intro" goes straight in. A guest's phone shows it the first time only ("Open the envelope
+   again" at the end of the page brings it back, #envAgain); never on the wedding day, when the day's box and the check-in QR come
+   first, nor with a section link. A preview (&pv=1, this computer) shows it once per tab, so the couple always sees what a new guest
+   sees. The loader at the top of the page follows the same rule. */
+const PVQ=new URLSearchParams(location.search).has('pv')||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+let seen=false;try{seen=sessionStorage.getItem('inv-open')==='1'||(!PVQ&&localStorage.getItem('inv-seen')==='1')}catch(e){}
+const markSeen=()=>{try{sessionStorage.setItem('inv-open','1');if(!PVQ)localStorage.setItem('inv-seen','1')}catch(e){}};
 const shell=[document.querySelector('main'),$('cover'),$('closing'),$('rsvpBar'),$('demo')];
 const lockShell=on=>shell.forEach(x=>{if(x)x.inert=on});
-if(seen||location.hash.length>1){env.remove();startPages();let back=null;try{back=sessionStorage.getItem('inv-page');sessionStorage.removeItem('inv-page')}catch(e){}if(back&&$(back))requestAnimationFrame(()=>$(back).scrollIntoView({behavior:'instant'}))}
-else{
- env.hidden=false;root.classList.add('env-lock');lockShell(true);
+const envTpl=$('env').cloneNode(true);let envBusy=false;   // a clean copy for "Open the envelope again"
+if(seen||location.hash.length>1||isDay()){$('env').remove();startPages();let back=null;try{back=sessionStorage.getItem('inv-page');sessionStorage.removeItem('inv-page')}catch(e){}if(back&&$(back))requestAnimationFrame(()=>$(back).scrollIntoView({behavior:'instant'}))}
+else envRun(false);
+window.__invReady=1;dispatchEvent(new Event('inv-ready'));   // the loader at the top waits for the envelope to be drawn
+const envAgain=()=>{if(REDUCE||envBusy)return;const at=$('demo');at.parentNode.insertBefore(envTpl.cloneNode(true),at);envRun(true)};
+function envRun(again){envBusy=true;const env=$('env');
+ env.hidden=false;root.classList.add('env-lock');lockShell(true);if(GNAME)$('envTo').textContent=envFor();
  $('envNames').innerHTML=`<span>${esc(C.nameA)}</span><i>&amp;</i><span>${esc(C.nameB)}</span>`;
  $('envDate').textContent=isISO(C.weddingDate)?C.weddingDate.split('-').reverse().join(' · '):'';
  $('envSeal').innerHTML=waxSVG(`${(C.nameA||'').trim().charAt(0)}${(C.nameB||'').trim().charAt(0)}`);
@@ -1519,33 +1569,26 @@ else{
    +im('deco/rings.webp','width:22%;left:39%;top:2%')+`<p class="pu-nm"><span>${esc(C.nameA)}</span> <i>&amp;</i> <span>${esc(C.nameB)}</span></p>`+(dt?`<p class="pu-dt">${dt}</p>`:'');
   const front=im('rose-head.webp','width:11.5%;left:3%;top:6%')+im('rose-head.webp','width:8%;left:11.5%;top:34%')+im('petal-2.webp','width:3%;left:18.5%;top:66%;rotate:30deg')
    +im('rose-head.webp','width:11.5%;right:3%;top:6%;scale:-1 1')+im('rose-head.webp','width:8%;right:11.5%;top:34%;scale:-1 1')+im('petal-3.webp','width:3%;right:18.5%;top:66%;rotate:-40deg');
+  // the guest's own place card at the front, as on a reception table; shown once their name is known (&to= or their own link)
+  const card=`<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">${paper('puPC')}<rect x=".5" y=".5" width="99" height="29" rx="1.2" fill="url(#puPC)" ${line} stroke-width="1"/><rect x="3.2" y="3.2" width="93.6" height="23.6" rx=".8" fill="none" ${line} stroke-width=".6" opacity=".55"/></svg><p class="pu-pc"></p>`;
   return `<div class="pu-zoom"><div class="pu-sway"><div class="pu-cam"><div class="pu-spin"><div class="pu-base"><i class="pu-shadow"></i>
-   <div class="pu-floor"><i class="pu-pool"></i><i class="pu-aisle"></i>${petals}<i class="pu-ao"></i>${cs(0,.12,12,76)}${cs(1,.32,1,26)}${cs(1,.32,73,26)}${cs(2,.52,22,56)}${cs(3,.78,3,22)}${cs(3,.78,75,22)}</div>
-   ${L(0,.12,.8,.8,arch)}${L(1,.32,.6,1,stands)}${L(2,.52,.4,.58,plaque)}${L(3,.78,.18,1,front)}
+   <div class="pu-floor"><i class="pu-pool"></i><i class="pu-aisle"></i>${petals}<i class="pu-ao"></i>${cs(0,.12,12,76)}${cs(1,.32,1,26)}${cs(1,.32,73,26)}${cs(2,.52,22,56)}${cs(3,.78,3,22)}${cs(3,.78,75,22)}<i class="pu-cs pu-pcx" style="--i:4;--d:.85;left:31%;width:38%"></i></div>
+   ${L(0,.12,.8,.8,arch)}${L(1,.32,.6,1,stands)}${L(2,.52,.4,.58,plaque)}${L(3,.78,.18,1,front)}<div class="pu-l pu-pcx" style="--i:4;--d:.85;--la:.13;--lw:.38"><div class="pu-f">${card}</div></div>
    <div class="pu-cover"><div class="pu-out">${letter}</div><div class="pu-in"><i class="pu-glow"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M5 8Q27.5 24 50 8Q72.5 24 95 8" fill="none" stroke="#B48E55" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".85"/></svg>${bulbs.join('')}</div></div>
   </div></div></div></div></div>`};
- /* confetti: gold foil that flashes as it turns, paper hearts and squares in the card's colours; one canvas, stops when the last piece lands */
- const FX=(()=>{const cv=$('puFx');let cx=null,ps=[],raf=0,last=0;
-  const PAPER=['#7D2638','#A34D5B','#E9C3C0','#FFFDFA'],HEART=['#7D2638','#A34D5B','#C98F91'];
-  const heart=(c,s)=>{c.beginPath();c.moveTo(0,s*.3);c.bezierCurveTo(-s*.55,-s*.05,-s*.5,-s*.55,0,-s*.25);c.bezierCurveTo(s*.5,-s*.55,s*.55,-s*.05,0,s*.3);c.fill()};
-  const step=now=>{const dt=Math.min(.05,(now-last)/1000),w=innerWidth,h=innerHeight;last=now;cx.clearRect(0,0,w,h);
-   ps=ps.filter(p=>p.t<p.life&&p.y<h+30);
-   for(const p of ps){p.t+=dt;const k=Math.exp(-3.1*dt);p.vx*=k;p.vy=p.vy*k+760*dt;p.x+=(p.vx+Math.sin(p.t*p.w+p.ph)*42)*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;p.fl+=p.vf*dt;
-    const f=Math.cos(p.fl);cx.save();cx.globalAlpha=Math.max(0,Math.min(1,(p.life-p.t)/.6,p.t/.06));cx.translate(p.x,p.y);cx.rotate(p.rot);cx.scale(1,f||.02);
-    if(p.k===0){const a=Math.abs(f);cx.fillStyle=a>.7?'#F8E6B0':a>.35?'#D8B571':'#A98242';cx.fillRect(-p.s/2,-p.s*.32,p.s,p.s*.64)}
-    else{cx.fillStyle=p.c;if(p.k===1)heart(cx,p.s);else cx.fillRect(-p.s/2,-p.s*.4,p.s,p.s*.8)}
-    cx.restore()}
-   raf=ps.length?requestAnimationFrame(step):0;if(!raf)cx.clearRect(0,0,w,h)};
-  return{burst(el){if(REDUCE||!cv||!cv.getContext)return;const d=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;
-    if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
-    cx=cv.getContext('2d');if(!cx)return;cx.setTransform(d,0,0,d,0,0);
-    const r=el.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height*.45,n=w<640?72:120,sc=Math.max(.75,Math.min(1.25,h/820));
-    for(let i=0;i<n;i++){const wide=Math.random()<.3,a=(-90+(Math.random()*2-1)*(wide?62:30))*Math.PI/180,v=(560+Math.random()*640)*sc,k=Math.random()<.5?0:Math.random()<.55?1:2;
-     ps.push({k,x:ox+(Math.random()*2-1)*r.width*.2,y:oy+(Math.random()*2-1)*r.height*.08,vx:Math.cos(a)*v,vy:Math.sin(a)*v,rot:Math.random()*6.3,vr:(Math.random()*2-1)*6,
-      fl:Math.random()*6.3,vf:5+Math.random()*9,w:2+Math.random()*3,ph:Math.random()*6.3,s:(k===1?9:7)+Math.random()*4,c:(k===1?HEART:PAPER)[Math.random()*(k===1?3:4)|0],life:3.4+Math.random()*1.2,t:0})}
-    if(!raf){last=performance.now();raf=requestAnimationFrame(step)}},
-   stop(){ps=[];if(raf)cancelAnimationFrame(raf);raf=0;if(cx)cx.clearRect(0,0,innerWidth,innerHeight)}}})();
- pu.innerHTML=puScene(env.querySelector('.envl-letter').innerHTML.replace(/ id="[^"]*"/g,''));
+ const FX=makeFX(()=>$('puFx'));
+ // names that run long are made to fit their plaque or place card
+ const fit=()=>pu.querySelectorAll('.pu-nm,.pu-pc').forEach(n=>{if(!n.offsetParent)return;n.style.fontSize='';if(n.scrollWidth>n.clientWidth+1)n.style.fontSize=(parseFloat(getComputedStyle(n).fontSize)*n.clientWidth/n.scrollWidth).toFixed(1)+'px'});
+ const puName=()=>{if(!pu.isConnected)return;const p=pu.querySelector('.pu-pc');if(!p)return;const n=GNAME?T(thName(GNAME),enName(GNAME)):'';
+  p.textContent=n;pu.classList.toggle('named',!!n);if(!pu.hidden)fit();
+  if(n&&document.fonts&&document.fonts.load)document.fonts.load('400 16px Allura, Charmonman',n).then(()=>{if(!pu.hidden)fit()},()=>{})};
+ onName=puName;
+ /* the scene's art (about 125 KB) waits until the loader is gone, so the envelope's fonts come first on a slow line; a tap on the envelope
+    builds it at once, and the card opens when its pictures are in (or after 2.5 s at most) so nothing pops in late */
+ const build=()=>{if(pu.firstChild||entered)return;pu.innerHTML=puScene(env.querySelector('.envl-letter').innerHTML.replace(/ id="[^"]*"/g,''));puName()};
+ if(again||window.__invLoaded||!document.getElementById('loader'))build();else addEventListener('inv-loaded',build,{once:true});
+ const picsIn=ms=>new Promise(res=>{const left=[...pu.querySelectorAll('img')].filter(i=>!i.complete);if(!left.length)return res();let n=left.length;const one=()=>{if(--n<=0)res()};
+  left.forEach(i=>{i.addEventListener('load',one,{once:true});i.addEventListener('error',one,{once:true})});setTimeout(res,ms)});
  // the open card sits between the top bar and the buttons, as large as the screen allows
  const place=()=>{if(!W)return;const vw=innerWidth,vh=innerHeight,nav=parseFloat(getComputedStyle(root).getPropertyValue('--nav-h'))||64,
    top=nav+16,bot=vh-(puUi.offsetHeight||120)-Math.max(18,vh*.03),s=Math.max(.45,Math.min(1.3,(vw-24)/(W*1.15),(bot-top)/(H*1.63)));
@@ -1553,10 +1596,9 @@ else{
  const keyEsc=e=>{if(e.key==='Escape'&&env.classList.contains('ready'))enter(false)};
  const enter=fast=>{if(entered)return;entered=true;timers.forEach(clearTimeout);FX.stop();removeEventListener('resize',place);removeEventListener('keydown',keyEsc);
   env.classList.add('open','done');if(fast)env.classList.add('skip');
-  root.classList.remove('env-lock');lockShell(false);scrollTo(0,0);startPages();$('names').focus({preventScroll:true});
+  root.classList.remove('env-lock');lockShell(false);root.style.scrollBehavior='auto';scrollTo(0,0);root.style.scrollBehavior='';/* a jump, not a long smooth scroll (from the end of the page when opened again) */startPages();$('names').focus({preventScroll:true});
   if(!fast)setTimeout(()=>celebrate(16),200);
-  setTimeout(()=>env.remove(),fast?450:900)};
- const fit=()=>{const n=pu.querySelector('.pu-nm');if(n&&n.scrollWidth>n.clientWidth+1)n.style.fontSize=(parseFloat(getComputedStyle(n).fontSize)*n.clientWidth/n.scrollWidth).toFixed(1)+'px'};
+  setTimeout(()=>{env.remove();if(onName===puName)onName=null;envBusy=false},fast?450:900)};
  // the letter has just cleared the envelope: the card takes its exact place, then glides to the middle, lies back and opens
  const popUp=()=>{const L=env.querySelector('.envl-letter'),r=L&&L.getBoundingClientRect();if(!r||!r.width){enter(false);return}
   W=r.width;H=r.height;pu.style.cssText=`--w:${W}px;--h:${H}px;transition:none;transform:translate(${r.left}px,${r.top}px)`;
@@ -1566,10 +1608,10 @@ else{
   later(()=>{FX.burst(pu);try{navigator.vibrate&&navigator.vibrate(14)}catch(e){}},1350);
   later(()=>{pu.classList.add('ready');env.classList.add('ready');puUi.classList.add('on');$('envSkip').inert=true;$('puGo').focus({preventScroll:true});later(()=>$('puHint').classList.add('gone'),7000)},1750)};
  const openEnv=skip=>{if(env.classList.contains('open'))return;
-  try{MUSIC.auto()}catch(e){}try{sessionStorage.setItem('inv-open','1')}catch(e){}
+  try{MUSIC.auto()}catch(e){}markSeen();
   if(REDUCE||skip){enter(true);return}
-  env.classList.add('open');try{navigator.vibrate&&navigator.vibrate([12,60,20])}catch(e){}
-  later(popUp,1700)};
+  build();env.classList.add('open');try{navigator.vibrate&&navigator.vibrate([12,60,20])}catch(e){}
+  later(()=>picsIn(2500).then(()=>{if(!entered)popUp()}),1700)};
  $('puAgain').onclick=()=>{if(busy||entered||!pu.classList.contains('ready'))return;busy=true;pu.classList.remove('open');
   later(()=>pu.classList.add('open'),720);later(()=>FX.burst(pu),1420);later(()=>{busy=false},1900)};
  // drag the open card to turn it on the table (--orb) and look from higher or lower (--el); it settles back when let go
@@ -1580,7 +1622,8 @@ else{
  const drop=e=>{if(!drag||e.pointerId!==drag.id)return;drag=null;pu.classList.remove('drag');pu.style.removeProperty('--orb');pu.style.removeProperty('--el')};
  pu.addEventListener('pointerup',drop);pu.addEventListener('pointercancel',drop);addEventListener('keydown',keyEsc);
  btn.onclick=()=>openEnv(false);$('envGo').onclick=()=>openEnv(false);$('puGo').onclick=()=>enter(false);
- $('envSkip').onclick=()=>env.classList.contains('open')?enter(true):openEnv(true)}
+ $('envSkip').onclick=()=>env.classList.contains('open')?enter(true):openEnv(true);
+ if(again)requestAnimationFrame(()=>btn.focus({preventScroll:true}))}   // opened again from the end of the page: keep the keyboard with it
 
 if(isISO(C.rsvpBy)&&todayBKK()<=C.rsvpBy){const b=$('coverBy');b.hidden=false;b.textContent=T(`กรุณาตอบรับภายใน ${thaiShort(C.rsvpBy)}`,`Kindly reply by ${thaiShort(C.rsvpBy)}`)}
 if(isISO(C.rsvpBy)){$('rsvpBy').textContent=T(`รบกวนตอบภายใน ${thaiShort(C.rsvpBy)} เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดี`,`Kindly reply by ${thaiShort(C.rsvpBy)} so we can plan seats and food just right.`);if(todayBKK()>C.rsvpBy){const n=$('closedNote');n.hidden=false;n.textContent=T('เลยกำหนดตอบรับแล้ว แต่ยังส่งคำตอบได้ หากมีการเปลี่ยนแปลงรบกวนแจ้งเราโดยตรงด้วย','The RSVP date has passed, but you can still reply. If anything changes, please also tell us directly.')}}else $('rsvpBy').hidden=true;
@@ -1689,28 +1732,25 @@ function icsUrl(){if(!isISO(C.weddingDate))return '';const e=s=>String(s||'').re
 const SPARKS='<span class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
 function sealSVG(){let p='';for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,r=48+2.4*Math.sin(a*9)+1.3*Math.sin(a*4+1);p+=(i?'L':'M')+(60+r*Math.cos(a)).toFixed(1)+' '+(60+r*Math.sin(a)).toFixed(1)}
  return `<span class="ty-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="tyWax" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#C46877"/><stop offset=".5" stop-color="#8E3446"/><stop offset="1" stop-color="#5B1725"/></radialGradient></defs><path d="${p}Z" fill="url(#tyWax)"/><circle cx="60" cy="60" r="35" fill="none" stroke="rgba(231,205,160,.6)" stroke-width="1.6"/><g fill="none" stroke="#F1DDB4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M52 71c-10-6.5-13.5-12-9-16.5 3.3-3.3 7.6-2.2 9 1.2 1.4-3.4 5.7-4.5 9-1.2 4.5 4.5 1 10-9 16.5z"/><path d="M70 74c-8-5.2-10.8-9.6-7.2-13.2 2.6-2.6 6-1.8 7.2 1 1.2-2.8 4.6-3.6 7.2-1 3.6 3.6.8 8-7.2 13.2z"/></g></svg></span>`}
-/* ---- a 1080×1920 card with the guest's name, for their photos or a story ---- */
-const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+/* ---- a 1080×1920 card with the guest's name, for their photos or a story: the letter on the wine table, as the envelope opened.
+   The scene is painted by letter-art.js (shared with the picture the app sends with each guest's link); the words are written here ---- */
 async function drawStory(d){const W=1080,H=1920;const cs=getComputedStyle(document.documentElement);const F=k=>cs.getPropertyValue(k).trim()||'serif';const fd=F('--f-display'),fb=F('--f-body'),fs=F('--f-script');
- const [bg,card,rose]=await Promise.all(['img/scene.jpg','img/card.webp','img/rose.webp'].map(loadImg));
- const names=`${C.nameA} & ${C.nameB}`;try{await Promise.all([`100px ${fs}`,`44px ${fd}`,`34px ${fb}`].map(f=>document.fonts.load(f,names+' 0123456789 กขคงวันที่')))}catch(e){}
- const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
- const sm=document.createElement('canvas');sm.width=54;sm.height=96;const sx=sm.getContext('2d');const r=Math.max(54/bg.width,96/bg.height);sx.drawImage(bg,(54-bg.width*r)*.88,(96-bg.height*r)*.3,bg.width*r,bg.height*r);
- x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(sm,0,0,W,H);x.fillStyle='rgba(251,245,241,.3)';x.fillRect(0,0,W,H);
- const cw=1000,ch=Math.round(cw*card.height/card.width),cx=(W-cw)/2,cy=250;x.save();x.shadowColor='rgba(125,38,56,.25)';x.shadowBlur=50;x.shadowOffsetY=24;x.drawImage(card,cx,cy,cw,ch);x.restore();
- const g=x.createRadialGradient(W/2,1420,40,W/2,1420,520);g.addColorStop(0,'rgba(253,248,244,.82)');g.addColorStop(1,'rgba(253,248,244,0)');x.fillStyle=g;x.fillRect(0,1000,W,900);
- x.drawImage(rose,W-410,H-450,380,380*rose.height/rose.width);x.save();x.translate(250,H-260);x.scale(-1,1);x.globalAlpha=.85;x.drawImage(rose,-110,-40,220,220*rose.height/rose.width);x.restore();
- const ink='#39252A',ink2='#866F69',gold='#A8834A';x.textAlign='center';x.textBaseline='alphabetic';
- const put=(t,font,size,color,X,Y,max)=>{if(!t)return;let z=size;do{x.font=font.replace('S',z+'px');z-=2}while(x.measureText(t).width>max&&z>14);x.fillStyle=color;x.fillText(t,X,Y)};
- const tx=cx+cw*.48,tw=cw*.66,Y=k=>cy+ch*k;const t0=(sched.find(v=>isTime(v.time))||{}).time;
- put(d.name?T(`เรียน คุณ${d.name}`,`Dear ${d.name}`):'',`400 S ${fb}`,30,ink2,tx,Y(.27),tw);
- put(T('ขอเชิญร่วมงานมงคลสมรส','You are invited to the wedding of'),`400 S ${fd}`,34,ink2,tx,Y(.35),tw);
- put(names,`400 S ${fs}`,108,ink,tx,Y(.52),tw);
- put(isISO(C.weddingDate)?thaiDate(C.weddingDate):'',`400 S ${fd}`,40,ink,tx,Y(.63),tw);
- put([t0?T(`เริ่ม ${t0} น.`,`From ${t0}`):'',V.name||''].filter(Boolean).join('  ·  '),`400 S ${fb}`,30,ink2,tx,Y(.70),tw);
- put(T('แล้วพบกันในวันงาน','See you on the day'),`400 S ${fs}`,92,ink,W/2,1330,900);
- const p=cdParts();put([d.plus?T(`มาด้วยกัน ${1+d.plus} คน`,`Party of ${1+d.plus}`):'',p?T(`อีก ${p.d} วัน`,`${p.d} days to go`):''].filter(Boolean).join('  ·  '),`400 S ${fb}`,34,ink2,W/2,1415,880);
- if(isISO(C.weddingDate)){const [yy,mm,dd]=C.weddingDate.split('-');put(`${dd} · ${mm} · ${yy}`,`400 S ${fd}`,40,gold,W/2,1490,600)}
+ const A=await import('./letter-art.js'),art=await A.loadArt('img/');
+ const names=`${C.nameA} & ${C.nameB}`;try{await Promise.all([`100px ${fs}`,`44px ${fd}`,`italic 40px ${fd}`,`34px ${fb}`].map(f=>document.fonts.load(f,names+' 0123456789 กขคงวันที่')))}catch(e){}
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),mark=`${(C.nameA||'').trim().charAt(0)}${(C.nameB||'').trim().charAt(0)}`;
+ // a story's own bars cover about the top and bottom 200px, so the words stay between them
+ A.paint(x,{W,H,frame:40,letter:{x:110,y:300,w:860,h:1000},rose:{tl:390,br:370},seal:{r:86,mark,font:fs},lights:{y:146,sag:58},
+  petals:[[170,1500,66,-28,0],[910,1466,56,38,1],[236,1768,50,72,2],[852,1712,62,-14,0]]},art);
+ const cx=W/2,t0=(sched.find(v=>isTime(v.time))||{}).time;
+ A.line(x,d.name?T(`เรียน คุณ${d.name}`,`Dear ${d.name}`):'',`400 S ${fb}`,34,A.INK2,cx,538,600);
+ A.line(x,T('ขอเชิญร่วมงานมงคลสมรส','You are invited to the wedding of'),EN?`italic 400 S ${fd}`:`400 S ${fb}`,EN?40:36,A.INK2,cx,614,640);
+ A.names(x,C.nameA,C.nameB,cx,794,150,700,fs,fd);
+ A.rule(x,cx,866,300);
+ A.line(x,isISO(C.weddingDate)?thaiDate(C.weddingDate):'',`400 S ${fd}`,48,A.INK,cx,968,680);
+ A.line(x,[t0?T(`เริ่ม ${t0} น.`,`From ${t0}`):'',V.name||''].filter(Boolean).join('  ·  '),`400 S ${fb}`,32,A.INK2,cx,1036,640);
+ A.line(x,T('แล้วพบกันในวันงาน','See you on the day'),`400 S ${fs}`,104,A.IVORY,cx,1566,860);
+ const p=cdParts();A.line(x,[d.plus?T(`มาด้วยกัน ${1+d.plus} คน`,`Party of ${1+d.plus}`):'',p?T(`อีก ${p.d} วัน`,`${p.d} days to go`):''].filter(Boolean).join('  ·  '),`400 S ${fb}`,34,A.IVORY2,cx,1648,860);
+ if(isISO(C.weddingDate)){const [yy,mm,dd]=C.weddingDate.split('-');A.line(x,`${dd} · ${mm} · ${yy}`,`400 S ${fd}`,40,A.GOLD_LIGHT,cx,1726,600,'6px')}
  return cv}
 async function storyCard(d,box){const btn=box.querySelector('button');btn.disabled=true;btn.textContent=T('กำลังทำการ์ด…','Making your card…');
  try{const cv=await drawStory(d);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)throw new Error('no image');const url=URL.createObjectURL(blob);const file=new File([blob],'our-day-card.png',{type:'image/png'});const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
@@ -1723,7 +1763,9 @@ function thanks(d,res){form.hidden=true;celebrate();const t=$('thanks');const ye
  const ticket=yes&&isISO(C.weddingDate)?`<div class="ty-card"><div><small>${T('วันงาน','Date')}</small><b>${esc(thaiShort(C.weddingDate))}</b></div>${t0?`<div><small>${T('เริ่ม','From')}</small><b>${esc(t0)}${T(' น.','')}</b></div>`:''}${V.name?`<div><small>${T('สถานที่','Venue')}</small><b>${esc(V.name)}</b></div>`:''}<div><small>${T('มาด้วยกัน','Party of')}</small><b>${EN?`${1+(d.plus||0)}`:`${1+(d.plus||0)} คน`}</b></div></div>`:'';
  const calNote=yes&&isISO(C.weddingDate)?(res.invited?(EN?`<p>We’ve sent a calendar invite to <b>${esc(d.email)}</b>. Tap “Yes” in that email to put the day in your calendar.</p>`:`<p>เราส่งคำเชิญในปฏิทินไปที่ <b>${esc(d.email)}</b> แล้ว กด “ตอบรับ” ในอีเมลเพื่อให้วันงานขึ้นในปฏิทินของคุณ</p>`):`<p>${T('บันทึกวันงานไว้ในปฏิทินของคุณได้เลย','Save the date in your calendar.')}</p><div class="cal-btns"><a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${T('เพิ่มใน Google Calendar','Add to Google Calendar')}</a><a class="btn2" href="${icsUrl()}" download="our-day.ics">${T('ปฏิทินอื่น (.ics)','Other calendars (.ics)')}</a></div>`):'';
  t.className='thanks ty';t.innerHTML=`<div class="ty-mark">${sealSVG()}${SPARKS}</div><h2 class="ty-h">${T(`ขอบคุณ ${esc(thName(who))}`,`Thank you, ${esc(who)}`)}</h2><img class="divider ty-div" src="img/deco/divider.svg" width="220" height="28" alt="" aria-hidden="true"><p class="ty-th" lang="th">ขอบคุณที่เป็นส่วนหนึ่งในวันสำคัญของเรา</p><p class="lead">${yes?T(`เราตั้งตารอที่จะได้ฉลองวันพิเศษนี้ร่วมกับคุณ${d.plus?` และผู้ติดตามอีก ${d.plus} คน`:''}`,`We look forward to celebrating this special day with you${d.plus?` and your ${d.plus===1?'guest':`${d.plus} guests`}`:''}.`):d.rsvp==='maybe'?T('ถ้าตัดสินใจได้แล้ว กลับมาที่หน้านี้แล้วส่งคำตอบใหม่ได้เลย ระบบจะอัปเดตให้','Once you know, come back to this page and send a new reply. We’ll update it.'):T('เสียดายที่ไม่ได้เจอกัน ขอบคุณที่ส่งความรักและคำอวยพรมาให้เรา','We’ll miss you, and we’re so grateful for your love and kind wishes.')}</p><p class="ty-sum">${T('คำตอบของคุณ','Your reply')}: <b>${rsvpWord(d.rsvp)}</b>${d.rsvp!=='no'&&d.diet?` · ${esc(d.diet)}`:''}</p>${ticket}${yes?`<div class="story" id="tyStory"><button type="button" class="btn2" id="storyBtn">${T('ทำการ์ดของฉันไว้เก็บหรือลงสตอรี่','Make my card for photos & stories')}</button></div>`:''}${calNote}${res.demo?`<p class="hint">${T('(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)','(Preview: nothing was actually sent)')}</p>`:''}${wishBox}<p class="ty-sign">${T('ด้วยรัก','With love,')}<b>${esc(C.nameA)} &amp; ${esc(C.nameB)}</b></p><button type="button" class="linkbtn" id="again">${T('แก้ไขคำตอบ','Change my reply')}</button>`;
- t.hidden=false;if($('storyBtn'))$('storyBtn').onclick=()=>storyCard(d,$('tyStory'));if($('tyWish'))$('tyWish').onclick=e=>{e.preventDefault();$('wishes').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});setTimeout(()=>$('w_msg').focus({preventScroll:true}),REDUCE?0:700)};t.focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'center'});$('again').onclick=()=>{t.hidden=true;form.hidden=false;goStep(1,true)};
+ t.hidden=false;if($('storyBtn'))$('storyBtn').onclick=()=>storyCard(d,$('tyStory'));if($('tyWish'))$('tyWish').onclick=e=>{e.preventDefault();$('wishes').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});setTimeout(()=>$('w_msg').focus({preventScroll:true}),REDUCE?0:700)};t.focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'start'});$('again').onclick=()=>{t.hidden=true;form.hidden=false;goStep(1,true)};
+ // "yes": the same gold foil and hearts as the opening, from the wax seal as it lands (the peak and the end match)
+ if(yes)setTimeout(()=>{const s=t.querySelector('.ty-seal');if(s&&!t.hidden)pageFX.burst(s)},700);
  if(!$('w_name').value)$('w_name').value=d.name}
 
 /* ---- the essentials card (only what the couple's config really has; nothing is made up) ---- */
@@ -1743,6 +1785,8 @@ if(isISO(C.weddingDate))$('schActs').innerHTML=`<p class="sch-k">${T('บัน�
 /* ---- closing: save the date + share ---- */
 {const acts=[`<a class="cta" href="#rsvp" id="footRsvp">${T('ตอบรับคำเชิญ','RSVP')}</a>`];$('footDate').textContent=isISO(C.weddingDate)?C.weddingDate.split('-').reverse().join(' . '):'';if(isISO(C.weddingDate))acts.push(`<a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${ic('cal')} ${T('บันทึกวันงานในปฏิทิน','Save the date')}</a>`);
  acts.push(`<button type="button" class="btn2" id="shareBtn">${ic('share')} ${T('แชร์การ์ดนี้','Share this card')}</button>`);$('closeActs').innerHTML=acts.join('');
+ // the opening again, for anyone who liked it (or skipped it); with reduced motion it would only open straight in, so it is left out
+ if(REDUCE)$('envAgain').hidden=true;else $('envAgain').onclick=envAgain;
  $('shareBtn').onclick=async()=>{const u=new URL(location.href);u.searchParams.delete('to');u.searchParams.delete('lang');u.hash='';const b=$('shareBtn');const data={title:document.title,text:T(`ขอเชิญร่วมงานมงคลสมรสของ ${C.nameA} & ${C.nameB}`,`${C.nameA} & ${C.nameB} are getting married`),url:u.toString()};
   try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.url);b.lastChild.textContent=' '+T('คัดลอกลิงก์แล้ว','Link copied')}}catch(e){}}}
 

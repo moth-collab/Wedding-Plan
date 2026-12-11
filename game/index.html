@@ -293,6 +293,7 @@ body.bigboard .board li:nth-child(-n+3) .n{width:auto;height:auto;background:non
 @media (max-width:759px){.corner{display:none}}
 body.embed .corner,body.playing .corner{opacity:.35}
 .petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}   /* under .app (z 1): petals drift behind the cards */
+.foil{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}   /* gold foil over the cards for a high score, under toasts (60) */
 .petals i{position:absolute;top:-24px;background:center/contain no-repeat;opacity:.75;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.2}}
 
@@ -337,7 +338,7 @@ body.embed .app{min-height:100vh}
 .lg-net{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));translate:-50% 0;z-index:70;margin:0;padding:8px 16px;border-radius:999px;background:var(--cocoa);color:#fff;font-size:.875rem}
 @media (min-width:640px){.lg-opt{min-height:132px;font-size:1.125rem}}
 @media (min-width:640px){.qcard{padding:34px 30px 28px}.opts:not(.two){grid-template-columns:1fr 1fr}.opts:not(.two) .opt{min-height:76px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.later{opacity:1;transform:none}.petals{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.later{opacity:1;transform:none}.petals,.foil{display:none}}
 </style>
 <script src="../rsvp/config.js"></script>
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
@@ -587,7 +588,7 @@ function lgPaint(ph,d,prev){const me=d.me||{},n=d.n;
   <div class="lg-rank"><div><small>${T('อันดับ','Rank')}</small><b>${r?'#'+r:'–'}</b></div><div><small>${T('คะแนนรวม','Points')}</small><b>${fmtN(me.points)}</b></div><div><small>${T('ตอบถูก','Correct')}</small><b>${fmtN(me.score)}/${n}</b></div></div>
   ${top.length?`<ol class="lg-top">${top.slice(0,5).map((p,k)=>`<li class="${p.name===me.name?'me':''}"><span class="r">${k+1}</span><span class="nm">${esc(p.name)}</span><span class="pt">${fmtN(p.points)}</span></li>`).join('')}</ol>`:''}
   ${GAME.prize&&podium?`<p class="lead">${T('รอรับรางวัลจากบ่าวสาวได้เลย','Come and collect your prize from the couple!')}</p>`:''}${backLink()?`<a class="btn2" href="${esc(backLink())}">${IC.back} ${T('กลับไปที่การ์ดเชิญ','Back to the invitation')}</a>`:''}`);
-  if(podium||(top.length&&me.points)){sfx.win();petals(podium?14:6)}}}
+  if(podium||(top.length&&me.points)){sfx.win();petals(podium?14:6);if(podium)foil(view.querySelector('.lg-trophy'))}}}
 function lgClock(){const d=LG.st;if(!d||d.phase!=='q'||!d.me)return;const rem=Math.max(0,(d.t1||0)-(Date.now()+LG.off)),span=Math.max(1,(d.t1||0)-(d.t0||0));const s=$('lgSec'),c=$('lgClock');
  if(s)s.textContent=Math.ceil(rem/1000);if(c){c.style.setProperty('--p',(rem/span).toFixed(3));c.classList.toggle('low',rem<=5000)}
  if(rem<=0&&d.me.choice==null){const ch=$('lgCh');if(ch&&!ch.classList.contains('locked')){ch.classList.add('locked');ch.querySelectorAll('button').forEach(b=>b.disabled=true);const st=$('lgStat');if(st)st.textContent=T('หมดเวลา รอเฉลยบนจอใหญ่','Time’s up! Wait for the reveal')}}}
@@ -724,7 +725,7 @@ function result(res,fresh){const pct=res.total?Math.round(res.score/res.total*10
  const dv=$('dialV');
  if(!fresh||REDUCE){dv.style.strokeDashoffset=339.3*(1-pct/100);after();return}
  requestAnimationFrame(()=>requestAnimationFrame(()=>{dv.style.strokeDashoffset=339.3*(1-pct/100)}));
- countUp($('pctN'),pct,()=>{$('dial').classList.add('land');if(pct>=70||top3){sfx.win();petals(Math.round(8+pct*.2+(top3?8:0)))}setTimeout(after,350)})}
+ countUp($('pctN'),pct,()=>{$('dial').classList.add('land');if(pct>=70||top3){sfx.win();petals(Math.round(8+pct*.2+(top3?8:0)));foil($('dial'))}setTimeout(after,350)})}
 function countUp(el,to,done){if(!to){el.textContent=to;done();return}let fin=false;const end=()=>{if(fin)return;fin=true;el.textContent=to;done()};const d=1300,s=performance.now();
  const f=t=>{if(fin)return;const p=Math.min(1,(t-s)/d);el.textContent=Math.round((1-Math.pow(1-p,3))*to);if(p<1)requestAnimationFrame(f);else end()};requestAnimationFrame(f);setTimeout(end,d+400)}
 
@@ -803,6 +804,28 @@ function petals(n){if(REDUCE)return;if(!petalLayer){petalLayer=document.createEl
  for(let i=0;i<(n||20);i++){if(petalLayer.childElementCount>70)break;const p=document.createElement('i');const z=9+Math.random()*11;
   p.style.cssText=`left:${(Math.random()*104-2).toFixed(1)}vw;width:${(z*1.25).toFixed(1)}px;height:${(z*1.05).toFixed(1)}px;background-image:url(../rsvp/img/petal-${1+(Math.random()*3|0)}.webp);--dx:${((Math.random()*2-1)*140).toFixed(0)}px;--r:${((Math.random()*2-1)*620).toFixed(0)}deg;animation-duration:${(3.4+Math.random()*3).toFixed(2)}s;animation-delay:${(Math.random()*.8).toFixed(2)}s`;
   petalLayer.appendChild(p);p.addEventListener('animationend',()=>p.remove())}}
+/* ---- gold foil and paper hearts: the invitation's pop-up card burst, for a high score (70% or more, or a top-3 place) ---- */
+let foilCv=null,foilCx=null,foilPs=[],foilRaf=0,foilLast=0;
+const FOIL_PAPER=['#7D2638','#A34D5B','#E9C3C0','#FFFDFA'],FOIL_HEART=['#7D2638','#A34D5B','#C98F91'];
+function foilHeart(c,s){c.beginPath();c.moveTo(0,s*.3);c.bezierCurveTo(-s*.55,-s*.05,-s*.5,-s*.55,0,-s*.25);c.bezierCurveTo(s*.5,-s*.55,s*.55,-s*.05,0,s*.3);c.fill()}
+function foilStep(now){const dt=Math.min(.05,(now-foilLast)/1000),w=innerWidth,h=innerHeight,cx=foilCx;foilLast=now;cx.clearRect(0,0,w,h);
+ foilPs=foilPs.filter(p=>p.t<p.life&&p.y<h+30);
+ for(const p of foilPs){p.t+=dt;const k=Math.exp(-3.1*dt);p.vx*=k;p.vy=p.vy*k+760*dt;p.x+=(p.vx+Math.sin(p.t*p.w+p.ph)*42)*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;p.fl+=p.vf*dt;
+  const f=Math.cos(p.fl);cx.save();cx.globalAlpha=Math.max(0,Math.min(1,(p.life-p.t)/.6,p.t/.06));cx.translate(p.x,p.y);cx.rotate(p.rot);cx.scale(1,f||.02);
+  if(p.k===0){const a=Math.abs(f);cx.fillStyle=a>.7?'#F8E6B0':a>.35?'#D8B571':'#A98242';cx.fillRect(-p.s/2,-p.s*.32,p.s,p.s*.64)}
+  else{cx.fillStyle=p.c;if(p.k===1)foilHeart(cx,p.s);else cx.fillRect(-p.s/2,-p.s*.4,p.s,p.s*.8)}
+  cx.restore()}
+ foilRaf=foilPs.length?requestAnimationFrame(foilStep):0;if(!foilRaf)cx.clearRect(0,0,w,h)}
+function foil(el){if(REDUCE||!el)return;const r=el.getBoundingClientRect(),w=innerWidth,h=innerHeight;if(!r.width||r.bottom<0||r.top>h)return;
+ if(!foilCv){foilCv=document.createElement('canvas');foilCv.className='foil';foilCv.setAttribute('aria-hidden','true');document.body.appendChild(foilCv)}
+ const d=Math.min(2,devicePixelRatio||1);if(foilCv.width!==Math.round(w*d)||foilCv.height!==Math.round(h*d)){foilCv.width=Math.round(w*d);foilCv.height=Math.round(h*d)}
+ foilCx=foilCv.getContext('2d');if(!foilCx)return;foilCx.setTransform(d,0,0,d,0,0);
+ const ox=r.left+r.width/2,oy=r.top+r.height*.45,n=w<640?64:100,sc=Math.max(.7,Math.min(1.15,h/820));
+ for(let i=0;i<n;i++){const wide=Math.random()<.3,a=(-90+(Math.random()*2-1)*(wide?62:30))*Math.PI/180,v=(520+Math.random()*600)*sc,k=Math.random()<.5?0:Math.random()<.55?1:2;
+  foilPs.push({k,x:ox+(Math.random()*2-1)*r.width*.2,y:oy+(Math.random()*2-1)*r.height*.08,vx:Math.cos(a)*v,vy:Math.sin(a)*v,rot:Math.random()*6.3,vr:(Math.random()*2-1)*6,
+   fl:Math.random()*6.3,vf:5+Math.random()*9,w:2+Math.random()*3,ph:Math.random()*6.3,s:(k===1?9:7)+Math.random()*4,c:(k===1?FOIL_HEART:FOIL_PAPER)[Math.random()*(k===1?3:4)|0],life:3.2+Math.random()*1.1,t:0})}
+ try{navigator.vibrate&&navigator.vibrate(14)}catch(e){}
+ if(!foilRaf){foilLast=performance.now();foilRaf=requestAnimationFrame(foilStep)}}
 
 setTitle();load();
 })();

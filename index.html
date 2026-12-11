@@ -1617,27 +1617,25 @@ function guestCardModal(id,kind0){let x=S.data.guests.get(id);if(!x)return;if(!c
   q('#gc_open').addEventListener('click',()=>save());
   q('#gc_mark').onclick=()=>{const K=GC_KIND[kind];save(!g()[K[1]])};
   const nx=q('#gc_next');if(nx)nx.onclick=()=>{closeModal();guestCardModal(nextId,kind0||kind)};draw()}})}
-/* a picture of the invitation with the guest's name, to send along with the link */
+/* a picture of the invitation with the guest's name, to send along with the link: the letter on the wine table, as the invitation
+   opens (the scene is painted by rsvp/letter-art.js, shared with the guest's story card; the words are written here) */
 function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
 async function cardImage(name,lang){const en=lang==='en',R=RC(),E=R.en||{};const nmA=en?(E.nameA||R.nameA||nameOf('A')):(R.nameA||nameOf('A')),nmB=en?(E.nameB||R.nameB||nameOf('B')):(R.nameB||nameOf('B'));
  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
- try{await Promise.all(['400 60px "Taviraj"','400 60px "Playfair Display"','400 60px "Allura"','400 60px "Charmonman"','400 30px "IBM Plex Sans Thai Looped"'].map(f=>document.fonts.load(f,'กขA&')))}catch(e){}
- const [card,bg]=await Promise.all([loadImg('rsvp/img/card.webp'),loadImg('rsvp/img/scene-sm.jpg').catch(()=>null)]);
- x.fillStyle='#F6E5E3';x.fillRect(0,0,W,H);
- if(bg){const t=document.createElement('canvas');t.width=54;t.height=68;const tx=t.getContext('2d');const sc=Math.max(t.width/bg.naturalWidth,t.height/bg.naturalHeight);tx.drawImage(bg,(t.width-bg.naturalWidth*sc)/2,(t.height-bg.naturalHeight*sc)/2,bg.naturalWidth*sc,bg.naturalHeight*sc);x.imageSmoothingQuality='high';x.drawImage(t,-20,-20,W+40,H+40)}
- x.fillStyle='rgba(252,245,241,.5)';x.fillRect(0,0,W,H);
- const cw=980,ch=cw*card.naturalHeight/card.naturalWidth,cx=(W-cw)/2,cy=190;
- x.save();x.shadowColor='rgba(150,70,80,.28)';x.shadowBlur=50;x.shadowOffsetY=24;x.drawImage(card,cx,cy,cw,ch);x.restore();
- x.textAlign='center';x.textBaseline='middle';
- const put=(t,font,size,max,y,color)=>{let sz=size;x.font=font.replace('{s}',sz);while(x.measureText(t).width>max&&sz>14){sz-=2;x.font=font.replace('{s}',sz)}x.fillStyle=color;x.fillText(t,W/2,y)};
- const mid=cx+cw*.48,box=cw*.6;x.translate(mid-W/2,0);
- if(name)put(en?`To ${name}`:`ถึง ${HONOR.test(name)?name:'คุณ'+name}`,'400 {s}px "Allura","Charmonman",cursive',70,cw*.62,cy+ch*.25,'#AA5464');
- put(en?'You are invited to the wedding of':'ขอเชิญร่วมงานมงคลสมรส','400 {s}px "IBM Plex Sans Thai Looped",sans-serif',30,box,cy+ch*.36,'#765E5A');
- put(`${nmA} & ${nmB}`,'400 {s}px "Playfair Display","Taviraj",serif',82,box,cy+ch*.47,'#5B4944');
- const wd=S.settings&&S.settings.weddingDate;if(isISO(wd))put(new Date(wd+'T12:00:00').toLocaleDateString(en?'en-GB':'th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),'400 {s}px "Taviraj","Playfair Display",serif',36,box,cy+ch*.58,'#5B4944');
- const V=R.venue||{},VE=(E.venue||{});const where=[V.name,en?(VE.sub||V.sub):V.sub].filter(Boolean).join(' · ');if(where)put(where,'400 {s}px "IBM Plex Sans Thai Looped",sans-serif',28,box,cy+ch*.67,'#765E5A');
- x.setTransform(1,0,0,1,0,0);
- put(en?'Open your invitation and RSVP from the link in our message':'เปิดการ์ดและตอบรับได้จากลิงก์ในข้อความ','400 {s}px "IBM Plex Sans Thai Looped",sans-serif',30,W-120,cy+ch+80,'#5B4944');
+ const SCRIPT='"Allura","Charmonman",cursive',DISP='"Playfair Display","Taviraj",serif',BODY='"IBM Plex Sans Thai Looped",sans-serif';
+ try{await Promise.all(['400 60px "Taviraj"','400 60px "Playfair Display"','italic 400 40px "Playfair Display"','400 60px "Allura"','400 60px "Charmonman"','400 30px "IBM Plex Sans Thai Looped"'].map(f=>document.fonts.load(f,'กขA&')))}catch(e){}
+ const A=await import('./rsvp/letter-art.js'),art=await A.loadArt('rsvp/img/');
+ const mark=[E.nameA||nmA,E.nameB||nmB].map(s=>String(s||'').trim().charAt(0)).join('');   // the envelope's seal: the English initials
+ A.paint(x,{W,H,frame:36,letter:{x:100,y:190,w:880,h:880},rose:{tl:360,br:340},seal:{r:74,mark,font:SCRIPT},lights:{y:92,sag:38,inset:90},
+  petals:[[150,1160,56,-26,0],[934,1136,48,36,1],[926,1290,40,-12,2]]},art);
+ const cx=W/2;
+ if(name)A.line(x,en?`To ${name}`:`ถึง ${HONOR.test(name)?name:'คุณ'+name}`,`400 S ${BODY}`,36,A.INK2,cx,380,640);
+ A.line(x,en?'You are invited to the wedding of':'ขอเชิญร่วมงานมงคลสมรส',en?`italic 400 S ${DISP}`:`400 S ${BODY}`,en?40:34,A.INK2,cx,450,660);
+ A.names(x,nmA,nmB,cx,612,140,720,SCRIPT,'"Playfair Display",serif');
+ A.rule(x,cx,680,280);
+ const wd=S.settings&&S.settings.weddingDate;if(isISO(wd))A.line(x,new Date(wd+'T12:00:00').toLocaleDateString(en?'en-GB':'th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),`400 S ${DISP}`,44,A.INK,cx,776,700);
+ const V=R.venue||{},VE=(E.venue||{});const where=[V.name,en?(VE.sub||V.sub):V.sub].filter(Boolean).join(' · ');if(where)A.line(x,where,`400 S ${BODY}`,30,A.INK2,cx,838,680);
+ A.line(x,en?'Open your invitation and RSVP from the link in our message':'เปิดการ์ดและตอบรับได้จากลิงก์ในข้อความ',`400 S ${BODY}`,32,A.IVORY,cx,1228,880);
  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('image')),'image/jpeg',.9))}
 
 /* ================= PEOPLE WE'D LIKE TO INVITE (shortlist before the guest list) ================= */
