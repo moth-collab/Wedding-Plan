@@ -75,11 +75,11 @@ window.RSVP_CONFIG = {
     name: '',              // ชื่อธีม เช่น 'สวนริมน้ำยามค่ำ'
     mood: '',              // บรรยายบรรยากาศสั้นๆ
     palette: [
-      { hex: '#F4EADF', name: 'ครีม' },
-      { hex: '#EBC9C7', name: 'ชมพูบลัช' },
-      { hex: '#C98F91', name: 'ชมพูหม่น' },
-      { hex: '#C7A46A', name: 'แชมเปญโกลด์' },
-      { hex: '#A8B5A0', name: 'เขียวเสจ' }
+      { hex: '#E3CDB4', name: 'ครีม' },
+      { hex: '#D99C98', name: 'ชมพูบลัช' },
+      { hex: '#AC6468', name: 'ชมพูหม่น' },
+      { hex: '#B08544', name: 'แชมเปญโกลด์' },
+      { hex: '#83977A', name: 'เขียวเสจ' }
     ],
     dressCode: 'Smart chic โทนพาสเทลหรือสีกลางๆ เช่น ชมพูอ่อน ครีม แชมเปญ',
     avoid: '',             // เช่น 'ขอเลี่ยงชุดสีขาวล้วนและสีดำล้วน'
@@ -201,11 +201,11 @@ window.RSVP_CONFIG = {
       name: '',            // e.g. 'Riverside garden at dusk'
       mood: '',
       palette: [
-        { hex: '#F4EADF', name: 'Cream' },
-        { hex: '#EBC9C7', name: 'Blush' },
-        { hex: '#C98F91', name: 'Dusty rose' },
-        { hex: '#C7A46A', name: 'Champagne gold' },
-        { hex: '#A8B5A0', name: 'Sage' }
+        { hex: '#E3CDB4', name: 'Cream' },
+        { hex: '#D99C98', name: 'Blush' },
+        { hex: '#AC6468', name: 'Dusty rose' },
+        { hex: '#B08544', name: 'Champagne gold' },
+        { hex: '#83977A', name: 'Sage' }
       ],
       dressCode: 'Smart chic in pastel or neutral tones, such as soft pink, cream or champagne',
       avoid: '',
