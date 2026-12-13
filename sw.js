@@ -1,10 +1,11 @@
 /* OUR DAY offline cache.
  * - Pages and files from this site: network first (so every deploy shows up), cached copy when offline
- *   or when the network takes longer than a few seconds.
+ *   or when the network takes longer than a few seconds. The network request skips the browser's own
+ *   10-minute HTTP cache (cache:'no-cache' revalidates with the ETag, a cheap 304 when nothing changed).
  * - Pinned libraries and fonts from jsDelivr / Google Fonts: cache first.
  * - Everything else (Supabase, Google Apps Script, YouTube, maps) is not touched.
  * Bump VERSION to drop old caches. */
-const VERSION = 'ourday-v1';
+const VERSION = 'ourday-v2';
 const SHELL = ['./', './index.html', './config.js', './rsvp/config.js', './venue3d.js', './manifest.webmanifest',
   './assets/florals.svg', './assets/florals-r.svg', './icons/icon-192.png', './team/'];
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com|tessdata\.projectnaptha\.com)\//;
@@ -43,7 +44,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(new Promise(resolve => {
       let done = false;
       const finish = r => { if (!done && r) { done = true; resolve(r); } };
-      const net = fetch(req).then(r => put(req, r));
+      const net = fetch(new Request(req, { cache: 'no-cache' })).then(r => put(req, r));
       const slow = setTimeout(() => fromCache(req).then(finish), SLOW_MS);
       net.then(finish, () => { clearTimeout(slow); fromCache(req).then(m => finish(m || Response.error())); });
       net.then(() => clearTimeout(slow), () => {});
