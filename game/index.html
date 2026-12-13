@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FAF1EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charmonman:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;700&family=Sarabun:wght@300;400;500;600&family=Trirong:wght@400;500;600&display=swap">
 <style>
 /* ===== Everlasting Love: the guest quiz =====
    A small game tucked inside the invitation: ivory paper, the couple's WM wax seal, champagne hairlines, one question card at a time.
@@ -25,7 +25,7 @@
   /* answer states: right = champagne gold, miss = blush */
   --sage:var(--gold);--sage-ink:#6B5323;--sage-soft:var(--gold-soft);--miss-soft:#F6E9E6;
   /* type */
-  --f-display:'Playfair Display','Prompt',Georgia,serif;--f-body:'Prompt',system-ui,-apple-system,'Segoe UI',sans-serif;--f-script:'Allura','Charmonman',cursive;
+  --f-display:'Cormorant Garamond','Trirong',Georgia,serif;--f-body:'Lato','Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif;--f-script:'Allura','Charm',cursive;
   /* spacing, radius, depth, motion, sizes */
   --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
   --r-sm:12px;--r:20px;--r-lg:28px;--r-pill:999px;
@@ -39,7 +39,7 @@
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:var(--blush) var(--ivory);scrollbar-width:thin}
+html{font-synthesis-style:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:var(--blush) var(--ivory);scrollbar-width:thin}
 html,body{margin:0;overflow-x:clip}
 body{min-height:100svh;background:var(--ivory);color:var(--ink);font:400 1rem/1.7 var(--f-body);-webkit-font-smoothing:antialiased;caret-color:var(--rose-deep)}
 ::selection{background:var(--blush);color:var(--cocoa)}
@@ -461,7 +461,7 @@ const ROLE_SVG={groom:'<svg viewBox="0 0 32 32" aria-hidden="true"><path class="
  bride:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.6 3.5c.6 1.9 1.7 2.8 3.4 2.8s2.8-.9 3.4-2.8"/><path d="M12.6 3.5 11.6 12h8.8l-1-8.5"/><path d="M11.6 12C10.2 17 7.2 22.4 5 28.5h22C24.8 22.4 21.8 17 20.4 12"/><path d="M11 15.5c2.6 1.4 7.4 1.4 10 0" opacity=".55"/></svg>'};
 function whoKey(c,i){const r=roleOf(c);if(r)return ROLE_SVG[r];const a=initial(label(c)),b=initial(label(c==='A'?'B':'A'));return esc(a&&a!==b?a:KEYS[i])}
 const MEDAL=['','#D9B877','#D8D2CB','#C9976C'];
-const medalSVG=n=>`<svg viewBox="0 0 64 86" aria-hidden="true"><path d="M17 1h13l6 25H23z" fill="#7D2638"/><path d="M47 1H34l-6 25h13z" fill="#A34D5B"/><circle cx="32" cy="55" r="25" fill="${MEDAL[n]}"/><circle cx="32" cy="55" r="19" fill="none" stroke="rgba(57,37,42,.3)" stroke-width="1.5"/><text x="32" y="63.5" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="23" fill="#39252A">${n}</text></svg>`;
+const medalSVG=n=>`<svg viewBox="0 0 64 86" aria-hidden="true"><path d="M17 1h13l6 25H23z" fill="#7D2638"/><path d="M47 1H34l-6 25h13z" fill="#A34D5B"/><circle cx="32" cy="55" r="25" fill="${MEDAL[n]}"/><circle cx="32" cy="55" r="19" fill="none" stroke="rgba(57,37,42,.3)" stroke-width="1.5"/><text x="32" y="63.5" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="23" fill="#39252A">${n}</text></svg>`;
 const DECO='../rsvp/img/deco/';
 const deco=(n,cls,w,h)=>`<img class="deco ${cls||''}" src="${DECO}${n}.webp" width="${w}" height="${h}" alt="" aria-hidden="true" decoding="async">`;
 const seal=()=>`<div class="seal" aria-hidden="true"><img class="bow" src="${DECO}bow.webp" width="326" height="304" alt="" decoding="async"><img class="wax" src="${DECO}seal-wm.webp" width="196" height="200" alt="" decoding="async"></div>`;   // the couple's WM wax seal, as on the invitation
@@ -751,7 +751,7 @@ function sharePanel(res,pct,rk){const p=$('sharePanel'),btn=$('shareBtn');if(!p.
 const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 function arch(x,l,t,w,h){const r=w/2,c=26;x.beginPath();x.moveTo(l,t+h-c);x.lineTo(l,t+r);x.arc(l+r,t+r,r,Math.PI,0);x.lineTo(l+w,t+h-c);x.quadraticCurveTo(l+w,t+h,l+w-c,t+h);x.lineTo(l+c,t+h);x.quadraticCurveTo(l,t+h,l,t+h-c);x.closePath()}
 async function drawScore(res,pct,rk){const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
- const FD='"Playfair Display",Prompt,Georgia,serif',FS='Allura,Charmonman,cursive',FB='Prompt,sans-serif';
+ const FD='"Cormorant Garamond",Trirong,Georgia,serif',FS='Allura,Charm,cursive',FB='Lato,Sarabun,sans-serif';
  try{await Promise.all([`400 90px ${FD}`,`400 90px ${FS}`,`400 40px ${FB}`].map(f=>document.fonts.load(f,EN?'Aa':'กขAa')))}catch(e){}
  x.fillStyle='#FAF1EE';x.fillRect(0,0,W,H);
  const [img,tl,br,bow]=await Promise.all([loadImg('img/rings.jpg'),loadImg(DECO+'roses-red-tl.webp').catch(()=>null),loadImg(DECO+'roses-red-br.webp').catch(()=>null),loadImg(DECO+'bow.webp').catch(()=>null)]);
