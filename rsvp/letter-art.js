@@ -1,13 +1,14 @@
 /* The invitation's opening as a picture: the ivory letter on the wine table, as the envelope shows it. Wine room with a gold double
    frame, warm string lights (as inside the pop-up card), petals on the table, the letter with the hero's rose corners and the envelope
-   letter's gold hairlines, and the rose wax seal pressed with the couple's initials.
+   letter's gold hairlines, and the couple's WM wax seal (the drawn seal with the initials if the picture can't load).
    Shared by the guest's story card (rsvp/, drawStory, 1080×1920) and the picture the couple sends with each guest's link (the app,
    cardImage, 1080×1350). paint() draws the scene; each caller then writes its own words with line(), names() and rule().
    Canvas only. Load the art with loadArt(base) and the fonts with document.fonts.load() before painting. */
 
 const img = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src });
-export const loadArt = base => Promise.all(['roses-tl.webp', 'roses-br.webp', 'petal-1.webp', 'petal-2.webp', 'petal-3.webp'].map(f => img(base + f)))
-  .then(([tl, br, ...p]) => ({ tl, br, petals: p.filter(Boolean) }));
+// the hero's red and blush roses and the couple's WM wax seal (img/deco/), the envelope's rose petals (img/env/)
+export const loadArt = base => Promise.all(['deco/roses-red-tl.webp', 'deco/roses-red-br.webp', 'deco/seal-wm.webp', 'env/petal-a.webp', 'env/petal-b.webp', 'env/petal-c.webp'].map(f => img(base + f)))
+  .then(([tl, br, sl, ...p]) => ({ tl, br, seal: sl, petals: p.filter(Boolean) }));
 
 // the invitation's colours: ink on the paper, gold, ivory on the wine
 export const INK = '#39252A', INK2 = '#6E5852', GOLD = '#C7A46A', GOLD_INK = '#8A6A35', IVORY = '#F7EBDD', IVORY2 = 'rgba(247,235,221,.8)', GOLD_LIGHT = '#D9B97E';
@@ -54,7 +55,13 @@ export function paint(x, L, art) {
   if (art.tl) x.drawImage(art.tl, b.x, b.y, tl, tl * art.tl.height / art.tl.width);
   if (art.br) { const h = br * art.br.height / art.br.width; x.drawImage(art.br, b.x + b.w - br, b.y + b.h - h, br, h) }
   x.restore();
-  if (L.seal) seal(x, mx, b.y + b.h, L.seal.r, L.seal.mark, L.seal.font);
+  if (L.seal) { if (art.seal) sealArt(x, art.seal, mx, b.y + b.h, L.seal.r); else seal(x, mx, b.y + b.h, L.seal.r, L.seal.mark, L.seal.font) }
+}
+
+// the wax seal picture, about as wide as the drawn one
+function sealArt(x, im, cx, cy, R) {
+  const w = R * 2.2, h = w * im.height / im.width;
+  x.save(); x.shadowColor = 'rgba(20,2,8,.5)'; x.shadowBlur = R * .4; x.shadowOffsetY = R * .14; x.drawImage(im, cx - w / 2, cy - h / 2, w, h); x.restore();
 }
 
 // warm string lights hung in two swags, as inside the pop-up card
@@ -73,7 +80,7 @@ function lights(x, W, { y, sag, inset = 96 }) {
   x.restore();
 }
 
-// the rose wax seal of the envelope (waxSVG in rsvp/index.html), pressed with the couple's initials
+// a rose wax seal pressed with the couple's initials
 export function seal(x, cx, cy, R, mark, font) {
   const s = R / 48, ring = (r, w, c) => { x.lineWidth = w * s; x.strokeStyle = c; x.beginPath(); x.arc(cx, cy, r * s, 0, Math.PI * 2); x.stroke() };
   x.save(); x.beginPath();
