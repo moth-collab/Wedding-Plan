@@ -19,9 +19,9 @@
 <style>
 /* ===== Everlasting Love: the guest invitation =====
    Ivory paper, blush surfaces, burgundy wine for actions, champagne-gold hairlines; the opening envelope sits in a wine room.
-   Cormorant Garamond (English names, headings, the invitation's phrases, dates) with Trirong for Thai headings and
-   phrases; Lato (English body, buttons, navigation) with Sarabun for Thai body, dates and UI; Allura (--f-script) for the couple's
-   names and the signed lines, Charm for Thai there. Thai is never slanted (font-synthesis-style:none). */
+   Allura (the couple's script) for all English text, with font-size-adjust (--fsa) so it reads at body sizes; Trirong for Thai headings and
+   phrases, Sarabun for Thai body and UI; Lato only for what guests type and the story card (--f-plain, --f-card); Allura (--f-script) for the couple's
+   names and the signed lines, Charm for Thai there. Thai is never slanted (font-synthesis:none). */
 :root{
   /* Everlasting Love · Burgundy Wine — brand palette */
   --wine:#5B1725;--burgundy:#7D2638;--rose-red:#A34D5B;--gold:#C7A46A;--nude:#D8B6A5;--blush:#E9D9D0;
@@ -32,7 +32,7 @@
   --line:var(--border);--field:#D5BFB1;--err:#A3303F;
   --sage:var(--gold);--sage-ink:#6E5852;
   /* type */
-  --f-display:'Cormorant Garamond','Trirong',Georgia,serif;--f-body:'Lato','Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif;--f-script:'Allura','Charm',cursive;
+  --f-display:'Allura','Trirong',Georgia,serif;--f-body:'Allura','Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif;--f-plain:'Lato','Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif;--f-card:'Cormorant Garamond','Trirong',Georgia,serif;--fsa:.5;--f-script:'Allura','Charm',cursive;
   /* spacing, radius, depth, motion, sizes */
   --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
   --r-sm:12px;--r:18px;--r-lg:28px;--r-pill:999px;
@@ -48,10 +48,10 @@
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{font-synthesis-style:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 16px);interpolate-size:allow-keywords;scrollbar-color:var(--blush) var(--ivory);scrollbar-width:thin;overflow-x:clip}
+html{font-synthesis:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 16px);interpolate-size:allow-keywords;scrollbar-color:var(--blush) var(--ivory);scrollbar-width:thin;overflow-x:clip}
 html.big{font-size:112.5%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--ivory);color:var(--ink);font:400 1rem/1.75 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip;caret-color:var(--rose-deep)}
+body{font-size-adjust:var(--fsa);margin:0;background:var(--ivory);color:var(--ink);font:400 1rem/1.75 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip;caret-color:var(--rose-deep)}
 html.loading,html.loading body,html.env-lock,html.env-lock body{overflow:hidden}
 ::selection{background:var(--blush);color:var(--cocoa)}
 ::-webkit-scrollbar{width:10px;height:8px}::-webkit-scrollbar-track{background:var(--ivory)}::-webkit-scrollbar-thumb{background:var(--blush);border-radius:10px;border:2px solid var(--ivory)}
@@ -65,6 +65,25 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .wrap{width:min(100% - 40px,1100px);margin-inline:auto}
 .narrow{width:min(100% - 40px,700px);margin-inline:auto}
 h1,h2,h3{text-wrap:balance}
+/* everything is set in the couple's script (Allura) with Trirong / Sarabun for Thai; script capitals are never spaced out or forced to
+   upper case; what guests type stays in plain Lato so an email or phone number is easy to check */
+body *{text-transform:none!important;letter-spacing:normal!important;font-size-adjust:var(--fsa)!important}
+/* the names, signed lines and the big headings, times and countdown are already sized for the script */
+:is(.ld-names,.tb-mono,.envl-letter b,.pu-out b,.pu-nm,.pu-pc,.p-to,.names,.sg-n,.song-k,.pal-h,.sw small,.ty-sign b,.thanks h2,.pc-names,.names-s,.sec-title,.date-th .dm,.ess-t,.v-h,.venue-name,.step-h,.theme-name,.ans-k,.qr-t,.dc h3,.tl time,.count b,.tools button,.hero-invite),:is(.ld-names,.tb-mono,.envl-letter b,.pu-out b,.pu-nm,.pu-pc,.p-to,.names,.sg-n,.song-k,.pal-h,.sw small,.ty-sign b,.thanks h2,.pc-names,.names-s,.sec-title,.date-th .dm,.ess-t,.v-h,.venue-name,.step-h,.theme-name,.ans-k,.qr-t,.dc h3,.tl time,.count b,.tools button,.hero-invite) *{font-size-adjust:none!important}
+input,textarea,select{font-family:var(--f-plain);font-size-adjust:none!important}
+html .sec-title{font-size:clamp(2.6rem,2.2rem + 1.6vw,3.4rem);font-weight:400}
+html .hero-invite{font-size:clamp(1.6rem,1.45rem + .7vw,2rem)}
+html .date-th .dm{font-size:clamp(2.1rem,1.8rem + 1.2vw,2.8rem);font-weight:400}
+html .ess-t,html .v-h,html .theme-name{font-size:clamp(2rem,1.8rem + 1vw,2.5rem);font-weight:400}
+html .venue-name{font-size:clamp(2.5rem,2.1rem + 1.6vw,3.2rem);font-weight:400}
+html .step-h{font-size:clamp(2rem,1.8rem + 1vw,2.5rem);font-weight:400}
+html .dc h3{font-size:1.8rem}html .ans-k{font-size:1.9rem}html .qr-t{font-size:1.8rem}
+html .tl time{font-size:1.7rem}@media (min-width:640px){html .tl time{font-size:2rem}}
+html .count .cd b{font-size:clamp(2.4rem,2rem + 1.6vw,3.1rem)}
+/* the Thai page keeps Trirong / Sarabun first, so numbers and Latin words inside Thai text stay plain (the names keep the script) */
+html[lang=th]{--f-display:'Trirong',Georgia,serif;--f-body:'Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif;--fsa:none}
+html[lang=th] .tl time{font-size:1.25rem}@media (min-width:640px){html[lang=th] .tl time{font-size:1.5rem}}
+html[lang=th] .count .cd b{font-size:clamp(1.7rem,1.4rem + 1.2vw,2.3rem)}
 p{text-wrap:pretty}
 
 /* ---- buttons ---- */
@@ -1899,7 +1918,7 @@ const SPARKS='<span class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></
 const sealArt=()=>'<span class="ty-seal" aria-hidden="true"><svg class="ty-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="1"/></svg><img src="img/deco/seal-wm.webp" width="196" height="200" alt="" decoding="async"></span>';   // the couple's WM wax seal in a drawn gold ring
 /* ---- a 1080×1920 card with the guest's name, for their photos or a story: the letter on the wine table, as the envelope opened.
    The scene is painted by letter-art.js (shared with the picture the app sends with each guest's link); the words are written here ---- */
-async function drawStory(d){const W=1080,H=1920;const cs=getComputedStyle(document.documentElement);const F=k=>cs.getPropertyValue(k).trim()||'serif';const fd=F('--f-display'),fb=F('--f-body'),fs=F('--f-script');
+async function drawStory(d){const W=1080,H=1920;const cs=getComputedStyle(document.documentElement);const F=k=>cs.getPropertyValue(k).trim()||'serif';const fd=F('--f-card'),fb=F('--f-plain'),fs=F('--f-script');
  const A=await import('./letter-art.js'),art=await A.loadArt('img/');
  const names=`${C.nameA} & ${C.nameB}`;try{await Promise.all([`100px ${fs}`,`44px ${fd}`,`italic 40px ${fd}`,`34px ${fb}`].map(f=>document.fonts.load(f,names+' 0123456789 กขคงวันที่')))}catch(e){}
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),mark=`${(C.nameA||'').trim().charAt(0)}${(C.nameB||'').trim().charAt(0)}`;
