@@ -211,7 +211,9 @@ html[lang=en] .env-go{letter-spacing:.02em}
 .ed-tw{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;translate:-50% -50%;background:url(img/env/spark.webp) center/contain no-repeat;opacity:.8}
 .env-spot{position:relative;display:block}
 .env-lay{position:absolute;inset:0;z-index:-1;pointer-events:none}
-@media (max-width:560px){.el-rb{display:none}}
+@media (max-width:560px){.el-rb,.el-sh{display:none}}
+.el-sh{position:absolute;left:50%;top:84%;width:250%;aspect-ratio:1140/129;translate:-50% -50%;rotate:-5deg;overflow:hidden;pointer-events:none;-webkit-mask:url(img/env/ribbon.webp) center/100% 100% no-repeat;mask:url(img/env/ribbon.webp) center/100% 100% no-repeat}
+.el-sh i{position:absolute;inset:0 auto 0 0;width:13%;background:linear-gradient(100deg,rgba(255,232,220,0) 0,rgba(255,232,220,.26) 50%,rgba(255,232,220,0) 100%);mix-blend-mode:screen;transform:translateX(-120%);opacity:0}
 .el-rb{position:absolute;left:50%;top:84%;width:250%;max-width:none;height:auto;translate:-50% -50%;rotate:-5deg;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
 .el-pt{position:absolute;height:auto;filter:drop-shadow(0 5px 6px rgba(0,0,0,.5))}
 .el-p1{right:-7%;top:-12%;width:14%;rotate:24deg}
@@ -235,6 +237,9 @@ html[lang=en] .env-go{letter-spacing:.02em}
   .env.open .ws-glow{animation:glowUp .8s cubic-bezier(.25,.6,.3,1) .2s both}
   .env.open .ws-sp{animation:spGlint .75s ease-out var(--d) both}
   .ed-tw{animation:edTw 4.2s ease-in-out var(--d) infinite both}
+  .ed-tl{animation:sway 8.5s ease-in-out -2s infinite alternate}.ed-br{animation:sway 7.2s ease-in-out -5s infinite alternate-reverse}
+  .el-sh i{animation:sheen 8s cubic-bezier(.45,.05,.55,.95) 2.5s infinite}
+  .el-pt{animation:drift 7s ease-in-out infinite alternate}.el-p2{animation-duration:9s;animation-delay:-3s}.el-p3{animation-duration:8s;animation-delay:-6s}
   .env.open .ef{animation:efFall var(--t) cubic-bezier(.3,.15,.6,1) var(--d) forwards}
   .env.open .ef img{animation:efSway calc(var(--t) / 2.4) ease-in-out var(--d) infinite alternate}
   .env.open .envl-flap{animation:flapOpen .8s cubic-bezier(.45,0,.2,1) .4s forwards}
@@ -262,6 +267,9 @@ html[lang=en] .env-go{letter-spacing:.02em}
 @keyframes heartUp{0%{transform:none}22%{transform:translateY(-6%) scale(1.06)}35%{opacity:1}100%{transform:translateY(-78%) scale(1.18);opacity:0}}
 @keyframes glowUp{0%{opacity:0;transform:none}25%{opacity:1;transform:translateY(-3%) scale(1.05)}100%{opacity:0;transform:translateY(-49%) scale(1.3)}}
 @keyframes spGlint{0%{opacity:0;transform:scale(.2) rotate(0)}35%{opacity:1;transform:scale(1) rotate(25deg)}100%{opacity:0;transform:translateY(-70%) scale(.4) rotate(70deg)}}
+@keyframes sway{from{rotate:-1.4deg}to{rotate:1.6deg}}
+@keyframes sheen{0%{transform:translateX(-120%);opacity:0}4%{opacity:1}26%{opacity:1}30%,100%{transform:translateX(800%);opacity:0}}
+@keyframes drift{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(3px,-4px) rotate(5deg)}}
 @keyframes edTw{0%,100%{opacity:0;scale:.35;rotate:0deg}45%{opacity:.9;scale:1}55%{opacity:.9;scale:1;rotate:18deg}}
 @keyframes efFall{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}8%,82%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),118vh,0) rotate(var(--r))}}
 @keyframes efSway{from{transform:translateX(-16px) rotateX(24deg) rotateY(0)}to{transform:translateX(16px) rotateX(-12deg) rotateY(170deg)}}
@@ -361,10 +369,11 @@ body.preview .hero{padding-top:clamp(36px,6vw,56px)}
 /* a typography-first invitation: no photo up here, just type, a thin gold frame and two small watercolour corners */
 /* the couple's red and blush roses with baby's breath (img/deco/roses-red-*, feathered at the edges, so they can run off the page) */
 .hero-fl{position:absolute;height:auto;pointer-events:none;z-index:1}
-.hero-fl.fl-a{top:-4px;left:-6px;width:clamp(116px,24vw,310px)}.hero-fl.fl-b{right:-8px;bottom:-4px;width:clamp(160px,34vw,430px)}
+.hero-fl.fl-a{top:calc(var(--nav-h) - 6px);left:-6px;width:clamp(116px,24vw,310px);transform-origin:0 0}.hero-fl.fl-b{right:-8px;bottom:-4px;width:clamp(160px,34vw,430px);transform-origin:100% 100%}
+body.preview .hero-fl.fl-a{top:-4px}
 /* the envelope's gold rose sprigs (img/env/) in the other two corners, so the hero carries on from the opening */
 .hero-gs{position:absolute;width:clamp(62px,12vw,150px);height:auto;pointer-events:none;z-index:1;filter:drop-shadow(0 3px 4px rgba(91,23,37,.18))}
-.hero-gs.gs-a{top:clamp(22px,3vw,40px);right:clamp(22px,3vw,40px);scale:-1 -1}
+.hero-gs.gs-a{top:calc(var(--nav-h) + 8px);right:clamp(22px,3vw,40px);scale:-1 -1}body.preview .hero-gs.gs-a{top:clamp(22px,3vw,40px)}
 .hero-gs.gs-b{bottom:clamp(22px,3vw,40px);left:clamp(22px,3vw,40px)}
 @media (max-width:560px){.hero-gs.gs-b{display:none}}   /* on a phone it would crowd the RSVP button */
 .hero-frame{position:absolute;inset:12px;border:1px solid rgba(199,164,106,.42);border-radius:4px;pointer-events:none}
@@ -422,14 +431,16 @@ html.th-names .names{font-size:clamp(2.4rem,1.5rem + 5.6vw,5.2rem);line-height:1
   .hero.in .names{animation:heroName 1.3s var(--ease) .3s both}
   .hero.in .hero-div{animation:heroLine 1.2s var(--ease) .55s both}
   .hero.in .hero-copy>:nth-child(6){animation-delay:.7s}.hero.in .hero-copy>:nth-child(7){animation-delay:.8s}.hero.in .hero-copy>:nth-child(8){animation-delay:.9s}.hero.in .hero-copy>:nth-child(n+9){animation-delay:1s}
-  .hero.in .hero-fl{animation:heroFl 1.8s var(--ease) both}
-  .hero.in .hero-gs{animation:heroFl 1.8s var(--ease) .35s both}
+  .hero.in .hero-fl{animation:heroFl 1.8s var(--ease) both,flSway 9s ease-in-out 1.8s infinite alternate}.hero.in .fl-b{animation-duration:1.8s,11s;animation-delay:0s,-4s}
+  .hero.in .hero-gs{animation:heroFl 1.8s var(--ease) .35s both,sway 8s ease-in-out -3s infinite alternate}.hero.in .gs-b{animation-duration:1.8s,9.5s;animation-delay:.35s,-6s}
+  .hero.still .hero-fl,.hero.still .hero-gs{animation-play-state:paused}
 }
 @keyframes heroUp{from{opacity:0;transform:translateY(14px)}}
 @keyframes heroRise{from{opacity:.2;transform:translateY(100%);clip-path:inset(-45% -12% 100% -12%)}to{clip-path:inset(-45% -12% -45% -12%)}}
 @keyframes heroName{from{opacity:0;transform:translateY(18px);filter:blur(5px)}}
 @keyframes heroLine{from{opacity:0;clip-path:inset(0 50%)}}
 @keyframes heroFl{from{opacity:0}}
+@keyframes flSway{from{rotate:-1deg;scale:1}to{rotate:1.2deg;scale:1.02}}
 /* once the names are in, a gold light runs across them, like foil catching the light (the class is on only while it runs) */
 @media (prefers-reduced-motion:no-preference){
   .names.sheen span{padding:.18em .35em;margin:-.18em -.35em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(100deg,var(--cocoa) 0 41%,#C7A46A 46%,#FFF1D2 50%,#C7A46A 54%,var(--cocoa) 59% 100%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:nameSheen 1.7s cubic-bezier(.45,.05,.3,1) both}
@@ -1006,7 +1017,7 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-body)}
   <div class="env-deco" aria-hidden="true"><img loading="lazy" class="ed-sprig ed-tl" src="img/env/sprig-2.webp" width="310" height="377" alt="" decoding="async"><img loading="lazy" class="ed-sprig ed-br" src="img/env/sprig-1.webp" width="310" height="371" alt="" decoding="async"><i class="ed-tw" style="--x:21%;--y:8%;--s:clamp(18px,2.6vw,32px);--d:0s"></i><i class="ed-tw" style="--x:6.5%;--y:23%;--s:clamp(14px,1.9vw,24px);--d:1.5s"></i><i class="ed-tw" style="--x:79%;--y:91%;--s:clamp(16px,2.3vw,28px);--d:.8s"></i><i class="ed-tw" style="--x:93%;--y:76%;--s:clamp(13px,1.8vw,22px);--d:2.3s"></i></div>
   <div class="env-stage">
     <p class="env-to" id="envTo">การ์ดเชิญพิเศษสำหรับคุณ</p>
-    <span class="env-spot"><span class="env-lay" aria-hidden="true"><img loading="lazy" class="el-rb" src="img/env/ribbon.webp" width="1140" height="129" alt="" decoding="async"><img loading="lazy" class="el-pt el-p1" src="img/env/petal-b.webp" width="159" height="142" alt="" decoding="async"><img loading="lazy" class="el-pt el-p2" src="img/env/petal-a.webp" width="190" height="163" alt="" decoding="async"><img loading="lazy" class="el-pt el-p3" src="img/env/petal-e.webp" width="159" height="96" alt="" decoding="async"></span>
+    <span class="env-spot"><span class="env-lay" aria-hidden="true"><img loading="lazy" class="el-rb" src="img/env/ribbon.webp" width="1140" height="129" alt="" decoding="async"><span class="el-sh"><i></i></span><img loading="lazy" class="el-pt el-p1" src="img/env/petal-b.webp" width="159" height="142" alt="" decoding="async"><img loading="lazy" class="el-pt el-p2" src="img/env/petal-a.webp" width="190" height="163" alt="" decoding="async"><img loading="lazy" class="el-pt el-p3" src="img/env/petal-e.webp" width="159" height="96" alt="" decoding="async"></span>
     <button type="button" class="env-card" id="envOpen" aria-label="เปิดซองการ์ดเชิญ">
       <span class="envl" aria-hidden="true">
         <span class="envl-back"></span>
@@ -1627,6 +1638,7 @@ const MUSIC=(()=>{const btn=$('musicBtn');let on=false,audio=null,ctx=null,bus=n
 
 let started=false;
 function startPages(){if(started)return;started=true;$('cover').classList.add('in');countUp();
+ if(!REDUCE&&'IntersectionObserver' in window){const cv=$('cover');new IntersectionObserver(es=>cv.classList.toggle('still',!es[0].isIntersecting)).observe(cv)}
  if(!REDUCE&&CSS.supports('(-webkit-background-clip:text) or (background-clip:text)')){const nm=$('names');setTimeout(()=>{nm.classList.add('sheen');setTimeout(()=>nm.classList.remove('sheen'),1850)},1750)}
  if('IntersectionObserver' in window&&!REDUCE){root.classList.add('rv-on');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}}
 
