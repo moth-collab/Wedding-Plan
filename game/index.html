@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charmonman:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Prompt:wght@300;400;500;600&display=swap">
 <style>
 /* ===== Everlasting Love: the guest quiz =====
-   A small game tucked inside the invitation: ivory paper, a rose wax monogram, champagne hairlines, one question card at a time.
+   A small game tucked inside the invitation: ivory paper, the couple's WM wax seal, champagne hairlines, one question card at a time.
    Right answers turn champagne gold, misses turn blush and quietly show the real answer. ?board=1 is the projector scoreboard,
    ?embed=1 is the app's preview. Same tokens and fonts as rsvp/. */
 :root{
@@ -95,8 +95,7 @@ html[lang=th] h1,html[lang=th] h2,html[lang=th] h3{font-family:var(--f-body);fon
 /* welcome */
 .seal{position:relative;width:170px;height:150px;margin:6px auto 0;display:grid;place-items:end center}
 .seal .bow{position:absolute;left:50%;top:0;width:168px;height:auto;translate:-46% 0;z-index:0}
-.seal .ring{position:relative;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--paper);box-shadow:0 0 0 1px var(--gold),0 0 0 5px var(--paper),0 0 0 6px rgba(199,164,106,.45),var(--shadow);font:400 2.05rem/1 var(--f-script);color:var(--rose-deep);padding-top:6px;white-space:nowrap;z-index:1}
-.seal .ring i{font-style:normal;font-size:.55em;color:var(--gold);margin:0 .08em}
+.seal .wax{position:relative;z-index:1;width:104px;height:auto;filter:drop-shadow(0 6px 8px rgba(91,23,37,.3))}
 .intro h1{font-size:clamp(2.1rem,8.6vw,3rem)}
 .deco{display:block;height:auto;margin:0 auto}
 .hourglass{width:76px;margin-bottom:-6px}
@@ -288,8 +287,9 @@ body.bigboard .board li:nth-child(-n+3) .n{width:auto;height:auto;background:non
 @media (max-height:820px){body.bigboard .screen{padding:8px 0;gap:10px}body.bigboard .bb-t{font-size:clamp(1.8rem,6vh,2.6rem)}.bb-names{font-size:clamp(1.4rem,4.4vh,2rem);margin-top:-.2em}.podium{margin:0 auto 10px}.pod-m{width:clamp(36px,6.5vh,56px)}.p1 .pod-b{height:13vh}.p2 .pod-b{height:8.5vh}.p3 .pod-b{height:5vh}.pod-n,.pod-s{font-size:clamp(1.1rem,3.6vh,1.8rem)}}
 
 /* roses in the page corners on wider screens, petals for big moments */
-.corner{position:fixed;z-index:0;pointer-events:none;width:clamp(150px,18vw,230px);height:auto;mix-blend-mode:multiply;opacity:.9}
-.corner.tl{top:0;left:0}.corner.br{right:0;bottom:0}
+/* the invitation's red and blush roses (rsvp/img/deco/roses-red-*, feathered, so they run off the page) */
+.corner{position:fixed;z-index:0;pointer-events:none;width:clamp(150px,18vw,240px);height:auto}
+.corner.tl{top:-4px;left:-6px}.corner.br{right:-8px;bottom:-4px;width:clamp(210px,25vw,340px)}
 @media (max-width:759px){.corner{display:none}}
 body.embed .corner,body.playing .corner{opacity:.35}
 .petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}   /* under .app (z 1): petals drift behind the cards */
@@ -344,8 +344,8 @@ body.embed .app{min-height:100vh}
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 </head>
 <body>
-<img class="corner tl" src="../rsvp/img/roses-tl.webp" alt="" aria-hidden="true" decoding="async">
-<img class="corner br" src="../rsvp/img/roses-br.webp" alt="" aria-hidden="true" decoding="async">
+<img class="corner tl" src="../rsvp/img/deco/roses-red-tl.webp" width="376" height="384" alt="" aria-hidden="true" decoding="async">
+<img class="corner br" src="../rsvp/img/deco/roses-red-br.webp" width="620" height="376" alt="" aria-hidden="true" decoding="async">
 <div class="app">
   <header class="top">
     <p class="mono" id="mono" aria-hidden="true"></p>
@@ -464,7 +464,7 @@ const MEDAL=['','#D9B877','#D8D2CB','#C9976C'];
 const medalSVG=n=>`<svg viewBox="0 0 64 86" aria-hidden="true"><path d="M17 1h13l6 25H23z" fill="#7D2638"/><path d="M47 1H34l-6 25h13z" fill="#A34D5B"/><circle cx="32" cy="55" r="25" fill="${MEDAL[n]}"/><circle cx="32" cy="55" r="19" fill="none" stroke="rgba(57,37,42,.3)" stroke-width="1.5"/><text x="32" y="63.5" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="23" fill="#39252A">${n}</text></svg>`;
 const DECO='../rsvp/img/deco/';
 const deco=(n,cls,w,h)=>`<img class="deco ${cls||''}" src="${DECO}${n}.webp" width="${w}" height="${h}" alt="" aria-hidden="true" decoding="async">`;
-const seal=()=>`<div class="seal" aria-hidden="true"><img class="bow" src="${DECO}bow.webp" width="326" height="304" alt="" decoding="async"><div class="ring">${esc(initial(names.A))}<i>&amp;</i>${esc(initial(names.B))}</div></div>`;
+const seal=()=>`<div class="seal" aria-hidden="true"><img class="bow" src="${DECO}bow.webp" width="326" height="304" alt="" decoding="async"><img class="wax" src="${DECO}seal-wm.webp" width="196" height="200" alt="" decoding="async"></div>`;   // the couple's WM wax seal, as on the invitation
 
 function setTitle(){
  $('mono').innerHTML=names.A&&names.B?`${esc(initial(names.A))}<i>&amp;</i>${esc(initial(names.B))}`:'';
@@ -736,7 +736,7 @@ function shareText(pct,rk){const a=names.A,b=names.B;
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();return ok}}
 function sharePanel(res,pct,rk){const p=$('sharePanel'),btn=$('shareBtn');if(!p.hidden){p.hidden=true;btn.setAttribute('aria-expanded','false');return}
  const text=shareText(pct,rk),canShare=!!navigator.share;
- p.innerHTML=`<div class="share-h">${deco('envelope','',267,178)}<h3>${T('ชวนเพื่อนมาเล่น','Challenge your friends')}</h3></div><blockquote id="shareTxt">${esc(text)}</blockquote>
+ p.innerHTML=`<div class="share-h">${deco('envelope-ivory','',400,240)}<h3>${T('ชวนเพื่อนมาเล่น','Challenge your friends')}</h3></div><blockquote id="shareTxt">${esc(text)}</blockquote>
  <div class="share-acts">${canShare?`<button type="button" class="cta" id="shNative">${IC.share} ${T('แชร์','Share')}</button>`:''}
  <a class="btn2" id="shLine" href="https://line.me/R/share?text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><span class="line-ic" aria-hidden="true">LINE</span> ${T('ส่งทาง LINE','Send on LINE')}</a>
  <button type="button" class="btn2" id="shCopy">${IC.copy} ${T('คัดลอกข้อความ','Copy text')}</button>
@@ -754,8 +754,8 @@ async function drawScore(res,pct,rk){const W=1080,H=1920,cv=document.createEleme
  const FD='"Playfair Display",Prompt,Georgia,serif',FS='Allura,Charmonman,cursive',FB='Prompt,sans-serif';
  try{await Promise.all([`400 90px ${FD}`,`400 90px ${FS}`,`400 40px ${FB}`].map(f=>document.fonts.load(f,EN?'Aa':'กขAa')))}catch(e){}
  x.fillStyle='#FAF1EE';x.fillRect(0,0,W,H);
- const [img,tl,br,bow]=await Promise.all([loadImg('img/rings.jpg'),loadImg('../rsvp/img/roses-tl.webp').catch(()=>null),loadImg('../rsvp/img/roses-br.webp').catch(()=>null),loadImg(DECO+'bow.webp').catch(()=>null)]);
- x.globalCompositeOperation='multiply';if(tl)x.drawImage(tl,0,0,440,440*tl.height/tl.width);if(br)x.drawImage(br,W-440,H-440*br.height/br.width,440,440*br.height/br.width);x.globalCompositeOperation='source-over';
+ const [img,tl,br,bow]=await Promise.all([loadImg('img/rings.jpg'),loadImg(DECO+'roses-red-tl.webp').catch(()=>null),loadImg(DECO+'roses-red-br.webp').catch(()=>null),loadImg(DECO+'bow.webp').catch(()=>null)]);
+ if(tl)x.drawImage(tl,0,0,380,380*tl.height/tl.width);if(br)x.drawImage(br,W-420,H-420*br.height/br.width,420,420*br.height/br.width);
  x.strokeStyle='rgba(199,164,106,.55)';x.lineWidth=2;x.strokeRect(46,46,W-92,H-92);
  const aw=520,ah=416,ax=(W-aw)/2,ay=220;x.save();arch(x,ax,ay,aw,ah);x.clip();x.drawImage(img,ax,ay,aw,ah);x.restore();
  x.strokeStyle='#C7A46A';x.lineWidth=3;arch(x,ax,ay,aw,ah);x.stroke();x.strokeStyle='rgba(199,164,106,.4)';x.lineWidth=2;arch(x,ax-16,ay-16,aw+32,ah+32);x.stroke();
