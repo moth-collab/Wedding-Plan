@@ -124,7 +124,7 @@ export function names(x, A, B, cx, y, size, max, script, display) {
   x.textAlign = 'center';
 }
 
-// the invitation's gold divider (img/deco/divider.svg) with its small burgundy heart, centred at (cx, y) and w wide
+// a gold divider with a small burgundy heart (drawn, after the invitation's first divider), centred at (cx, y) and w wide
 const DIV = {
   gold: ['M6 14h74M140 14h74', 'M84 14c6-1 10-4 13-8M136 14c-6-1-10-4-13-8M84 14c6 1 10 4 13 8M136 14c-6 1-10 4-13 8',
     'M92 9.5c-3-3-2.5-6.5.5-7.5.8 3.2-.2 6-.5 7.5zM128 9.5c3-3 2.5-6.5-.5-7.5-.8 3.2.2 6 .5 7.5zM92 18.5c-3 3-2.5 6.5.5 7.5.8-3.2-.2-6-.5-7.5zM128 18.5c3 3 2.5 6.5-.5 7.5-.8-3.2.2-6 .5-7.5z'],

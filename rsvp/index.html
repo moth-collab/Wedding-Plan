@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#FAF1EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;700&family=Sarabun:wght@300;400;500;600&family=Trirong:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Lato:wght@300;400;700&family=Sarabun:wght@300;400;500;600&family=Trirong:wght@400;500&display=swap">
 <style>
 /* ===== Everlasting Love: the guest invitation =====
    Ivory paper, blush surfaces, burgundy wine for actions, champagne-gold hairlines; the opening envelope sits in a wine room.
@@ -163,12 +163,12 @@ html[lang=th] .env-to{font:400 1.125rem/1.6 var(--f-display)}
 .envl-back{position:absolute;inset:0;border-radius:4px;background:linear-gradient(180deg,#F2EADC,#E2D4BE);box-shadow:0 42px 60px -28px rgba(6,0,2,.85),0 4px 12px -2px rgba(6,0,2,.5)}
 .envl-letter{container-type:inline-size;position:absolute;left:5%;right:5%;top:5%;height:90%;z-index:2;border-radius:3px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:7% 8% 0;text-align:center;box-shadow:0 2px 7px -2px rgba(40,6,12,.35),inset 0 0 0 1px rgba(199,164,106,.55),inset 0 0 0 7px var(--paper),inset 0 0 0 8px rgba(199,164,106,.3)}
 /* letter text follows the letter's width (cqw); the vw size before it is for browsers without container units */
-.envl-letter i.ek,.pu-out i.ek{font:italic 400 clamp(.7rem,2.4vw,.9rem)/1.4 var(--f-display);font-size:clamp(.7rem,3.4cqw,.9rem);color:var(--ink-2)}
+.envl-letter i.ek,.pu-out i.ek{font:italic 500 clamp(.74rem,2.5vw,.95rem)/1.4 var(--f-display);font-size:clamp(.74rem,3.6cqw,.95rem);color:#5E4A45}
 html[lang=th] .envl-letter i.ek,html[lang=th] .pu-out i.ek{font:400 clamp(.72rem,2.4vw,.9rem)/1.5 var(--f-body);font-size:clamp(.72rem,3.4cqw,.9rem);font-style:normal}
 .envl-letter b,.pu-out b{display:flex;flex-direction:column;align-items:center;font:400 clamp(1.7rem,7.4vw,2.8rem)/1.2 var(--f-script);font-size:clamp(1.1rem,9.7cqw,2.8rem);color:var(--cocoa);margin-top:.3em}
 .envl-letter b i,.pu-out b i{font:italic 400 .45em/1.3 var(--f-display);color:var(--gold-ink)}
 html[lang=th] .envl-letter b,html[lang=th] .pu-out b{font-size:clamp(1.25rem,5.4vw,2rem);font-size:clamp(.95rem,7cqw,2rem);line-height:1.55}
-.envl-letter small,.pu-out small{margin-top:.6em;font:400 clamp(.7rem,2.2vw,.85rem) var(--f-display);font-size:clamp(.7rem,3.1cqw,.85rem);color:var(--gold-ink);letter-spacing:.18em}
+.envl-letter small,.pu-out small{margin-top:.6em;font:500 clamp(.78rem,2.4vw,.95rem) var(--f-display);font-size:clamp(.78rem,3.5cqw,.95rem);color:#7A5C2C;letter-spacing:.12em}
 .envl-pocket{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;filter:drop-shadow(0 -1px 1.5px rgba(10,1,4,.35))}
 .envl-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d}
 .envl-flap svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:visible}
@@ -318,7 +318,7 @@ html[lang=en] .env-go{letter-spacing:.02em}
 .pu-nm{position:absolute;left:4%;right:4%;top:38%;margin:0;text-align:center;white-space:nowrap;font:400 calc(var(--w) * .068)/1.25 var(--f-script);color:var(--cocoa)}
 .pu-nm i{font:italic 400 .5em var(--f-display);color:var(--gold-ink);vertical-align:.2em}
 html.th-names .pu-nm{top:33%;font-size:calc(var(--w) * .05);line-height:1.55}
-.pu-dt{position:absolute;left:0;right:0;top:74%;margin:0;text-align:center;font:400 calc(var(--w) * .029)/1 var(--f-display);letter-spacing:.2em;color:var(--gold-ink)}
+.pu-dt{position:absolute;left:0;right:0;top:74%;margin:0;text-align:center;font:500 calc(var(--w) * .031)/1 var(--f-display);letter-spacing:.14em;color:#7A5C2C}
 /* the guest's place card standing at the front; only once their name is known */
 .pu:not(.named) .pu-pcx{display:none}
 .pu-pc{position:absolute;left:8%;right:8%;top:50%;translate:0 -50%;margin:0;text-align:center;white-space:nowrap;font:400 calc(var(--w) * .052)/1.3 var(--f-script);color:var(--cocoa)}
@@ -478,11 +478,11 @@ html[lang=th] .sec-title{font:500 clamp(1.75rem,1.5rem + 1vw,2.125rem)/1.5 var(-
 .welcome-text{margin:0;max-width:60ch;white-space:pre-line;font:300 clamp(1.1rem,1rem + .45vw,1.3rem)/1.95 var(--f-body);color:var(--cocoa)}
 html[lang=en] .welcome-text{font:400 clamp(1.15rem,1.05rem + .45vw,1.375rem)/1.8 var(--f-display)}
 .sign{margin:36px 0 0;display:flex;flex-direction:column;align-items:flex-start}
-.sg-k{font:italic 400 1.05rem var(--f-display);color:var(--ink-2)}
+.sg-k{font:italic 500 1.125rem var(--f-display);color:var(--ink-2)}
 html[lang=th] .sg-k{font:300 1rem var(--f-body)}
 .sg-n{font:400 clamp(1.9rem,1.5rem + 1.5vw,2.5rem)/1.35 var(--f-script);color:var(--cocoa)}
 html[lang=th] .sg-n{font-size:clamp(1.3rem,1.15rem + .8vw,1.65rem);line-height:1.65}
-.sign>i{font:italic 400 1rem var(--f-display);color:var(--gold-ink);margin:-2px 0 -2px 1.2em}
+.sign>i{font:italic 500 1.0625rem var(--f-display);color:var(--gold-ink);margin:-2px 0 -2px 1.2em}
 .sg-line{width:150px;height:12px;color:var(--gold);margin-top:4px}
 .song{max-width:400px;justify-self:center;width:100%}
 .song-pola{background:var(--paper);padding:14px 14px 10px;border-radius:4px;box-shadow:var(--shadow);rotate:-1.6deg;transition:rotate .6s var(--ease),box-shadow .3s}
@@ -708,7 +708,7 @@ html[lang=th] .step-h{font:500 clamp(1.3rem,1.15rem + .6vw,1.55rem)/1.5 var(--f-
 .att b{display:block;font:500 1.0625rem/1.45 var(--f-body);color:var(--cocoa)}
 .att b:lang(en){font:400 1.25rem/1.3 var(--f-display)}
 .att small{display:block;margin-top:4px;font-size:.875rem;line-height:1.5;color:var(--ink-2)}
-.att small:lang(en){font:italic 400 .9375rem/1.45 var(--f-display)}
+.att small:lang(en){font:italic 500 1rem/1.45 var(--f-display)}
 .att::after{content:'';position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--burgundy) var(--i-check) no-repeat center/14px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .4s var(--spring)}
 .att:has(input:checked)::after{opacity:1;transform:none}
 .att.maybe{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:14px;min-height:64px;padding:10px 50px 10px 14px;text-align:left;background:transparent;border-style:dashed}
@@ -806,7 +806,7 @@ html[lang=th] .ans-k{font:500 1.35rem/1.5 var(--f-display)}
 @keyframes tyIn{from{opacity:0;transform:translateY(12px)}}
 .ty-div{margin:6px auto 4px;width:min(220px,66vw)}
 .ty-th{margin:6px 0 0;font:400 1.0625rem/1.7 var(--f-body);color:var(--burgundy)}
-.ty-sign{margin:28px 0 6px;font:italic 400 1rem/1.5 var(--f-display);color:var(--ink-2)}
+.ty-sign{margin:28px 0 6px;font:italic 500 1.0625rem/1.5 var(--f-display);color:var(--ink-2)}
 html[lang=th] .ty-sign{font:400 .9375rem/1.6 var(--f-body)}
 .ty-sign b{display:block;font:400 2.1rem/1.5 var(--f-script);font-style:normal;color:var(--cocoa)}
 .ty-seal{position:relative;display:block;width:112px;height:112px;margin:0 auto 6px}
@@ -843,7 +843,7 @@ html[lang=th] .thanks h2{font-size:clamp(1.7rem,1.5rem + 1vw,2.2rem);line-height
 /* ---- guestbook: a postcard ---- */
 .pc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 0 26px;padding-bottom:22px;border-bottom:1px dashed rgba(199,164,106,.7)}
 .pc-to{flex:1;min-width:0}
-.pc-k{font:italic 400 1rem var(--f-display);color:var(--ink-2)}
+.pc-k{font:italic 500 1.0625rem var(--f-display);color:var(--ink-2)}
 html[lang=th] .pc-k{font:300 .95rem var(--f-body)}
 .pc-names{margin:0;font:400 clamp(2rem,1.7rem + 1.4vw,2.6rem)/1.35 var(--f-script);color:var(--cocoa)}
 html.th-names .pc-names{font-size:clamp(1.35rem,1.2rem + .8vw,1.7rem);line-height:1.65}
@@ -893,11 +893,11 @@ html.th-names .pc-names{font-size:clamp(1.35rem,1.2rem + .8vw,1.7rem);line-heigh
 .ty-wish .cta svg{width:18px;height:18px}
 .names-s{margin:0;font:400 clamp(2.8rem,2.2rem + 3vw,4.25rem)/1.3 var(--f-script);color:var(--cocoa);cursor:default}
 html.th-names .names-s{font-size:clamp(1.9rem,1.6rem + 1.6vw,2.8rem);line-height:1.6}
-.close-thanks{margin:10px auto 30px;max-width:40ch;font:italic 400 1.15rem/1.6 var(--f-display);color:var(--ink-2)}
+.close-thanks{margin:10px auto 30px;max-width:40ch;font:italic 500 1.2rem/1.6 var(--f-display);color:var(--ink-2)}
 html[lang=th] .close-thanks{font:400 1.125rem/1.7 var(--f-display)}
 .close-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .close-foot{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(199,164,106,.45);max-width:520px;margin-inline:auto}
-.foot-date{margin:0;font:400 1rem var(--f-display);color:var(--gold-ink);letter-spacing:.2em}
+.foot-date{margin:0;font:500 1.125rem var(--f-display);color:#7A5C2C;letter-spacing:.14em}
 
 /* ---- dialogs ---- */
 dialog{border:0;padding:0;color:var(--ink)}
@@ -992,7 +992,7 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-display)}
  var rose=L.querySelector('.ld-rose');if(rose.complete)tick();else{rose.addEventListener('load',tick);rose.addEventListener('error',tick)}
  if(window.__invReady)tick();else addEventListener('inv-ready',tick);   // sent by the main script once the envelope is drawn
  ['img/env/seal.webp','img/env/grain.webp'].forEach(function(u){var i=new Image();i.onload=i.onerror=tick;i.src=u});   // the envelope's seal and velvet
- ['img/env/sprig-1.webp','img/env/sprig-2.webp','img/env/ribbon.webp','img/env/petal-a.webp','img/env/petal-b.webp','img/env/petal-e.webp','img/env/petal-c.webp','img/env/petal-d.webp','img/env/spark.webp','img/roses-tl.webp','img/roses-br.webp','img/petal-1.webp','img/petal-2.webp','img/petal-3.webp'].forEach(function(u){new Image().src=u});   // warmed, not waited for
+ ['img/env/sprig-1.webp','img/env/sprig-2.webp','img/env/ribbon.webp','img/env/petal-a.webp','img/env/petal-b.webp','img/env/petal-e.webp','img/env/petal-c.webp','img/env/petal-d.webp','img/env/spark.webp','img/deco/seal-wm.webp','img/petal-1.webp','img/petal-2.webp','img/petal-3.webp'].concat(innerWidth<=600?['img/deco/roses-red-tl-s.webp','img/deco/roses-red-br-s.webp']:['img/deco/roses-red-tl.webp','img/deco/roses-red-br.webp']).forEach(function(u){new Image().src=u});   // warmed, not waited for (the hero roses in the size the page will ask for)
  var arc=document.getElementById('ldArc'),tip=document.getElementById('ldTip'),num=document.getElementById('ldNum');
  function frame(now){var el=now-t0,real=done/total*100,cap=Math.min(100,el/MIN*100),target=el>MAX?100:Math.min(real,cap);
   shown+=Math.max(0,target-shown)*(reduce?1:.18);if(target-shown<.4)shown=target;
