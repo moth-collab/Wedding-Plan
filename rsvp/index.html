@@ -1015,7 +1015,7 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-display)}
 </header>
 <nav class="menu" id="menu" hidden aria-label="เมนู"><div id="menuList"></div></nav>
 
-<div class="env" id="env" hidden>
+<div class="env" id="env" role="dialog" aria-modal="true" aria-labelledby="envTo" hidden>
   <div class="env-deco" aria-hidden="true"><img loading="lazy" class="ed-sprig ed-tl" src="img/env/sprig-2.webp" width="310" height="377" alt="" decoding="async"><img loading="lazy" class="ed-sprig ed-br" src="img/env/sprig-1.webp" width="310" height="371" alt="" decoding="async"><i class="ed-tw" style="--x:21%;--y:8%;--s:clamp(18px,2.6vw,32px);--d:0s"></i><i class="ed-tw" style="--x:6.5%;--y:23%;--s:clamp(14px,1.9vw,24px);--d:1.5s"></i><i class="ed-tw" style="--x:79%;--y:91%;--s:clamp(16px,2.3vw,28px);--d:.8s"></i><i class="ed-tw" style="--x:93%;--y:76%;--s:clamp(13px,1.8vw,22px);--d:2.3s"></i></div>
   <div class="env-stage">
     <p class="env-to" id="envTo">การ์ดเชิญพิเศษสำหรับคุณ</p>
@@ -1038,6 +1038,7 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-display)}
   <div class="pu-ui" id="puUi">
     <button type="button" class="env-go" id="puGo">เข้าสู่การ์ดเชิญ</button>
     <button type="button" class="pu-again" id="puAgain"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>เปิดการ์ดอีกครั้ง</span></button>
+    <p class="sr" id="puSr" aria-live="polite"></p>
     <p class="pu-hint" id="puHint">ลากการ์ดเพื่อเอียงดูได้รอบด้าน</p>
   </div>
 </div>
@@ -1760,7 +1761,7 @@ function envRun(again){envBusy=true;const env=$('env');
   pu.style.transition='';place();addEventListener('resize',place);pu.classList.add('tilt');
   later(()=>pu.classList.add('open'),650);
   later(()=>{FX.burst(pu);try{navigator.vibrate&&navigator.vibrate(14)}catch(e){}},1350);
-  later(()=>{pu.classList.add('ready');env.classList.add('ready');puUi.classList.add('on');$('envSkip').inert=true;$('puGo').focus({preventScroll:true});later(()=>$('puHint').classList.add('gone'),7000)},1750)};
+  later(()=>{pu.classList.add('ready');env.classList.add('ready');puUi.classList.add('on');$('envSkip').inert=true;$('puGo').focus({preventScroll:true});{const dEl=$('dateTh'),d=dEl?([...dEl.children].map(x=>x.textContent.trim()).filter(Boolean).join(' ')||dEl.textContent).replace(/\s+/g,' ').trim():'',nm=[...document.querySelectorAll('#names span')].map(s=>s.textContent.trim());if(nm.length<2)nm.splice(0,2,C.nameA,C.nameB);$('puSr').textContent=T(`การ์ดเชิญงานแต่งงานของ ${nm[0]} และ ${nm[1]}${d?' '+d:''}${GNAME?' สำหรับคุณ'+GNAME:''}`,`Wedding invitation of ${nm[0]} and ${nm[1]}${d?', '+d:''}${GNAME?', for '+enName(GNAME):''}`)}later(()=>$('puHint').classList.add('gone'),7000)},1750)};
  const openEnv=skip=>{if(env.classList.contains('open'))return;
   try{MUSIC.auto()}catch(e){}markSeen();
   if(REDUCE||skip){enter(true);return}

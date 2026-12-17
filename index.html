@@ -14,7 +14,7 @@
 <title>OUR DAY</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charmonman:wght@400;700&family=IBM+Plex+Sans+Thai+Looped:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Taviraj:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:ital,wght@0,400;0,700;1,400&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Trirong:wght@300;400;500;600&display=swap">
 <style>
 /* Layout: floating ivory sidebar + editorial content column; mobile = sticky top bar + bottom tab bar. */
 :root{
@@ -23,7 +23,7 @@
   --ok:#4E6747; --warn:#82561A; --bad:#9A3F38; --ok-soft:#E8EEE4; --warn-soft:#F6EBD5; --bad-soft:#F7E2DF;
   --shadow:0 1px 2px rgba(91,73,68,.05),0 6px 20px rgba(91,73,68,.07); --on-accent:#FFFFFF;
   --leaf:#A8B5A0; --leaf-ink:#5E6F57; --leaf-soft:#E8EEE3; --champ-ink:#735727; --blush:#EBC9C7; --taupe:#B9AAA0; --gold-ink:#8F7038;
-  --f-display:"Playfair Display","Taviraj","Noto Serif Thai",Georgia,serif; --f-body:"IBM Plex Sans Thai Looped","Noto Sans Thai Looped","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif; --f-script:"Allura","Charmonman","Charm","Playfair Display",cursive;
+  --f-display:"Cormorant Garamond","Trirong","Noto Serif Thai",Georgia,serif; --f-body:"Lato","Sarabun","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif; --f-script:"Allura","Charm",cursive;
   --r:16px; --r-sm:10px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -51,7 +51,7 @@ p{margin:0}
 a{color:var(--sage-ink)}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--sage);outline-offset:2px;border-radius:6px}
-.num{font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:lining-nums tabular-nums}
 .muted{color:var(--ink-3)}
 .eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
 .ic{width:20px;height:20px;flex:none}
@@ -158,7 +158,7 @@ tbody tr.click:hover{background:var(--surface-2)}
 .couple{font-family:var(--f-display);font-size:clamp(1.8rem,1.2rem + 2vw,2.7rem);line-height:1.2}
 .couple i{color:var(--champ);font-weight:400;padding:0 .2em}
 .countdown{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.countdown .big{font-family:var(--f-display);font-size:clamp(3rem,2rem + 4vw,4.6rem);line-height:1;color:var(--sage-ink);font-variant-numeric:tabular-nums}
+.countdown .big{font-family:var(--f-display);font-size:clamp(3rem,2rem + 4vw,4.6rem);line-height:1;color:var(--sage-ink);font-variant-numeric:lining-nums tabular-nums}
 .quote{background:var(--sage-soft);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:space-between}
 .quote blockquote{margin:0;font-family:var(--f-display);font-style:italic;font-size:1.2rem;line-height:1.55;color:var(--sage-ink)}
 @media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
@@ -168,7 +168,7 @@ tbody tr.click:hover{background:var(--surface-2)}
 @media (max-width:640px){.figs4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fig{display:flex;flex-direction:column;gap:2px;min-width:0}
 .fig .lbl{font-size:.8rem;color:var(--ink-3)}
-.fig .val{font-size:1.25rem;font-weight:500;font-variant-numeric:tabular-nums}
+.fig .val{font-size:1.25rem;font-weight:500;font-variant-numeric:lining-nums tabular-nums}
 .fig .val.bad{color:var(--bad)} .fig .val.ok{color:var(--ok)}
 .stepper{display:inline-flex;align-items:center;gap:4px}
 .li.ci{align-items:center;flex-wrap:wrap}
@@ -187,7 +187,7 @@ tbody tr.click:hover{background:var(--surface-2)}
 .li .s{font-size:.82rem;color:var(--ink-3)}
 .li .grow{flex:1;min-width:0}
 .datebox{flex:none;width:52px;text-align:center;border-radius:10px;background:var(--surface-2);padding:4px 0;line-height:1.2}
-.datebox b{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.datebox b{display:block;font-size:1.1rem;font-variant-numeric:lining-nums tabular-nums}
 .datebox small{font-size:.7rem;color:var(--ink-3)}
 .datebox.bad{background:var(--bad-soft);color:var(--bad)}
 
@@ -263,7 +263,7 @@ button.paybtn:hover{border-style:solid;border-color:var(--sage);color:var(--sage
 .vcard .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .vcard h3{font-size:1.05rem}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.86rem}
-.kv dt{color:var(--ink-3)} .kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.kv dt{color:var(--ink-3)} .kv dd{margin:0;text-align:right;font-variant-numeric:lining-nums tabular-nums;min-width:0;overflow-wrap:anywhere}
 .vcard .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;align-items:center}
 .cmpbar{position:sticky;bottom:16px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:var(--shadow)}
 @media (max-width:880px){.cmpbar{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
@@ -283,7 +283,7 @@ button.paybtn:hover{border-style:solid;border-color:var(--sage);color:var(--sage
 .cal .day{background:var(--surface);min-height:96px;padding:6px;display:flex;flex-direction:column;gap:3px;text-align:left;border:none;cursor:pointer;min-width:0}
 .cal .day:hover{background:var(--surface-2)}
 .cal .day.other{background:var(--bg)}
-.cal .day .n{font-size:.8rem;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.cal .day .n{font-size:.8rem;font-variant-numeric:lining-nums tabular-nums;color:var(--ink-2)}
 .cal .day.today .n{background:var(--sage);color:var(--surface);border-radius:999px;padding:0 7px;align-self:flex-start}
 .cal .day.sel{box-shadow:inset 0 0 0 2px var(--sage)}
 .cal .day.wed{background:var(--rose-soft)}
@@ -314,10 +314,10 @@ button.paybtn:hover{border-style:solid;border-color:var(--sage);color:var(--sage
 .sched{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .sched li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
 .sched li:last-child{border-bottom:none}
-.sched .time{font-family:var(--f-display);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.sched .time{font-family:var(--f-display);font-size:1.15rem;font-variant-numeric:lining-nums tabular-nums}
 .big-text{font-size:1.02rem}
 .copy-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.copy-row .val{user-select:all;font-variant-numeric:tabular-nums;font-weight:500}
+.copy-row .val{user-select:all;font-variant-numeric:lining-nums tabular-nums;font-weight:500}
 
 /* forms & modal */
 #modal-root{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px}
@@ -400,7 +400,7 @@ button,a,input,select,textarea,label,summary{-webkit-tap-highlight-color:transpa
 /* ---- home: this week focus + compact phone hero ---- */
 .focus .fchips{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 6px}
 .fchip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--hair);background:var(--surface-2);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer;text-decoration:none}
-.fchip b{font-variant-numeric:tabular-nums;font-weight:600}
+.fchip b{font-variant-numeric:lining-nums tabular-nums;font-weight:600}
 .fchip:hover{border-color:var(--rose)}
 .fchip.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
 .fchip .ic{width:15px;height:15px}
@@ -609,6 +609,10 @@ main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animati
 .rd-mark{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--line);display:grid;place-items:center;margin-top:2px}
 .ready li.ok .rd-mark{border:none;background:var(--sage);color:var(--on-accent)}
 .rd-mark .ic{width:14px;height:14px}
+button.rd-mark{width:28px;height:28px;margin-top:0;padding:0;background:none;color:inherit;cursor:pointer}
+.day-prep .ready li{align-items:center}
+.day-prep .ready .btn{flex:none}
+@media (max-width:560px){.day-prep .ready li{flex-wrap:wrap;align-items:flex-start;row-gap:8px}.day-prep .ready .grow{flex:1 1 calc(100% - 44px)}.day-prep .ready li>.btn{margin-left:40px}}
 .inv-words{margin-top:16px}
 .inv-words .card-h{align-items:flex-start;gap:12px}
 .inv-words .card-h .s{display:block;font-size:.86rem;margin-top:2px}
@@ -628,7 +632,7 @@ main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animati
 .sched{list-style:none;margin:0;padding:0 0 0 4px;position:relative}
 .sched::before{content:"";position:absolute;left:55px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--champ),var(--sage))}
 .sched li{display:flex;gap:22px;align-items:flex-start;padding:9px 0}
-.sched time{flex:none;width:40px;font-family:var(--f-display);color:var(--ink-2);font-variant-numeric:tabular-nums;padding-top:1px;position:relative}
+.sched time{flex:none;width:40px;font-family:var(--f-display);color:var(--ink-2);font-variant-numeric:lining-nums tabular-nums;padding-top:1px;position:relative}
 .sched time::after{content:"";position:absolute;right:-15px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--surface);border:1.5px solid var(--champ)}
 .sched b{display:block;font-weight:500}
 .zlink{display:inline-flex;align-items:center;gap:4px;border:none;background:none;padding:2px 0;color:var(--sage-ink);font:inherit;font-size:.84rem;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--sage) 40%,transparent);text-underline-offset:3px}
@@ -669,7 +673,7 @@ main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animati
  .pr-sum{margin:0 0 8pt;color:#5b4944}
  .pr-t{width:100%;border-collapse:collapse;font-size:10pt}.pr-t th{text-align:left;font-weight:600;border-bottom:1px solid #5b4944;padding:4pt 5pt;background:#f6ece8}.pr-t td{border-bottom:.5pt solid #cdbdb6;padding:5pt;vertical-align:top}.pr-t tr{break-inside:avoid}
  .pr-box{width:16pt;text-align:center}.pr-box:empty::before,td.pr-box:empty::before{content:"";display:inline-block;width:10pt;height:10pt;border:1pt solid #5b4944;border-radius:2pt}th.pr-box::before{display:none}
- .pr-c{text-align:center;width:28pt}.pr-sig{width:28%}.pr-time{white-space:nowrap;font-variant-numeric:tabular-nums}.pr-mut{color:#8a7871}.pr-pre{white-space:pre-wrap}
+ .pr-c{text-align:center;width:28pt}.pr-sig{width:28%}.pr-time{white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}.pr-mut{color:#8a7871}.pr-pre{white-space:pre-wrap}
  .pr-f{margin-top:14pt;font-size:8.5pt;color:#8a7871}}
 .day-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 /* ---- wishes wall ---- */
@@ -743,16 +747,16 @@ body.live-on .tabbar,body.live-on .fab,body.live-on .topbar,body.live-on .side,b
 .lv-lobby{width:100%;max-width:1400px;display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,64px);align-items:center}
 .lv-join{text-align:center;background:#FFFCFA;border:1px solid rgba(199,164,106,.4);border-radius:32px;padding:clamp(18px,2.4vw,36px);box-shadow:0 30px 60px -40px rgba(57,37,42,.55)}
 .lv-qr{width:min(100%,46vh,420px);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:18px;padding:10px;display:grid;place-items:center}.lv-qr svg{width:100%;height:100%;display:block}
-.lv-count{margin:0 0 18px;font-size:clamp(1.1rem,.9rem + 1vw,2rem);color:#5B4944}.lv-count b{font-family:var(--f-display);font-size:clamp(3rem,2rem + 4vw,6.5rem);color:#7D2638;line-height:1;margin-right:12px;font-variant-numeric:tabular-nums}
+.lv-count{margin:0 0 18px;font-size:clamp(1.1rem,.9rem + 1vw,2rem);color:#5B4944}.lv-count b{font-family:var(--f-display);font-size:clamp(3rem,2rem + 4vw,6.5rem);color:#7D2638;line-height:1;margin-right:12px;font-variant-numeric:lining-nums tabular-nums}
 .lv-names{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;max-height:46vh;overflow:hidden;align-content:flex-start}
 .lv-names li{padding:8px 18px;border-radius:999px;background:#FFFCFA;border:1px solid #E4D3C5;font-size:clamp(1rem,.85rem + .5vw,1.5rem);color:#39252A}
 .lv-names li.new{animation:lvPop .5s cubic-bezier(.2,1.4,.4,1) both}.lv-names li.more,.lv-names .lv-none{color:#8A716B;background:none;border-style:dashed}
 .lv-q,.lv-rv{width:100%;max-width:1500px}
 .lv-qhead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(10px,2vh,24px)}
-.lv-qn,.lv-ans{font-size:clamp(.95rem,min(1.6vw,3vh),2.2rem);color:#6E5852}.lv-ans{display:flex;align-items:baseline;gap:.35em}.lv-ans b{color:#7D2638;font-family:var(--f-display);font-weight:600;font-size:clamp(1.8rem,min(4vw,7vh),5.4rem);line-height:1;font-variant-numeric:tabular-nums}
+.lv-qn,.lv-ans{font-size:clamp(.95rem,min(1.6vw,3vh),2.2rem);color:#6E5852}.lv-ans{display:flex;align-items:baseline;gap:.35em}.lv-ans b{color:#7D2638;font-family:var(--f-display);font-weight:600;font-size:clamp(1.8rem,min(4vw,7vh),5.4rem);line-height:1;font-variant-numeric:lining-nums tabular-nums}
 .lv-clock{position:relative;flex:none;width:clamp(72px,15vh,190px);aspect-ratio:1;--p:1}.lv-clock svg{width:100%;height:100%;transform:rotate(-90deg)}
 .lv-clock circle{fill:none;stroke-width:9}.lv-clock .tr{stroke:#EBDDD3}.lv-clock .ar{stroke:#7D2638;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p) * 100);transition:stroke-dashoffset .2s linear}
-.lv-clock.low .ar{stroke:#A34D5B}.lv-clock b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:clamp(1.6rem,1rem + 2vh,3rem);color:#39252A;font-variant-numeric:tabular-nums}
+.lv-clock.low .ar{stroke:#A34D5B}.lv-clock b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:clamp(1.6rem,1rem + 2vh,3rem);color:#39252A;font-variant-numeric:lining-nums tabular-nums}
 .lv-qt{margin:0 0 clamp(16px,3vh,36px);text-align:center;font-family:var(--f-display);font-weight:600;font-size:clamp(1.6rem,min(4.4vw,7.2vh),6rem);line-height:1.4;color:#39252A;text-wrap:balance;overflow-wrap:anywhere}
 .lv-ch{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
 .lv-ch li{position:relative;overflow:hidden;display:flex;align-items:center;gap:clamp(12px,1.4vw,22px);min-height:clamp(72px,17vh,260px);padding:clamp(12px,1.4vw,22px) clamp(16px,2vw,30px);border-radius:22px;background:var(--c);color:#fff;font-size:clamp(1.15rem,min(2.6vw,4.8vh),3.6rem);line-height:1.4;box-shadow:0 18px 36px -24px rgba(57,37,42,.6);animation:lvIn .45s cubic-bezier(.2,.8,.2,1) both}
@@ -762,14 +766,14 @@ body.live-on .tabbar,body.live-on .fab,body.live-on .topbar,body.live-on .side,b
 .lv-rv{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,380px);gap:clamp(18px,2.4vw,40px);align-items:start}
 .lv-ch li.no{background:#FFFCFA;color:#5B4944;box-shadow:inset 0 0 0 2px #EBDDD3}.lv-ch li.no .k{background:var(--c);border-color:transparent;color:#fff}
 .lv-ch li.ok{box-shadow:0 0 0 4px #FFFCFA,0 0 0 7px var(--c),0 24px 48px -24px rgba(57,37,42,.7);animation:lvWin .6s cubic-bezier(.2,1.4,.4,1) both}
-.lv-ch .cnt{position:relative;z-index:1;flex:none;font-variant-numeric:tabular-nums;font-size:.75em}
+.lv-ch .cnt{position:relative;z-index:1;flex:none;font-variant-numeric:lining-nums tabular-nums;font-size:.75em}
 .lv-ch .bar{position:absolute;left:0;bottom:0;height:10px;width:100%;transform-origin:left;transform:scaleX(var(--w));background:var(--c);opacity:.5;animation:lvBar .9s .2s cubic-bezier(.2,.8,.2,1) both}.lv-ch li.ok .bar{background:#fff;opacity:.55}
 .lv-note{margin:clamp(14px,2.4vh,28px) 0 0;padding:16px 22px;border-radius:18px;background:#FFFCFA;border:1px solid rgba(199,164,106,.45);font-size:clamp(1rem,.85rem + .6vw,1.5rem);line-height:1.6;color:#5B4944}
 .lv-side{background:#FFFCFA;border:1px solid rgba(199,164,106,.4);border-radius:26px;padding:clamp(16px,1.8vw,28px);box-shadow:0 30px 60px -40px rgba(57,37,42,.55)}
 .lv-top5{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .lv-top5 li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#FAF1EE;font-size:clamp(1rem,.85rem + .5vw,1.45rem);animation:lvIn .4s both}.lv-top5 li:first-child{background:#F4E6CF}
-.lv-top5 .r{flex:none;width:1.8em;height:1.8em;display:grid;place-items:center;border-radius:50%;background:#7D2638;color:#fff;font-size:.8em;font-variant-numeric:tabular-nums}
-.lv-top5 .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lv-top5 .pt{font-variant-numeric:tabular-nums;color:#7D2638;font-weight:600}
+.lv-top5 .r{flex:none;width:1.8em;height:1.8em;display:grid;place-items:center;border-radius:50%;background:#7D2638;color:#fff;font-size:.8em;font-variant-numeric:lining-nums tabular-nums}
+.lv-top5 .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lv-top5 .pt{font-variant-numeric:lining-nums tabular-nums;color:#7D2638;font-weight:600}
 .lv-top5 .lv-none{background:none;color:#8A716B}
 .lv-end{width:100%;max-width:1100px;text-align:center}.lv-end h2{margin:0 0 clamp(16px,3vh,36px);font-family:var(--f-display);font-size:clamp(2rem,1.2rem + 3vw,4.4rem);color:#5B1725}
 .lv-pod{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(8px,1.4vw,20px);max-width:900px}
@@ -778,7 +782,7 @@ body.live-on .tabbar,body.live-on .fab,body.live-on .topbar,body.live-on .side,b
 .lv-pod .blk{width:100%;display:grid;place-items:start center;padding-top:14px;border-radius:18px 18px 0 0;font-family:var(--f-display);font-size:clamp(2rem,1.4rem + 2vw,3.6rem);color:#fff}
 .lv-pod .p1 .blk{height:clamp(120px,24vh,240px);background:linear-gradient(180deg,#C7A46A,#8F7038)}.lv-pod .p2 .blk{height:clamp(90px,17vh,170px);background:linear-gradient(180deg,#B8ADA6,#857A74)}.lv-pod .p3 .blk{height:clamp(70px,12vh,120px);background:linear-gradient(180deg,#C9976C,#94653F)}
 .lv-rest{list-style:none;margin:clamp(14px,2.4vh,28px) auto 0;padding:0;max-width:760px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;counter-reset:r 3}
-.lv-rest li{counter-increment:r;display:flex;gap:10px;align-items:center;padding:8px 14px;border-radius:12px;background:#FFFCFA;border:1px solid #E4D3C5;font-size:clamp(.95rem,.85rem + .3vw,1.2rem)}.lv-rest li::before{content:counter(r);color:#8F7038;font-variant-numeric:tabular-nums}.lv-rest .nm{flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lv-rest .pt{color:#7D2638;font-variant-numeric:tabular-nums}
+.lv-rest li{counter-increment:r;display:flex;gap:10px;align-items:center;padding:8px 14px;border-radius:12px;background:#FFFCFA;border:1px solid #E4D3C5;font-size:clamp(.95rem,.85rem + .3vw,1.2rem)}.lv-rest li::before{content:counter(r);color:#8F7038;font-variant-numeric:lining-nums tabular-nums}.lv-rest .nm{flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lv-rest .pt{color:#7D2638;font-variant-numeric:lining-nums tabular-nums}
 .lv-prize{margin:clamp(14px,2.4vh,28px) 0 0;color:#8F7038;font-size:clamp(1rem,.9rem + .5vw,1.4rem)}
 .lv-still *{animation:none!important}
 .lv-bar{transition:opacity .35s,transform .35s}.live.idle{cursor:none}.live.idle .lv-bar{opacity:0;transform:translateY(40%);pointer-events:none}
@@ -849,7 +853,7 @@ p.wish-wall{justify-content:flex-start;gap:6px}
 .gq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .gq li{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--hair,var(--line))}
 .gq li:first-child{border-top:none}
-.gq-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--champ-soft);color:var(--champ);display:grid;place-items:center;font-size:.8rem;font-variant-numeric:tabular-nums}
+.gq-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--champ-soft);color:var(--champ);display:grid;place-items:center;font-size:.8rem;font-variant-numeric:lining-nums tabular-nums}
 .gq-a{color:var(--sage-ink);font-weight:500}
 .gq-mv{display:flex;flex:none}
 .gq-mv .icon-btn{width:32px;height:32px}
@@ -881,12 +885,14 @@ p.wish-wall{justify-content:flex-start;gap:6px}
 
 /* ================= theme v3 · blush & cocoa =================
    Palette: ivory, warm cream, blush, dusty rose, champagne gold, sage, cocoa, soft taupe.
-   Type: Playfair Display headings (Thai falls back to Prompt), Prompt body, Allura for the couple's names
-   (Thai names fall back to Charm). The --sage* tokens are the primary accent and now hold dusty rose;
+   Type (Dec 2026, same as the invitation): Cormorant Garamond headings with Trirong for Thai, Lato body with Sarabun
+   for Thai, Allura for the couple's names with Charm for Thai. Cormorant's figures are old-style by default, so
+   numbers ask for lining figures; Thai is never slanted (font-synthesis-style:none). The --sage* tokens are the primary accent and now hold dusty rose;
    --leaf is the actual sage green. Florals: assets/florals.svg (top-left) and florals-r.svg (top-right). */
 :root{--florals:url("assets/florals.svg");--florals-r:url("assets/florals-r.svg");--hair:rgba(140,96,88,.15);--lift:0 1px 1px rgba(91,73,68,.03),0 12px 30px -14px rgba(91,73,68,.2);--wash:#F8E9E5}
-body{font-size:16px;font-weight:400}
-b,strong,th{font-weight:500}
+html{font-synthesis-style:none}
+body{font-size:16px;font-weight:400;font-variant-numeric:lining-nums}
+b,strong,th{font-weight:600}
 h1,h2,h3{font-weight:500}
 .help,.legend,.sc-date,.fig .lbl,.s{font-size:13px}
 .ph h1{font-weight:500;font-size:clamp(1.65rem,1.05rem + 1.7vw,2rem);letter-spacing:-.005em}
@@ -1489,7 +1495,7 @@ function vDay(){const s=S.settings,t=todayISO();const w=arr('wday');const by=k=>
  const sec=(title,type,inner,ic)=>`<section class="card"><div class="card-h"><h2 style="display:flex;gap:8px;align-items:center">${icon(ic)} ${title}</h2>${type?`<button class="btn sm ghost" data-act="newWday" data-id="${type}">${icon('plus','sm')} เพิ่ม</button>`:''}</div>${inner}</section>`;
  return `<section class="day-hero"><a href="#home" style="color:inherit;font-size:.85rem">← ออกจากโหมดวันงาน</a><div class="day-tools"><button type="button" class="btn sm ghost" data-act="printRun">${icon('print','sm')} พิมพ์ตารางงาน</button><button type="button" class="btn sm ghost" data-act="printReg">${icon('print','sm')} พิมพ์รายชื่อลงทะเบียน</button><a class="btn sm ghost" href="#wall">${icon('tv','sm')} จอคำอวยพร</a></div><h1>${esc(s.nameA)} &amp; ${esc(s.nameB)}</h1><p>${esc(longThai(s.weddingDate))}${days!==null&&days>0?` · อีก ${days} วัน`:days===0?' · วันนี้':''}</p></section>
  ${sec('กำหนดการวันงาน','schedule',sched.length?`<ul class="sched">${sched.map(x=>`<li><span class="time">${esc(x.time||'—')}</span><div><p class="big-text"><b style="font-weight:500">${esc(x.title)}</b>${x.onCard?' <span class="chip sage">บนการ์ด</span>':''}</p><p class="muted">${esc([x.owner&&('ดูแลโดย '+x.owner),x.location].filter(Boolean).join(' · '))}</p>${x.note?`<p class="help">${esc(x.note)}</p>`:''}</div><button class="icon-btn sm" data-act="editWday" data-id="${x.id}" aria-label="แก้ไข ${esc(x.title)}">${icon('note','sm')}</button></li>`).join('')}</ul>`:'<p class="muted">ใส่ลำดับพิธีตามเวลา เช่น 07:09 พิธีสงฆ์ 18:30 งานเลี้ยง</p>','calendar').replace(/<\/section>$/,`<p class="help">${sched.some(x=>x.onCard)?'รายการที่มีป้าย “บนการ์ด” คือกำหนดการที่แขกเห็นในการ์ดเชิญ แก้ที่นี่แล้วการ์ดเปลี่ยนตาม':'ติ๊ก “แสดงบนการ์ดเชิญ” ในรายการที่อยากให้แขกเห็น ระหว่างนี้การ์ดยังใช้กำหนดการตั้งต้นจากไฟล์ config'}</p></section>`)}
- ${teamLinkHtml()}${deskLinkHtml()}
+ ${days===null||days>=0?dayPrepHtml():''}${teamLinkHtml()}${deskLinkHtml()}
  ${checkinHtml()}
  <div class="grid g2">
  ${sec('ติดต่อผู้ให้บริการ','',vend.length?`<ul class="list">${vend.map(v=>`<li class="li"><div class="grow"><p><b style="font-weight:500">${esc(v.name)}</b> <span class="muted">· ${esc(CAT[v.cat]||'')}</span></p>${v.contact?`<p class="muted">${esc(v.contact)}</p>`:''}${v.phone?`<div class="copy-row"><span class="val">${esc(v.phone)}</span><button class="btn sm ghost" data-act="copy" data-id="${esc(v.phone)}">${icon('copy','sm')} คัดลอก</button></div>`:''}</div></li>`).join('')}</ul>`:'<p class="muted">ผู้ให้บริการที่สถานะ “จองแล้ว” จะแสดงที่นี่พร้อมเบอร์โทร</p>','phone')}
@@ -1620,23 +1626,18 @@ function guestCardModal(id,kind0){let x=S.data.guests.get(id);if(!x)return;if(!c
 /* a picture of the invitation with the guest's name, to send along with the link: the letter on the wine table, as the invitation
    opens (the scene is painted by rsvp/letter-art.js, shared with the guest's story card; the words are written here) */
 function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
-// the invitation's type (rsvp/): loaded into the app only when a card picture is made, so the picture matches the card guests open
-const INV_FONTS='https://fonts.googleapis.com/css2?family=Allura&family=Charm&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@400&family=Sarabun:wght@400&family=Trirong:wght@400&display=swap';
-let invFontsP=null;
-const invFonts=()=>invFontsP||(invFontsP=new Promise(ok=>{const l=document.createElement('link');l.rel='stylesheet';l.href=INV_FONTS;l.onload=l.onerror=()=>ok();document.head.appendChild(l);setTimeout(ok,4000)}));
 async function cardImage(name,lang){const en=lang==='en',R=RC(),E=R.en||{};const nmA=en?(E.nameA||R.nameA||nameOf('A')):(R.nameA||nameOf('A')),nmB=en?(E.nameB||R.nameB||nameOf('B')):(R.nameB||nameOf('B'));
  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  const SCRIPT='"Allura","Charm",cursive',DISP='"Cormorant Garamond","Trirong",serif',BODY='"Lato","Sarabun",sans-serif';
- await invFonts();
  try{await Promise.all(['400 60px "Trirong"','400 60px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','400 60px "Allura"','400 60px "Charm"','400 30px "Lato"','400 30px "Sarabun"'].map(f=>document.fonts.load(f,'กขA&')))}catch(e){}
  const A=await import('./rsvp/letter-art.js'),art=await A.loadArt('rsvp/img/');
  const mark=[E.nameA||nmA,E.nameB||nmB].map(s=>String(s||'').trim().charAt(0)).join('');   // the envelope's seal: the English initials
  A.paint(x,{W,H,frame:36,letter:{x:100,y:190,w:880,h:880},rose:{tl:240,br:330},seal:{r:74,mark,font:SCRIPT},lights:{y:92,sag:38,inset:90},
   petals:[[150,1160,56,-26,0],[934,1136,48,36,1],[926,1290,40,-12,2]]},art);
- const cx=W/2;
- if(name)A.line(x,en?`To ${name}`:`ถึง ${HONOR.test(name)?name:'คุณ'+name}`,`400 S ${BODY}`,36,A.INK2,cx,468,640);
- A.line(x,en?'You are invited to the wedding of':'ขอเชิญร่วมงานมงคลสมรส',en?`italic 400 S ${DISP}`:`400 S ${BODY}`,en?40:34,A.INK2,cx,530,660);
- A.names(x,nmA,nmB,cx,676,140,720,SCRIPT,'"Cormorant Garamond",serif');
+ const cx=W/2,thN=/[\u0E00-\u0E7F]/.test(nmA+nmB);   // Thai names in Charm stand taller (marks above), so they sit a little lower
+ if(name)A.line(x,en?`To ${name}`:`ถึง ${HONOR.test(name)?name:'คุณ'+name}`,`400 S ${BODY}`,36,A.INK2,cx,thN?450:468,640);
+ A.line(x,en?'You are invited to the wedding of':'ขอเชิญร่วมงานมงคลสมรส',en?`italic 400 S ${DISP}`:`400 S ${BODY}`,en?40:34,A.INK2,cx,thN?508:530,660);
+ A.names(x,nmA,nmB,cx,thN?700:676,140,720,SCRIPT,'"Cormorant Garamond",serif');
  A.rule(x,cx,736,280);
  const wd=S.settings&&S.settings.weddingDate;if(isISO(wd))A.line(x,new Date(wd+'T12:00:00').toLocaleDateString(en?'en-GB':'th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),`400 S ${DISP}`,44,A.INK,cx,816,700);
  const V=R.venue||{},VE=(E.venue||{});const where=[V.name,en?(VE.sub||V.sub):V.sub].filter(Boolean).join(' · ');if(where)A.line(x,where,`400 S ${BODY}`,30,A.INK2,cx,868,680);
@@ -1858,6 +1859,20 @@ function teamLinkHtml(){const u=teamUrl();const msg=`ตารางงานแ
 
 /* ================= REGISTRATION DESK LINK (checkin/) ================= */
 function deskUrl(){const t=S.settings&&S.settings.checkinToken;if(!t)return '';const u=new URL('checkin/',location.origin+location.pathname.replace(/[^/]*$/,''));u.searchParams.set('t',t);return u.toString()}
+/* ---- rehearsal before the day: try every guest-facing tool on the real screens, ticks shared by both (settings.dayPrep) ---- */
+const DAY_PREP=[
+ ['desk','ลองโต๊ะลงทะเบียนบนมือถือคนช่วย','เปิดลิงก์โต๊ะลงทะเบียน (ด้านล่าง) บนมือถือที่จะใช้จริง ลองหาชื่อและสแกน QR หนึ่งครั้งแล้วกดยกเลิก',()=>`<a class="btn sm ghost" href="${esc(siteUrl('checkin/?demo=1'))}" target="_blank" rel="noopener">ลองแบบตัวอย่าง</a>`],
+ ['live','ซ้อมเกมสดบนจอของสถานที่','ต่อโน้ตบุ๊กเข้าโปรเจกเตอร์ ดูว่าคนหลังห้องอ่านคำถามออก และเสียงออกลำโพง',()=>'<button type="button" class="btn sm ghost" data-act="liveSim">ซ้อมดูหน้าจอ</button>'],
+ ['wall','เปิดจอคำอวยพรบนจอของสถานที่','ลองเปิดเต็มจอ ดูว่ารูปและตัวหนังสือไม่ล้นจอ',()=>'<button type="button" class="btn sm ghost" data-act="wallPreview">ดูตัวอย่างจอ</button>'],
+ ['wifi','Wi-Fi ที่สถานที่','เกมสดและจอคำอวยพรต้องใช้เน็ต ขอชื่อและรหัสจากสถานที่ หรือเตรียมมือถือปล่อยเน็ต โต๊ะลงทะเบียนใช้ต่อได้แม้เน็ตหลุด',null],
+ ['card','ดูการ์ดในโหมดวันงาน','แขกที่เปิดการ์ดในวันงานจะเห็นกำหนดการถัดไปและ QR เช็กอินก่อน',()=>`<a class="btn sm ghost" href="${esc(siteUrl('rsvp/?pv=1&day=1&lang=th'))}" target="_blank" rel="noopener">ดูตัวอย่าง</a>`],
+ ['team','ส่งลิงก์ตารางงานให้ทีมและครอบครัว','ทุกคนเปิดดูกำหนดการ เบอร์ติดต่อ และของที่ต้องเตรียมได้จากลิงก์เดียว',null],
+ ['print','พิมพ์รายชื่อลงทะเบียนสำรอง','เผื่อมือถือแบตหมดหรือเน็ตล่ม',()=>'<button type="button" class="btn sm ghost" data-act="printReg">พิมพ์</button>'],
+ ['power','ชาร์จมือถือคนช่วยและเตรียมพาวเวอร์แบงก์','รวมสายต่อจอ HDMI และรีโมตสไลด์ถ้ามี',null],
+ ['backup','สำรองข้อมูลวันก่อนงาน','ส่งรายชื่อแขก ค่าใช้จ่าย และตารางวันงานไปเก็บใน Google Sheet อีกชุด',()=>'<button type="button" class="btn sm ghost" data-act="sheetBackup">สำรองตอนนี้</button>']];
+function dayPrepHtml(){const d=(S.settings&&S.settings.dayPrep)||{};const n=DAY_PREP.filter(([k])=>d[k]).length;
+ return `<section class="card day-prep"><div class="card-h"><div><h2 style="display:flex;gap:8px;align-items:center">${icon('check')} ซ้อมก่อนวันงาน</h2><p class="s muted">ลองทุกอย่างบนจอและมือถือจริงสักหนึ่งสัปดาห์ก่อนงาน ติ๊กแล้วอีกคนเห็นด้วย</p></div><span class="chip ${n===DAY_PREP.length?'ok':'champ'}">${n}/${DAY_PREP.length}</span></div>
+ <ul class="ready">${DAY_PREP.map(([k,t,s,a])=>`<li class="${d[k]?'ok':''}"><button type="button" class="rd-mark" data-act="dayPrep" data-id="${k}" role="checkbox" aria-checked="${d[k]?'true':'false'}" aria-label="${esc(t)}">${d[k]?icon('check'):''}</button><div class="grow"><b>${esc(t)}</b><span class="s">${esc(s)}</span></div>${a?a():''}</li>`).join('')}</ul></section>`}
 function deskLinkHtml(){const u=deskUrl();const demo=new URL('checkin/?demo=1',location.origin+location.pathname.replace(/[^/]*$/,'')).toString();const msg=`ลิงก์โต๊ะลงทะเบียนงานแต่ง ${nameOf('A')} & ${nameOf('B')}\nเปิดลิงก์นี้บนมือถือที่จะใช้รับแขกหนึ่งครั้ง วันงานใช้กล้องมือถือสแกน QR ของแขกได้เลย\n${u}`;
  return `<section class="card"><div class="card-h"><h2 style="display:flex;gap:8px;align-items:center">${icon('check')} ลิงก์โต๊ะลงทะเบียน</h2></div><p class="muted">ให้เพื่อนหรือญาติที่ช่วยรับแขกเช็กอินจากมือถือของตัวเอง ไม่ต้องล็อกอิน ช่วยกันหลายเครื่องพร้อมกันได้ เห็นแค่ชื่อ ฝั่ง โต๊ะ และจำนวนคน ไม่เห็นเบอร์โทร อีเมล อาหาร หรือหมายเหตุ</p>
  ${u?`<p class="linkval">${esc(u)}</p><div class="toolbar"><button class="btn sm" data-act="copy" data-id="${esc(u)}">${icon('copy','sm')} คัดลอกลิงก์</button><a class="btn sm line" href="https://line.me/R/share?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${icon('send','sm')} ส่งทาง LINE</a><a class="btn sm ghost" href="${esc(u)}" target="_blank" rel="noopener">${icon('ext','sm')} เปิดดู</a><a class="btn sm ghost" href="${esc(demo)}" target="_blank" rel="noopener">ลองแบบตัวอย่าง</a><button class="btn sm ghost" data-act="deskLink" data-id="rotate">เปลี่ยนเป็นลิงก์ใหม่</button><button class="btn sm ghost" data-act="deskLink" data-id="off">ปิดลิงก์</button></div><p class="help">ส่งให้คนช่วยงานเปิดบนมือถือก่อนวันงานหนึ่งครั้ง หลังงานกด “ปิดลิงก์” ได้${S.mode==='live'?'':' · โหมดตัวอย่าง: ลิงก์จริงยังเปิดไม่ได้ ลองกด “ลองแบบตัวอย่าง” แทน'}</p>`:`<div class="toolbar"><button class="btn primary sm" data-act="deskLink">สร้างลิงก์โต๊ะลงทะเบียน</button><a class="btn sm ghost" href="${esc(demo)}" target="_blank" rel="noopener">ลองแบบตัวอย่าง</a></div>`}</section>`}
@@ -2093,7 +2108,7 @@ const ACT={
  deskLink(mode){const make=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);const t=Array.from(a,x=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'[x%56]).join('');if(Store.settings({checkinToken:t})){logAct(mode==='rotate'?'เปลี่ยนลิงก์โต๊ะลงทะเบียน':'สร้างลิงก์โต๊ะลงทะเบียน');toast(mode==='rotate'?'เปลี่ยนลิงก์แล้ว ส่งลิงก์ใหม่ให้คนช่วยงานด้วย':'สร้างลิงก์แล้ว')}};
   if(mode==='off')openConfirm('คนที่มีลิงก์โต๊ะลงทะเบียนจะเปิดรายชื่อแขกไม่ได้อีก ปิดลิงก์เลยไหม',()=>{if(Store.settings({checkinToken:''})){logAct('ปิดลิงก์โต๊ะลงทะเบียน');toast('ปิดลิงก์แล้ว')}},'ปิดลิงก์');
   else if(mode==='rotate')openConfirm('ลิงก์เดิมที่ส่งให้คนช่วยงานไปแล้วจะเปิดไม่ได้อีก ต้องส่งลิงก์ใหม่ให้ทุกคน เปลี่ยนเลยไหม',make,'เปลี่ยนลิงก์');else make()},
- sheetBackup(){backupToSheet(true)},importGuests(){importGuests()},schedImport(){if(S.canWrite){closeModal();schedImport()}},
+ sheetBackup(){backupToSheet(true)},dayPrep(k){if(!DAY_PREP.some(([x])=>x===k))return;const d=Object.assign({},(S.settings&&S.settings.dayPrep)||{});if(d[k])delete d[k];else d[k]=new Date().toISOString().slice(0,10);if(Store.settings({dayPrep:d}))render()},importGuests(){importGuests()},schedImport(){if(S.canWrite){closeModal();schedImport()}},
  exportGuests(){const sideL=k=>k==='A'?'ฝั่ง'+nameOf('A'):k==='B'?'ฝั่ง'+nameOf('B'):'ทั้งสองฝ่าย';saveFile('guests-ourday.csv',toCSV([['ชื่อ','ฝ่าย','กลุ่ม','ตอบรับ','ผู้ติดตาม','อาหาร','โต๊ะ','เบอร์โทร','อีเมล','ส่งการ์ดแล้ว','ลิงก์การ์ดส่วนตัว'],...arr('guests').sort((a,b)=>a.name.localeCompare(b.name,'th')).map(x=>[x.name,sideL(x.side),GGROUP[x.group]||'',RSVP[x.rsvp||'pending'],Math.floor(num(x.plus)),x.diet||'',x.table||'',x.phone||'',x.email||'',x.sentAt?fmtD(x.sentAt.slice(0,10)):'',guestCardLink(x)])]))},
  exportExpenses(){const b=budget();const rows=[['รายการ','หมวด','ผู้ให้บริการ','ประมาณการ','ตกลงแล้ว','จ่ายแล้ว','ค้างจ่าย','คาดการณ์','สถานะ','ผู้รับผิดชอบ','จ่ายโดย']];arr('expenses').forEach(e=>{const c=expCalc(e);const v=S.data.vendors.get(e.vendorId);rows.push([e.name,CAT[e.cat]||'',v?v.name:'',c.est,c.agreed===null?'':c.agreed,c.paid,c.outstanding,c.projected,EXP_ST[c.status],nameOf(e.who),Object.entries(paidByMap(e)).map(([k,v])=>payerName(k)+' '+v).join(' / ')])});rows.push([]);rows.push(['สรุป','งบรวม',b.total]);rows.push(['','จ่ายแล้ว',b.paid]);rows.push(['','ตกลงแล้วรอจ่าย',b.comm]);rows.push(['','งบเงินสดคงเหลือ',b.cash]);rows.push(['','คาดการณ์รวม',b.proj]);saveFile('expenses-ourday.csv',toCSV(rows))},
  backup(){const o={exportedAt:new Date().toISOString(),settings:S.settings};COLS.forEach(c=>o[c]=arr(c));saveFile('ourday-backup.json',JSON.stringify(o,null,2))},
@@ -2154,14 +2169,14 @@ Object.assign(ACT,{
  qrBig(){const g=gameCfg();loadQR().then(q=>openModal({title:'สแกนเพื่อเล่นเกมทายใจ',wide:true,body:`<div class="qr-big"><div class="qr-box">${qrSvg(qrMods(q,gameLink()))}</div><p class="qr-cap">${esc(g.title)}</p><p class="muted">เปิดกล้องมือถือแล้วสแกน ${g.prize?'· รางวัล: '+esc(g.prize):''}</p></div>`})).catch(()=>toast('สร้าง QR ไม่ได้ ตรวจสอบอินเทอร์เน็ต','bad'))},
  async qrPng(){let q;try{q=await loadQR()}catch(e){toast('สร้าง QR ไม่ได้ ตรวจสอบอินเทอร์เน็ต','bad');return}
   const g=gameCfg(),m=qrMods(q,gameLink()),n=m.length,W=1200,H=1560,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
-  try{await document.fonts.ready}catch(e){}
+  try{await Promise.all(['500 68px "Cormorant Garamond"','500 68px "Trirong"','400 38px "Lato"','400 38px "Sarabun"'].map(f=>document.fonts.load(f,'กขA1')))}catch(e){}
   x.fillStyle='#FBF7F1';x.fillRect(0,0,W,H);x.strokeStyle='#C7A46A';x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);
-  x.textAlign='center';x.fillStyle='#5B4944';x.font='400 64px "Prompt","Noto Sans Thai",sans-serif';x.fillText(g.title||'เกมทายใจบ่าวสาว',W/2,190);
-  x.fillStyle='#7A645E';x.font='300 40px "Prompt","Noto Sans Thai",sans-serif';x.fillText(`${nameOf('A')} & ${nameOf('B')}`,W/2,260);
+  x.textAlign='center';x.fillStyle='#5B4944';x.font='500 68px "Cormorant Garamond","Trirong",serif';x.fillText(g.title||'เกมทายใจบ่าวสาว',W/2,190);
+  x.fillStyle='#7A645E';x.font='400 38px "Lato","Sarabun",sans-serif';x.fillText(`${nameOf('A')} & ${nameOf('B')}`,W/2,260);
   const size=860,cell=Math.floor(size/(n+6)),qs=cell*(n+6),ox=(W-qs)/2,oy=330;x.fillStyle='#FFFFFF';x.fillRect(ox,oy,qs,qs);x.fillStyle='#3B2E2B';
   m.forEach((row,r)=>row.forEach((on,c)=>{if(on)x.fillRect(ox+(c+3)*cell,oy+(r+3)*cell,cell,cell)}));
-  x.fillStyle='#5B4944';x.font='400 44px "Prompt","Noto Sans Thai",sans-serif';x.fillText('สแกนด้วยกล้องมือถือเพื่อเล่น',W/2,oy+qs+110);
-  if(g.prize){x.fillStyle='#8F7038';x.font='300 36px "Prompt","Noto Sans Thai",sans-serif';x.fillText('รางวัล: '+g.prize,W/2,oy+qs+175)}
+  x.fillStyle='#5B4944';x.font='500 46px "Cormorant Garamond","Trirong",serif';x.fillText('สแกนด้วยกล้องมือถือเพื่อเล่น',W/2,oy+qs+110);
+  if(g.prize){x.fillStyle='#8F7038';x.font='400 34px "Lato","Sarabun",sans-serif';x.fillText('รางวัล: '+g.prize,W/2,oy+qs+175)}
   cv.toBlob(b=>{if(!b){toast('ดาวน์โหลดไม่สำเร็จ','bad');return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qr-เกมทายใจ.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)},'image/png')}
 });
 function gameLink(board){const t=S.wsMeta&&S.wsMeta.token;const base=siteUrl('game/');const q=[];if(t)q.push('k='+t);if(board)q.push('board=1');return base+(q.length?'?'+q.join('&'):'')}
@@ -2178,17 +2193,30 @@ function mountVenue(){const slot=document.getElementById('venue3d-slot');
   VENUE=m.createVenue({usage,schedule:sc.list,mode:'day',venueName:V.name||'RARIN',venueSub:V.sub||'ริมแม่น้ำเจ้าพระยา'});venueState='ready';mountVenue()})
  .catch(e=>{console.warn(e);venueState='failed';const s=document.getElementById('venue3d-slot');if(s)s.innerHTML='<p class="muted" style="padding:20px">เปิดภาพสามมิติไม่ได้ในอุปกรณ์นี้</p>'})}
 
-function inviteReady(){const R=RC(),V=R.venue||{},T=Object.assign({},R.theme||{},((S.settings||{}).invite||{}).theme||{});const st=S.settings||{};
- const ph=(R.photos||[]).filter(p=>p&&p.src).length;const sc=(R.schedule||[]).filter(x=>x&&x.title).length;const zn=Object.values(V.zones||{}).filter(Boolean).length;
+function inviteReady(){const R=RC(),V=R.venue||{};const st=S.settings||{};
+ const ph=(R.photos||[]).filter(p=>p&&p.src).length;const scDay=cardSchedPayload().length,sc=scDay||(R.schedule||[]).filter(x=>x&&x.title).length;const zn=Object.values(V.zones||{}).filter(Boolean).length;
  const named=R.nameA&&R.nameB&&R.nameA!=='ชื่อของคุณ'&&R.nameB!=='ชื่อคู่ของคุณ';
  const warn=[];if(named&&(R.nameA!==st.nameA||R.nameB!==st.nameB))warn.push(`ชื่อบนการ์ด (${R.nameA} & ${R.nameB}) ไม่ตรงกับชื่อในแอป`);if(isISO(R.weddingDate)&&isISO(st.weddingDate)&&R.weddingDate!==st.weddingDate)warn.push(`วันบนการ์ด ${fmtD(R.weddingDate)} ไม่ตรงกับวันในแอป ${fmtD(st.weddingDate)}`);
  return {warn,items:[
   {t:'ชื่อบ่าวสาวและวันงาน',ok:!!(named&&isISO(R.weddingDate)),s:named?`${R.nameA} & ${R.nameB} · ${fmtD(R.weddingDate)}${R.partyTime?' · '+R.partyTime+' น.':''}`:'ยังเป็นข้อความตัวอย่าง',f:'nameA, nameB, weddingDate'},
   {t:'สถานที่',ok:!!(V.name&&V.address),s:V.name?`${V.name} · ${zn?'ระบุการใช้ '+zn+' โซน':'ยังไม่ระบุว่าใช้โซนไหน'}`:'ยังไม่ได้ใส่',f:'venue'},
   {t:'รูปพรีเวดดิ้ง',ok:ph>0,s:ph?`${ph} รูป · รูปแรกเป็นภาพหน้าปก`:'ยังไม่มีรูป วางไฟล์ในโฟลเดอร์ rsvp/photos',f:'photos'},
-  {t:'กำหนดการ',ok:sc>0,s:sc?`${sc} ช่วง`:'ยังไม่ได้ใส่ หน้าเชิญจะซ่อนส่วนนี้ไว้',f:'schedule'},
-  {t:'ธีมงานและการแต่งกาย',ok:!!(T.name||T.dressCode),s:[T.name,T.dressCode].filter(Boolean).join(' · ')||'ยังไม่ได้ใส่',f:'theme'},
-  {t:'คำอวยพรและเกมของแขก',ok:R.wishes!==false||R.game!==false,s:[R.wishes!==false?'เปิดรับคำอวยพรและรูป':'',R.game!==false?'แสดงลิงก์เกมทายใจ':''].filter(Boolean).join(' · ')||'ปิดอยู่',f:'wishes, game'}]}}
+  {t:'กำหนดการ',ok:sc>0,s:sc?`${sc} ช่วง${scDay?' จากแผนวันงาน':' จากไฟล์ config'}`:'ยังไม่ได้ใส่ หน้าเชิญจะซ่อนส่วนนี้ไว้',act:'invEdit',id:'sched'},
+  {t:'คำอวยพรและเกมของแขก',ok:R.wishes!==false||R.game!==false,s:[R.wishes!==false?'เปิดรับคำอวยพรและรูป':'',R.game!==false?'แสดงลิงก์เกมทายใจ':''].filter(Boolean).join(' · ')||'ปิดอยู่',f:'wishes, game'},
+  ...sendChecks()]}}
+/* before the links go out: the card's wording (with its English, since the card opens in English), the guest list, the game
+   and the backup. Each open item says where to fix it (act / go). */
+function sendChecks(){const c=invCur(),E=c.en,st=S.settings||{},out=[];
+ invParts().forEach(([k,t,,s,ok])=>{if(k!=='sched')out.push({t,ok,s,act:'invEdit',id:k})});
+ const noEn=[[c.welcome&&!E.welcome,'จดหมายถึงแขก','words'],[c.heroMessage&&!E.heroMessage,'คำเปิด','words'],[c.theme.dressCode&&!E.theme.dressCode,'การแต่งกาย','theme'],
+  [INV_GT.some(([g])=>String(c.getThere[g]||'').trim()&&!String(E.getThere[g]||'').trim()),'การเดินทาง','travel']].filter(x=>x[0]);
+ out.push({t:'ข้อความภาษาอังกฤษ',ok:!noEn.length,s:noEn.length?'การ์ดเปิดเป็นภาษาอังกฤษก่อน ยังไม่มีภาษาอังกฤษของ: '+noEn.map(x=>x[1]).join(', ')+' (แขกจะเห็นภาษาไทยแทน)':'ครบทุกส่วนที่เขียนไว้',act:'invEdit',id:noEn.length?noEn[0][2]:'words'});
+ const g=arr('guests'),noSide=g.filter(x=>!x.side).length;
+ out.push({t:'รายชื่อแขก',ok:g.length>0&&!noSide,s:!g.length?'ยังไม่มีแขกในรายชื่อ':noSide?`${g.length} ชื่อ · ยังไม่ระบุฝ่าย ${noSide} ชื่อ (ยอดแยกฝ่ายจะไม่ตรง)`:`${g.length} ชื่อ ระบุฝ่ายครบ`,go:'#guests'});
+ const gm=gameCfg();if(RC().game!==false){const n=gm.questions.length;out.push({t:'เกมทายใจ',ok:n>=5,s:n?`${n} คำถาม${n<5?' · ควรมีอย่างน้อย 5 ข้อ':''}${gm.open?' · เปิดให้เล่นอยู่':' · ยังปิดอยู่'}`:'ยังไม่มีคำถาม แขกจะเห็นคำถามตัวอย่าง',go:'#game'})}
+ if(S.mode==='live'&&RC().calendarEndpoint){const t=Date.parse(st.backupAt||''),d=t?Math.floor((Date.now()-t)/864e5):-1;
+  out.push({t:'สำรองข้อมูลไป Google Sheet',ok:d>=0&&d<=3,s:d<0?'ยังไม่เคยสำรอง':d===0?'สำรองแล้ววันนี้':`สำรองล่าสุด ${d} วันก่อน`,act:'sheetBackup'})}
+ return out}
 
 /* ---- card wording edited in the app (settings.invite) ----
    The invitation asks invite_content(token) for these keys and lays them over rsvp/config.js, so the couple can answer
@@ -2279,9 +2307,9 @@ function vInvite(){const R=RC(),V=R.venue||{};const rd=inviteReady();const done=
  `<section class="inv-share card"><div class="inv-share-main"><p class="eyebrow">ลิงก์สำหรับแขก</p>${live&&link?`<div class="copy-row"><span class="val linkval">${esc(link)}</span></div><div class="toolbar"><button class="btn primary sm" data-act="copy" data-id="${esc(link)}">${icon('copy','sm')} คัดลอกลิงก์การ์ด</button><a class="btn sm ghost" href="https://line.me/R/share?text=${encodeURIComponent('การ์ดเชิญงานแต่งของเรา '+link)}" target="_blank" rel="noopener">ส่งทาง LINE</a></div>`:`<p class="muted">${live?'ยังไม่มีลิงก์ของพื้นที่นี้ ลองรีเฟรชหน้า':'โหมดตัวอย่างยังไม่มีลิงก์จริง กด “เปิดหน้าเชิญ” เพื่อดูหน้าตาการ์ดพร้อมคำแนะนำ'}</p>`}</div>
  <div class="figs inv-figs"><div class="fig"><span class="lbl">ตอบรับมา</span><span class="val">${gs.yes} คน</span></div><div class="fig"><span class="lbl">รอคำตอบ</span><span class="val">${gs.pending+gs.maybe} คน</span></div><div class="fig"><span class="lbl">คำอวยพร</span><span class="val"><a href="#wishes">${arr('wishes').length}</a></span></div><div class="fig"><span class="lbl">เล่นเกมแล้ว</span><span class="val"><a href="#game">${arr('plays').length} คน</a></span></div></div></section>
  ${invWordsCard()}
- <section class="grid g2 inv-top"><article class="card"><div class="card-h"><h2>ความพร้อมของการ์ด</h2><span class="chip ${done===rd.items.length?'ok':'champ'}">${done}/${rd.items.length}</span></div>
+ <section class="grid g2 inv-top"><article class="card"><div class="card-h"><div><h2>พร้อมส่งการ์ดไหม</h2><p class="s muted">${done===rd.items.length?'ครบทุกข้อแล้ว ส่งลิงก์ให้แขกได้เลย':'ข้อที่ยังไม่ครบอยู่ด้านบน กดแก้ได้ทันที'}</p></div><span class="chip ${done===rd.items.length?'ok':'champ'}">${done}/${rd.items.length}</span></div>
  ${rd.warn.map(w=>`<div class="banner"><span>${icon('alert','sm')} ${esc(w)}</span></div>`).join('')}
- <ul class="ready">${rd.items.map(i=>`<li class="${i.ok?'ok':''}"><span class="rd-mark" aria-hidden="true">${i.ok?icon('check'):''}</span><div class="grow"><b>${esc(i.t)}</b><span class="s">${esc(i.s)}</span></div><code>${esc(i.f)}</code></li>`).join('')}</ul>
+ <ul class="ready">${[...rd.items].sort((a,b)=>a.ok-b.ok).map(i=>`<li class="${i.ok?'ok':''}"><span class="rd-mark" aria-hidden="true">${i.ok?icon('check'):''}</span><div class="grow"><b>${esc(i.t)}</b><span class="s">${esc(i.s)}</span></div>${i.ok?'':i.act&&S.canWrite?`<button type="button" class="btn sm" data-act="${esc(i.act)}" data-id="${esc(i.id||'')}">${i.act==='sheetBackup'?'สำรองตอนนี้':'แก้'}</button>`:i.go?`<a class="btn sm ghost" href="${esc(i.go)}">ไปดู</a>`:i.f?`<code>${esc(i.f)}</code>`:''}</li>`).join('')}</ul>
  <p class="help">ส่วนไหนยังว่างอยู่ หน้าเชิญจะซ่อนให้เอง</p></article>
  <article class="card"><div class="card-h"><h2>กำหนดการบนการ์ด</h2>${sc.sample?'<span class="chip rose">ตัวอย่าง</span>':''}</div>${sc.list.length?`<ol class="sched">${sc.list.map(x=>`<li><time>${esc(x.time||'')}</time><div class="grow"><b>${esc(x.title)}</b>${x.zone&&ZONE_NAME[x.zone]?`<button type="button" class="zlink" data-act="venueZone" data-id="${esc(x.zone)}">${icon('pin','sm')} ${esc(ZONE_NAME[x.zone])}</button>`:''}</div></li>`).join('')}</ol>`:empty('calendar','ยังไม่มีกำหนดการ','ใส่ช่วงเวลาใน schedule ของ rsvp/config.js ระบุ zone เพื่อให้แขกกดดูตำแหน่งในภาพสามมิติได้')}</article></section>
  <section class="card inv-venue"><div class="card-h"><div><p class="eyebrow">สถานที่จัดงาน</p><h2>${esc(V.name||'ยังไม่ได้ใส่สถานที่')}${V.sub?` <small class="muted">${esc(V.sub)}</small>`:''}</h2></div><button type="button" class="btn sm ghost" data-act="venueZone" data-id="">${icon('pin','sm')} ดูภาพ 3 มิติและเดินชมห้อง</button></div><p class="help">ภาพจำลองสถานที่ย้ายไปอยู่ในเมนูผู้ให้บริการแล้ว แขกยังเห็นและเดินชมได้บนการ์ดเชิญเหมือนเดิม</p></section>`}
