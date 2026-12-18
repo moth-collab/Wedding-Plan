@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#FBF7F1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#211917" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FAF1EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1315" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="OUR DAY">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,26 +18,27 @@
 <style>
 /* Layout: floating ivory sidebar + editorial content column; mobile = sticky top bar + bottom tab bar. */
 :root{
-  --bg:#FBF7F1; --surface:#FFFDFB; --surface-2:#F4EADF; --line:#EADCD3; --ink:#5B4944; --ink-2:#6E5952; --ink-3:#76625C;
-  --sage:#9E6266; --sage-ink:#8A5256; --sage-soft:#F6E4E2; --rose:#C98F91; --rose-soft:#F8E8E6; --champ:#C7A46A; --champ-soft:#F6EDDD;
-  --ok:#4E6747; --warn:#82561A; --bad:#9A3F38; --ok-soft:#E8EEE4; --warn-soft:#F6EBD5; --bad-soft:#F7E2DF;
-  --shadow:0 1px 2px rgba(91,73,68,.05),0 6px 20px rgba(91,73,68,.07); --on-accent:#FFFFFF;
-  --leaf:#A8B5A0; --leaf-ink:#5E6F57; --leaf-soft:#E8EEE3; --champ-ink:#735727; --blush:#EBC9C7; --taupe:#B9AAA0; --gold-ink:#8F7038;
+  --bg:#FAF1EE; --surface:#FFFDFC; --surface-2:#F6EAE5; --line:#E4D3C5; --ink:#39252A; --ink-2:#64504C; --ink-3:#7A635E;
+  --sage:#7D2638; --sage-ink:#5B1725; --sage-soft:#F6E5E7; --rose:#A34D5B; --rose-soft:#F7ECE9; --champ:#C7A46A; --champ-soft:#F7EEDF;
+  --ok:#4E6747; --warn:#82561A; --bad:#A3303F; --ok-soft:#E8EEE4; --warn-soft:#F6EBD5; --bad-soft:#F9E3E5;
+  --shadow:0 1px 2px rgba(57,37,42,.05),0 6px 20px rgba(57,37,42,.07); --on-accent:#FFFFFF;
+  --leaf:#A8B5A0; --leaf-ink:#58694F; --leaf-soft:#E8EEE3; --champ-ink:#735727; --blush:#E9D9D0; --taupe:#B5A29B; --gold-ink:#7A5C2C;
+  --wine:#5B1725; --velvet:radial-gradient(130% 95% at 50% 0%,#8E3146 0%,#6B1D2F 46%,#4A1120 100%);
   --f-display:"Cormorant Garamond","Trirong","Noto Serif Thai",Georgia,serif; --f-body:"Lato","Sarabun","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif; --f-script:"Allura","Charm",cursive;
   --r:16px; --r-sm:10px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#211917; --surface:#2A211F; --surface-2:#342926; --line:#4A3B37; --ink:#F4EAE4; --ink-2:#D2BEB6; --ink-3:#AE978F;
-  --sage:#E2AAAC; --sage-ink:#F0C6C6; --sage-soft:#3F2C2C; --rose:#D9A3A5; --rose-soft:#3D2A2A; --champ:#D8B985; --champ-soft:#3B3024;
-  --ok:#A9C59F; --warn:#DDAA59; --bad:#E2857C; --ok-soft:#28331F; --warn-soft:#3A2F1C; --bad-soft:#3E2523;
-  --leaf:#93A38B; --leaf-ink:#B6C6AD; --leaf-soft:#2B3427; --champ-ink:#E2C795; --blush:#5A403F; --taupe:#7E6E66; --gold-ink:#D8B985;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --on-accent:#211917; color-scheme:dark}}
+  --bg:#1C1315; --surface:#261A1D; --surface-2:#312226; --line:#4A3338; --ink:#F6E9E6; --ink-2:#D9C4BF; --ink-3:#B49D98;
+  --sage:#E9A9B3; --sage-ink:#F4CDD3; --sage-soft:#3D2229; --rose:#DC9AA5; --rose-soft:#3A2328; --champ:#D8B985; --champ-soft:#3A2F22;
+  --ok:#A9C59F; --warn:#DDAA59; --bad:#EF8D93; --ok-soft:#28331F; --warn-soft:#3A2F1C; --bad-soft:#42242A;
+  --leaf:#93A38B; --leaf-ink:#B6C6AD; --leaf-soft:#2B3427; --champ-ink:#E2C795; --blush:#5A3A40; --taupe:#7E6A66; --gold-ink:#D8B985;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --on-accent:#2A1216; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#211917; --surface:#2A211F; --surface-2:#342926; --line:#4A3B37; --ink:#F4EAE4; --ink-2:#D2BEB6; --ink-3:#AE978F;
-  --sage:#E2AAAC; --sage-ink:#F0C6C6; --sage-soft:#3F2C2C; --rose:#D9A3A5; --rose-soft:#3D2A2A; --champ:#D8B985; --champ-soft:#3B3024;
-  --ok:#A9C59F; --warn:#DDAA59; --bad:#E2857C; --ok-soft:#28331F; --warn-soft:#3A2F1C; --bad-soft:#3E2523;
-  --leaf:#93A38B; --leaf-ink:#B6C6AD; --leaf-soft:#2B3427; --champ-ink:#E2C795; --blush:#5A403F; --taupe:#7E6E66; --gold-ink:#D8B985;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --on-accent:#211917; color-scheme:dark}
+  --bg:#1C1315; --surface:#261A1D; --surface-2:#312226; --line:#4A3338; --ink:#F6E9E6; --ink-2:#D9C4BF; --ink-3:#B49D98;
+  --sage:#E9A9B3; --sage-ink:#F4CDD3; --sage-soft:#3D2229; --rose:#DC9AA5; --rose-soft:#3A2328; --champ:#D8B985; --champ-soft:#3A2F22;
+  --ok:#A9C59F; --warn:#DDAA59; --bad:#EF8D93; --ok-soft:#28331F; --warn-soft:#3A2F1C; --bad-soft:#42242A;
+  --leaf:#93A38B; --leaf-ink:#B6C6AD; --leaf-soft:#2B3427; --champ-ink:#E2C795; --blush:#5A3A40; --taupe:#7E6A66; --gold-ink:#D8B985;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --on-accent:#2A1216; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -411,7 +412,7 @@ button,a,input,select,textarea,label,summary{-webkit-tap-highlight-color:transpa
 @media (max-width:640px){
   section.invite{grid-template-columns:minmax(0,1fr) 112px;gap:14px;padding:16px 14px 16px 18px;align-items:center}
   .invite::after{display:none}
-  .invite .arch{order:0;min-height:0;height:152px;border-radius:56px 56px 14px 14px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55)}
+  .invite .arch{order:0;min-height:0;height:152px;border-radius:56px 56px 14px 14px;box-shadow:inset 0 0 0 3px rgba(60,10,22,.2),0 14px 26px -18px rgba(74,17,32,.8)}
   .invite .arch::before{inset:6px;border-radius:50px 50px 10px 10px}
   .invite .arch-in{padding:18px 4px 12px;gap:2px}
   .invite .arch-num{font-size:2.5rem}
@@ -430,7 +431,7 @@ button,a,input,select,textarea,label,summary{-webkit-tap-highlight-color:transpa
 }
 @media (max-width:640px) and (prefers-reduced-motion:reduce){.fab{transition:none}}
 [hidden]{display:none!important}
-.scrim{position:absolute;inset:0;background:rgba(30,25,20,.38)}
+.scrim{position:absolute;inset:0;background:rgba(42,14,22,.42)}
 .modal{position:relative;background:var(--surface);border-radius:20px;width:min(640px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:pop .18s ease-out}
 .modal.wide{width:min(960px,100%)}
 @keyframes pop{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}
@@ -490,11 +491,10 @@ body.modal-open #toasts{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px)
 /* ================= design refresh ================= */
 :root{--paper-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --hair:rgba(120,100,70,.14);--lift:0 1px 1px rgba(70,55,30,.03),0 10px 30px -12px rgba(70,55,30,.16);--wash:var(--champ-soft)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hair:rgba(255,240,215,.09);--lift:0 1px 1px rgba(0,0,0,.25),0 14px 34px -14px rgba(0,0,0,.6);--wash:#2a251d}}
-:root[data-theme="dark"]{--hair:rgba(255,240,215,.09);--lift:0 1px 1px rgba(0,0,0,.25),0 14px 34px -14px rgba(0,0,0,.6);--wash:#2a251d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hair:rgba(255,226,230,.09);--lift:0 1px 1px rgba(0,0,0,.25),0 14px 34px -14px rgba(0,0,0,.6);--wash:#33232A}}
+:root[data-theme="dark"]{--hair:rgba(255,226,230,.09);--lift:0 1px 1px rgba(0,0,0,.25),0 14px 34px -14px rgba(0,0,0,.6);--wash:#33232A}
 body{background:var(--bg) var(--paper-grain);background-attachment:fixed}
 .eyebrow{letter-spacing:0;text-transform:none;font-size:.82rem;color:var(--ink-3);display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:22px;height:1px;background:var(--champ);flex:none}
 .card,.vcard,.icard{border:1px solid var(--hair);box-shadow:var(--lift);border-radius:20px}
 .card{padding:22px}
 .card-h h2,.card>h2{display:flex;align-items:center;gap:10px;font-size:1.22rem}
@@ -554,8 +554,6 @@ main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animati
 .arch-lbl{font-size:.95rem;opacity:.92}
 .arch-date{margin-top:10px;font-family:var(--f-display);letter-spacing:.32em;font-size:.86rem;opacity:.85;padding-top:10px;border-top:1px solid rgba(255,250,240,.35)}
 .arch-set{color:#FBF8F1;font-weight:500}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .arch{color:#F4EFE4;background:linear-gradient(175deg,#5E7559 0%,#495E45 50%,#344431 100%)}}
-:root[data-theme="dark"] .arch{color:#F4EFE4;background:linear-gradient(175deg,#5E7559 0%,#495E45 50%,#344431 100%)}
 
 /* login */
 .setup.login{max-width:460px;padding-top:12px}
@@ -579,7 +577,7 @@ main.enter>*:nth-child(2){animation-delay:.04s}main.enter>*:nth-child(3){animati
   .topbar{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom-color:var(--hair)}
   .topbar b{letter-spacing:.22em;font-weight:500}
   .tabbar{background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-top-color:var(--hair)}
-  .fab{border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--sage) 85%,white),var(--sage-ink));box-shadow:0 0 0 4px color-mix(in srgb,var(--bg) 70%,transparent),0 12px 26px -8px rgba(60,48,30,.45)}
+  .fab{border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--sage) 85%,white),var(--sage-ink));box-shadow:0 0 0 4px color-mix(in srgb,var(--bg) 70%,transparent),0 12px 26px -8px rgba(42,14,22,.45)}
   .card{border-radius:18px;padding:18px}
   .login-arch{width:190px;height:200px}
 }
@@ -649,8 +647,8 @@ button.rd-mark{width:28px;height:28px;margin-top:0;padding:0;background:none;col
 .gcard .linkval{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface-2)}
 .gc-acts{display:flex;flex-wrap:wrap;gap:8px}
 .gc-acts .btn{flex:1 1 auto;justify-content:center}
-.btn.line{background:#06C755;color:#fff;border-color:transparent}
-.btn.line:hover{background:#05b34c}
+.btn.line{background:#00873C;color:#fff;border-color:transparent}
+.btn.line:hover{background:#007534}
 .gc-open{display:block;margin-top:4px;font-size:.78rem;color:var(--ink-3);white-space:nowrap}.gc-open.ok{color:var(--leaf-ink,#5f7257)}.gc-open .ic{width:13px;height:13px;vertical-align:-2px}
 .pool-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .pool-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.pool-row:first-child{border-top:none}
@@ -668,26 +666,26 @@ button.rd-mark{width:28px;height:28px;margin-top:0;padding:0;background:none;col
 @media print{body.printing>*:not(#printArea){display:none!important}body.printing #printArea{display:block}body.printing{background:#fff}
  @page{size:A4;margin:12mm}
  .pr-doc{font-family:var(--f-body);color:#2b211f;font-size:11pt;line-height:1.45}
- .pr-h{border-bottom:1.5px solid #c98f91;padding-bottom:6pt;margin-bottom:10pt}.pr-k{margin:0;color:#7a6560;font-size:10pt}.pr-h h1{margin:2pt 0 0;font-family:var(--f-display);font-size:20pt;font-weight:500}
+ .pr-h{border-bottom:1.5px solid #7D2638;padding-bottom:6pt;margin-bottom:10pt}.pr-k{margin:0;color:#6E5852;font-size:10pt}.pr-h h1{margin:2pt 0 0;font-family:var(--f-display);font-size:20pt;font-weight:500}
  .pr-doc h2{font-family:var(--f-display);font-size:13pt;font-weight:500;margin:14pt 0 4pt;break-after:avoid}
- .pr-sum{margin:0 0 8pt;color:#5b4944}
- .pr-t{width:100%;border-collapse:collapse;font-size:10pt}.pr-t th{text-align:left;font-weight:600;border-bottom:1px solid #5b4944;padding:4pt 5pt;background:#f6ece8}.pr-t td{border-bottom:.5pt solid #cdbdb6;padding:5pt;vertical-align:top}.pr-t tr{break-inside:avoid}
- .pr-box{width:16pt;text-align:center}.pr-box:empty::before,td.pr-box:empty::before{content:"";display:inline-block;width:10pt;height:10pt;border:1pt solid #5b4944;border-radius:2pt}th.pr-box::before{display:none}
- .pr-c{text-align:center;width:28pt}.pr-sig{width:28%}.pr-time{white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}.pr-mut{color:#8a7871}.pr-pre{white-space:pre-wrap}
- .pr-f{margin-top:14pt;font-size:8.5pt;color:#8a7871}}
+ .pr-sum{margin:0 0 8pt;color:#39252A}
+ .pr-t{width:100%;border-collapse:collapse;font-size:10pt}.pr-t th{text-align:left;font-weight:600;border-bottom:1px solid #39252A;padding:4pt 5pt;background:#F7ECE9}.pr-t td{border-bottom:.5pt solid #cdbdb6;padding:5pt;vertical-align:top}.pr-t tr{break-inside:avoid}
+ .pr-box{width:16pt;text-align:center}.pr-box:empty::before,td.pr-box:empty::before{content:"";display:inline-block;width:10pt;height:10pt;border:1pt solid #39252A;border-radius:2pt}th.pr-box::before{display:none}
+ .pr-c{text-align:center;width:28pt}.pr-sig{width:28%}.pr-time{white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}.pr-mut{color:#6E5852}.pr-pre{white-space:pre-wrap}
+ .pr-f{margin-top:14pt;font-size:8.5pt;color:#6E5852}}
 .day-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 /* ---- wishes wall ---- */
 body.wall-on .tabbar,body.wall-on .fab,body.wall-on .topbar,body.wall-on .side{display:none!important}
-.wall{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,380px);gap:clamp(20px,3vw,48px);padding:clamp(24px,4vw,64px);background:radial-gradient(120% 90% at 0% 0%,#fbeeea 0%,#fbf7f1 55%) ,#fbf7f1;color:var(--ink);overflow:hidden}
-.wall::before,.wall::after{content:"";position:absolute;width:clamp(180px,22vw,340px);aspect-ratio:1;background:var(--florals) no-repeat center/contain;opacity:.9;pointer-events:none}
-.wall::before{top:-30px;left:-30px}.wall::after{bottom:-30px;right:-30px;background-image:var(--florals-r);transform:rotate(180deg)}
+.wall{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,380px);gap:clamp(20px,3vw,48px);padding:clamp(24px,4vw,64px);background:radial-gradient(120% 90% at 0% 0%,#F6E3DF 0%,#FAF1EE 55%) ,#FAF1EE;color:var(--ink);overflow:hidden}
+.wall::before,.wall::after{content:"";position:absolute;width:clamp(180px,22vw,340px);aspect-ratio:1;background:url("rsvp/img/deco/roses-red-tl.webp") no-repeat 0 0/contain;opacity:.95;pointer-events:none}
+.wall::before{top:-18px;left:-18px}.wall::after{bottom:-18px;right:-18px;background:url("rsvp/img/deco/roses-red-br.webp") no-repeat 100% 100%/contain}
 .wall-tools{position:absolute;top:14px;right:14px;display:flex;gap:8px;z-index:2;opacity:.25;transition:opacity .3s}.wall-tools:hover,.wall-tools:focus-within{opacity:1}
 .wall-feat{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
 .wf{margin:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2vw,28px);animation:wfIn .9s ease both}
 .wf.has-ph{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}
-.wf-ph{height:min(72vh,100%);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(91,73,68,.55);background:var(--blush)}
+.wf-ph{height:min(72vh,100%);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(57,37,42,.55);background:var(--blush)}
 .wf-ph img{width:100%;height:100%;object-fit:cover;display:block}
-.wf-ph.demo{background:linear-gradient(135deg,#ebc9c7,#f4eadf 60%,#c7a46a)}.wf-ph.demo.d1{background:linear-gradient(135deg,#a8b5a0,#f4eadf)}.wf-ph.demo.d2{background:linear-gradient(135deg,#c98f91,#fbf7f1)}
+.wf-ph.demo{background:linear-gradient(135deg,#E9D9D0,#F4E1DC 60%,#C7A46A)}.wf-ph.demo.d1{background:linear-gradient(135deg,#A8B5A0,#F4E1DC)}.wf-ph.demo.d2{background:linear-gradient(135deg,#A34D5B,#FAF1EE)}
 .wf-txt{min-width:0}
 .wf-msg{margin:0;font-family:var(--f-display);font-size:clamp(1.8rem,1rem + 2.6vw,3.6rem);line-height:1.5;color:#3b2e2b;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .wf.mid .wf-msg{font-size:clamp(1.5rem,.9rem + 2vw,2.8rem)}.wf.long .wf-msg{font-size:clamp(1.25rem,.8rem + 1.5vw,2.2rem);-webkit-line-clamp:9}
@@ -740,7 +738,7 @@ body.live-on .tabbar,body.live-on .fab,body.live-on .topbar,body.live-on .side,b
 .lv-stage{min-height:0;display:flex;align-items:center;justify-content:center;padding:clamp(12px,2vw,32px) clamp(18px,3vw,48px)}
 .lv-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(199,164,106,.3);background:rgba(255,252,250,.92)}
 .lv-bar .btn{min-height:44px}.lv-bar .btn.primary{min-width:190px;font-size:1.05rem}
-.lv-eye{margin:0 0 8px;color:#8F7038;font-size:clamp(.85rem,.75rem + .4vw,1.2rem)}
+.lv-eye{margin:0 0 8px;color:#7A5C2C;font-size:clamp(.85rem,.75rem + .4vw,1.2rem)}
 .lv-small{margin:12px 0 0;color:#8A716B;font-size:clamp(.85rem,.8rem + .25vw,1.1rem);line-height:1.6}
 .lv-wait{color:#8A716B;font-size:1.2rem}
 .lv-off{max-width:760px;text-align:center}.lv-off h2{font-family:var(--f-display);font-size:clamp(1.8rem,1.2rem + 2.4vw,3.4rem);margin:0 0 12px;color:#5B1725}.lv-off p:not(.lv-eye):not(.lv-small){font-size:clamp(1rem,.9rem + .4vw,1.35rem);line-height:1.7;color:#5B4944;margin:0}
@@ -795,7 +793,7 @@ body.live-on .tabbar,body.live-on .fab,body.live-on .topbar,body.live-on .side,b
 @media (max-width:760px){.lv-lobby,.lv-rv{grid-template-columns:1fr}.lv-ch{grid-template-columns:1fr}.lv-qr{width:min(70vw,300px)}.lv-names{max-height:none}.lv-stage{align-items:flex-start}.lv-bar .btn.primary{min-width:0;flex:1 1 100%}.lv-qhead{flex-wrap:wrap}}
 .live-card.is-on{border-color:var(--sage);box-shadow:0 0 0 3px var(--sage-soft)}
 #netpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;background:var(--ink,#5b4944);color:#fff;font-size:13px;padding:7px 14px;border-radius:999px;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#netpill.off{background:#8a5a2b}@media (min-width:900px){#netpill{bottom:20px}}
-.btn.warnb{background:var(--gold-ink,#8A6A2F);border-color:transparent;color:#fff}
+.btn.warnb{background:var(--gold-ink,#8A6A2F);border-color:transparent;color:var(--on-accent)}
 .gc-kinds{flex-wrap:wrap}
 .ci-scan{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;border:2px solid var(--sage);box-shadow:0 0 0 4px var(--sage-soft,rgba(158,98,102,.12))}
 .ci-scan h2{margin:2px 0 4px}
@@ -841,7 +839,7 @@ p.wish-wall{justify-content:flex-start;gap:6px}
 .wph img{width:100%;height:100%;object-fit:cover;display:block}
 .wph.demo{color:color-mix(in srgb,#fff 55%,transparent)}
 .wph.demo .sprigs{position:absolute;inset:auto 0 0 0;width:100%;height:80%}
-.wph.d1{background:linear-gradient(160deg,#F1D9D3,#C98F91)}.wph.d2{background:linear-gradient(160deg,#E9DCCB,#B9AAA0)}.wph.d3{background:linear-gradient(160deg,#DCE2D5,#8E9E86)}.wph.d4{background:linear-gradient(160deg,#F3E6CF,#C7A46A)}
+.wph.d1{background:linear-gradient(160deg,#F1D9D3,#A34D5B)}.wph.d2{background:linear-gradient(160deg,#E9DCCB,#B9AAA0)}.wph.d3{background:linear-gradient(160deg,#DCE2D5,#8E9E86)}.wph.d4{background:linear-gradient(160deg,#F3E6CF,#C7A46A)}
 .lightbox{display:block;max-width:100%;max-height:70vh;margin:0 auto;border-radius:12px}
 .lightbox-demo{width:100%;aspect-ratio:4/3;cursor:default}
 .game-hero{display:flex;flex-direction:row;gap:20px;align-items:center;flex-wrap:wrap}
@@ -883,24 +881,30 @@ p.wish-wall{justify-content:flex-start;gap:6px}
   .wishes{columns:1}
 }
 
-/* ================= theme v3 · blush & cocoa =================
-   Palette: ivory, warm cream, blush, dusty rose, champagne gold, sage, cocoa, soft taupe.
+/* ================= theme v4 · everlasting love (burgundy wine, same world as the invitation) =================
+   Palette (Dec 2026, shared with rsvp/ and game/): rose ivory paper, white cards, burgundy #7D2638 as the one accent
+   (wine #5B1725 on hover), rose red #A34D5B for small marks, champagne gold hairlines, cocoa-wine text. The velvet
+   (--velvet + the envelope's grain tile) is kept for the ceremonial surfaces: the home countdown arch and the day hero.
+   The WM wax seal and the red roses come from rsvp/img/deco/.
    Type (Dec 2026, same as the invitation): Cormorant Garamond headings with Trirong for Thai, Lato body with Sarabun
    for Thai, Allura for the couple's names with Charm for Thai. Cormorant's figures are old-style by default, so
-   numbers ask for lining figures; Thai is never slanted (font-synthesis-style:none). The --sage* tokens are the primary accent and now hold dusty rose;
-   --leaf is the actual sage green. Florals: assets/florals.svg (top-left) and florals-r.svg (top-right). */
-:root{--florals:url("assets/florals.svg");--florals-r:url("assets/florals-r.svg");--hair:rgba(140,96,88,.15);--lift:0 1px 1px rgba(91,73,68,.03),0 12px 30px -14px rgba(91,73,68,.2);--wash:#F8E9E5}
+   numbers ask for lining figures; Thai is never slanted (font-synthesis-style:none). The --sage* tokens are the primary accent and now hold burgundy;
+   --leaf is the actual sage green (guest side B). */
+:root{--hair:rgba(125,38,56,.12);--lift:0 1px 1px rgba(57,37,42,.03),0 12px 30px -14px rgba(91,23,37,.22);--wash:#F7E8E5}
 html{font-synthesis-style:none}
 body{font-size:16px;font-weight:400;font-variant-numeric:lining-nums}
 b,strong,th{font-weight:600}
+html{accent-color:var(--sage);scrollbar-color:color-mix(in srgb,var(--rose) 35%,var(--line)) transparent}
+input,textarea{caret-color:var(--sage)}
+::selection{background:color-mix(in srgb,var(--rose) 24%,var(--surface));color:var(--ink)}
 h1,h2,h3{font-weight:500}
 .help,.legend,.sc-date,.fig .lbl,.s{font-size:13px}
 .ph h1{font-weight:500;font-size:clamp(1.65rem,1.05rem + 1.7vw,2rem);letter-spacing:-.005em}
 .card-h h2,.card>h2{font-weight:500;font-size:clamp(1.2rem,.95rem + .8vw,1.5rem)}
-.card-h h2::before,.card>h2::before{background:var(--rose)}
+.card-h h2::before,.card>h2::before{background:var(--champ)}
 .btn{font-size:15px;font-weight:400;border-radius:999px}
 .btn.sm{font-size:13px}
-.btn.primary{background:var(--sage);color:var(--on-accent);border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 8px 18px -10px rgba(158,98,102,.75)}
+.btn.primary{background:var(--sage);color:var(--on-accent);border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 18px -10px rgba(91,23,37,.6)}
 .btn.primary:hover{background:var(--sage-ink)}
 .btn.ghost{border-color:color-mix(in srgb,var(--rose) 45%,var(--line));color:var(--sage-ink)}
 .btn.ghost:hover{border-color:var(--rose);background:var(--rose-soft)}
@@ -908,46 +912,46 @@ h1,h2,h3{font-weight:500}
 .chip,.seg,.seg button{border-radius:999px}
 input,select,textarea{border-radius:14px}
 .dot.B{background:var(--leaf)}
-.eyebrow{color:var(--ink-3)}
-.subnav a[aria-current="page"]{border-color:var(--rose);color:var(--ink)}
-.nav a[aria-current="page"]{background:linear-gradient(90deg,var(--rose-soft),transparent);color:var(--sage-ink);box-shadow:inset 3px 0 0 var(--rose)}
+.eyebrow{color:var(--ink-2);font-size:.84rem}
+.chip.champ{color:var(--champ-ink)}
+.subnav a[aria-current="page"]{border-color:var(--sage);color:var(--ink)}
+.nav a[aria-current="page"]{background:var(--sage-soft);color:var(--sage-ink);box-shadow:none}
 .tabbar a[aria-current="page"]{color:var(--sage-ink)}
-.tabbar a[aria-current="page"]::before{background:var(--rose)}
+.tabbar a[aria-current="page"]::before{background:var(--sage)}
 .datebox::before{background:var(--rose)}
 .countdown .big{color:var(--sage-ink)}
 .brand b{font-family:var(--f-display);letter-spacing:.2em;font-weight:500}
 .brand small{font-family:var(--f-display);font-style:italic}
 .side-couple{background:linear-gradient(180deg,var(--wash),transparent);position:relative;overflow:hidden}
-.side-couple::before{content:"";position:absolute;top:-14px;left:-14px;width:64px;height:64px;background:var(--florals) no-repeat 0 0/contain;opacity:.9;pointer-events:none}
-.side-couple::after{content:"";position:absolute;top:-14px;right:-14px;width:64px;height:64px;background:var(--florals-r) no-repeat 100% 0/contain;opacity:.9;pointer-events:none}
-.side-couple .mono{font-family:var(--f-display);font-weight:400}
+.sc-seal{width:58px;height:auto;margin-bottom:2px;filter:drop-shadow(0 5px 8px rgba(91,23,37,.25))}
 .sc-names{font-family:var(--f-script);font-size:1.75rem;line-height:1.5;color:var(--ink)}
 .mono-amp{color:var(--champ)}
 /* home hero */
 .invite{background:radial-gradient(110% 130% at 0% 0%,var(--wash) 0%,transparent 60%),var(--surface)}
-.invite::after{content:"";position:absolute;top:-22px;right:-22px;width:170px;height:170px;background:var(--florals-r) no-repeat 100% 0/contain;pointer-events:none;z-index:2}
+.invite::after{content:"";position:absolute;top:-10px;right:-10px;width:150px;height:153px;background:url("rsvp/img/deco/roses-red-tl-s.webp") no-repeat 0 0/contain;transform:scaleX(-1);pointer-events:none;z-index:2}
 .couple{font-weight:400;gap:0 .25em}
 .couple span{font-family:var(--f-script);font-weight:400;font-size:clamp(2.9rem,1.9rem + 3vw,3.375rem);line-height:1.55;color:var(--ink)}
 .couple i{font-family:var(--f-display);font-style:italic;color:var(--champ);font-size:.62em}
 .inv-quote{font-family:var(--f-display);font-style:italic;font-weight:400;color:var(--ink-2)}
-.arch{background:linear-gradient(180deg,#FFFAF6 0%,#F7E6E1 100%);color:var(--ink);border:1px solid color-mix(in srgb,var(--rose) 35%,transparent);box-shadow:inset 0 0 0 6px rgba(255,255,255,.55)}
-.arch::before{border-color:color-mix(in srgb,var(--champ) 55%,transparent)}
-.arch::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:var(--florals) no-repeat 0 0/auto 100%,var(--florals-r) no-repeat 100% 0/auto 100%;transform:scaleY(-1);pointer-events:none;z-index:-1;opacity:.95}
+.arch{background:var(--velvet);color:#FFF8F4;border:1px solid rgba(199,164,106,.6);box-shadow:inset 0 0 0 5px rgba(60,10,22,.2),0 22px 40px -26px rgba(74,17,32,.85)}
+.arch::before{border-color:rgba(214,186,130,.7)}
+.arch::after{content:"";position:absolute;inset:0;background:url("rsvp/img/env/grain.webp") 0 0/96px;opacity:.4;mix-blend-mode:overlay;pointer-events:none;z-index:-1}
 .arch .sprigs{display:none}
-.arch-num{font-family:var(--f-display);font-weight:400;color:var(--ink);text-shadow:none}
-.arch-lbl{color:var(--ink-2);opacity:1}
-.arch-date{border-top-color:color-mix(in srgb,var(--champ) 50%,transparent);color:var(--ink-2);opacity:1}
-.arch-set{color:var(--sage-ink)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .arch{color:var(--ink);background:linear-gradient(180deg,#342926,#2A211F)}:root:not([data-theme="light"]){--wash:#3A2B29}}
-:root[data-theme="dark"] .arch{color:var(--ink);background:linear-gradient(180deg,#342926,#2A211F)}
-:root[data-theme="dark"]{--wash:#3A2B29}
+.arch-num{font-family:var(--f-display);font-weight:400;color:#FFF8F4;text-shadow:0 2px 18px rgba(30,4,10,.35)}
+.arch-lbl{color:#F1D9D4;opacity:1}
+.arch-date{border-top-color:rgba(199,164,106,.5);color:#E3C68C;opacity:1}
+.arch-set{color:#FFF8F4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--wash:#33232A}:root:not([data-theme="light"]) .invite::after{display:none}:root:not([data-theme="light"]) .login-arch{background:linear-gradient(180deg,#34242A,#281B1F)}:root:not([data-theme="light"]) .login-arch b{color:var(--ink)}}
+:root[data-theme="dark"]{--wash:#33232A}
+:root[data-theme="dark"] .invite::after{display:none}
+:root[data-theme="dark"] .login-arch{background:linear-gradient(180deg,#34242A,#281B1F)}:root[data-theme="dark"] .login-arch b{color:var(--ink)}
 /* login */
-.login-arch{background:linear-gradient(180deg,#FFFAF6,#F4DEDA);color:var(--ink);border:1px solid color-mix(in srgb,var(--rose) 35%,transparent)}
-.login-arch::before{border-color:color-mix(in srgb,var(--champ) 55%,transparent)}
-.login-arch::after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:var(--florals) no-repeat 0 0/auto 100%,var(--florals-r) no-repeat 100% 0/auto 100%;transform:scaleY(-1);z-index:-1}
+.login-arch{background:linear-gradient(180deg,#FFFDFB 0%,#F8EBE7 100%);color:var(--ink);border:1px solid rgba(199,164,106,.6);box-shadow:0 20px 40px -28px rgba(91,23,37,.55);gap:8px}
+.login-arch::before{border-color:rgba(199,164,106,.55)}
+.login-seal{width:86px;height:auto;margin-top:10px;filter:drop-shadow(0 8px 10px rgba(91,23,37,.3))}
+.login-orn{width:118px;height:auto;opacity:.9}
 .login-arch .sprigs{display:none}
-.login-rings{color:var(--champ)}
-.login-arch b{font-family:var(--f-display);letter-spacing:.22em;color:var(--ink)}
+.login-arch b{font-family:var(--f-display);letter-spacing:.22em;color:var(--wine)}
 .login-arch small{color:var(--ink-2);opacity:1}
 /* invite / wishes / game screens */
 .inv-share{background:linear-gradient(120deg,var(--surface),var(--wash))}
@@ -966,9 +970,30 @@ input,select,textarea{border-radius:14px}
 .venue-name{font-weight:500}
 .sched::before{background:linear-gradient(var(--rose),var(--champ))}
 .sched time::after{border-color:var(--rose)}
+/* home hero: names, the invitation's gold divider, then the date (no kicker above the names) */
+.inv-date{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:-8px;font-family:var(--f-display);font-size:1.14rem;font-weight:500;color:var(--ink-2)}
+.inv-date .orn{width:min(190px,72%);height:auto;margin-left:-4px}
+.inv-date span{text-wrap:balance}
+.gh-state{margin:6px 0 8px}
+/* the roses tuck in behind the countdown arch's shoulder */
+.invite .arch{z-index:3}
+/* day mode: the velvet of the envelope, names in the couple's script */
+.day-hero{position:relative;isolation:isolate;overflow:hidden;align-items:center;text-align:center;gap:2px;padding:18px 20px 24px;border-radius:28px;background:var(--velvet);color:#FFF8F4;border:1px solid rgba(199,164,106,.55);box-shadow:0 22px 40px -26px rgba(74,17,32,.9)}
+.day-hero::before{content:"";position:absolute;inset:7px;border:1px solid rgba(214,186,130,.5);border-radius:22px;pointer-events:none}
+.day-hero::after{content:"";position:absolute;inset:0;background:url("rsvp/img/env/grain.webp") 0 0/96px;opacity:.4;mix-blend-mode:overlay;pointer-events:none;z-index:-1}
+.dh-exit{align-self:flex-start;color:#F1D9D4;font-size:.85rem;text-underline-offset:3px;padding:4px 2px}
+.dh-exit:hover{color:#FFF8F4}
+.dh-names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .28em;margin:0;font-weight:400;line-height:1.5}
+.dh-names span{font-family:var(--f-script);font-size:clamp(2.6rem,2rem + 2.4vw,3.4rem);color:#FFF8F4}
+.dh-names i{font-family:var(--f-display);font-style:italic;color:#E3C68C;font-size:1.7rem}
+.dh-date{font-family:var(--f-display);font-size:1.15rem;font-weight:500;color:#F1D9D4}
+.day-hero .day-tools{margin-top:14px}
+.day-hero .btn.ghost{background:rgba(255,248,244,.08);color:#FFF8F4;border-color:rgba(227,198,140,.55)}
+.day-hero .btn.ghost:hover{background:rgba(255,248,244,.16);border-color:#E3C68C}
+.day-hero :focus-visible{outline-color:#E3C68C}
 @media (max-width:880px){
-  .fab{background:var(--sage);box-shadow:0 0 0 4px color-mix(in srgb,var(--bg) 70%,transparent),0 12px 26px -8px rgba(91,73,68,.45)}
-  .invite::after{width:120px;height:120px;top:-16px;right:-16px}
+  .fab{background:var(--sage);box-shadow:0 0 0 4px color-mix(in srgb,var(--bg) 70%,transparent),0 12px 26px -8px rgba(91,23,37,.45)}
+  .invite::after{width:104px;height:106px;top:-8px;right:-8px}
   .couple span{font-size:2.9rem}
 }
 </style>
@@ -978,7 +1003,7 @@ input,select,textarea{border-radius:14px}
 .game-qr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 26px;align-items:center;margin-top:16px}
 .game-qr .grow{display:flex;flex-direction:column;gap:8px;min-width:0}
 .game-qr h2{margin:0}
-.qr-box{width:184px;aspect-ratio:1;background:#FFFFFF;border-radius:18px;padding:8px;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 14px 30px -22px rgba(91,73,68,.5)}
+.qr-box{width:184px;aspect-ratio:1;background:#FFFFFF;border-radius:18px;padding:8px;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 14px 30px -22px rgba(57,37,42,.45)}
 .qr-box svg{width:100%;height:100%;display:block}
 .qr-big{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:6px 0 10px}
 .qr-big .qr-box{width:min(440px,78vw);padding:14px}
@@ -1006,7 +1031,7 @@ input,select,textarea{border-radius:14px}
 .st-s{font-size:.76rem;color:var(--ink-3);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar.sidesplit{position:relative;height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin:8px 2px 0}
 .side-legend{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0}
-table.rt.gl tbody tr[data-side]:not(.grp)>td:first-child{box-shadow:inset 4px 0 0 var(--sd)}
+
 table.rt.gl tr.grp td{padding:14px 12px 8px;border-bottom:2px solid var(--sd);background:transparent}
 table.rt.gl tr.grp:first-child td{padding-top:6px}
 .grp-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -1015,9 +1040,9 @@ table.rt.gl tr.grp:first-child td{padding-top:6px}
 .seat-mix{display:flex;height:5px;border-radius:999px;overflow:hidden;background:var(--surface-2);margin:-4px 0 10px}
 .seat-mix span{display:block;height:100%;background:var(--sd)}
 .dot.seat{width:12px;height:12px;margin-top:7px}
-.pool-row[data-side]{box-shadow:inset 3px 0 0 var(--sd);padding-left:12px}
+
 .pool-row .sd{margin-right:6px;font-size:.74rem}
-.li.ci[data-side]{box-shadow:inset 4px 0 0 var(--sd);padding-left:12px;border-radius:4px}
+
 .li.ci .sd{font-size:.76rem}
 @media (max-width:640px){
   .sidetabs{gap:6px}
@@ -1026,8 +1051,8 @@ table.rt.gl tr.grp:first-child td{padding-top:6px}
   .st-l::before{width:8px;height:8px}
   .st-n{font-size:1.25rem}
   .st-s{font-size:.72rem}.st-r{display:none}
-  table.rt.gl tr[data-side]:not(.grp){box-shadow:inset 4px 0 0 var(--sd)}
-  table.rt.gl tbody tr[data-side]:not(.grp)>td:first-child{box-shadow:none}
+
+
   table.rt.gl tr.grp{display:block;background:transparent;border:0;border-radius:0;padding:12px 2px 6px;margin:0 0 6px;border-bottom:2px solid var(--sd)}
   table.rt.gl tr.grp td{display:block;padding:0;border:0}
   table.rt.gl tr.grp:first-child{padding-top:2px}
@@ -1275,19 +1300,19 @@ function navKey(r){return PLAN_ROUTES.includes(r)?'tasks':INVITE_ROUTES.includes
 function renderChrome(){const r=navKey(route());const on=(S.mode==='live'||S.mode==='demo')&&S.settings&&S.me;const link=([k,l,i])=>`<a href="#${k}" ${r===k?'aria-current="page"':''}>${icon(i)}<span>${l}</span></a>`;$('#nav').innerHTML=on?NAV.map(link).join(''):'';$('#tabbar').innerHTML=on?NAV.filter(n=>n[0]!=='options').map(link).join(''):'';
  const ready=S.settings&&S.me;const modeP=S.mode==='demo'?'<span class="mode-pill">โหมดตัวอย่าง · ไม่บันทึก</span>':S.mode==='live'?`<span class="mode-pill live">${S.canWrite?'ซิงก์ร่วมกันแล้ว':'ดูได้อย่างเดียว'}</span>`:'';
  $('#sidefoot').innerHTML=(ready?`<div class="who-chip"><span class="dot ${S.me}"></span><span>คุณคือ <b>${esc(nameOf(S.me))}</b></span></div>`:'')+modeP;
- $('#fab').hidden=!ready||['day','options','checkin','game'].includes(route())||INVITE_ROUTES.includes(route());{const sc=$('#sidecouple');if(sc){const wd=S.settings&&S.settings.weddingDate;const dd=isISO(wd)?dayDiff(todayISO(),wd):null;sc.innerHTML=ready?`<a class="side-couple" href="#home"><span class="mono">${monogram()}</span><span class="sc-names">${esc(nameOf('A'))} &amp; ${esc(nameOf('B'))}</span><span class="sc-date">${isISO(wd)?fmtD(wd):''}${dd!==null&&dd>0?` · อีก ${dd} วัน`:''}</span></a>`:''}}$('#topwho').innerHTML=ready?`<span class="chip"><span class="dot ${S.me}"></span>${esc(nameOf(S.me))}</span><a class="icon-btn top-gear" href="#options" aria-label="ตั้งค่า" ${route()==='options'?'aria-current="page"':''}>${icon('options')}</a>`:''}
+ $('#fab').hidden=!ready||['day','options','checkin','game'].includes(route())||INVITE_ROUTES.includes(route());{const sc=$('#sidecouple');if(sc){const wd=S.settings&&S.settings.weddingDate;const dd=isISO(wd)?dayDiff(todayISO(),wd):null;sc.innerHTML=ready?`<a class="side-couple" href="#home"><img class="sc-seal" src="rsvp/img/deco/seal-wm.webp" alt="" width="58" height="59"><span class="sc-names">${esc(nameOf('A'))} &amp; ${esc(nameOf('B'))}</span><span class="sc-date">${isISO(wd)?fmtD(wd):''}${dd!==null&&dd>0?` · อีก ${dd} วัน`:''}</span></a>`:''}}$('#topwho').innerHTML=ready?`<span class="chip"><span class="dot ${S.me}"></span>${esc(nameOf(S.me))}</span><a class="icon-btn top-gear" href="#options" aria-label="ตั้งค่า" ${route()==='options'?'aria-current="page"':''}>${icon('options')}</a>`:''}
 function render(){const main=$('#main');if(route()==='live'&&LV.poll&&document.getElementById('live')&&(S.mode==='live'||S.mode==='demo')){renderChrome();return}const ae=document.activeElement;const fid=ae&&ae.id&&main.contains(ae)?ae.id:null;let sel=null;try{if(ae&&'selectionStart' in ae&&ae.selectionStart!=null)sel=[ae.selectionStart,ae.selectionEnd]}catch(e){}
  renderChrome();main.innerHTML=view();mountVenue();if(route()==='game')mountGameQR();if(route()==='wall'&&(S.mode==='live'||S.mode==='demo'))mountWall();else if(WALL.timer||document.body.classList.contains('wall-on'))stopWall();if(route()==='live'&&(S.mode==='live'||S.mode==='demo'))mountLive();else if(LV.poll||document.body.classList.contains('live-on'))stopLive();
  if(fid){const el=document.getElementById(fid);if(el){el.focus({preventScroll:true});try{if(sel)el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
  checkMilestones()}
 function view(){if(S.mode==='loading')return vLoading();if(S.mode==='login')return vLogin();if(S.mode==='error')return vError();if(S.mode==='choose'||!S.settings)return vSetup();resolveMe();if(!S.me)return vWho();const r=route();const banner=topBanner();const map={home:vHome,tasks:vTasks,budget:vBudget,guests:vGuests,ideas:vIdeas,vendors:vVendors,us:vUs,calendar:vCalendar,options:vOptions,day:vDay,gifts:vGifts,invite:vInvite,wishes:vWishes,game:vGame,gsum:vGSum,checkin:vCheckin,pool:vPool,wall:vWall,live:vLive};return banner+map[r]()}
 function topBanner(){if(S.mode==='demo')return `<div class="banner"><span><b>โหมดตัวอย่าง</b> ข้อมูลในหน้านี้เป็นข้อมูลสมมติ ไม่ถูกบันทึก และจะหายเมื่อปิดหน้า</span><span class="toolbar"><span class="muted">ดูในมุมของ</span><span class="seg" role="group" aria-label="สลับมุมมองคู่"><button type="button" data-act="demoMe" data-id="A" aria-pressed="${S.me==='A'}">${esc(nameOf('A'))}</button><button type="button" data-act="demoMe" data-id="B" aria-pressed="${S.me==='B'}">${esc(nameOf('B'))}</button></span>${SB?'<button class="btn sm" data-act="exitDemo">ออกจากโหมดตัวอย่าง</button>':''}</span></div>`;return ''}
-function ph(eyebrow,title,actions=''){return `<header class="ph"><div><p class="eyebrow">${eyebrow}</p><h1>${title}</h1></div><div class="ph-actions">${actions}</div></header>`}
+function ph(eyebrow,title,actions=''){return `<header class="ph"><div><h1>${title}</h1></div><div class="ph-actions">${actions}</div></header>`}
 function empty(ic,title,text,btn=''){return `<div class="empty">${icon(ic)}<h3>${title}</h3><p>${text}</p>${btn}</div>`}
 function planNav(){const r=route();return `<nav class="subnav" aria-label="ส่วนของการวางแผน">${[['tasks','เช็กลิสต์','เช็กลิสต์'],['budget','งบประมาณ','งบ'],['gifts','ซองและเงินสมทบ','ซอง'],['ideas','ห้องตัดสินใจ','ตัดสินใจ']].map(([k,l,sh])=>`<a href="#${k}" ${r===k?'aria-current="page"':''}><span class="full">${l}</span><span class="short">${sh}</span></a>`).join('')}</nav>`}
 function vLoading(){return `<div class="loading"><div style="display:flex;flex-direction:column;gap:14px;align-items:center"><div class="spin"></div><p>กำลังเปิดพื้นที่ของเรา…</p></div></div>`}
 function vError(){return `<section class="setup"><div class="card">${empty('alert','เปิดข้อมูลไม่สำเร็จ',esc(S.err||'ลองรีเฟรชหน้าอีกครั้ง'),`<span class="toolbar"><button class="btn primary" data-act="reload">ลองอีกครั้ง</button><button class="btn ghost" data-act="signOut">ออกจากระบบ</button></span>`)}</div></section>`}
-function vLogin(){const m=S.loginMode||'pw';const em=esc(S.loginEmail||S.loginSent||'');return `<section class="setup login"><div class="login-arch" aria-hidden="true">${sprigs()}<svg class="login-rings" viewBox="0 0 132 88" fill="none" stroke-width="1.4"><circle cx="50" cy="48" r="32" stroke="currentColor"/><circle cx="82" cy="48" r="32" stroke="var(--champ)"/></svg><b>OUR DAY</b></div><header class="ph"><div><h1>เข้าสู่พื้นที่วางแผนของเรา</h1><p class="muted">${m==='pw'?'ใช้อีเมลกับรหัสผ่าน ครั้งแรกกด “สร้างบัญชีใหม่”':'ระบบจะส่งลิงก์เข้าสู่ระบบไปที่อีเมล ส่งได้จำกัดต่อชั่วโมง'}</p></div></header>
+function vLogin(){const m=S.loginMode||'pw';const em=esc(S.loginEmail||S.loginSent||'');return `<section class="setup login"><div class="login-arch" aria-hidden="true"><img class="login-seal" src="rsvp/img/deco/seal-wm.webp" alt="" width="98" height="100"><b>OUR DAY</b><img class="login-orn" src="rsvp/img/deco/divider-gold.webp" alt="" width="227" height="23"></div><header class="ph"><div><h1>เข้าสู่พื้นที่วางแผนของเรา</h1><p class="muted">${m==='pw'?'ใช้อีเมลกับรหัสผ่าน ครั้งแรกกด “สร้างบัญชีใหม่”':'ระบบจะส่งลิงก์เข้าสู่ระบบไปที่อีเมล ส่งได้จำกัดต่อชั่วโมง'}</p></div></header>
 ${S.ui.ciKey?'<div class="banner"><span>สแกน QR ของแขกอยู่ใช่ไหม คนช่วยลงทะเบียนไม่ต้องล็อกอิน ขอ “ลิงก์โต๊ะลงทะเบียน” จากบ่าวสาว แล้วเปิดบนมือถือเครื่องนี้ครั้งเดียว ครั้งต่อไปสแกน QR แล้วจะเข้าหน้าลงทะเบียนเอง</span></div>':''}<form class="card" data-form="login" novalidate><span class="seg" role="group" aria-label="วิธีเข้าสู่ระบบ" style="align-self:flex-start"><button type="button" data-act="loginMode" data-id="pw" aria-pressed="${m==='pw'}">รหัสผ่าน</button><button type="button" data-act="loginMode" data-id="link" aria-pressed="${m==='link'}">ลิงก์ทางอีเมล</button></span>
 ${m==='link'&&S.loginSent?`<div class="banner" style="background:var(--sage-soft)"><span>ส่งลิงก์ไปที่ <b>${esc(S.loginSent)}</b> แล้ว เปิดอีเมลบนอุปกรณ์นี้แล้วกดลิงก์ (ถ้าไม่เห็น ลองดูในจดหมายขยะ)</span></div>`:''}
 <div class="field"><label for="loginEmail">อีเมล</label><input id="loginEmail" name="email" type="email" autocomplete="email" inputmode="email" value="${em}"></div>
@@ -1298,7 +1323,7 @@ ${m==='pw'?`<div class="field"><label for="loginPw">รหัสผ่าน</la
 function joinCard(){return `<form class="card" data-form="join" novalidate><div class="card-h"><h2>มีรหัสเชิญจากคู่แล้ว?</h2><span class="toolbar"><button type="button" class="btn sm ghost" data-act="setPassword">ตั้งรหัสผ่าน</button><button type="button" class="btn sm ghost" data-act="signOut">ออกจากระบบ</button></span></div><p class="muted">ล็อกอินเป็น ${esc((S.session&&S.session.user.email)||'')} · ใส่รหัส 8 ตัวที่คู่ของคุณเห็นในหน้าตั้งค่า เพื่อเข้าร่วมพื้นที่เดียวกัน</p><div class="quickadd"><label class="sr" for="joinCode">รหัสเชิญ</label><input id="joinCode" name="code" autocomplete="off" maxlength="12" placeholder="เช่น K7Q2M9XA" style="text-transform:uppercase"><button class="btn primary" type="submit">เข้าร่วม</button></div></form><p class="muted" style="text-align:center">หรือเริ่มพื้นที่ใหม่ของคุณเอง</p>`}
 
 /* ================= setup & identity ================= */
-function vSetup(){return `<section class="setup">${S.mode==='demo'?topBanner():''}<header class="ph"><div><p class="eyebrow">เริ่มต้น</p><h1>ตั้งค่างานแต่งของเรา</h1><p class="muted">ใช้เวลาไม่ถึงนาที แก้ไขได้ทุกอย่างภายหลังในหน้าตั้งค่า</p></div></header>
+function vSetup(){return `<section class="setup">${S.mode==='demo'?topBanner():''}<header class="ph"><div><h1>ตั้งค่างานแต่งของเรา</h1><p class="muted">ใช้เวลาไม่ถึงนาที แก้ไขได้ทุกอย่างภายหลังในหน้าตั้งค่า</p></div></header>
 ${S.mode==='live'&&!S.canWrite?'<div class="banner bad"><span>บัญชีนี้ยังไม่มีสิทธิ์แก้ไขหน้านี้ ขอให้เจ้าของเชิญคุณเป็น “ผู้แก้ไข” แล้วเปิดใหม่อีกครั้ง</span></div>':''}${S.mode==='choose'?joinCard():''}<form class="card" id="setupForm" novalidate><div class="fgrid">
 ${fieldHtml({k:'nameA',label:'ชื่อของคุณ',req:true,max:40,ph:'เช่น มิว'})}${fieldHtml({k:'nameB',label:'ชื่อคู่ของคุณ',req:true,max:40,ph:'เช่น ภูมิ'})}
 ${fieldHtml({k:'weddingDate',label:'วันแต่งงาน',type:'date',req:true},DEFAULT_DATE)}${fieldHtml({k:'budget',label:'งบประมาณรวม (บาท)',type:'number',req:true,ph:'เช่น 800000'})}
@@ -1315,12 +1340,11 @@ async function submitSetup(form){const {out,errs}=readForm(form,setupFields);if(
  if(out.starter)starterTasks(out.weddingDate).forEach(t=>Store.put('tasks',t));
  logAct('เริ่มวางแผนงานแต่ง');toast('พร้อมแล้ว เริ่มวางแผนด้วยกันได้เลย');location.hash='home'}
 function starterTasks(wd,pick){const t=todayISO();return TPL.filter((x,i)=>!pick||pick.includes(i)).map(([off,cat,title,who,prio])=>{let due=addDays(wd,-off);if(due<t)due=addDays(t,14)>wd?wd:addDays(t,14);let start=addDays(due,-21);if(start<t)start=t;if(start>due)start=due;return {id:uid(),title,desc:'',cat,who,prio,start,due,status:'todo',notes:'',comments:[],phase:off}})}
-function vWho(){const taken=k=>(S.members||[]).some(m=>m.partner===k&&m.user_id!==S.uid);return `<section class="setup"><header class="ph"><div><p class="eyebrow">ยินดีต้อนรับ</p><h1>คุณคือใครในงานนี้</h1><p class="muted">เลือกครั้งเดียว ระบบจะจำว่าใครโหวต ตอบคำถาม หรือแก้ไขอะไร</p></div></header><div class="grid g2">${['A','B'].map(k=>`<button class="card" style="cursor:pointer;text-align:left" data-act="pickMe" data-id="${k}" ${taken(k)?'disabled':''}><span class="dot ${k}"></span><h2>${esc(nameOf(k))}</h2><span class="muted">${taken(k)?'อีกบัญชีเลือกชื่อนี้แล้ว':'เลือกชื่อนี้'}</span></button>`).join('')}</div></section>`}
+function vWho(){const taken=k=>(S.members||[]).some(m=>m.partner===k&&m.user_id!==S.uid);return `<section class="setup"><header class="ph"><div><h1>คุณคือใครในงานนี้</h1><p class="muted">เลือกครั้งเดียว ระบบจะจำว่าใครโหวต ตอบคำถาม หรือแก้ไขอะไร</p></div></header><div class="grid g2">${['A','B'].map(k=>`<button class="card" style="cursor:pointer;text-align:left" data-act="pickMe" data-id="${k}" ${taken(k)?'disabled':''}><span class="dot ${k}"></span><h2>${esc(nameOf(k))}</h2><span class="muted">${taken(k)?'อีกบัญชีเลือกชื่อนี้แล้ว':'เลือกชื่อนี้'}</span></button>`).join('')}</div></section>`}
 
 /* ================= ornaments ================= */
 function sprig(x,y,rot,flip){const leaves=[[0.18,-14],[0.34,16],[0.5,-15],[0.66,15],[0.82,-12]];const len=120;let el='';leaves.forEach(([t,a],i)=>{const ly=-len*t;el+=`<ellipse cx="0" cy="${ly}" rx="${4.6-i*.5}" ry="${11-i*1.2}" transform="rotate(${a*flip} 0 ${ly}) translate(${a>0?7:-7} 0)" />`});return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${flip<0?-1:1} 1)"><path d="M0 0 C 4 -40, -6 -80, 2 -${len}" fill="none" stroke-width="1.4"/>${el}<circle cx="2" cy="-${len+4}" r="3.2"/></g>`}
 function sprigs(){return `<svg class="sprigs" viewBox="0 0 300 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="currentColor" stroke="currentColor">${sprig(34,372,-14,1)}${sprig(58,380,10,1)}${sprig(266,372,14,-1)}${sprig(242,380,-10,-1)}</g></svg>`}
-function monogram(){const a=(S.settings&&S.settings.nameA||'').trim().charAt(0),b=(S.settings&&S.settings.nameB||'').trim().charAt(0);return `<span class="mono-a">${esc(a)}</span><span class="mono-amp">&amp;</span><span class="mono-b">${esc(b)}</span>`}
 
 /* ================= HOME ================= */
 function homeFocus(t,w,od,odPay){const li=[];const dbox=(d,cls)=>`<span class="datebox ${cls||''}"><b>${d.slice(8)}</b><small>${TH_MON[+d.slice(5,7)-1]}</small></span>`;
@@ -1336,7 +1360,7 @@ function vHome(){const s=S.settings,t=todayISO();const wd=s.weddingDate;const da
  const cd=days===null?`<div class="banner"><span>ยังไม่ได้ตั้งวันแต่งงาน</span><a class="btn sm" href="#options">ตั้งวันแต่งงาน</a></div>`:days>0?`<div class="countdown"><span class="big">${days.toLocaleString('th-TH')}</span><span>วันก่อนถึงวันของเรา</span></div>`:days===0?`<div class="countdown"><span class="big">วันนี้</span><span>คือวันของเรา</span></div>`:`<div class="countdown"><span class="big">${(-days).toLocaleString('th-TH')}</span><span>วันที่เราแต่งงานกันมา</span></div>`;
  const circ=2*Math.PI*42;const pctBar=x=>b.total>0?Math.min(100,x/b.total*100):0;
  const ach=days===null?`<a class="arch-set" href="#options">ตั้งวันแต่งงาน</a>`:days>0?`<span class="arch-num">${days.toLocaleString('th-TH')}</span><span class="arch-lbl">วันก่อนถึง<wbr><span class="nw">วันของเรา</span></span>`:days===0?`<span class="arch-num sm">วันนี้</span><span class="arch-lbl">คือวันของเรา</span>`:`<span class="arch-num">${(-days).toLocaleString('th-TH')}</span><span class="arch-lbl">วันที่เรา<wbr><span class="nw">แต่งงานกันมา</span></span>`;
- return `<section class="invite"><div class="inv-text"><p class="eyebrow">${esc(longThai(wd)||'วันแต่งงาน')}</p><h1 class="couple"><span>${esc(s.nameA)}</span><i>&amp;</i><span>${esc(s.nameB)}</span></h1><p class="inv-quote">“${esc(q)}”</p><div class="quick">${days!==null&&days<=60&&days>=-1?`<a class="btn primary" href="#day">${icon('sun')} โหมดวันงาน</a>`:''}<button class="btn ghost hide-m" data-act="newTask">${icon('plus','sm')} งาน</button><button class="btn ghost hide-m" data-act="newExpense">${icon('plus','sm')} ค่าใช้จ่าย</button><button class="btn ghost hide-m" data-act="newVendor">${icon('plus','sm')} ผู้ให้บริการ</button><button class="btn ghost hide-m" data-act="newIdea">${icon('plus','sm')} ไอเดีย</button>${days!==null&&(days>60||days<-1)?`<a class="btn ghost" href="#day">${icon('sun','sm')} โหมดวันงาน</a>`:''}</div>${ms.length?`<p class="inv-ms"><span class="spark" aria-hidden="true">✦</span> หมุดหมายล่าสุด · ${esc(ms[ms.length-1].t)} <span class="muted">(${ms.length} หมุดหมาย)</span></p>`:''}</div>
+ return `<section class="invite"><div class="inv-text"><h1 class="couple"><span>${esc(s.nameA)}</span><i>&amp;</i><span>${esc(s.nameB)}</span></h1>${longThai(wd)?`<p class="inv-date"><img class="orn" src="rsvp/img/deco/divider-gold.webp" alt="" width="227" height="23"><span>${esc(longThai(wd)).replace(/ (\d{1,2}) /,' $1&nbsp;').replace('พ.ศ. ','พ.ศ.&nbsp;')}</span></p>`:''}<p class="inv-quote">“${esc(q)}”</p><div class="quick">${days!==null&&days<=60&&days>=-1?`<a class="btn primary" href="#day">${icon('sun')} โหมดวันงาน</a>`:''}<button class="btn ghost hide-m" data-act="newTask">${icon('plus','sm')} งาน</button><button class="btn ghost hide-m" data-act="newExpense">${icon('plus','sm')} ค่าใช้จ่าย</button><button class="btn ghost hide-m" data-act="newVendor">${icon('plus','sm')} ผู้ให้บริการ</button><button class="btn ghost hide-m" data-act="newIdea">${icon('plus','sm')} ไอเดีย</button>${days!==null&&(days>60||days<-1)?`<a class="btn ghost" href="#day">${icon('sun','sm')} โหมดวันงาน</a>`:''}</div>${ms.length?`<p class="inv-ms"><span class="spark" aria-hidden="true">✦</span> หมุดหมายล่าสุด · ${esc(ms[ms.length-1].t)} <span class="muted">(${ms.length} หมุดหมาย)</span></p>`:''}</div>
  <div class="arch" role="img" aria-label="${days===null?'ยังไม่ได้ตั้งวันแต่งงาน':days>0?'อีก '+days+' วันถึงวันแต่งงาน':'วันแต่งงาน'}">${sprigs()}<div class="arch-in">${ach}${isISO(wd)?`<span class="arch-date">${wd.slice(8)} · ${wd.slice(5,7)} · ${S.settings.yearStyle==='be'?(+wd.slice(0,4)+543):wd.slice(0,4)}</span>`:''}</div></div></section>
  ${homeFocus(t,w,od,odPay)}
  <section class="grid g3">
@@ -1389,9 +1413,9 @@ function vBudget(){const b=budget();const u=S.ui;const t=todayISO();let list=arr
  const vend=Object.fromEntries(arr('vendors').map(v=>[v.id,v.name]));const byWho={};arr('expenses').forEach(e=>Object.entries(paidByMap(e)).forEach(([k,v])=>byWho[k]=round2((byWho[k]||0)+v)));
  const cb=(S.settings||{}).catBudgets||{};const alloc=CATS.reduce((x,c)=>x+num(cb[c[0]]),0);
  return ph('วางแผน','งบประมาณและค่าใช้จ่าย',`<button class="btn ghost" data-act="setUi" data-id="simOpen:${S.ui.simOpen==='1'?'0':'1'}" aria-pressed="${S.ui.simOpen==='1'}">จำลองงบ “ถ้า…”</button><button class="btn ghost" data-act="exportExpenses">${icon('download','sm')} ส่งออก CSV</button><button class="btn primary" data-act="newExpense">${icon('plus','sm')} เพิ่มค่าใช้จ่าย</button>`)+planNav()+
- `<section class="grid g3"><article class="card"><p class="eyebrow">เงินสด</p><div class="figs"><div class="fig"><span class="lbl">งบรวม</span><span class="val">${fmtB(b.total)}</span></div><div class="fig"><span class="lbl">จ่ายแล้ว (เงินออกจริง)</span><span class="val">${fmtB(b.paid)}</span></div>${Object.keys(byWho).length?`<div class="fig who-paid" style="grid-column:1/-1"><span class="lbl">ใครจ่ายไปเท่าไร</span><span class="wp">${payerOpts().filter(([k])=>byWho[k]).map(([k,l])=>`<span class="chip"><span class="dot ${k}"></span>${esc(l)} ${fmtB(byWho[k])}</span>`).join('')}</span></div>`:''}<div class="fig" style="grid-column:1/-1"><span class="lbl">งบเงินสดคงเหลือ = งบรวม − จ่ายแล้ว</span><span class="val ${b.cash<0?'bad':''}">${fmtB(b.cash)}</span></div></div><button class="btn sm ghost" data-act="editBudget" style="align-self:flex-start">แก้งบรวม</button></article>
- <article class="card"><p class="eyebrow">ภาระที่ตกลงแล้ว</p><div class="figs"><div class="fig" style="grid-column:1/-1"><span class="lbl">ตกลงราคาแล้ว แต่ยังไม่จ่าย</span><span class="val">${fmtB(b.comm)}</span></div><div class="fig" style="grid-column:1/-1"><span class="lbl">ประมาณการ (ยังไม่ตกลงราคา)</span><span class="val">${fmtB(b.planned)}</span></div></div></article>
- <article class="card"><p class="eyebrow">คาดการณ์ปลายทาง</p><div class="figs"><div class="fig" style="grid-column:1/-1"><span class="lbl">ค่าใช้จ่ายสุดท้ายที่คาดว่าจะเกิด</span><span class="val">${fmtB(b.proj)}</span></div><div class="fig" style="grid-column:1/-1"><span class="lbl">${b.afterProj<0?'เกินงบ':'เหลือจากงบหลังคาดการณ์'}</span><span class="val ${b.afterProj<0?'bad':'ok'}">${fmtB(Math.abs(b.afterProj))}</span></div></div>${giftStats().total?`<div class="fig"><span class="lbl">รายรับที่ได้แล้ว (ซอง/เงินสมทบ)</span><span class="val">${fmtB(giftStats().total)}</span></div><div class="fig"><span class="lbl">ต้นทุนสุทธิ = คาดการณ์ − รายรับ</span><span class="val">${fmtB(b.proj-giftStats().total)}</span></div>`:''}<p class="help">คาดการณ์ = ราคาที่ตกลงแล้ว (หรือประมาณการถ้ายังไม่ตกลง) ไม่นับซ้ำเมื่อสถานะเปลี่ยน</p></article></section>
+ `<section class="grid g3"><article class="card"><h2>เงินสด</h2><div class="figs"><div class="fig"><span class="lbl">งบรวม</span><span class="val">${fmtB(b.total)}</span></div><div class="fig"><span class="lbl">จ่ายแล้ว (เงินออกจริง)</span><span class="val">${fmtB(b.paid)}</span></div>${Object.keys(byWho).length?`<div class="fig who-paid" style="grid-column:1/-1"><span class="lbl">ใครจ่ายไปเท่าไร</span><span class="wp">${payerOpts().filter(([k])=>byWho[k]).map(([k,l])=>`<span class="chip"><span class="dot ${k}"></span>${esc(l)} ${fmtB(byWho[k])}</span>`).join('')}</span></div>`:''}<div class="fig" style="grid-column:1/-1"><span class="lbl">งบเงินสดคงเหลือ = งบรวม − จ่ายแล้ว</span><span class="val ${b.cash<0?'bad':''}">${fmtB(b.cash)}</span></div></div><button class="btn sm ghost" data-act="editBudget" style="align-self:flex-start">แก้งบรวม</button></article>
+ <article class="card"><h2>ภาระที่ตกลงแล้ว</h2><div class="figs"><div class="fig" style="grid-column:1/-1"><span class="lbl">ตกลงราคาแล้ว แต่ยังไม่จ่าย</span><span class="val">${fmtB(b.comm)}</span></div><div class="fig" style="grid-column:1/-1"><span class="lbl">ประมาณการ (ยังไม่ตกลงราคา)</span><span class="val">${fmtB(b.planned)}</span></div></div></article>
+ <article class="card"><h2>คาดการณ์ปลายทาง</h2><div class="figs"><div class="fig" style="grid-column:1/-1"><span class="lbl">ค่าใช้จ่ายสุดท้ายที่คาดว่าจะเกิด</span><span class="val">${fmtB(b.proj)}</span></div><div class="fig" style="grid-column:1/-1"><span class="lbl">${b.afterProj<0?'เกินงบ':'เหลือจากงบหลังคาดการณ์'}</span><span class="val ${b.afterProj<0?'bad':'ok'}">${fmtB(Math.abs(b.afterProj))}</span></div></div>${giftStats().total?`<div class="fig"><span class="lbl">รายรับที่ได้แล้ว (ซอง/เงินสมทบ)</span><span class="val">${fmtB(giftStats().total)}</span></div><div class="fig"><span class="lbl">ต้นทุนสุทธิ = คาดการณ์ − รายรับ</span><span class="val">${fmtB(b.proj-giftStats().total)}</span></div>`:''}<p class="help">คาดการณ์ = ราคาที่ตกลงแล้ว (หรือประมาณการถ้ายังไม่ตกลง) ไม่นับซ้ำเมื่อสถานะเปลี่ยน</p></article></section>
  <section class="card"><div class="card-h"><h2>ตามหมวด</h2>${risky.length?`<span class="chip bad">${icon('alert','sm')} ${risky.length} หมวดต้องระวัง</span>`:''}<button type="button" class="btn sm ghost" data-act="catBudget" style="margin-left:auto">${icon('plus','sm')} ตั้งงบหมวด</button></div><p class="help cat-alloc">แตะหมวดเพื่อเพิ่ม ลด หรือลบงบ · จัดสรรแล้ว ${fmtB(alloc)} จากงบรวม ${fmtB(b.total)}${b.total?(alloc>b.total?` · <b class="bad-t">เกินงบรวม ${fmtB(alloc-b.total)}</b>`:` · ยังไม่จัดสรร ${fmtB(b.total-alloc)}`):''}</p>${cats.length?`<div class="cat-rows">${cats.map(c=>{const x=b.byCat[c[0]];const r=risk(x);const w=v=>v/scale*100;return `<button type="button" class="cat-row cat-btn" data-act="catBudget" data-id="${c[0]}" aria-label="ปรับงบหมวด${esc(c[1])}"><span>${esc(c[1])} ${r==='over'?'<span class="chip bad">เกินงบหมวด</span>':r==='near'?'<span class="chip warn">ใกล้เต็ม</span>':''}</span><div class="bar" role="img" aria-label="${esc(c[1])}: จ่ายแล้ว ${fmtB(x.paid)}, รอจ่าย ${fmtB(x.comm)}, ประมาณการ ${fmtB(x.plan)}, งบหมวด ${fmtB(x.budget)}"><span class="c-paid" style="left:0;width:${w(x.paid)}%"></span><span class="c-comm" style="left:${w(x.paid)}%;width:${w(x.comm)}%"></span><span class="c-plan" style="left:${w(x.paid+x.comm)}%;width:${w(x.plan)}%"></span>${x.budget?`<span class="mark" style="left:calc(${w(x.budget)}% - 1px)" title="งบหมวด"></span>`:''}</div><span class="num muted cb-amt">${fmtB(x.proj)} / ${x.budget?fmtB(x.budget):'ไม่ได้ตั้ง'}${icon('edit','sm')}</span></button>`}).join('')}</div><div class="legend"><span><i class="c-paid"></i>จ่ายแล้ว</span><span><i class="c-comm"></i>ตกลงแล้ว รอจ่าย</span><span><i class="c-plan"></i>ประมาณการ</span><span><i style="background:var(--ink);width:2px"></i>งบหมวด</span></div>`:'<p class="muted">ตั้งงบรายหมวดในหน้าตั้งค่า หรือเพิ่มค่าใช้จ่ายรายการแรก</p>'}</section>
  ${simHtml(b)}${arr('expenses').length?`<div class="seg pay-tabs" role="group" aria-label="กรองตามการจ่าย">${[['all','ทั้งหมด',allN],['unpaid','ยังไม่จ่าย',pcount.unpaid],['partial','จ่ายบางส่วน',pcount.partial],['paid','จ่ายครบแล้ว',pcount.paid]].map(([k,l,n])=>`<button type="button" data-act="setUi" data-id="est:${k}" aria-pressed="${u.est===k||(k==='all'&&!['unpaid','partial','paid'].includes(u.est))}">${l} <span class="num">${n}</span></button>`).join('')}</div>`:''}<div class="toolbar fs">${sel('ecat','หมวด',[['all','ทุกหมวด'],...CATS.map(c=>[c[0],c[1]])],u.ecat)}${sel('ewho','ผู้จ่าย',[['all','ทุกคน'],...payerOpts()],u.ewho)}${sel('esort','เรียง',[['due','งวดถัดไป'],['amount','ยอดคาดการณ์'],['outstanding','ยอดค้าง'],['cat','หมวด']],u.esort)}</div>
  ${arr('expenses').length?(list.length?`<div class="table-wrap rtw"><table class="rt"><thead><tr><th>รายการ</th><th>หมวด</th><th class="r">ประมาณการ</th><th class="r">ตกลงแล้ว</th><th class="r">จ่ายแล้ว</th><th class="r">ค้างจ่าย</th><th>งวดถัดไป</th><th>การจ่าย · ใครจ่าย</th></tr></thead><tbody>${list.map(({e,c})=>`<tr class="click" data-act="editExpense" data-id="${e.id}" tabindex="0"><td class="wrap c-main"><b style="font-weight:500">${esc(e.name)}</b>${e.vendorId&&vend[e.vendorId]?`<div class="muted" style="font-size:.78rem">${esc(vend[e.vendorId])}</div>`:''}</td><td data-l="หมวด">${esc(CAT[e.cat]||'—')}</td><td class="r num" data-l="ประมาณการ">${fmtB(c.est)}</td><td class="r num" data-l="ตกลงแล้ว">${c.agreed===null?'<span class="muted">—</span>':fmtB(c.agreed)}</td><td class="r num" data-l="จ่ายแล้ว">${fmtB(c.paid)}</td><td class="r num" data-l="ค้างจ่าย">${c.outstanding?fmtB(c.outstanding):'—'}</td><td data-l="งวดถัดไป">${c.next?`<span class="chip ${c.next.due<t?'bad':dayDiff(t,c.next.due)<=14?'warn':''}">${fmtD(c.next.due)} · ${fmtB(c.next.amount)}</span>`:'—'}</td><td class="c-side">${(()=>{const ps=payState(c);const pb=Object.keys(paidByMap(e));return `<button type="button" class="paybtn ${ps}" data-act="payExp" data-id="${e.id}" aria-label="${PAY_ST[ps]} · เปลี่ยนสถานะการจ่าย ${esc(e.name)}">${icon(ps==='paid'?'check':'coin','sm')} ${PAY_ST[ps]}</button>${pb.length?`<span class="chip" title="คนจ่าย">${pb.map(k=>`<span class="dot ${k}"></span>`).join('')}จ่ายโดย ${esc(pb.map(payerName).join(', '))}</span>`:`<span class="chip" title="ผู้รับผิดชอบการจ่าย"><span class="dot ${e.who}"></span>${esc(nameOf(e.who))}</span>`}`})()}</td></tr>`).join('')}</tbody></table></div>`:`<div class="card">${empty('search','ไม่มีรายการตามตัวกรอง','ลองเลือกหมวดหรือสถานะอื่น')}</div>`):`<div class="card">${empty('coin','ยังไม่มีรายการค่าใช้จ่าย','เพิ่มรายการแรก เช่น มัดจำสถานที่ แล้วตัวเลขทั้งหน้าจะคำนวณให้เอง',`<button class="btn primary" data-act="newExpense">เพิ่มค่าใช้จ่าย</button>`)}</div>`}`}
@@ -1445,7 +1469,7 @@ function ideaCard(x){const v=x.votes||{};const mine=v[S.me];const both=v.A&&v.B;
 /* ================= VENDORS ================= */
 function vendorMoney(v){const ex=arr('expenses').filter(e=>e.vendorId===v.id);let out=0,paid=0;ex.forEach(e=>{const c=expCalc(e);out+=c.outstanding;paid+=c.paid});return {ex,out,paid}}
 function venueCard(){const R=RC(),V=R.venue||{};const mapQ=encodeURIComponent([V.name,V.address].filter(Boolean).join(' '));const dir=V.mapUrl||(mapQ?'https://www.google.com/maps/dir/?api=1&destination='+mapQ:'');const zones=Object.entries(V.zones||{}).filter(([,v])=>v);
- return `<section class="card venue-card" id="venueCard"><div class="card-h"><div><p class="eyebrow">สถานที่จัดงาน</p><h2 class="venue-name">${esc(V.name||'ยังไม่ได้ใส่สถานที่')}${V.sub?` <small>${esc(V.sub)}</small>`:''}</h2></div><span class="toolbar">${dir?`<a class="btn sm ghost" href="${esc(dir)}" target="_blank" rel="noopener">${icon('pin','sm')} นำทาง</a>`:''}${V.tour3dUrl?`<a class="btn sm ghost" href="${esc(V.tour3dUrl)}" target="_blank" rel="noopener">${icon('ext','sm')} ทัวร์เสมือนจริง</a>`:''}</span></div>
+ return `<section class="card venue-card" id="venueCard"><div class="card-h"><div><h2 class="venue-name">${esc(V.name||'ยังไม่ได้ใส่สถานที่')}${V.sub?` <small>${esc(V.sub)}</small>`:''}</h2><p class="muted s">สถานที่จัดงาน</p></div><span class="toolbar">${dir?`<a class="btn sm ghost" href="${esc(dir)}" target="_blank" rel="noopener">${icon('pin','sm')} นำทาง</a>`:''}${V.tour3dUrl?`<a class="btn sm ghost" href="${esc(V.tour3dUrl)}" target="_blank" rel="noopener">${icon('ext','sm')} ทัวร์เสมือนจริง</a>`:''}</span></div>
  ${V.address?`<p class="muted venue-addr">${esc(V.address)}</p>`:''}
  ${V.model3d!==false?`<div id="venue3d-slot" class="venue-slot"></div>`:''}
  ${zones.length?`<ul class="zone-use">${zones.map(([k,v])=>`<li><button type="button" class="zlink" data-act="venueZone" data-id="${esc(k)}">${esc(ZONE_NAME[k]||k)}</button><span>${esc(v)}</span></li>`).join('')}</ul>`:`<p class="help">บอกแขกว่าแต่ละโซนใช้ทำอะไร ได้ที่ venue.zones ใน rsvp/config.js โซนที่ใช้จะถูกไฮไลต์ในภาพ</p>`}</section>`}
@@ -1454,7 +1478,7 @@ function vVendors(){const u=S.ui;let list=arr('vendors');if(u.vcat!=='all')list=
  const totOut=arr('vendors').reduce((s,v)=>s+vendorMoney(v).out,0);
  return ph('ผู้ให้บริการ','ผู้ให้บริการและสถานที่',`<button class="btn primary" data-act="newVendor">${icon('plus','sm')} เพิ่มผู้ให้บริการ</button><button class="btn ghost" data-act="venueZone" data-id="">${icon('pin','sm')} สถานที่ 3 มิติ</button>`)+
  `<div class="toolbar fs">${sel('vcat','หมวด',[['all','ทุกหมวด'],...VEN_CATS],u.vcat)}${sel('vst','สถานะ',[['all','ทุกสถานะ'],...Object.entries(VEN_ST)],u.vst)}${sel('vsort','เรียง',[['status','ตามสถานะ'],['price','ราคาต่ำไปสูง'],['cat','ตามหมวด']],u.vsort)}<span class="muted">ยอดค้างจ่ายผู้ให้บริการรวม <b class="num">${fmtB(totOut)}</b></span></div>
- ${list.length?`<div class="grid g3">${list.map(v=>{const m=vendorMoney(v);const st=v.status;return `<article class="vcard"><div class="top"><div style="min-width:0"><span class="muted" style="font-size:.8rem">${esc(CAT[v.cat]||'อื่นๆ')}</span><h3>${esc(v.name)}</h3></div><label class="checkline" title="เลือกเพื่อเปรียบเทียบ"><input type="checkbox" data-chg="cmp" data-id="${v.id}" ${CMP.has(v.id)?'checked':''} aria-label="เปรียบเทียบ ${esc(v.name)}"><span class="sr">เปรียบเทียบ</span></label></div>
+ ${list.length?`<div class="grid g3">${list.map(v=>{const m=vendorMoney(v);const st=v.status;return `<article class="vcard"><div class="top"><div style="min-width:0"><h3>${esc(v.name)}</h3><span class="muted" style="font-size:.8rem">${esc(CAT[v.cat]||'อื่นๆ')}</span></div><label class="checkline" title="เลือกเพื่อเปรียบเทียบ"><input type="checkbox" data-chg="cmp" data-id="${v.id}" ${CMP.has(v.id)?'checked':''} aria-label="เปรียบเทียบ ${esc(v.name)}"><span class="sr">เปรียบเทียบ</span></label></div>
  <div class="meta"><span class="chip ${st==='booked'||st==='completed'?'ok':st==='rejected'?'bad':st==='negotiating'||st==='comparing'?'champ':''}">${VEN_ST[st]||'—'}</span><span class="chip">${CONTRACT[v.contract]||'ยังไม่มีสัญญา'}</span>${(v.files||[]).length?`<span class="chip">${icon('clip','sm')} ${v.files.length}</span>`:''}</div>
  <dl class="kv"><dt>ราคาเสนอ</dt><dd>${num(v.quoted)?fmtB(v.quoted):'—'}</dd><dt>ราคาที่ต่อรองได้</dt><dd>${num(v.negotiated)?fmtB(v.negotiated):'—'}</dd><dt>มัดจำ</dt><dd>${num(v.deposit)?fmtB(v.deposit):'—'}</dd>${m.ex.length?`<dt>จ่ายแล้ว / ค้าง</dt><dd>${fmtB(m.paid)} / <b>${fmtB(m.out)}</b></dd>`:''}${v.contact||v.phone?`<dt>ติดต่อ</dt><dd>${esc([v.contact,v.phone].filter(Boolean).join(' · '))}</dd>`:''}</dl>
  <div class="acts"><button class="btn sm ghost" data-act="editVendor" data-id="${v.id}">แก้ไข</button>${m.ex.length?`<a class="btn sm ghost" href="#budget">ดูในงบ</a>`:`<button class="btn sm ghost" data-act="vendorToExpense" data-id="${v.id}">ผูกกับงบ</button>`}${v.link?`<a class="btn sm ghost" href="${esc(v.link)}" target="_blank" rel="noopener">เว็บไซต์</a>`:''}</div></article>`}).join('')}</div>`:`<div class="card">${empty('vendors',arr('vendors').length?'ไม่มีผู้ให้บริการในตัวกรองนี้':'ยังไม่มีผู้ให้บริการ','เก็บใบเสนอราคา ข้อดีข้อเสีย และสถานะการจองของแต่ละเจ้าไว้ที่เดียว',`<button class="btn primary" data-act="newVendor">เพิ่มผู้ให้บริการ</button>`)}</div>`}
@@ -1493,7 +1517,7 @@ function evLine(i){return `<button class="trow-main" data-act="${i.act}" data-id
 /* ================= DAY MODE ================= */
 function vDay(){const s=S.settings,t=todayISO();const w=arr('wday');const by=k=>w.filter(x=>x.type===k);const sched=by('schedule').sort((a,b)=>(a.time||'').localeCompare(b.time||''));const bring=by('bring');const contacts=by('contact');const places=by('place');const vend=arr('vendors').filter(v=>['booked','completed'].includes(v.status));const pays=payItems().filter(o=>isISO(o.p.due)&&o.p.due>=addDays(s.weddingDate||t,-7)&&o.p.due<=addDays(s.weddingDate||t,1)||(!o.p.paid&&o.p.kind==='final'));const days=isISO(s.weddingDate)?dayDiff(t,s.weddingDate):null;
  const sec=(title,type,inner,ic)=>`<section class="card"><div class="card-h"><h2 style="display:flex;gap:8px;align-items:center">${icon(ic)} ${title}</h2>${type?`<button class="btn sm ghost" data-act="newWday" data-id="${type}">${icon('plus','sm')} เพิ่ม</button>`:''}</div>${inner}</section>`;
- return `<section class="day-hero"><a href="#home" style="color:inherit;font-size:.85rem">← ออกจากโหมดวันงาน</a><div class="day-tools"><button type="button" class="btn sm ghost" data-act="printRun">${icon('print','sm')} พิมพ์ตารางงาน</button><button type="button" class="btn sm ghost" data-act="printReg">${icon('print','sm')} พิมพ์รายชื่อลงทะเบียน</button><a class="btn sm ghost" href="#wall">${icon('tv','sm')} จอคำอวยพร</a></div><h1>${esc(s.nameA)} &amp; ${esc(s.nameB)}</h1><p>${esc(longThai(s.weddingDate))}${days!==null&&days>0?` · อีก ${days} วัน`:days===0?' · วันนี้':''}</p></section>
+ return `<section class="day-hero"><a class="dh-exit" href="#home">← ออกจากโหมดวันงาน</a><h1 class="dh-names"><span>${esc(s.nameA)}</span><i>&amp;</i><span>${esc(s.nameB)}</span></h1><p class="dh-date">${esc(longThai(s.weddingDate))}${days!==null&&days>0?` · อีก ${days} วัน`:days===0?' · วันนี้':''}</p><div class="day-tools"><button type="button" class="btn sm ghost" data-act="printRun">${icon('print','sm')} พิมพ์ตารางงาน</button><button type="button" class="btn sm ghost" data-act="printReg">${icon('print','sm')} พิมพ์รายชื่อลงทะเบียน</button><a class="btn sm ghost" href="#wall">${icon('tv','sm')} จอคำอวยพร</a></div></section>
  ${sec('กำหนดการวันงาน','schedule',sched.length?`<ul class="sched">${sched.map(x=>`<li><span class="time">${esc(x.time||'—')}</span><div><p class="big-text"><b style="font-weight:500">${esc(x.title)}</b>${x.onCard?' <span class="chip sage">บนการ์ด</span>':''}</p><p class="muted">${esc([x.owner&&('ดูแลโดย '+x.owner),x.location].filter(Boolean).join(' · '))}</p>${x.note?`<p class="help">${esc(x.note)}</p>`:''}</div><button class="icon-btn sm" data-act="editWday" data-id="${x.id}" aria-label="แก้ไข ${esc(x.title)}">${icon('note','sm')}</button></li>`).join('')}</ul>`:'<p class="muted">ใส่ลำดับพิธีตามเวลา เช่น 07:09 พิธีสงฆ์ 18:30 งานเลี้ยง</p>','calendar').replace(/<\/section>$/,`<p class="help">${sched.some(x=>x.onCard)?'รายการที่มีป้าย “บนการ์ด” คือกำหนดการที่แขกเห็นในการ์ดเชิญ แก้ที่นี่แล้วการ์ดเปลี่ยนตาม':'ติ๊ก “แสดงบนการ์ดเชิญ” ในรายการที่อยากให้แขกเห็น ระหว่างนี้การ์ดยังใช้กำหนดการตั้งต้นจากไฟล์ config'}</p></section>`)}
  ${days===null||days>=0?dayPrepHtml():''}${teamLinkHtml()}${deskLinkHtml()}
  ${checkinHtml()}
@@ -1559,7 +1583,7 @@ const sgn=n=>(n>0?'+':n<0?'−':'')+fmtB(Math.abs(n));
 function simHtml(b){const u=S.ui;if(u.simOpen!=='1')return '';const r=simulate();const venOpts=[['','— ไม่เปลี่ยน —'],...arr('vendors').filter(v=>v.status!=='rejected'&&(num(v.negotiated)||num(v.quoted))).map(v=>[v.id,`${v.name} · ${fmtB(num(v.negotiated)||num(v.quoted))}`])];
  const changed=CATS.filter(c=>Math.abs(r.cats[c[0]]-b.byCat[c[0]].proj)>0.5);
  const inp=(id,label,val,ph)=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" data-ui="${id}" type="text" inputmode="decimal" autocomplete="off" value="${esc(val)}" placeholder="${esc(ph)}"></div>`;
- return `<section class="card sim" aria-label="จำลองงบ"><div class="card-h"><div><p class="eyebrow">ลองคิดก่อนตัดสินใจ</p><h2>จำลองงบแบบ “ถ้า…”</h2></div><div class="toolbar"><button class="btn sm ghost" data-act="simReset">ล้างค่า</button><button class="btn sm ghost" data-act="setUi" data-id="simOpen:0">ปิด</button></div></div>
+ return `<section class="card sim" aria-label="จำลองงบ"><div class="card-h"><div><h2>จำลองงบแบบ “ถ้า…”</h2><p class="muted s">ลองคิดก่อนตัดสินใจ</p></div><div class="toolbar"><button class="btn sm ghost" data-act="simReset">ล้างค่า</button><button class="btn sm ghost" data-act="setUi" data-id="simOpen:0">ปิด</button></div></div>
  <p class="help">ตัวเลขในส่วนนี้ไม่ถูกบันทึกและไม่เปลี่ยนข้อมูลจริง</p>
  <div class="fgrid">${inp('simGuests','จำนวนแขก (คน)',u.simGuests,String(r.guests))}${inp('simPh','ค่าอาหารต่อหัว (บาท)',u.simPh,String(num(S.settings.costPerHead)))}
  <div class="field"><label for="simVendor">ถ้าเปลี่ยนไปใช้ผู้ให้บริการ</label><select id="simVendor" data-ui="simVendor">${venOpts.map(([k,l])=>`<option value="${esc(k)}" ${u.simVendor===k?'selected':''}>${esc(l)}</option>`).join('')}</select></div>
@@ -1705,7 +1729,7 @@ function vGSum(){const all=arr('guests');const g=guestStats();const b=budget();c
 function ciScanHtml(){const k=S.ui.ciKey;if(!k)return '';const x=arr('guests').find(g=>g.key===k);
  if(!x)return `<div class="banner"><span>${S.mode==='loading'?'กำลังหาแขกจาก QR…':'ไม่พบแขกจาก QR นี้ ลองค้นหาด้วยชื่อด้านล่างแทน'}</span><button class="btn sm ghost" data-act="ciClear">ปิด</button></div>`;
  const h=headsOf(x);const t=x.arrivedAt?new Date(x.arrivedAt).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}):'';
- return `<section class="card ci-scan"><div class="grow"><p class="eyebrow">สแกน QR ของแขก</p><h2>${esc(x.name)}</h2><p class="muted">${h>1?'มากับผู้ติดตาม '+(h-1)+' คน':'มาคนเดียว'}${x.rsvp!=='yes'?' · '+esc(RSVP[x.rsvp||'pending']):''}${x.diet?' · '+esc(x.diet):''}${x.table?' · โต๊ะ '+esc(x.table):''}</p></div>
+ return `<section class="card ci-scan"><div class="grow"><h2>${esc(x.name)}</h2><p class="muted">สแกน QR ของแขก ·${h>1?'มากับผู้ติดตาม '+(h-1)+' คน':'มาคนเดียว'}${x.rsvp!=='yes'?' · '+esc(RSVP[x.rsvp||'pending']):''}${x.diet?' · '+esc(x.diet):''}${x.table?' · โต๊ะ '+esc(x.table):''}</p></div>
  <div class="toolbar">${x.checkedIn?`<span class="chip ok">${icon('check','sm')} เช็กอินแล้ว${t?' '+t+' น.':''}</span>`:`<button class="btn primary" data-act="checkIn" data-id="${x.id}">${icon('check','sm')} ยืนยันว่ามาถึงแล้ว</button>`}<button class="btn ghost" data-act="giftFor" data-id="${x.id}">บันทึกซอง</button><button class="btn ghost sm" data-act="ciClear">ปิด</button></div></section>`}
 function vCheckin(){return ph('แขก','เช็กอินหน้างาน',`<button class="btn ghost" data-act="printReg">${icon('print','sm')} พิมพ์รายชื่อลงทะเบียน</button><a class="btn ghost" href="#day">${icon('sun','sm')} โหมดวันงาน</a>`)+guestNav()+ciScanHtml()+checkinHtml()+`<p class="help">แขกที่เปิดการ์ดจากลิงก์ส่วนตัวจะเห็นปุ่ม “QR เช็กอินหน้างาน” ในวันงาน สแกนด้วยกล้องมือถือที่ล็อกอินแอปนี้ไว้ หรือมือถือที่เปิดลิงก์โต๊ะลงทะเบียนด้านล่างไว้ แล้วกดยืนยันได้ทันที หรือค้นหาชื่อด้านบนก็ได้</p>`+deskLinkHtml()}
 
@@ -1823,7 +1847,7 @@ function liveTop(top,n){return `<ol class="lv-top5">${liveScored(top).slice(0,n)
 function lvStage(ph,d,still){const g=gameCfg();
  if(ph==='load')return '<p class="lv-wait">กำลังเชื่อมต่อห้องเกม…</p>';
  if(ph==='err')return `<div class="lv-off"><h2>ต่อห้องเกมไม่ได้</h2><p>${d.error==='net'?'ตรวจสอบอินเทอร์เน็ตของเครื่องนี้ ระบบจะลองใหม่เอง':d.error==='link'?'ลิงก์ของงานไม่ถูกต้อง':'ระบบเกมสดยังไม่พร้อม (ต้องเปิดใช้ migration ล่าสุดก่อน)'}</p></div>`;
- if(ph==='off')return `<div class="lv-off"><p class="lv-eye">เล่นพร้อมกันทั้งงาน</p><h2>ห้องยังไม่เปิด</h2><p>กด “เปิดห้อง” แล้วให้แขกสแกน QR ชื่อจะขึ้นบนจอนี้ จากนั้นกดเริ่มทีละข้อ ทุกคนตอบพร้อมกันภายใน ${liveSecs()} วินาที ตอบถูกและเร็วได้คะแนนมากกว่า</p><p class="lv-small">${g.questions.length} คำถาม · ระหว่างที่ห้องเปิด แขกที่สแกนจะเข้าห้องนี้แทนการเล่นเอง</p></div>`;
+ if(ph==='off')return `<div class="lv-off"><h2>ห้องยังไม่เปิด</h2><p>กด “เปิดห้อง” แล้วให้แขกสแกน QR ชื่อจะขึ้นบนจอนี้ จากนั้นกดเริ่มทีละข้อ ทุกคนตอบพร้อมกันภายใน ${liveSecs()} วินาที ตอบถูกและเร็วได้คะแนนมากกว่า</p><p class="lv-small">${g.questions.length} คำถาม · ระหว่างที่ห้องเปิด แขกที่สแกนจะเข้าห้องนี้แทนการเล่นเอง</p></div>`;
  if(ph==='lobby')return `<div class="lv-lobby"><div class="lv-join">${liveSeal()}<p class="lv-eye">สแกนเพื่อร่วมเล่น</p><div class="lv-qr" id="lvQR" role="img" aria-label="QR Code เข้าเกม"></div><p class="lv-small">หรือเปิดลิงก์เกมในการ์ดเชิญ</p></div>
   <div class="lv-room"><p class="lv-count"><b id="lvJoined">${num(d.joined)}</b> คนเข้าห้องแล้ว</p><ul class="lv-names" id="lvNames"></ul><p class="lv-small">${d.n} คำถาม · ข้อละ ${liveSecs()} วินาที${g.prize?' · รางวัล: '+esc(g.prize):''}</p></div></div>`;
  if(ph==='q')return `<div class="lv-q${still?' lv-still':''}"><div class="lv-qhead"><span class="lv-qn">ข้อ ${d.i+1} / ${d.n}</span><div class="lv-clock" id="lvClock"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="ar" cx="60" cy="60" r="52" pathLength="100"/></svg><b id="lvSec"></b></div><span class="lv-ans"><b id="lvAns">${num(d.answered)}</b> / ${num(d.joined)} คนตอบแล้ว</span></div><h2 class="lv-qt">${esc((d.q||{}).q||'')}</h2>${liveChoices(d,false)}</div>`;
@@ -2170,13 +2194,13 @@ Object.assign(ACT,{
  async qrPng(){let q;try{q=await loadQR()}catch(e){toast('สร้าง QR ไม่ได้ ตรวจสอบอินเทอร์เน็ต','bad');return}
   const g=gameCfg(),m=qrMods(q,gameLink()),n=m.length,W=1200,H=1560,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   try{await Promise.all(['500 68px "Cormorant Garamond"','500 68px "Trirong"','400 38px "Lato"','400 38px "Sarabun"'].map(f=>document.fonts.load(f,'กขA1')))}catch(e){}
-  x.fillStyle='#FBF7F1';x.fillRect(0,0,W,H);x.strokeStyle='#C7A46A';x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);
-  x.textAlign='center';x.fillStyle='#5B4944';x.font='500 68px "Cormorant Garamond","Trirong",serif';x.fillText(g.title||'เกมทายใจบ่าวสาว',W/2,190);
-  x.fillStyle='#7A645E';x.font='400 38px "Lato","Sarabun",sans-serif';x.fillText(`${nameOf('A')} & ${nameOf('B')}`,W/2,260);
-  const size=860,cell=Math.floor(size/(n+6)),qs=cell*(n+6),ox=(W-qs)/2,oy=330;x.fillStyle='#FFFFFF';x.fillRect(ox,oy,qs,qs);x.fillStyle='#3B2E2B';
+  x.fillStyle='#FAF1EE';x.fillRect(0,0,W,H);x.strokeStyle='#C7A46A';x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);
+  x.textAlign='center';x.fillStyle='#5B1725';x.font='500 68px "Cormorant Garamond","Trirong",serif';x.fillText(g.title||'เกมทายใจบ่าวสาว',W/2,190);
+  x.fillStyle='#6E5852';x.font='400 38px "Lato","Sarabun",sans-serif';x.fillText(`${nameOf('A')} & ${nameOf('B')}`,W/2,260);
+  const size=860,cell=Math.floor(size/(n+6)),qs=cell*(n+6),ox=(W-qs)/2,oy=330;x.fillStyle='#FFFFFF';x.fillRect(ox,oy,qs,qs);x.fillStyle='#2A1A1E';
   m.forEach((row,r)=>row.forEach((on,c)=>{if(on)x.fillRect(ox+(c+3)*cell,oy+(r+3)*cell,cell,cell)}));
-  x.fillStyle='#5B4944';x.font='500 46px "Cormorant Garamond","Trirong",serif';x.fillText('สแกนด้วยกล้องมือถือเพื่อเล่น',W/2,oy+qs+110);
-  if(g.prize){x.fillStyle='#8F7038';x.font='400 34px "Lato","Sarabun",sans-serif';x.fillText('รางวัล: '+g.prize,W/2,oy+qs+175)}
+  x.fillStyle='#39252A';x.font='500 46px "Cormorant Garamond","Trirong",serif';x.fillText('สแกนด้วยกล้องมือถือเพื่อเล่น',W/2,oy+qs+110);
+  if(g.prize){x.fillStyle='#7A5C2C';x.font='400 34px "Lato","Sarabun",sans-serif';x.fillText('รางวัล: '+g.prize,W/2,oy+qs+175)}
   cv.toBlob(b=>{if(!b){toast('ดาวน์โหลดไม่สำเร็จ','bad');return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qr-เกมทายใจ.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)},'image/png')}
 });
 function gameLink(board){const t=S.wsMeta&&S.wsMeta.token;const base=siteUrl('game/');const q=[];if(t)q.push('k='+t);if(board)q.push('board=1');return base+(q.length?'?'+q.join('&'):'')}
@@ -2312,7 +2336,7 @@ function vInvite(){const R=RC(),V=R.venue||{};const rd=inviteReady();const done=
  <ul class="ready">${[...rd.items].sort((a,b)=>a.ok-b.ok).map(i=>`<li class="${i.ok?'ok':''}"><span class="rd-mark" aria-hidden="true">${i.ok?icon('check'):''}</span><div class="grow"><b>${esc(i.t)}</b><span class="s">${esc(i.s)}</span></div>${i.ok?'':i.act&&S.canWrite?`<button type="button" class="btn sm" data-act="${esc(i.act)}" data-id="${esc(i.id||'')}">${i.act==='sheetBackup'?'สำรองตอนนี้':'แก้'}</button>`:i.go?`<a class="btn sm ghost" href="${esc(i.go)}">ไปดู</a>`:i.f?`<code>${esc(i.f)}</code>`:''}</li>`).join('')}</ul>
  <p class="help">ส่วนไหนยังว่างอยู่ หน้าเชิญจะซ่อนให้เอง</p></article>
  <article class="card"><div class="card-h"><h2>กำหนดการบนการ์ด</h2>${sc.sample?'<span class="chip rose">ตัวอย่าง</span>':''}</div>${sc.list.length?`<ol class="sched">${sc.list.map(x=>`<li><time>${esc(x.time||'')}</time><div class="grow"><b>${esc(x.title)}</b>${x.zone&&ZONE_NAME[x.zone]?`<button type="button" class="zlink" data-act="venueZone" data-id="${esc(x.zone)}">${icon('pin','sm')} ${esc(ZONE_NAME[x.zone])}</button>`:''}</div></li>`).join('')}</ol>`:empty('calendar','ยังไม่มีกำหนดการ','ใส่ช่วงเวลาใน schedule ของ rsvp/config.js ระบุ zone เพื่อให้แขกกดดูตำแหน่งในภาพสามมิติได้')}</article></section>
- <section class="card inv-venue"><div class="card-h"><div><p class="eyebrow">สถานที่จัดงาน</p><h2>${esc(V.name||'ยังไม่ได้ใส่สถานที่')}${V.sub?` <small class="muted">${esc(V.sub)}</small>`:''}</h2></div><button type="button" class="btn sm ghost" data-act="venueZone" data-id="">${icon('pin','sm')} ดูภาพ 3 มิติและเดินชมห้อง</button></div><p class="help">ภาพจำลองสถานที่ย้ายไปอยู่ในเมนูผู้ให้บริการแล้ว แขกยังเห็นและเดินชมได้บนการ์ดเชิญเหมือนเดิม</p></section>`}
+ <section class="card inv-venue"><div class="card-h"><div><h2>${esc(V.name||'ยังไม่ได้ใส่สถานที่')}${V.sub?` <small class="muted">${esc(V.sub)}</small>`:''}</h2><p class="muted s">สถานที่จัดงาน</p></div><button type="button" class="btn sm ghost" data-act="venueZone" data-id="">${icon('pin','sm')} ดูภาพ 3 มิติและเดินชมห้อง</button></div><p class="help">ภาพจำลองสถานที่ย้ายไปอยู่ในเมนูผู้ให้บริการแล้ว แขกยังเห็นและเดินชมได้บนการ์ดเชิญเหมือนเดิม</p></section>`}
 
 function homeInvite(){const R=RC(),V=R.venue||{};const gs=guestStats();const rd=inviteReady();const done=rd.items.filter(i=>i.ok).length;const g=gameCfg();const w=arr('wishes').sort((a,b)=>(b.at||'').localeCompare(a.at||''))[0];
  return `<section class="card home-inv"><a class="home-inv-h" href="#invite"><span class="home-inv-ic">${icon('mail')}</span><span class="grow"><b>การ์ดเชิญ${V.name?' · '+esc(V.name):''}</b><span class="s muted">การ์ดพร้อม ${done}/${rd.items.length} · ตอบรับมา ${gs.yes} คน · รอคำตอบ ${gs.pending+gs.maybe} คน</span></span>${icon('right')}</a>
@@ -2342,13 +2366,13 @@ const GAME_TPL=()=>[{q:'ใครเป็นคนบอกรักก่อ�
 function ranked(){return arr('plays').filter(p=>!p.pending&&p.name).sort((a,b)=>num(b.score)-num(a.score)||num(a.ms)-num(b.ms)||(a.at||'').localeCompare(b.at||''))}
 function choiceLabel(q,i){return q.who?nameOf(i===0?'A':'B'):(q.choices||[])[i]||''}
 function liveCard(){const r=liveRoom();const ph={lobby:'รอแขกเข้าห้อง',q:'กำลังถามข้อ '+(num(r&&r.i)+1),reveal:'เฉลยข้อ '+(num(r&&r.i)+1),end:'จบเกมแล้ว'}[r&&r.phase]||'';
- return `<section class="card live-card ${r?'is-on':''}"><div class="grow"><p class="eyebrow">${r?'ห้องเปิดอยู่ · '+esc(ph):'โหมดเล่นพร้อมกัน'}</p><h2>เล่นพร้อมกันทั้งงาน</h2><p class="muted">ขึ้นจอใหญ่ แล้วกดเริ่มทีละข้อ แขกทุกคนเห็นคำถามพร้อมกันบนมือถือและตอบภายในเวลาที่กำหนด ตอบถูกและเร็วได้คะแนนมากกว่า หมดเวลาแล้วเฉลยพร้อมกันพร้อม 5 อันดับแรก จบเกมขึ้นแท่นรางวัล</p>
+ return `<section class="card live-card ${r?'is-on':''}"><div class="grow"><h2>เล่นพร้อมกันทั้งงาน</h2>${r?`<p class="gh-state"><span class="chip sage">ห้องเปิดอยู่ · ${esc(ph)}</span></p>`:''}<p class="muted">ขึ้นจอใหญ่ แล้วกดเริ่มทีละข้อ แขกทุกคนเห็นคำถามพร้อมกันบนมือถือและตอบภายในเวลาที่กำหนด ตอบถูกและเร็วได้คะแนนมากกว่า หมดเวลาแล้วเฉลยพร้อมกันพร้อม 5 อันดับแรก จบเกมขึ้นแท่นรางวัล</p>
  <div class="toolbar"><a class="btn sm primary" href="#live">${icon('tv','sm')} ${r?'กลับไปที่จอเกม':'เปิดจอเล่นพร้อมกัน'}</a><button type="button" class="btn sm ghost" data-act="liveSim">${icon('eye','sm')} ซ้อมดูหน้าจอ</button></div><p class="help">ใช้ QR และลิงก์เดียวกับด้านล่าง ระหว่างที่ห้องเปิด แขกที่สแกนจะเข้าห้องนี้แทนการเล่นเอง · ซ้อมใช้ผู้เล่นสมมุติ ไม่มีอะไรถูกส่ง</p></div></section>`}
 function vGame(){const g=gameCfg();const qs=g.questions;const rk=ranked();const live=S.mode==='live';const KEYS=['ก','ข','ค','ง','จ','ฉ'];
  return ph('เกมในวันงาน','เกมทายใจบ่าวสาว',`<button class="btn ghost" data-act="playGame">${icon('game','sm')} ลองเล่นแบบแขก</button>`)+inviteNav()+
- `<section class="card game-hero ${g.open?'is-open':''}"><div class="grow"><p class="eyebrow">${g.open?'เปิดรับคำตอบอยู่':'ปิดอยู่ แขกยังเล่นไม่ได้'}</p><h2>${esc(g.title)}</h2><p class="muted">${g.prize?'รางวัล: '+esc(g.prize):'ยังไม่ได้ตั้งรางวัล'} · ${qs.length} คำถาม</p><div class="toolbar"><button class="btn sm ghost" data-act="editGameMeta">แก้ชื่อเกมและรางวัล</button></div></div>
+ `<section class="card game-hero ${g.open?'is-open':''}"><div class="grow"><h2>${esc(g.title)}</h2><p class="gh-state"><span class="chip ${g.open?'ok':''}">${g.open?'เปิดรับคำตอบอยู่':'ปิดอยู่ แขกยังเล่นไม่ได้'}</span></p><p class="muted">${g.prize?'รางวัล: '+esc(g.prize):'ยังไม่ได้ตั้งรางวัล'} · ${qs.length} คำถาม</p><div class="toolbar"><button class="btn sm ghost" data-act="editGameMeta">แก้ชื่อเกมและรางวัล</button></div></div>
  <div class="game-ctl"><span class="seg" role="group" aria-label="สถานะเกม"><button type="button" data-act="gameOpen" data-id="0" aria-pressed="${!g.open}">ปิด</button><button type="button" data-act="gameOpen" data-id="1" aria-pressed="${g.open}">เปิดให้เล่น</button></span><p class="help">เปิดในวันงาน แล้วให้แขกสแกน QR ด้านล่าง</p></div></section>
- ${liveCard()}<section class="card game-qr"><div class="qr-box" id="gameQR" role="img" aria-label="QR Code ลิงก์เกมทายใจ"><span class="muted">กำลังสร้าง QR…</span></div><div class="grow"><p class="eyebrow">ลิงก์เกมสำหรับแขก</p><h2>สแกนแล้วเล่นได้ทันที</h2><p class="muted">พิมพ์วางบนโต๊ะแขก หรือขึ้นจอในงาน เกมแยกจากการ์ดเชิญ แขกเล่นได้เมื่อกด “เปิดให้เล่น” แล้ว</p><div class="copy-row"><span class="val linkval">${esc(gameLink())}</span></div><div class="toolbar"><button class="btn sm primary" data-act="qrBig">${icon('game','sm')} แสดง QR เต็มจอ</button><button class="btn sm ghost" data-act="qrPng">${icon('down','sm')} ดาวน์โหลดสำหรับพิมพ์</button><button class="btn sm ghost" data-act="copy" data-id="${esc(gameLink())}">${icon('copy','sm')} คัดลอกลิงก์</button><a class="btn sm ghost" href="${esc(gameLink(true))}" target="_blank" rel="noopener">${icon('ext','sm')} กระดานคะแนนจอใหญ่</a></div>${live?'':'<p class="help">โหมดตัวอย่าง: ลิงก์ยังไม่ผูกกับงานจริง</p>'}</div></section>
+ ${liveCard()}<section class="card game-qr"><div class="qr-box" id="gameQR" role="img" aria-label="QR Code ลิงก์เกมทายใจ"><span class="muted">กำลังสร้าง QR…</span></div><div class="grow"><h2>สแกนแล้วเล่นได้ทันที</h2><p class="muted">พิมพ์วางบนโต๊ะแขก หรือขึ้นจอในงาน เกมแยกจากการ์ดเชิญ แขกเล่นได้เมื่อกด “เปิดให้เล่น” แล้ว</p><div class="copy-row"><span class="val linkval">${esc(gameLink())}</span></div><div class="toolbar"><button class="btn sm primary" data-act="qrBig">${icon('game','sm')} แสดง QR เต็มจอ</button><button class="btn sm ghost" data-act="qrPng">${icon('down','sm')} ดาวน์โหลดสำหรับพิมพ์</button><button class="btn sm ghost" data-act="copy" data-id="${esc(gameLink())}">${icon('copy','sm')} คัดลอกลิงก์</button><a class="btn sm ghost" href="${esc(gameLink(true))}" target="_blank" rel="noopener">${icon('ext','sm')} กระดานคะแนนจอใหญ่</a></div>${live?'':'<p class="help">โหมดตัวอย่าง: ลิงก์ยังไม่ผูกกับงานจริง</p>'}</div></section>
  <section class="grid g2 game-grid"><article class="card"><div class="card-h"><h2>คำถาม</h2><span class="toolbar"><button class="btn sm ghost" data-act="newQ" data-id="who">${icon('plus','sm')} ใครมากกว่ากัน</button><button class="btn sm ghost" data-act="newQ" data-id="choice">${icon('plus','sm')} หลายตัวเลือก</button></span></div>
  ${qs.length?`<ol class="gq">${qs.map((q,i)=>`<li><span class="gq-n">${i+1}</span><div class="grow"><button type="button" class="trow-main" data-act="editQ" data-id="${esc(q.id)}"><span class="t">${esc(q.q)}</span><span class="s">${q.who?'ใครมากกว่ากัน':(q.choices||[]).length+' ตัวเลือก'} · ตอบ <b class="gq-a">${esc(q.who?'':(KEYS[q.answer]||'')+' ')}${esc(choiceLabel(q,num(q.answer)))}</b></span></button></div><span class="gq-mv"><button type="button" class="icon-btn" data-act="moveQ" data-id="${esc(q.id)}:-1" aria-label="เลื่อนขึ้น" ${i===0?'disabled':''}>${icon('up')}</button><button type="button" class="icon-btn" data-act="moveQ" data-id="${esc(q.id)}:1" aria-label="เลื่อนลง" ${i===qs.length-1?'disabled':''}>${icon('down')}</button></span></li>`).join('')}</ol>`:empty('game','ยังไม่มีคำถาม','เริ่มจากชุดตัวอย่าง 6 ข้อแล้วแก้ให้เป็นเรื่องของเรา หรือเพิ่มเองทีละข้อ',`<button class="btn primary" data-act="gameTemplate">ใช้ชุดคำถามตัวอย่าง</button>`)}
  <p class="help">แนะนำ 6–10 ข้อ เล่นจบใน 2 นาที คำตอบที่ถูกเก็บไว้ที่ระบบ แขกเห็นเฉลยทีละข้อหลังตอบข้อนั้นแล้วเท่านั้น และเปลี่ยนคำตอบไม่ได้</p></article>
