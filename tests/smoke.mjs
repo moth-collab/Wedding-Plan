@@ -1,7 +1,7 @@
 // Smoke test for OUR DAY. No dependencies: Node 22+ and a local Chrome or Edge.
 //
 //   node tests/smoke.mjs            all checks
-//   node tests/smoke.mjs app rsvp   only some groups (app, rsvp, game, team)
+//   node tests/smoke.mjs app rsvp   only some groups (app, venue, rsvp, game, team, desk)
 //   node tests/smoke.mjs app --w=360 only one width (360, 390, 1280), so parts can run side by side
 //
 // What it checks:
@@ -188,6 +188,12 @@ async function app(s, base) {
     await s.check(`app #${r}`);
   }
   // a few views behind buttons
+  await s.evaluate(`location.hash = '#budget'`); await sleep(400);
+  await s.evaluate(`document.querySelector('[data-act="budgetStart"]')?.click()`); await sleep(400);
+  if (!(await s.evaluate(`document.querySelectorAll('.bs-list li').length === 13 && !document.getElementById('bsSave').disabled`))) fail('app budget starter', 'did not open with 13 categories');
+  await s.check('app budget starter');
+  await s.evaluate(`document.getElementById('bsSave')?.click()`); await sleep(500);
+  await s.check('app budget starter saved');
   await s.evaluate(`location.hash = '#guests'`); await sleep(400);
   await s.evaluate(`document.querySelector('[data-id="gview:seating"]')?.click()`); await sleep(400);
   await s.check('app #guests seating');
@@ -195,6 +201,51 @@ async function app(s, base) {
   await s.evaluate(`document.querySelector('[data-act="newGuest"]')?.click()`); await sleep(500);
   await s.check('app add-guest form');
   await s.evaluate(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+}
+
+// The 3D venue in the app's vendors view (demo mode): walks through every space and tries each playful part.
+// Run it alone with `node tests/smoke.mjs venue`. three.js comes from jsDelivr, so this group needs the internet.
+async function venue(s, base) {
+  const q = sel => `document.querySelector('.v3d ${sel}')`;
+  const until = async (expr, ms) => { for (let t = 0; t < ms; t += 150) { if (await s.evaluate(expr)) return true; await sleep(150); } return false; };
+  const click = async (where, sel) => { if (!(await s.evaluate(`(() => { const b = ${q(sel)}; if (!b || !b.offsetWidth) return false; b.click(); return true; })()`))) fail(where, 'cannot tap ' + sel); };
+  // a real tap: browsers only allow sound after one
+  const tap = async sel => { const [x, y] = await s.evaluate(`(r => [r.x + r.width / 2, r.y + r.height / 2])(${q(sel)}.getBoundingClientRect())`); for (const type of ['mousePressed', 'mouseReleased']) await s.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); };
+  // something is drawn: a screenshot of one flat colour packs far smaller than a scene
+  const drawn = async where => { const r = await s.evaluate(`(r => ({ x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height, scale: 1 }))(${q('.v3d-stage')}.getBoundingClientRect())`); const n = (await s.send('Page.captureScreenshot', { format: 'png', clip: r })).data.length; if (n < 60000) fail(where, 'the scene looks empty (picture of ' + n + ' bytes)'); };
+  await s.goto(base + '/index.html');
+  await s.evaluate(`document.querySelector('[data-act="startDemo"]')?.click()`); await sleep(700);
+  await s.evaluate(`location.hash = '#vendors'`); await until(`!!document.querySelector('.v3d')`, 5000);
+  await s.evaluate(`document.querySelector('.v3d')?.scrollIntoView()`);   // it only loads when it is near the screen
+  if (!(await until(`!!${q('canvas.on')}`, 25000))) return fail('3D venue', 'the scene never appeared');
+  await s.evaluate(`${q('.v3d-stage')}.scrollIntoView({ block: 'center' })`); await sleep(900);
+  await drawn('3D outside');
+  for (const m of ['dusk', 'night', 'day']) { await click('3D outside', `[data-v="${m}"]`); await sleep(250); }
+  await tap('[data-v="sound"]');
+  if (!(await until(`${q('[data-v="sound"]')}.classList.contains('on')`, 1500))) fail('3D sound', 'the sound button did not turn on');
+  await click('3D outside', '[data-v="magic"]'); await sleep(1500);
+  await s.check('3D outside');
+  for (const z of ['garden', 'hall', 'ballad', 'rooftop', 'moonlight']) {
+    const where = '3D ' + z;
+    await click(where, `.v3d-chip[data-z="${z}"]`); await sleep(150);
+    if (z === 'garden') await click(where, '[data-v="enter"]');
+    if (!(await until(`document.querySelector('.v3d').dataset.inside === '1' && ${q(`.v3d-chip[data-z="${z}"]`)}.getAttribute('aria-pressed') === 'true'`, 6000))) fail(where, 'could not walk in');
+    await sleep(1600); await drawn(where);
+    await click(where, '[data-v="magic"]'); await sleep(900);
+    await s.check(where);
+  }
+  await click('3D photo', '[data-v="photo"]');
+  if (!(await until(`!!${q('.v3d-shot canvas, .v3d .v3d-shot img')}`, 6000))) fail('3D photo', 'no picture came out');
+  await click('3D photo', '.v3d-shot [data-v="shut"]');
+  await s.check('3D photo');
+  await click('3D full screen', '[data-v="full"]'); await sleep(400);
+  if (!(await s.evaluate(`!!document.querySelector('dialog.v3d-full[open]')`))) fail('3D full screen', 'did not open');
+  await s.check('3D full screen');
+  await click('3D full screen', '[data-v="full"]'); await sleep(200);
+  await click('3D tour', '[data-v="tour"]'); await sleep(900);
+  if (!(await s.evaluate(`${q('[data-v="tour"]')}.getAttribute('aria-pressed') === 'true'`))) fail('3D tour', 'did not start');
+  await s.evaluate(`location.hash = '#home'`); await sleep(500);   // leaving the page stops the tour, the sound and the drawing
+  await s.check('3D tour and leaving');
 }
 
 async function rsvp(s, base) {
@@ -269,7 +320,7 @@ let br;
 try {
   br = await launch();
   console.log(`Browser: ${path.basename(br.exe)} · site: ${base} · Supabase and Apps Script blocked`);
-  const groups = [['app', app], ['rsvp', rsvp], ['game', game], ['team', team], ['desk', desk]].filter(([g]) => want(g));
+  const groups = [['app', app], ['venue', venue], ['rsvp', rsvp], ['game', game], ['team', team], ['desk', desk]].filter(([g]) => want(g));
   for (const vp of VIEWPORTS) {
     for (const [g, fn] of groups) {
       const s = await session(br.port, base, vp);

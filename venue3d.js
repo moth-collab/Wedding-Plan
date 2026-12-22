@@ -40,7 +40,7 @@ const STR = {
     zones:'โซนในสถานที่', used:'ใช้ในงาน', sub:'ริมแม่น้ำเจ้าพระยา', facts:['ตึกโค้ง 3 ชั้น','เปิดรับวิวแม่น้ำ'], sim:'ภาพจำลอง ไม่ใช่ผังหรือการตกแต่งจริง',
     usedIntro: u => `งานของเราใช้ ${u} เลือกโซนแล้วกด “เข้าไปเดินชม” เพื่อดูในมุมสายตาจริง`, noUse:'เลือกโซนบนภาพหรือด้านล่าง แล้วกด “เข้าไปเดินชม” เพื่อเดินดูในห้อง',
     ourDay:'ในงานของเรา', fail:'อุปกรณ์นี้แสดงภาพสามมิติไม่ได้', fail2:'ดูรายละเอียดแต่ละโซนได้จากปุ่มด้านล่าง',
-    enter:'เข้าไปเดินชม', walk:'เดินชมสถานที่', exit:'กลับไปด้านนอก', full:'เต็มจอ', unfull:'ออกจากเต็มจอ', photo:'ถ่ายรูปมุมนี้', tour:'พาเดินชม', stop:'หยุดพาชม',
+    enter:'เข้าไปเดินชม', walk:'เดินชมสถานที่', exit:'กลับไปด้านนอก', full:'เต็มจอ', unfull:'ออกจากเต็มจอ', photo:'ถ่ายรูปมุมนี้', tour:'พาเดินชม', stop:'หยุดพาชม', snd:'เปิดเสียง', sndOff:'ปิดเสียง', sndOn:'เปิดเสียงแล้ว ลองกดปุ่มสีทองดู',
     magic:{out:'จุดพลุ', garden:'โปรยกลีบกุหลาบ', hall:'เพลงแรกของเรา', ballad:'ดูพลุริมน้ำ', rooftop:'ปล่อยโคมลอย', moonlight:'จุดเทียนทั้งห้อง'},
     cat: n => `ตามหาแมวส้ม เจอแล้ว ${n} จาก 5`, catHint:'แมวส้มแอบอยู่ห้องละที่ เจอแล้วแตะตัวแมวได้เลย', catGot: n => `เจอแมวส้มแล้ว ${n} จาก 5`, catAll:'เจอครบทุกห้องแล้ว เก่งมาก!', catOld:'ตัวนี้เจอแล้ว ลองหาห้องอื่นดู', coupleTap:'ขอบคุณที่มาร่วมงานของเรานะ',
     save:'บันทึกรูป', share:'แชร์รูป', again:'ถ่ายใหม่', close:'ปิด', shot:'รูปจากสถานที่จำลอง', at:'ที่', saved:'บันทึกรูปแล้ว', tourEnd:'ชมครบทุกโซนแล้ว',
@@ -51,7 +51,7 @@ const STR = {
     zones:'Venue spaces', used:'our day', sub:'On the Chao Phraya', facts:['Curved 3-storey building','River views'], sim:'An illustration, not the real floor plan or decoration',
     usedIntro: u => `Our day uses ${u}. Pick a space, then “Walk inside” to see it at eye level.`, noUse:'Pick a space on the model or below, then “Walk inside” to look around.',
     ourDay:'On our day', fail:'This device can’t show the 3D view', fail2:'Tap the spaces below for details.',
-    enter:'Walk inside', walk:'Step inside', exit:'Back outside', full:'Full screen', unfull:'Leave full screen', photo:'Take a photo here', tour:'Show me around', stop:'Stop the tour',
+    enter:'Walk inside', walk:'Step inside', exit:'Back outside', full:'Full screen', unfull:'Leave full screen', photo:'Take a photo here', tour:'Show me around', stop:'Stop the tour', snd:'Turn sound on', sndOff:'Turn sound off', sndOn:'Sound is on. Try the gold button',
     magic:{out:'Light the fireworks', garden:'Shower of petals', hall:'Our first dance', ballad:'Riverside fireworks', rooftop:'Release the lanterns', moonlight:'Light the candles'},
     cat: n => `Find the orange cat: ${n} of 5 found`, catHint:'The orange cat hides once in every space. Tap it when you spot it.', catGot: n => `You found the cat: ${n} of 5`, catAll:'You found it in every space. Well done!', catOld:'You already found this one. Try another space.', coupleTap:'Thank you for being part of our day',
     save:'Save photo', share:'Share photo', again:'Retake', close:'Close', shot:'A photo from the 3D venue', at:'at', saved:'Photo saved', tourEnd:'That’s every space',
@@ -115,6 +115,8 @@ const CSS = `
 .v3d-acts{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;gap:8px;align-items:center;pointer-events:none}
 .v3d-act{pointer-events:auto;font:inherit;font-size:.86rem;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;min-width:46px;padding:8px 13px;border:none;border-radius:999px;background:var(--v3d-glass);color:#39252A;cursor:pointer;box-shadow:0 8px 20px -10px rgba(60,20,28,.6);transition:background .2s,color .2s,transform .2s}
 .v3d-act:hover{background:#FFFDFC}
+@media (max-width:360px){.v3d-acts{gap:6px}.v3d-act{min-width:44px;padding:8px 10px}.v3d-act.main{gap:5px;padding:8px 10px 8px 8px}}
+.v3d-act.on{color:#7D2638;box-shadow:inset 0 0 0 1.5px #C7A46A,0 8px 18px -10px rgba(60,20,28,.55)}
 .v3d-act.main{padding:8px 17px 8px 14px;border:1px solid rgba(199,164,106,.8)}
 .v3d-act.main svg{color:#9A7434}
 .v3d-act.main.go{background:#7D2638;color:#FFF8F4}
@@ -200,6 +202,7 @@ const ICO = {
   back: '<path d="M14.5 6 8.5 12l6 6"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
   full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', unfull: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
   cam: '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.5-2.2h5.6L16.300 7h2.200A1.500 1.500 0 0 1 20 8.500v9A1.500 1.500 0 0 1 18.500 19h-13A1.500 1.500 0 0 1 4 17.500z"/><circle cx="12" cy="12.800" r="3.400"/>',
+  mute: '<path d="M4.500 9.500v5h3l4 3.500v-12l-4 3.500z"/><path d="M15.500 9.500l5 5M20.500 9.500l-5 5"/>', snd: '<path d="M4.500 9.500v5h3l4 3.500v-12l-4 3.500z"/><path d="M15 9.300a4 4 0 0 1 0 5.400M17.600 6.800a7.500 7.500 0 0 1 0 10.400"/>',
   play: '<path d="M8 5.500v13l10.500-6.500z"/>', stop: '<path d="M7 7h10v10H7z"/>',
   spark: '<path d="M11 4c.8 4.700 2.300 6.200 7 7-4.700.8-6.200 2.300-7 7-.8-4.700-2.300-6.200-7-7 4.700-.8 6.200-2.300 7-7zM18.500 15.500c.3 1.800.9 2.400 2.500 2.700-1.600.3-2.200.9-2.500 2.700-.3-1.800-.9-2.400-2.500-2.700 1.600-.3 2.200-.9 2.500-2.700z"/>',
   save: '<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/>',
@@ -231,7 +234,7 @@ export function createVenue(opts = {}) {
     <div class="v3d-labels"></div>
     <div class="v3d-tools"><span class="v3d-seg" role="group" aria-label="${L.time}">${[['day','sun'],['dusk','dusk'],['night','moon']].map(([m, i]) => `<button type="button" data-v="${m}" aria-label="${L[m]}" aria-pressed="${mode===m}">${svg(i)}<span>${L[m]}</span></button>`).join('')}</span>
       <span class="v3d-col"><button type="button" data-v="full" aria-label="${L.full}" title="${L.full}">${svg('full')}</button><button type="button" data-v="in" aria-label="${L.zin}" title="${L.zin}">${svg('plus')}</button><button type="button" data-v="out" aria-label="${L.zout}" title="${L.zout}">${svg('minus')}</button><button type="button" data-v="reset" aria-label="${L.reset}" title="${L.reset}">${svg('reset')}</button></span></div>
-    <div class="v3d-acts" hidden><button type="button" class="v3d-act main" data-v="magic" ${reduce ? 'hidden' : ''}></button><button type="button" class="v3d-act" data-v="photo" aria-label="${L.photo}" title="${L.photo}">${svg('cam')}</button><button type="button" class="v3d-act" data-v="tour" aria-label="${L.tour}" title="${L.tour}" aria-pressed="false">${svg('play')}</button></div>
+    <div class="v3d-acts" hidden><button type="button" class="v3d-act main" data-v="magic" ${reduce ? 'hidden' : ''}></button><button type="button" class="v3d-act" data-v="photo" aria-label="${L.photo}" title="${L.photo}">${svg('cam')}</button><button type="button" class="v3d-act" data-v="tour" aria-label="${L.tour}" title="${L.tour}" aria-pressed="false">${svg('play')}</button>${window.AudioContext || window.webkitAudioContext ? `<button type="button" class="v3d-act" data-v="sound" aria-label="${L.snd}" title="${L.snd}">${svg('mute')}</button>` : ''}</div>
     <p class="v3d-note" role="status"></p>
     <div class="v3d-veil" aria-hidden="true"></div>
     <button type="button" class="v3d-enter" data-v="enter" hidden></button>
@@ -273,11 +276,11 @@ export function createVenue(opts = {}) {
   const found = new Set((() => { try { return JSON.parse(localStorage.getItem(CATKEY) || '[]').filter(k => ZONE_ORDER.includes(k)); } catch (e) { return []; } })());
   function catChip() { catBtn.hidden = !E || !(inside || found.size); catBtn.innerHTML = `${svg('paw')}<span aria-hidden="true">${found.size}/5</span>`; catBtn.setAttribute('aria-label', L.cat(found.size)); catBtn.title = L.cat(found.size); }
   function gotCat() {
-    if (!inside) return;
+    if (!inside) return; sfx('meow');
     if (found.has(inside)) { note(found.size === 5 ? L.catAll : L.catOld, 1); return; }
     found.add(inside); try { localStorage.setItem(CATKEY, JSON.stringify([...found])); } catch (e) {}
     catChip(); catBtn.classList.remove('got'); void catBtn.offsetWidth; catBtn.classList.add('got');
-    note(found.size === 5 ? L.catAll : L.catGot(found.size), 1); if (E && found.size === 5) E.petals(90);
+    note(found.size === 5 ? L.catAll : L.catGot(found.size), 1); if (E && found.size === 5) { E.petals(90); setTimeout(() => sfx('petals'), 500); }
   }
 
   function syncUI(quiet) {
@@ -297,8 +300,8 @@ export function createVenue(opts = {}) {
     const c = zonesEl.querySelector(`[data-z="${sel}"]`); if (c) zonesEl.scrollTo({left: c.offsetLeft - (zonesEl.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth'});
     renderInfo();
   }
-  function goIn(k) { if (!E || !zones[k]) return; inside = k; if (sel !== k) { sel = k; mark(); } E.enterRoom(k); syncUI(); if (opts.onSelect) opts.onSelect(sel); }
-  function goOut(k) { if (!E || !inside) return; inside = null; E.exitRoom(k || sel || 'overview'); syncUI(); }
+  function goIn(k) { if (!E || !zones[k]) return; inside = k; dance(false); if (sel !== k) { sel = k; mark(); } E.enterRoom(k); syncUI(); if (opts.onSelect) opts.onSelect(sel); }
+  function goOut(k) { if (!E || !inside) return; inside = null; dance(false); E.exitRoom(k || sel || 'overview'); syncUI(); }
   function select(k) {
     if (inside) {   // inside a room: another zone walks you there, the same one takes you back out
       if (k && zones[k] && k !== inside) goIn(k);
@@ -312,12 +315,26 @@ export function createVenue(opts = {}) {
     if (opts.onSelect) opts.onSelect(sel);
   }
 
+  /* --- sound: off until the guest taps the button; the code for it loads then --- */
+  let snd = null, sndCtx = null, dancing = false;
+  const sfx = (n, arg) => { if (snd) snd.play(n, arg); };
+  const dance = on => { dancing = on; if (snd) snd.dance(on); };
+  function setSound(on) {
+    const b = $f('[data-v="sound"]'); if (!b || on === !!sndCtx) return;
+    if (on) {
+      const ctx = sndCtx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume().catch(() => {});   // made inside the tap, or the browser keeps it silent
+      import('./venue3d-sound.js').then(m => { if (sndCtx !== ctx) return; snd = m.createSound(ctx, {songOn: opts.songOn}); snd.play('chime'); if (dancing) snd.dance(true); if (!visible) snd.sleep(true); }).catch(e => { console.warn('venue3d sound:', e); if (sndCtx === ctx) setSound(false); });
+      note(L.sndOn, 1);
+    } else { const c = sndCtx; sndCtx = null; if (snd) snd.stop(); else c.close().catch(() => {}); snd = null; }
+    b.innerHTML = svg(on ? 'snd' : 'mute'); b.classList.toggle('on', on); b.setAttribute('aria-label', on ? L.sndOff : L.snd); b.title = on ? L.sndOff : L.snd;
+  }
+
   /* --- one bit of magic per space --- */
   function magic() {
     if (!E) return;
-    if (inside === 'garden') E.petals(130);
-    else if (inside === 'hall' || inside === 'moonlight') { const on = E.show(); if (on && inside === 'moonlight' && mode !== 'night') setMode('night'); magicBtn.classList.toggle('go', on); return; }
-    else { if (mode !== 'night') setMode('night'); if (inside === 'rooftop') E.lanterns(); else E.fireworks(); }
+    if (inside === 'garden') { E.petals(130); sfx('petals'); }
+    else if (inside === 'hall' || inside === 'moonlight') { const on = E.show(); if (inside === 'hall') dance(on); else if (on) sfx('candles'); if (on && inside === 'moonlight' && mode !== 'night') setMode('night'); magicBtn.classList.toggle('go', on); return; }
+    else { if (mode !== 'night') setMode('night'); if (inside === 'rooftop') { E.lanterns(); sfx('lanterns'); } else E.fireworks(); }
     magicBtn.classList.add('go'); setTimeout(() => magicBtn.classList.remove('go'), inside === 'garden' ? 5000 : 12500);
   }
 
@@ -343,7 +360,7 @@ export function createVenue(opts = {}) {
   const pic = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
   async function photo() {
     if (!E || shotEl) return; stopTour();
-    const view = E.capture(), fl = $f('.v3d-flash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on');
+    const view = E.capture(), fl = $f('.v3d-flash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); sfx('shutter');
     const W = 1080, H = 1350, m = 54, pw = W - m * 2, ph = 1010, c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d'), [seal, br] = await Promise.all([pic(ART('seal-wm.webp')), pic(ART('roses-red-br-s.webp'))]);
     try { await Promise.all(['64px Allura', '64px Charm', '30px "Cormorant Garamond"', '30px Trirong'].map(f => document.fonts.load(f, 'Aก'))); } catch (e) {}
@@ -405,6 +422,7 @@ export function createVenue(opts = {}) {
     else if (a === 'exit') { stopTour(); goOut(); }
     else if (a === 'full') setFull(!dlg);
     else if (a === 'magic') magic();
+    else if (a === 'sound') setSound(!sndCtx);
     else if (a === 'photo') photo();
     else if (a === 'cat') note(found.size === 5 ? L.catAll : L.catHint, 1);
     else if (a === 'tour') { if (tourId) stopTour(); else if (E) startTour(); }
@@ -441,7 +459,7 @@ export function createVenue(opts = {}) {
       const T = await import(THREE_URL);
       await Promise.race([Promise.all(['62px Allura', '62px Charm', '30px "Cormorant Garamond"'].map(f => document.fonts.load(f, 'Aก'))).catch(() => {}), wait(1500)]);
       if (destroyed) return;
-      E = buildEngine(T, stage, labelBtns, {mode, reduce, en, L, names, onCat: gotCat, onCouple: () => note(L.coupleTap, 1), onTouch: stopTour, onShowEnd: () => magicBtn.classList.remove('go')});
+      E = buildEngine(T, stage, labelBtns, {mode, reduce, en, L, names, onCat: gotCat, onCouple: () => { note(L.coupleTap, 1); sfx('hearts'); }, onTouch: stopTour, onShowEnd: () => { magicBtn.classList.remove('go'); dance(false); }, sfx});
       const w = $f('.v3d-wait'); w.classList.add('bye'); setTimeout(() => w.remove(), 800);
       if (sel) E.flyTo(sel);
       syncUI(); seg();
@@ -456,21 +474,21 @@ export function createVenue(opts = {}) {
   const onVis = () => { if (document.hidden) stop(); else if (visible) loop(); };
   document.addEventListener('visibilitychange', onVis);
   function loop() {
-    if (raf || !E || destroyed || document.hidden) return;
+    if (raf || !E || destroyed || document.hidden) return; if (snd) snd.sleep(false);
     const tick = t => { raf = 0; if (!visible || destroyed) return; E.frame(t); raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
   }
-  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; if (snd) snd.sleep(true); }
 
   return {
     el,
-    focus(k) { if (zones[k]) { stopTour(); if (inside) { inside = null; if (E) E.exitRoom(k); syncUI(); } sel = null; select(k); } },
+    focus(k) { if (zones[k]) { stopTour(); if (inside) { inside = null; dance(false); if (E) E.exitRoom(k); syncUI(); } sel = null; select(k); } },
     enter(k) { if (zones[k]) goIn(k); },
     setMode,
     pose(yaw, x, z, pitch) { if (E) E.pose(yaw, x, z, pitch); },   // stand somewhere exactly (used by the screenshot tests)
     attached() { watch(); if (dlg && !dlg.matches(':modal')) { if (dlg.open) dlg.close(); dlg.showModal(); } },   // call after moving v.el to a new parent
     paused() { visible = false; stopTour(); if (dlg) setFull(false); stop(); },   // call when the host has taken v.el off the page
-    destroy() { destroyed = true; stopTour(); if (dlg) setFull(false); stop(); io.disconnect(); segRO.disconnect(); clearTimeout(noteT); document.removeEventListener('visibilitychange', onVis); if (E) E.dispose(); el.remove(); }
+    destroy() { destroyed = true; stopTour(); setSound(false); if (dlg) setFull(false); stop(); io.disconnect(); segRO.disconnect(); clearTimeout(noteT); document.removeEventListener('visibilitychange', onVis); if (E) E.dispose(); el.remove(); }
   };
 }
 
@@ -854,7 +872,7 @@ function buildEngine(T, stage, labelBtns, o) {
     if (o.reduce) return; const now = performance.now(); if (queue.length > 12) return; if (!room) flyTo('show');
     const r = room && room.fw; for (let i = 0; i < 13; i++) later((room ? 300 : 1300) + i * 850 + Math.random() * 300, () => {
       const p = r ? V3((Math.random() - .5) * r.w, lerp(r.y[0], r.y[1], Math.random()), r.z) : V3((Math.random() - .5) * (W < H ? 34 : 70), 30 + Math.random() * 14, 40 + Math.random() * 14), c = room ? rcam : camera, d = c.position.clone().sub(p); d.y = 0; d.normalize();
-      const rise = fw.burst(performance.now() / 1000, p, d, r ? r.R : 13 + Math.random() * 4); later(rise * 1000, () => { flash = 1; }); });
+      const rise = fw.burst(performance.now() / 1000, p, d, r ? r.R : 13 + Math.random() * 4); o.sfx('rise', rise); later(rise * 1000, () => { flash = 1; o.sfx('boom'); }); });
     if (!room) later(15500, () => { if (!room && !ptrs.size) flyTo(selected || 'overview'); });
   }
   function showerAt() { if (room) return {x: look.x - Math.sin(look.yaw) * 2.6, z: look.z - Math.cos(look.yaw) * 2.6, y: room.inside ? 3.4 : 4.6, r: 4}; return {x: 0, z: 0, y: 12, r: 10}; }
