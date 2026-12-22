@@ -463,6 +463,17 @@ button,a,input,select,textarea,label,summary{-webkit-tap-highlight-color:transpa
 .qg.here{grid-column:1/-1;border-color:var(--sage);background:var(--sage-soft,var(--surface-2));color:var(--sage-ink,var(--ink))}
 .nw{white-space:nowrap}
 @media(pointer:coarse){.btn.sm{min-height:40px}}
+/* touch screens: small controls keep their look but get a hit area of at least 44 × 44 px (an invisible, centred
+   ::after, only on the sides where the control itself is smaller) */
+@media(pointer:coarse){
+:where(.check,.icon-btn,button.rd-mark,.paybtn,.zlink,.seg button,.fchip,.vote,.btn.sm,.dh-exit,.quick .btn,.toast.undo button,.val a){position:relative}
+:where(.check,.icon-btn,button.rd-mark,.paybtn,.zlink,.seg button,.fchip,.vote,.btn.sm,.dh-exit,.quick .btn,.toast.undo button,.val a)::after{content:"";position:absolute;inset:min(0px,calc(50% - 22px))}
+/* controls packed side by side or in rows reach only halfway into the gap, never onto the next one */
+.gq-mv .icon-btn::after{left:0;right:0}
+.pay-tabs button::after{top:-1px;bottom:-1px}
+}
+/* phones: the undo toast takes taps, so it stops short of the floating + button instead of covering it */
+@media (max-width:880px){body:has(#fab:not([hidden])):not(.fab-away):not(.modal-open) .toast.undo{margin-right:64px}}
 @media(max-width:640px){.gstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gstats .card{padding:12px 14px}.gstats .eyebrow{font-size:.74rem;line-height:1.4}.gstats .fig .val{font-size:1.25rem}.gstats .fig .lbl{font-size:.76rem;line-height:1.4}}
 .qg:active{background:var(--sage-soft)}
 .qg .ic{color:var(--sage-ink)}
@@ -485,6 +496,10 @@ body.modal-open #toasts{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px)
 .toast.bad{background:var(--bad);color:var(--on-accent)}
 .toast.celebrate{background:var(--surface);color:var(--ink);border:1px solid var(--champ)}
 .toast.celebrate b{font-family:var(--f-display);font-size:1.1rem;display:block}
+.toast.undo{pointer-events:auto;display:flex;align-items:center;gap:14px;padding-top:8px;padding-bottom:8px;padding-right:8px}
+.toast.undo button{margin-left:auto;flex:none;font:inherit;font-weight:600;color:inherit;background:color-mix(in srgb,currentColor 14%,transparent);border:0;border-radius:999px;padding:6px 16px;min-height:36px;cursor:pointer}
+.toast.undo button:hover{background:color-mix(in srgb,currentColor 24%,transparent)}
+.toast.undo button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .petal{position:absolute;top:-10px;width:8px;height:8px;border-radius:50% 0;background:var(--champ);opacity:.7;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(90px) rotate(200deg);opacity:0}}
 
@@ -1230,11 +1245,17 @@ const PEND=new Map();let pendWs=null,flushing=null;
 const pendKey=()=>'ourday-pend-'+(S.ws||'');
 function pendSave(){try{if(PEND.size)localStorage.setItem(pendKey(),JSON.stringify([...PEND.values()]));else localStorage.removeItem(pendKey())}catch(e){}netPill()}
 function pendLoad(){if(pendWs===S.ws)return;pendWs=S.ws;PEND.clear();try{(JSON.parse(localStorage.getItem(pendKey())||'[]')||[]).forEach(op=>{if(op&&op.key&&op.ws===S.ws)PEND.set(op.key,op)})}catch(e){}netPill()}
-function applyPend(){PEND.forEach(op=>{if(op.t==='put'&&S.data[op.col]){const d=clone(op.data);d.id=op.id;S.data[op.col].set(op.id,d)}else if(op.t==='del'&&S.data[op.col])S.data[op.col].delete(op.id);else if(op.t==='settings')S.settings=clone(op.data)})}
+/* settings go to the server key by key (RPC settings_patch merges them there), so two phones never undo each other's
+   edits to other keys. A null value removes the key. Ops with t:'settings' were queued by the app before this change. */
+function setPatch(cur,p){const o=Object.assign({},cur||{});Object.keys(p||{}).forEach(k=>{const v=p[k];if(v==null)delete o[k];else o[k]=v});return o}
+function applyPend(){PEND.forEach(op=>{if(op.t==='put'&&S.data[op.col]){const d=clone(op.data);d.id=op.id;S.data[op.col].set(op.id,d)}else if(op.t==='del'&&S.data[op.col])S.data[op.col].delete(op.id);else if(op.t==='sp'||op.t==='settings')S.settings=setPatch(S.settings,clone(op.data))})}
 const isNetErr=e=>{const m=String((e&&(e.message||e.details||e.code||e.name))||e||'');return navigator.onLine===false||/fetch|network|load failed|timed? ?out|NetworkError|ECONN|50[234]/i.test(m)};
 const isAuthErr=e=>/JWT|token|PGRST30/i.test(String((e&&(e.message||e.code))||''));
-function runOp(op){const sb=Store.sb;if(op.t==='put')return sb.from('records').upsert({workspace_id:op.ws,col:op.col,id:op.id,data:op.data}).then(chk);if(op.t==='del')return sb.from('records').delete().match({workspace_id:op.ws,col:op.col,id:op.id}).then(chk);return sb.from('workspaces').update({settings:op.data}).eq('id',op.ws).then(chk)}
-function sendOp(op){PEND.set(op.key,op);pendSave();return enqueue(op.key,()=>runOp(op).then(()=>{if(PEND.get(op.key)===op){PEND.delete(op.key);pendSave()}setOnline(true)},e=>{if(isNetErr(e)||isAuthErr(e)){setOnline(false);return}if(PEND.get(op.key)===op){PEND.delete(op.key);pendSave()}throw e}))}
+function runOp(op){const sb=Store.sb;if(op.t==='put')return sb.from('records').upsert({workspace_id:op.ws,col:op.col,id:op.id,data:op.data}).then(chk);if(op.t==='del')return sb.from('records').delete().match({workspace_id:op.ws,col:op.col,id:op.id}).then(chk);const set={},del=[];Object.keys(op.data||{}).forEach(k=>{const v=op.data[k];if(v==null)del.push(k);else set[k]=v});if(!del.length&&!Object.keys(set).length)return Promise.resolve();return sb.rpc('settings_patch',{p_ws:op.ws,p_set:set,p_del:del}).then(chk)}
+// a settings change has landed: the newer one still waiting drops the keys that hold the same value, so it does not send
+// them again (and cannot undo an edit the other phone made in between)
+function sentKeys(cur,op){let ch=0;Object.keys(op.data||{}).forEach(k=>{if(Object.prototype.hasOwnProperty.call(cur.data,k)&&JSON.stringify(cur.data[k])===JSON.stringify(op.data[k])){delete cur.data[k];ch=1}});if(ch)pendSave()}
+function sendOp(op){PEND.set(op.key,op);pendSave();return enqueue(op.key,()=>runOp(op).then(()=>{const cur=PEND.get(op.key);if(cur===op){PEND.delete(op.key);pendSave()}else if(cur&&cur.t==='sp'&&op.t!=='put'&&op.t!=='del')sentKeys(cur,op);setOnline(true)},e=>{if(isNetErr(e)||isAuthErr(e)){setOnline(false);return}if(PEND.get(op.key)===op){PEND.delete(op.key);pendSave()}throw e}))}
 function flushPend(){if(!Store.sb||!S.ws||!PEND.size)return Promise.resolve();if(flushing)return flushing;flushing=(async()=>{try{await Store.sb.auth.getSession()}catch(e){}await Promise.all([...PEND.values()].map(sendOp))})().finally(()=>{flushing=null});return flushing}
 function setOnline(ok){if(S.offline===!ok)return;S.offline=!ok;if(!ok)toast('ออฟไลน์อยู่ ข้อมูลที่แก้จะบันทึกให้อัตโนมัติเมื่อกลับมามีสัญญาณ');netPill();if(ok&&PEND.size)flushPend()}
 function netPill(){let el=document.getElementById('netpill');const n=PEND.size;const show=S.mode==='live'&&(S.offline||n);if(!show){if(el)el.hidden=true;return}if(!el){el=document.createElement('div');el.id='netpill';el.setAttribute('role','status');document.body.appendChild(el)}el.hidden=false;el.className=S.offline?'off':'';
@@ -1252,10 +1273,20 @@ window.addEventListener('online',()=>{if(S.mode!=='live')return;flushPend().then
 window.addEventListener('offline',()=>{if(S.mode==='live')setOnline(false)});
 setInterval(()=>{if(S.mode==='live'&&PEND.size&&navigator.onLine!==false)flushPend()},20000);
 const Store={sb:null,
- put(col,o){if(!guard())return false;const now=new Date().toISOString();o.updatedAt=now;if(!o.createdAt)o.createdAt=now;S.data[col].set(o.id,o);schedule();if(this.sb&&S.ws)sendOp({key:col+'/'+o.id,t:'put',ws:S.ws,col,id:o.id,data:clone(o)});return true},
- del(col,id){if(!guard())return false;S.data[col].delete(id);schedule();if(this.sb&&S.ws)sendOp({key:col+'/'+id,t:'del',ws:S.ws,col,id});return true},
- settings(patch){if(!guard())return false;S.settings=Object.assign({},S.settings||{},patch);schedule();if(this.sb&&S.ws)sendOp({key:'settings',t:'settings',ws:S.ws,data:clone(S.settings)});return true}
+ put(col,o){if(!guard())return false;undoNote(col,o.id);const now=new Date().toISOString();o.updatedAt=now;if(!o.createdAt)o.createdAt=now;S.data[col].set(o.id,o);schedule();if(this.sb&&S.ws)sendOp({key:col+'/'+o.id,t:'put',ws:S.ws,col,id:o.id,data:clone(o)});return true},
+ del(col,id){if(!guard())return false;undoNote(col,id);S.data[col].delete(id);schedule();if(this.sb&&S.ws)sendOp({key:col+'/'+id,t:'del',ws:S.ws,col,id});return true},
+ settings(patch){if(!guard())return false;const p={};Object.keys(patch||{}).forEach(k=>{p[k]=patch[k]===undefined?null:patch[k]});undoNote('settings',p);S.settings=setPatch(S.settings,p);schedule();if(this.sb&&S.ws){const pv=PEND.get('settings'),base=pv&&pv.ws===S.ws&&pv.t!=='put'&&pv.t!=='del'?pv.data:{};sendOp({key:'settings',t:'sp',ws:S.ws,data:clone(Object.assign({},base,p))})}return true}
 };
+/* ---- undo: a delete made from a form or a confirm box can be taken back for a few seconds ("เลิกทำ" on its toast, or
+   Ctrl/Cmd+Z). The data is copied when the action starts and every record and settings key it touches is noted; files
+   it would remove wait until the chance to undo has passed. ---- */
+let UNDO=null,undoOpen=null;
+function undoNote(col,id){if(!UNDO)return;if(col==='settings')Object.keys(id).forEach(k=>UNDO.setKeys.add(k));else UNDO.keys.add(col+'/'+id)}
+function undoLater(f){if(UNDO)UNDO.later.push(f);else f()}
+function undoable(fn){if(UNDO)return fn();const data={};COLS.forEach(c=>{data[c]=new Map();(S.data[c]||new Map()).forEach((v,k)=>data[c].set(k,clone(v)))});const u=UNDO={keys:new Set(),setKeys:new Set(),later:[],toast:null,data,set:clone(S.settings)};let r;try{r=fn()}finally{UNDO=null}if(u.keys.size||u.setKeys.size)offerUndo(u);else u.later.forEach(f=>f());return r}
+function offerUndo(u){if(undoOpen)undoOpen();const el=u.toast&&u.toast.isConnected?u.toast:toast('ลบแล้ว');el.classList.add('undo');const b=document.createElement('button');b.type='button';b.textContent='เลิกทำ';el.appendChild(b);let done=false;const fin=run=>{if(done)return;done=true;clearTimeout(el._t);el.remove();if(undoOpen===fin)undoOpen=null;if(run===true)undoRun(u);else u.later.forEach(f=>{try{f()}catch(e){}})};clearTimeout(el._t);el._t=setTimeout(fin,8000);b.onclick=()=>fin(true);undoOpen=fin}
+function undoRun(u){let wd=false;u.keys.forEach(key=>{const i=key.indexOf('/'),col=key.slice(0,i),id=key.slice(i+1),b=u.data[col]&&u.data[col].get(id);if(col==='wday')wd=true;if(b)Store.put(col,clone(b));else if(S.data[col]&&S.data[col].has(id))Store.del(col,id)});if(u.setKeys.size){const p={};u.setKeys.forEach(k=>{p[k]=Object.prototype.hasOwnProperty.call(u.set,k)?u.set[k]:null});Store.settings(p)}if(wd)invCachePut();toast('เอากลับมาแล้ว')}
+document.addEventListener('keydown',e=>{if(!undoOpen||e.code!=='KeyZ'||!(e.ctrlKey||e.metaKey)||e.shiftKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();undoOpen(true)});
 function logAct(text,ref){if(!S.canWrite)return;const o={id:uid(),at:new Date().toISOString(),by:S.me||'',text,ref:ref||''};Store.put('activity',o);const acts=arr('activity');if(acts.length>300){acts.sort((a,b)=>(a.at||'').localeCompare(b.at||'')).slice(0,acts.length-300).forEach(a=>Store.del('activity',a.id))}}
 
 /* ================= identity ================= */
@@ -1946,7 +1977,7 @@ function openForm({title,fields,values={},onSave,onDelete,extraHtml='',mount,val
  const foot=`<div class="foot-left">${onDelete?`<button type="button" class="btn ghost danger" data-del>ลบ</button>`:''}</div><div class="foot-right"><button type="button" class="btn ghost" data-close>ยกเลิก</button><button type="submit" form="mform" class="btn primary">${saveLabel}</button></div>`;
  openModal({title,body,foot,wide,onMount(m){const form=m.querySelector('#mform');const ctx=mount?mount(m)||{}:{};
   form.addEventListener('submit',ev=>{ev.preventDefault();const {out,errs}=readForm(form,fields);if(validate)Object.assign(errs,validate(out,ctx)||{});showErrs(form,fields,errs);if(Object.keys(errs).length){if(errs._)toast(errs._,'bad');return}if(onSave(out,ctx)!==false)closeModal()});
-  const bindDel=()=>{const d=m.querySelector('[data-del]');if(!d)return;d.onclick=()=>{const fl=m.querySelector('.foot-left');fl.innerHTML=`<span class="confirm-inline">ลบถาวร?</span><button type="button" class="btn sm ghost" data-no>ไม่ลบ</button><button type="button" class="btn sm danger" data-yes>ลบ</button>`;fl.querySelector('[data-yes]').focus();fl.querySelector('[data-no]').onclick=()=>{fl.innerHTML='<button type="button" class="btn ghost danger" data-del>ลบ</button>';bindDel()};fl.querySelector('[data-yes]').onclick=()=>{onDelete(ctx);closeModal()}}};bindDel()}})}
+  const bindDel=()=>{const d=m.querySelector('[data-del]');if(!d)return;d.onclick=()=>{const fl=m.querySelector('.foot-left');fl.innerHTML=`<span class="confirm-inline">ลบถาวร?</span><button type="button" class="btn sm ghost" data-no>ไม่ลบ</button><button type="button" class="btn sm danger" data-yes>ลบ</button>`;fl.querySelector('[data-yes]').focus();fl.querySelector('[data-no]').onclick=()=>{fl.innerHTML='<button type="button" class="btn ghost danger" data-del>ลบ</button>';bindDel()};fl.querySelector('[data-yes]').onclick=()=>{undoable(()=>onDelete(ctx));closeModal()}}};bindDel()}})}
 function openConfirm(text,onYes,yesLabel='ลบ'){openModal({title:'ยืนยัน',body:`<p>${esc(text)}</p>`,foot:`<span></span><div class="foot-right"><button type="button" class="btn ghost" data-close>ยกเลิก</button><button type="button" class="btn danger" id="cyes">${esc(yesLabel)}</button></div>`,onMount(m){m.parentNode.querySelector('#cyes').onclick=()=>{onYes();closeModal()}}})}
 function attachHtml(label){return `<section class="subsec" data-attach><div class="attach-head"><span class="lbl">${label}</span>${S.assets?`<label class="btn ghost sm file-btn">${icon('clip','sm')} แนบไฟล์<input type="file" multiple hidden accept="image/*,application/pdf,.pdf,.txt,.csv"></label>`:''}</div><ul class="attach-list"></ul>${S.assets?'<p class="help">รูปภาพหรือ PDF ไม่เกิน 20MB ต่อไฟล์ เห็นได้เฉพาะคุณสองคน</p>':'<p class="help">แนบไฟล์ได้เมื่อใช้งานจริงหลังล็อกอิน</p>'}<p class="help attach-status" aria-live="polite"></p></section>`}
 const URLS=new Map();let urlQ=new Set(),urlT=0;
@@ -1957,8 +1988,8 @@ function mountAttach(m,initial){const box=m.querySelector('[data-attach]');const
  draw();if(list.length&&SB&&S.mode==='live')fetchUrls(list.map(a=>a.id)).then(draw);
  const inp=box.querySelector('input[type=file]');if(inp)inp.onchange=async()=>{const st=box.querySelector('.attach-status');for(const f of [...inp.files]){if(f.size>20*1024*1024){st.textContent=`${f.name} ใหญ่เกิน 20MB`;continue}st.textContent=`กำลังอัปโหลด ${f.name}…`;try{const r=await S.assets.upload(f);list.push({id:r.id,name:f.name.slice(0,120),type:r.contentType||f.type});await fetchUrls([r.id]);draw();st.textContent=`อัปโหลด ${f.name} แล้ว`}catch(e){st.textContent=`อัปโหลด ${f.name} ไม่สำเร็จ ลองไฟล์รูปหรือ PDF ที่เล็กลง`}}inp.value=''};
  return {get:()=>list,removed,add(it){list.push(it);draw()}}}
-function dropAssets(list){if(!S.assets)return;(list||[]).forEach(a=>{try{S.assets.delete(a.id).catch(()=>{})}catch(e){}})}
-function toast(msg,kind=''){const el=document.createElement('div');el.className='toast '+kind;el.textContent=msg;$('#toasts').appendChild(el);setTimeout(()=>el.remove(),kind==='bad'?5200:3200)}
+function dropAssets(list){const as=S.assets;if(!as)return;undoLater(()=>(list||[]).forEach(a=>{try{as.delete(a.id).catch(()=>{})}catch(e){}}))}
+function toast(msg,kind=''){const el=document.createElement('div');el.className='toast '+kind;el.textContent=msg;$('#toasts').appendChild(el);el._t=setTimeout(()=>el.remove(),kind==='bad'?5200:3200);if(UNDO&&kind!=='bad')UNDO.toast=el;return el}
 function celebrate(title,sub){const el=document.createElement('div');el.className='toast celebrate';el.innerHTML=`<b>${esc(title)}</b><span>${esc(sub)}</span>`+Array.from({length:8},(_,i)=>`<span class="petal" style="left:${8+i*11}%;animation-delay:${i*0.12}s"></span>`).join('');$('#toasts').appendChild(el);setTimeout(()=>el.remove(),4200)}
 let msInit=false;function checkMilestones(){if(!S.settings||!S.me)return;const ms=milestones().map(m=>m);let seen;try{seen=JSON.parse(store('ourday-ms-'+S.mode)||'null')}catch(e){seen=null}if(!seen){store('ourday-ms-'+S.mode,JSON.stringify(ms.map(m=>m.k)));return}const fresh=ms.filter(m=>!seen.includes(m.k));if(fresh.length){fresh.forEach(m=>celebrate(m.t,'หมุดหมายใหม่ของเราสองคน'));store('ourday-ms-'+S.mode,JSON.stringify([...seen,...fresh.map(m=>m.k)]))}}
 
@@ -2145,7 +2176,7 @@ const ACT={
  finalIdea(id){const x=S.data.ideas.get(id);if(!x)return;openForm({title:'ตัดสินใจเลือก “'+x.title+'”',fields:[{k:'reason',label:'ทำไมถึงเลือกอันนี้',type:'textarea',req:true,max:1000}],values:{},saveLabel:'ยืนยันการตัดสินใจ',onSave(o){const n=clone(x);n.final=true;n.reason=o.reason;n.finalAt=new Date().toISOString();if(!Store.put('ideas',n))return false;logAct(`ตัดสินใจเลือก “${n.title}”`);toast('บันทึกการตัดสินใจแล้ว')}})},
  unfinal(id){const x=S.data.ideas.get(id);if(!x)return;const n=clone(x);n.final=false;Store.put('ideas',n)},
  newPoll(){pollForm()},pollVote(v){const [id,i]=v.split(':');const x=S.data.polls.get(id);if(!x)return;const n=clone(x);n.votes=Object.assign({},n.votes,{[S.me]:i});if(Store.put('polls',n))logAct(`ตอบโพลล์ “${n.q}”`)},
- delPoll(id){const x=S.data.polls.get(id);if(x)openConfirm(`ลบโพลล์ “${x.q}”?`,()=>{Store.del('polls',id)&&toast('ลบโพลล์แล้ว')})},
+ delPoll(id){const x=S.data.polls.get(id);if(x)openConfirm(`ลบโพลล์ “${x.q}”?`,()=>undoable(()=>{Store.del('polls',id)&&toast('ลบโพลล์แล้ว')}))},
  newMemory(){memoryForm(null)},editMemory(id){memoryForm(id)},
  quest(k){const t=todayISO();const ws=weekStart(t);const id=ws+'_'+k;const q=QUESTS.find(x=>x.k===k);if(!q)return;if(S.data.quests.has(id)){toast('ภารกิจนี้รับแต้มไปแล้วสัปดาห์นี้');return}const pr=questProgress(q,t);if(pr&&pr.cur<pr.need){toast('ยังทำไม่ครบตามเงื่อนไข','bad');return}if(Store.put('quests',{id,week:ws,key:k,points:q.p,by:S.me,at:new Date().toISOString()})){logAct(`ทำภารกิจ “${q.t}” สำเร็จ +${q.p}`);celebrate(`+${q.p} แต้ม`,q.t)}},
  newWday(type){wdayForm(null,type)},editWday(id){wdayForm(id)},toggleWday(id){const x=S.data.wday.get(id);if(x){const n=clone(x);n.done=!n.done;Store.put('wday',n)}},
@@ -2394,14 +2425,14 @@ Object.assign(ACT,{
  venueZone(z){const go=()=>{const c=$('#venueCard');if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});if(VENUE&&z)VENUE.focus(z)};if(route()!=='vendors'){location.hash='#vendors';setTimeout(go,160)}else go()},
  viewPhoto(p){if(String(p).startsWith('demo:')){openModal({title:'รูปความทรงจำ',body:`<div class="wph demo d${esc(String(p).slice(5))} lightbox-demo">${sprigs()}</div><p class="help">รูปตัวอย่าง รูปจริงจากแขกจะแสดงขนาดเต็มที่นี่</p>`});return}const u=guestUrl(p);if(!u){toast('รูปยังโหลดไม่เสร็จ ลองอีกครั้ง','bad');return}openModal({title:'รูปความทรงจำ',wide:true,body:`<img class="lightbox" src="${esc(u)}" alt="รูปจากแขก"><div class="toolbar"><a class="btn sm ghost" href="${esc(u)}" target="_blank" rel="noopener">${icon('download','sm')} เปิดไฟล์เต็ม</a></div>`})},
  wishWall(id){const x=S.data.wishes.get(id);if(!x||x.wall!==true)return;const n=clone(x);n.hidden=!x.hidden;if(Store.put('wishes',n))toast(n.hidden?'ซ่อนจากจอแล้ว':'จะแสดงบนจอในวันงาน')},
- delWish(id){const x=S.data.wishes.get(id);if(!x)return;openConfirm(`ลบคำอวยพรของ “${x.name||'แขก'}” และรูปที่แนบมา? กู้คืนไม่ได้`,()=>{const ph=(x.photos||[]).filter(p=>!String(p).startsWith('demo:'));if(Store.del('wishes',id)){if(ph.length&&SB&&S.mode==='live')SB.storage.from('guest').remove(ph).catch(()=>{});toast('ลบแล้ว')}})},
+ delWish(id){const x=S.data.wishes.get(id);if(!x)return;openConfirm(`ลบคำอวยพรของ “${x.name||'แขก'}” และรูปที่แนบมา? กู้คืนไม่ได้`,()=>undoable(()=>{const ph=(x.photos||[]).filter(p=>!String(p).startsWith('demo:'));if(Store.del('wishes',id)){if(ph.length&&SB&&S.mode==='live')undoLater(()=>SB.storage.from('guest').remove(ph).catch(()=>{}));toast('ลบแล้ว')}}))},
  exportWishes(){saveFile('wishes-ourday.csv',toCSV([['เวลา','ชื่อ','ฝั่ง','คำอวยพร','จำนวนรูป'],...arr('wishes').sort((a,b)=>(a.at||'').localeCompare(b.at||'')).map(x=>[x.at?fmtTime(x.at):'',x.name||'',x.side==='A'?nameOf('A'):x.side==='B'?nameOf('B'):x.side==='both'?'ทั้งคู่':'',x.message||'',(x.photos||[]).length])]))},
  gameOpen(v){const open=v==='1';if(open&&!gameCfg().questions.length){toast('เพิ่มคำถามอย่างน้อย 1 ข้อก่อนเปิดเกม','bad');return}if(saveGame({open})){logAct(open?'เปิดเกมทายใจให้แขกเล่น':'ปิดเกมทายใจ');toast(open?'เปิดเกมแล้ว แขกเล่นได้ทันที':'ปิดเกมแล้ว')}},
  editGameMeta(){const g=gameCfg();openForm({title:'ชื่อเกมและรางวัล',fields:[{k:'title',label:'ชื่อเกม',req:true,max:60,full:true},{k:'prize',label:'รางวัล',max:140,full:true,ph:'เช่น บัตรกำนัลร้านอาหาร 3 รางวัล'}],values:g,onSave(o){saveGame({title:o.title,prize:o.prize})&&toast('บันทึกแล้ว')}})},
  newQ(t){questionForm(null,t)},editQ(id){questionForm(id)},
  moveQ(v){const [id,d]=v.split(':');const list=gameCfg().questions.slice();const i=list.findIndex(x=>x.id===id);const j=i+Number(d);if(i<0||j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];saveGame({questions:list})},
  gameTemplate(){saveGame({questions:GAME_TPL()})&&toast('ใส่ชุดคำถามตัวอย่างแล้ว แก้คำตอบให้เป็นของเราได้เลย')},
- delPlay(id){const x=S.data.plays.get(id);if(x)openConfirm(`ลบผลของ “${x.name}”? คนนี้จะเล่นใหม่ได้`,()=>{Store.del('plays',id)&&toast('ลบแล้ว')})},
+ delPlay(id){const x=S.data.plays.get(id);if(x)openConfirm(`ลบผลของ “${x.name}”? คนนี้จะเล่นใหม่ได้`,()=>undoable(()=>{Store.del('plays',id)&&toast('ลบแล้ว')}))},
  drawWinner(mode){const rk=ranked();if(!rk.length)return;const best=num(rk[0].score);const pool=mode==='top'?rk.filter(p=>num(p.score)===best):rk;const w=pool[pick(pool.length)];
   openModal({title:'ผู้โชคดี',body:`<div class="winner"><span class="winner-ic">${icon('trophy')}</span><b>${esc(w.name)}</b><span class="muted">${num(w.score)}/${num(w.total)} คะแนน · สุ่มจาก ${pool.length} คน${mode==='top'?' ที่ได้คะแนนสูงสุด':''}</span></div>`,foot:`<span></span><div class="foot-right"><button type="button" class="btn ghost" data-close>ปิด</button><button type="button" class="btn primary" data-act="drawWinner" data-id="${mode}">สุ่มอีกครั้ง</button></div>`});celebrate('ยินดีด้วย',w.name)},
  playGame(){const g=gameCfg();if(!g.questions.length){toast('เพิ่มคำถามอย่างน้อย 1 ข้อก่อนลองเล่น','bad');return}
@@ -2451,7 +2482,7 @@ function subscribe(){teardown();const ws=S.ws;chan=SB.channel('ws-'+ws)
  .on('postgres_changes',{event:'INSERT',schema:'public',table:'records',filter:'workspace_id=eq.'+ws},onRec)
  .on('postgres_changes',{event:'UPDATE',schema:'public',table:'records',filter:'workspace_id=eq.'+ws},onRec)
  .on('postgres_changes',{event:'DELETE',schema:'public',table:'records'},p=>{const o=p.old||{};if(o.workspace_id===ws&&S.data[o.col]){S.data[o.col].delete(o.id);schedule()}})
- .on('postgres_changes',{event:'UPDATE',schema:'public',table:'workspaces',filter:'id=eq.'+ws},p=>{const n=p.new||{};if(n.settings&&Object.keys(n.settings).length)S.settings=clone(n.settings);if(n.invite_code&&S.wsMeta)S.wsMeta.invite=n.invite_code;schedule()})
+ .on('postgres_changes',{event:'UPDATE',schema:'public',table:'workspaces',filter:'id=eq.'+ws},p=>{const n=p.new||{};if(n.settings&&Object.keys(n.settings).length){S.settings=clone(n.settings);const po=PEND.get('settings');if(po&&po.ws===ws&&po.t!=='put'&&po.t!=='del')S.settings=setPatch(S.settings,clone(po.data))}if(n.invite_code&&S.wsMeta)S.wsMeta.invite=n.invite_code;schedule()})
  .on('postgres_changes',{event:'*',schema:'public',table:'workspace_members',filter:'workspace_id=eq.'+ws},()=>{loadMembers().then(schedule)})
  .subscribe()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();return}if(S.mode==='live'&&hiddenAt&&Date.now()-hiddenAt>120000)loadWorkspace(true)});
