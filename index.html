@@ -2394,7 +2394,7 @@ function mountVenue(){const slot=document.getElementById('venue3d-slot');
  if(venueState)return;venueState='loading';
  import('./venue3d.js').then(m=>{const R=RC(),V=R.venue||{};const sc=inviteSched();const usage=Object.assign({},V.zones||{});
   if(sc.sample&&!Object.values(usage).some(Boolean))Object.assign(usage,{garden:'ค็อกเทลต้อนรับและพิธีแลกแหวน (ตัวอย่าง)',hall:'งานเลี้ยงฉลอง (ตัวอย่าง)',rooftop:'After party (ตัวอย่าง)'});
-  VENUE=m.createVenue({usage,schedule:sc.list,mode:'day',venueName:V.name||'RARIN',venueSub:V.sub||'ริมแม่น้ำเจ้าพระยา'});venueState='ready';mountVenue()})
+  VENUE=m.createVenue({usage,schedule:sc.list,mode:'day',venueName:V.name||'RARIN',venueSub:V.sub||'ริมแม่น้ำเจ้าพระยา',names:[(R.en||{}).nameA||R.nameA,(R.en||{}).nameB||R.nameB],date:R.weddingDate?new Date(R.weddingDate+'T05:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Bangkok'}):''});venueState='ready';mountVenue()})
  .catch(e=>{console.warn(e);venueState='failed';const s=document.getElementById('venue3d-slot');if(s)s.innerHTML='<p class="muted" style="padding:20px">เปิดภาพสามมิติไม่ได้ในอุปกรณ์นี้</p>'})}
 
 function inviteReady(){const R=RC(),V=R.venue||{};const st=S.settings||{};
