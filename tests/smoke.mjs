@@ -2,6 +2,7 @@
 //
 //   node tests/smoke.mjs            all checks
 //   node tests/smoke.mjs app rsvp   only some groups (app, rsvp, game, team)
+//   node tests/smoke.mjs app --w=360 only one width (360, 390, 1280), so parts can run side by side
 //
 // What it checks:
 //   1. every inline <script> of index.html, rsvp/, game/, team/ parses
@@ -31,7 +32,7 @@ const VIEWPORTS = [
   { name: '360', width: 360, height: 780, mobile: true },
   { name: '390', width: 390, height: 844, mobile: true },
   { name: '1280', width: 1280, height: 800, mobile: false },
-];
+].filter(v => !process.argv.some(a => a.startsWith('--w=')) || process.argv.includes('--w=' + v.name));
 const APP_ROUTES = ['home', 'tasks', 'budget', 'gifts', 'ideas', 'pool', 'guests', 'gsum', 'checkin',
   'vendors', 'invite', 'wishes', 'game', 'calendar', 'options', 'day', 'wall', 'live'];
 // Never let the test talk to the real backend or the sheet.

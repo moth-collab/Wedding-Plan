@@ -128,6 +128,8 @@ label.f{display:block;margin:10px 0 6px;font-weight:500;font-size:.92rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:#fff}.wrap>*:not(#print){display:none!important}#print{display:block}#print h1{font-family:var(--f-display);font-weight:400;font-size:18pt;margin:0 0 4pt}#print p{margin:0 0 10pt;font-size:10pt}
   #print table{width:100%;border-collapse:collapse;font-size:10.5pt}#print th,#print td{border-bottom:1px solid #ccc;padding:5pt 4pt;text-align:left;vertical-align:top}#print th{font-weight:600}#print td.c{width:18pt}#print .bx{display:inline-block;width:11pt;height:11pt;border:1px solid #555}@page{size:A4;margin:12mm}}
+.st-seal{width:84px;height:auto;margin:0 auto 14px;display:block;filter:drop-shadow(0 8px 10px rgba(91,23,37,.28))}
+#state p{text-wrap:balance}
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 </head>
@@ -206,7 +208,7 @@ const rid=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);return 'w'+A
 
 let D=null,G=[],cachedAt=0,Q=(DEMO?[]:ls.get(QK))||[],flushing=false,offline=false,filter='all',query='',found=null,confirmId=null,wSide='Both',wHeads=1,ciWait=(qs.get('ci')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,40);
 
-function state(h,p){$('state').hidden=false;$('desk').hidden=true;$('state').innerHTML=`<h1>${h}</h1><p>${p}</p>`}
+function state(h,p){$('state').hidden=false;$('desk').hidden=true;$('state').innerHTML=`<img class="st-seal" src="../rsvp/img/deco/seal-wm.webp" alt="" width="84" height="86"><h1>${h}</h1><p>${p}</p>`}
 async function rpc(fn,args){const r=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify(args)});
  if(r.status>=500||r.status===0)throw new Error('server '+r.status);let j=null;try{j=await r.json()}catch(e){}return j&&typeof j==='object'?j:{ok:false}}
 const saveQ=()=>{if(!DEMO)ls.set(QK,Q)};
