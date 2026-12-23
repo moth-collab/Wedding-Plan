@@ -43,15 +43,16 @@ export function paint(x, L, art) {
   g = x.createLinearGradient(0, b.y, 0, b.y + b.h); g.addColorStop(0, '#FFFDFA'); g.addColorStop(1, '#F4E9E0');
   x.fillStyle = g; x.fill(); x.restore();
   // the envelope letter's two gold hairlines, fading out where the rose corners sit
-  const tl = L.rose.tl, br = L.rose.br, hc = document.createElement('canvas'); hc.width = W; hc.height = H; const hx = hc.getContext('2d');
+  const tl = L.rose.tl * (art.tl ? art.tl.width / 376 : 1), br = L.rose.br,   // the bunch is wider than its three roses (376 px), the sprays run past them
+    hc = document.createElement('canvas'); hc.width = W; hc.height = H; const hx = hc.getContext('2d');
   hx.strokeStyle = 'rgba(199,164,106,.8)'; hx.lineWidth = 2; hx.strokeRect(b.x + 22, b.y + 22, b.w - 44, b.h - 44);
   hx.strokeStyle = 'rgba(199,164,106,.42)'; hx.lineWidth = 1.2; hx.strokeRect(b.x + 33, b.y + 33, b.w - 66, b.h - 66);
   hx.globalCompositeOperation = 'destination-out';
   const fade = (cx, cy, r) => { const q = hx.createRadialGradient(cx, cy, r * .5, cx, cy, r); q.addColorStop(0, '#000'); q.addColorStop(1, 'rgba(0,0,0,0)'); hx.fillStyle = q; hx.fillRect(cx - r, cy - r, 2 * r, 2 * r) };
   if (art.tl) fade(b.x, b.y, tl); if (art.br) fade(b.x + b.w, b.y + b.h, br);
   x.drawImage(hc, 0, 0);
-  // the hero's rose corners: painted on white, so multiplied into the paper
-  x.save(); box(); x.clip(); x.globalCompositeOperation = 'multiply';
+  // the hero's rose corners
+  x.save(); box(); x.clip();
   if (art.tl) x.drawImage(art.tl, b.x, b.y, tl, tl * art.tl.height / art.tl.width);
   if (art.br) { const h = br * art.br.height / art.br.width; x.drawImage(art.br, b.x + b.w - br, b.y + b.h - h, br, h) }
   x.restore();

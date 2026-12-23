@@ -214,7 +214,7 @@ html[lang=th] .fb .fh{font-family:var(--f-body)}
 
 /* result */
 .res-art{width:auto;height:150px;margin:0 auto -6px}
-.res-art.trophy{height:132px}
+.res-art.trophy{height:132px}.res-art.bq{height:190px}
 .res-who{font-size:.9375rem;color:var(--ink-2)}
 .dial{position:relative;width:188px;height:188px;margin:2px auto 0}
 .dial svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -295,7 +295,7 @@ body.bigboard .board li:nth-child(-n+3) .n{width:auto;height:auto;background:non
 
 /* roses in the page corners on wider screens, petals for big moments */
 /* the invitation's red and blush roses (rsvp/img/deco/roses-red-*, feathered, so they run off the page) */
-.corner{position:fixed;z-index:0;pointer-events:none;width:clamp(150px,18vw,240px);height:auto}
+.corner{position:fixed;z-index:0;pointer-events:none;width:clamp(166px,20vw,267px);height:auto}
 .corner.tl{top:-4px;left:-6px}.corner.br{right:-8px;bottom:-4px;width:clamp(210px,25vw,340px)}
 @media (max-width:759px){.corner{display:none}}
 body.embed .corner,body.playing .corner{opacity:.35}
@@ -357,8 +357,8 @@ addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 </head>
 <body>
-<img class="corner tl" src="../rsvp/img/deco/roses-red-tl.webp" width="376" height="384" alt="" aria-hidden="true" decoding="async">
-<img class="corner br" src="../rsvp/img/deco/roses-red-br.webp" width="620" height="376" alt="" aria-hidden="true" decoding="async">
+<img class="corner tl" src="../rsvp/img/deco/roses-red-tl.webp" width="418" height="384" alt="" aria-hidden="true" decoding="async">
+<img class="corner br" src="../rsvp/img/deco/roses-red-br.webp" width="620" height="392" alt="" aria-hidden="true" decoding="async">
 <div class="app">
   <header class="top">
     <p class="mono" id="mono" aria-hidden="true"></p>
@@ -597,7 +597,7 @@ function lgPaint(ph,d,prev){const me=d.me||{},n=d.n;
   <p class="small lg-foot">${d.i+1>=n?T('ข้อสุดท้ายแล้ว รอดูผลรวมบนจอใหญ่','That was the last one. Final results are coming up on the big screen'):T('ข้อต่อไปจะขึ้นเมื่อพิธีกรกดบนจอใหญ่','The next question appears when the host moves on')}</p>`);
   if(fresh){if(ok){sfx.right();burst(view.querySelector('.lg-res'))}else sfx.miss()}return}
  if(ph==='end'){const top=d.top||[],r=me.rank||0,podium=r&&r<=3;
-  paint('screen center in lg',`${deco(podium?'trophy':'bouquet','lg-trophy',200,podium?214:236)}<p class="lg-eye">${T('จบเกมแล้ว','That’s a wrap!')}</p><h1>${podium?T(`อันดับ ${r} ของงาน!`,`You placed #${r}!`):T('ขอบคุณที่ร่วมเล่น','Thanks for playing')}</h1>
+  paint('screen center in lg',`${deco(podium?'trophy':'bouquet','lg-trophy',200,podium?214:290)}<p class="lg-eye">${T('จบเกมแล้ว','That’s a wrap!')}</p><h1>${podium?T(`อันดับ ${r} ของงาน!`,`You placed #${r}!`):T('ขอบคุณที่ร่วมเล่น','Thanks for playing')}</h1>
   <div class="lg-rank"><div><small>${T('อันดับ','Rank')}</small><b>${r?'#'+r:'–'}</b></div><div><small>${T('คะแนนรวม','Points')}</small><b>${fmtN(me.points)}</b></div><div><small>${T('ตอบถูก','Correct')}</small><b>${fmtN(me.score)}/${n}</b></div></div>
   ${top.length?`<ol class="lg-top">${top.slice(0,5).map((p,k)=>`<li class="${p.name===me.name?'me':''}"><span class="r">${k+1}</span><span class="nm">${esc(p.name)}</span><span class="pt">${fmtN(p.points)}</span></li>`).join('')}</ol>`:''}
   ${GAME.prize&&podium?`<p class="lead">${T('รอรับรางวัลจากบ่าวสาวได้เลย','Come and collect your prize from the couple!')}</p>`:''}${backLink()?`<a class="btn2" href="${esc(backLink())}">${IC.back} ${T('กลับไปที่การ์ดเชิญ','Back to the invitation')}</a>`:''}`);
@@ -716,7 +716,7 @@ async function finish(){paint('screen center',`<p class="small" role="status">${
  const done={score:res.score,total:res.total,rank:res.again?null:res.rank||null,again:!!res.again,demo:!!res.demo};P.done=done;save();result(done,true)}
 function result(res,fresh){const pct=res.total?Math.round(res.score/res.total*100):0,rk=rankOf(pct),top3=!res.again&&res.rank&&res.rank<=3,name=P?P.player:'';
  const rkName=T(rk.th,rk.en),rkSub=EN?rk.th:rk.en;
- const art=pct>=70||top3?`<div class="art-wrap">${deco('trophy','res-art trophy',240,224)}<span class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>`:deco('bouquet','res-art',192,308);
+ const art=pct>=70||top3?`<div class="art-wrap">${deco('trophy','res-art trophy',240,224)}<span class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>`:deco('bouquet','res-art bq',400,580);
  paint('screen center in result',`${art}${top3?`<div class="medal">${medalSVG(res.rank)}</div>`:''}
  ${name?`<p class="res-who">${esc(name)}</p>`:''}
  <div class="dial" id="dial" role="img" aria-label="${T(`ได้ ${pct}% ถูก ${res.score} จาก ${res.total} ข้อ`,`${pct}%, ${res.score} of ${res.total} correct`)}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="54"/><circle class="val" id="dialV" cx="60" cy="60" r="54"/></svg><div class="in" aria-hidden="true"><b><span id="pctN">${REDUCE||!fresh?pct:0}</span><small>%</small></b><span class="of">${T(`ถูก ${res.score} จาก ${res.total} ข้อ`,`${res.score} of ${res.total} correct`)}</span></div></div>
@@ -768,7 +768,7 @@ async function drawScore(res,pct,rk){const W=1080,H=1920,cv=document.createEleme
  try{await Promise.all([`400 90px ${FD}`,`400 90px ${FS}`,`400 40px ${FB}`].map(f=>document.fonts.load(f,EN?'Aa':'กขAa')))}catch(e){}
  x.fillStyle='#FAF1EE';x.fillRect(0,0,W,H);
  const [img,tl,br,bow]=await Promise.all([loadImg('img/rings.jpg'),loadImg(DECO+'roses-red-tl.webp').catch(()=>null),loadImg(DECO+'roses-red-br.webp').catch(()=>null),loadImg(DECO+'bow.webp').catch(()=>null)]);
- if(tl)x.drawImage(tl,0,0,380,380*tl.height/tl.width);if(br)x.drawImage(br,W-420,H-420*br.height/br.width,420,420*br.height/br.width);
+ if(tl)x.drawImage(tl,0,0,422,422*tl.height/tl.width);if(br)x.drawImage(br,W-420,H-420*br.height/br.width,420,420*br.height/br.width);
  x.strokeStyle='rgba(199,164,106,.55)';x.lineWidth=2;x.strokeRect(46,46,W-92,H-92);
  const aw=520,ah=416,ax=(W-aw)/2,ay=220;x.save();arch(x,ax,ay,aw,ah);x.clip();x.drawImage(img,ax,ay,aw,ah);x.restore();
  x.strokeStyle='#C7A46A';x.lineWidth=3;arch(x,ax,ay,aw,ah);x.stroke();x.strokeStyle='rgba(199,164,106,.4)';x.lineWidth=2;arch(x,ax-16,ay-16,aw+32,ah+32);x.stroke();

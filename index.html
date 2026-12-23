@@ -364,7 +364,6 @@ button,a,input,select,textarea,label,summary{-webkit-tap-highlight-color:transpa
   .qcard .q{font-size:1.2rem}
   .sched li{grid-template-columns:56px 1fr auto}
   .cal .day{min-height:62px;padding:4px}
-  .calnav h2{min-width:0!important;font-size:1.05rem}
   .mbody{padding:8px 16px 16px}.mhead{padding:16px 16px 6px}.mfoot{padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
   .mfoot .foot-right{flex:1;justify-content:flex-end}
   .mfoot .btn{min-height:44px}
@@ -713,7 +712,7 @@ button.rd-mark{width:28px;height:28px;margin-top:0;padding:0;background:none;col
 /* ---- wishes wall ---- */
 body.wall-on .tabbar,body.wall-on .fab,body.wall-on .topbar,body.wall-on .side{display:none!important}
 .wall{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,380px);gap:clamp(20px,3vw,48px);padding:clamp(24px,4vw,64px);background:radial-gradient(120% 90% at 0% 0%,#F6E3DF 0%,#FAF1EE 55%) ,#FAF1EE;color:var(--ink);overflow:hidden}
-.wall::before,.wall::after{content:"";position:absolute;width:clamp(180px,22vw,340px);aspect-ratio:1;background:url("rsvp/img/deco/roses-red-tl.webp") no-repeat 0 0/contain;opacity:.95;pointer-events:none}
+.wall::before,.wall::after{content:"";position:absolute;width:clamp(200px,24.5vw,378px);aspect-ratio:1;background:url("rsvp/img/deco/roses-red-tl.webp") no-repeat 0 0/contain;opacity:.95;pointer-events:none}
 .wall::before{top:-18px;left:-18px}.wall::after{bottom:-18px;right:-18px;background:url("rsvp/img/deco/roses-red-br.webp") no-repeat 100% 100%/contain}
 .wall-tools{position:absolute;top:14px;right:14px;display:flex;gap:8px;z-index:2;opacity:.25;transition:opacity .3s}.wall-tools:hover,.wall-tools:focus-within{opacity:1}
 .wall-feat{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
@@ -913,7 +912,7 @@ p.wish-wall{justify-content:flex-start;gap:6px}
 .mini,.peek{container-type:inline-size}
 .mc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:19cqw 8cqw 0;background:radial-gradient(75% 40% at 50% 46%,#F2E3DC,transparent),#FAF1EE;color:#39252A;text-align:center}
 .mc::before{content:'';position:absolute;inset:3cqw;border:1px solid rgba(199,164,106,.5);border-radius:1cqw}
-.mc>*{position:relative}.mc .mc-a,.mc .mc-b{position:absolute;height:auto}.mc-a{left:-1.5cqw;top:-1cqw;width:31cqw}.mc-b{right:-2cqw;bottom:-1cqw;width:36cqw}
+.mc>*{position:relative}.mc .mc-a,.mc .mc-b{position:absolute;height:auto}.mc-a{left:-1.5cqw;top:-1cqw;width:34.5cqw}.mc-b{right:-2cqw;bottom:-1cqw;width:36cqw}
 .mc-seal{width:21cqw;height:auto;filter:drop-shadow(0 1.2cqw 1.6cqw rgba(91,23,37,.28))}
 .mc-inv{margin-top:6cqw;font:italic 400 5.1cqw/1.4 var(--f-display);color:#6E5852}.mc-n{font:400 14.5cqw/1.25 var(--f-script);white-space:nowrap}.mc-n i{font:italic 400 .36em/1 var(--f-display);color:#8A6A35;position:relative;top:-.18em}
 .mc-div{width:64cqw;height:auto;margin:4cqw 0 5cqw}.mc-wd{font:400 3.3cqw/1.6 var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:#7D2638}.mc-d{font:500 6.7cqw/1.35 var(--f-display);font-variant-numeric:lining-nums}
@@ -977,7 +976,7 @@ input,select,textarea{border-radius:14px}
 .mono-amp{color:var(--champ)}
 /* home hero */
 .invite{background:radial-gradient(110% 130% at 0% 0%,var(--wash) 0%,transparent 60%),var(--surface)}
-.invite::after{content:"";position:absolute;top:-10px;right:-10px;width:150px;height:153px;background:url("rsvp/img/deco/roses-red-tl-s.webp") no-repeat 0 0/contain;transform:scaleX(-1);pointer-events:none;z-index:2}
+.invite::after{content:"";position:absolute;top:-10px;right:-10px;width:167px;height:153px;background:url("rsvp/img/deco/roses-red-tl-s.webp") no-repeat 0 0/contain;transform:scaleX(-1);pointer-events:none;z-index:2}
 .couple{font-weight:400;gap:0 .25em}
 .couple span{font-family:var(--f-script);font-weight:400;font-size:clamp(2.9rem,1.9rem + 3vw,3.375rem);line-height:1.55;color:var(--ink)}
 .couple i{font-family:var(--f-display);font-style:italic;color:var(--champ);font-size:.62em}
@@ -1026,6 +1025,21 @@ input,select,textarea{border-radius:14px}
 .gh-state{margin:6px 0 8px}
 /* the roses tuck in behind the countdown arch's shoulder */
 .invite .arch{z-index:3}
+/* calendar: a velvet head over the month, days with something on them stand out, the wedding day wears the couple's seal */
+.calbox{border:1px solid rgba(199,164,106,.55);border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--lift)}
+.cal-h{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 12px 15px;background:var(--velvet);color:#FFF8F4;text-align:center;border-bottom:2px solid #C7A46A}
+.cal-h::before{content:"";position:absolute;inset:0;z-index:-1;background:url("rsvp/img/env/grain.webp") 0 0/220px;opacity:.3;mix-blend-mode:soft-light}
+.cal-h h2{margin:0;font:500 clamp(1.5rem,1.3rem + .8vw,1.875rem)/1.4 var(--f-display);color:#FFF8F4;font-variant-numeric:lining-nums}.cal-h h2 span{color:#E3C68C}
+.cal-h p{margin:0;font-size:13px;color:#F1D9D4;font-variant-numeric:lining-nums}
+.cal-h .icon-btn{color:#FFF8F4;background:rgba(255,248,244,.1);border-color:rgba(227,198,140,.4)}
+.calbox .cal{border:0;border-radius:0}
+.cal .dow{font-size:13px;color:var(--ink-2);padding:8px 0}
+.cal .day .n{font-size:14px;color:var(--ink-3)}.cal .day.has .n{font:600 17px/1.3 var(--f-display);font-variant-numeric:lining-nums;color:var(--sage)}
+.cal .day.today .n{font:600 14px/1.6 var(--f-body);font-variant-numeric:lining-nums tabular-nums;color:var(--on-accent,#fff);background:var(--sage)}
+.cal .day.wed{position:relative;background:radial-gradient(90% 80% at 50% 40%,var(--rose-soft),var(--surface));box-shadow:inset 0 0 0 2px #C7A46A}
+.wseal{align-self:center;width:46px;height:auto;margin:-10px 0 -2px;filter:drop-shadow(0 3px 4px rgba(91,23,37,.35))}
+@media (max-width:640px){.wseal{width:32px;margin:-14px 0 -3px}.cal .day.wed .ev,.cal .day.wed .muted{display:none}.cal .day.has .n{font-size:16px}
+  .cal .ev.sage{background:var(--sage)}.cal .ev.champ{background:var(--champ)}.cal .ev.rose{background:var(--rose)}.cal .ev.ink{background:var(--ink-3)}}
 /* day mode: the velvet of the envelope, names in the couple's script */
 .day-hero{position:relative;isolation:isolate;overflow:hidden;align-items:center;text-align:center;gap:2px;padding:18px 20px 24px;border-radius:28px;background:var(--velvet);color:#FFF8F4;border:1px solid rgba(199,164,106,.55);box-shadow:0 22px 40px -26px rgba(74,17,32,.9)}
 .day-hero::before{content:"";position:absolute;inset:7px;border:1px solid rgba(214,186,130,.5);border-radius:22px;pointer-events:none}
@@ -1155,7 +1169,9 @@ main.enter .selbar,.selbar.in{animation:rise .3s cubic-bezier(.16,1,.3,1) both}
 
 /* ================= layout fixes ================= */
 .game-hero .toolbar,.live-card .toolbar{margin-top:12px}.live-card .toolbar+.help{margin-top:12px}
-.icard .img.ph-pattern{aspect-ratio:auto;height:72px}
+.icard .img.ph-pattern{position:relative;aspect-ratio:auto;height:132px;background:radial-gradient(90% 120% at 50% 40%,#FFFDFC,#F6E5DF)}
+.icard .ph-pattern img{position:absolute;width:auto;height:auto;max-width:none;filter:drop-shadow(0 5px 6px rgba(91,23,37,.2))}
+.icard .ph-pattern i{position:absolute;width:56px;height:56px;border-radius:50%;translate:-50% -50%;background:var(--c);box-shadow:0 0 0 3px #FFFDFC,0 6px 10px -3px rgba(91,23,37,.35)}
 @media (max-width:640px){.g4.kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kp>.card{padding:14px;gap:8px}.kp .bar{margin-top:auto}.kp .val{font-size:1.25rem}}
 
 /* ================= motion: shows what changed, then gets out of the way =================
@@ -1687,8 +1703,15 @@ function vIdeas(){const u=S.ui;let list=arr('ideas');if(u.icol!=='all')list=list
  return ph('วางแผน','ห้องตัดสินใจ',`<button class="btn primary" data-act="newIdea">${icon('plus','sm')} เพิ่มไอเดีย</button>`)+planNav()+
  `<p class="muted">ต่างคนต่างโหวต ชอบ · เฉยๆ · ไม่ชอบ ผลจะเปิดเมื่อทั้งสองคนโหวตครบ</p><div class="toolbar fs"><span class="seg" role="group" aria-label="หมวดไอเดีย">${[['all','ทั้งหมด'],...Object.entries(IDEA_COLS)].map(([k,l])=>`<button type="button" data-act="setUi" data-id="icol:${k}" aria-pressed="${u.icol===k}">${l}</button>`).join('')}</span><label class="checkline"><input type="checkbox" id="imutual" data-ui="imutual" ${u.imutual?'checked':''}> ชอบตรงกันเท่านั้น</label></div>
  ${list.length?`<div class="grid g3">${list.map(ideaCard).join('')}</div>`:`<div class="card">${empty('idea',arr('ideas').length?'ไม่มีไอเดียในตัวกรองนี้':'ยังไม่มีไอเดีย','เก็บรูปชุด ดอกไม้ หรือธีมที่ชอบไว้ แล้วให้อีกฝ่ายโหวต',`<button class="btn primary" data-act="newIdea">เพิ่มไอเดียแรก</button>`)}</div>`}`}
+/* an idea without a photo shows its category's picture: the couple's own art (rsvp/img/), the 3D venue, the dress-code card, the colours of the day */
+function ideaArt(col){const D='rsvp/img/deco/',P='rsvp/img/env/petal-',im=(s,st)=>`<img src="${s}" alt="" loading="lazy" decoding="async" style="${st}">`;
+ if(col==='venue')return im('assets/idea-venue.webp','inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%');
+ if(col==='outfits')return im('assets/idea-outfits.webp','inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%');
+ if(col==='theme'){const p=((RC().theme||{}).palette||[]).map(c=>c.hex).filter(h=>/^#[0-9a-f]{3,8}$/i.test(h||'')).slice(0,5);return (p.length?p:['#E3CDB4','#D99C98','#AC6468','#B08544','#83977A']).map((h,i,l)=>`<i style="--c:${h};left:calc(50% + ${(i-(l.length-1)/2)*40}px);top:${i%2?56:44}%"></i>`).join('')}
+ const L={flowers:[['roses-red-br-s','height:122%;top:-6%']],rings:[['rings-gold','height:74%;top:13%']],invites:[['envelope-ivory','height:80%;top:12%;rotate:-5deg']],decor:[['bow-red','height:78%;top:12%']]}[col];
+ return L?L.map(([n,s])=>im(D+n+'.webp','left:50%;translate:-50% 0;'+s)).join(''):im(P+'a.webp','width:62px;left:calc(50% - 62px);top:26%;rotate:-18deg')+im(P+'c.webp','width:36px;left:calc(50% + 6px);top:18%;rotate:34deg')+im(P+'d.webp','width:48px;left:calc(50% + 14px);top:52%;rotate:-60deg')}
 function ideaCard(x){const v=x.votes||{};const mine=v[S.me];const both=v.A&&v.B;const L={like:'ชอบ',neutral:'เฉยๆ',dislike:'ไม่ชอบ'};const img=(x.files||[]).find(f=>(f.type||'').startsWith('image/'));
- return `<article class="icard ${x.final?'final':''}"><div class="img ${img&&fileUrl(img)?'':'ph-pattern'}">${img&&fileUrl(img)?`<img src="${esc(fileUrl(img))}" alt="${esc(x.title)}" loading="lazy">`:icon('image')}</div><div class="body"><div class="card-h"><span class="chip">${esc(IDEA_COLS[x.col]||'อื่นๆ')}</span>${x.final?'<span class="chip champ">ตัดสินใจแล้ว</span>':both&&v.A==='like'&&v.B==='like'?'<span class="chip ok">ชอบตรงกัน</span>':''}</div><h3>${esc(x.title)}</h3>${x.note?`<p class="muted" style="font-size:.88rem">${esc(x.note)}</p>`:''}${num(x.cost)?`<p class="num" style="font-size:.88rem">ประมาณ ${fmtB(x.cost)}</p>`:''}${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener" style="font-size:.85rem">เปิดลิงก์อ้างอิง</a>`:''}
+ return `<article class="icard ${x.final?'final':''}"><div class="img ${img&&fileUrl(img)?'':'ph-pattern'}">${img&&fileUrl(img)?`<img src="${esc(fileUrl(img))}" alt="${esc(x.title)}" loading="lazy">`:ideaArt(x.col)}</div><div class="body"><div class="card-h"><span class="chip">${esc(IDEA_COLS[x.col]||'อื่นๆ')}</span>${x.final?'<span class="chip champ">ตัดสินใจแล้ว</span>':both&&v.A==='like'&&v.B==='like'?'<span class="chip ok">ชอบตรงกัน</span>':''}</div><h3>${esc(x.title)}</h3>${x.note?`<p class="muted" style="font-size:.88rem">${esc(x.note)}</p>`:''}${num(x.cost)?`<p class="num" style="font-size:.88rem">ประมาณ ${fmtB(x.cost)}</p>`:''}${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener" style="font-size:.85rem">เปิดลิงก์อ้างอิง</a>`:''}
  ${x.final?`<p style="font-size:.86rem"><b>เหตุผล:</b> ${esc(x.reason||'—')}</p>`:''}
  <div class="votes" role="group" aria-label="โหวตของคุณ">${Object.entries(L).map(([k,l])=>`<button class="vote" data-act="vote" data-id="${x.id}:${k}" aria-pressed="${mine===k}">${l}</button>`).join('')}</div>
  <p class="help">${both?`${esc(nameOf('A'))}: ${L[v.A]} · ${esc(nameOf('B'))}: ${L[v.B]}`:mine?`คุณโหวตแล้ว · รอ${esc(nameOf(other(S.me)))}`:v[other(S.me)]?`${esc(nameOf(other(S.me)))} โหวตแล้ว · ถึงตาคุณ`:'ยังไม่มีใครโหวต'}</p>
@@ -1736,11 +1759,12 @@ function calItems(){const out=[];const wd=S.settings.weddingDate;if(isISO(wd))ou
 function vCalendar(){const t=todayISO();const u=S.ui;const m=u.calMonth||t.slice(0,7);const [y,mo]=m.split('-').map(Number);const items=calItems();const by={};items.forEach(i=>(by[i.d]=by[i.d]||[]).push(i));const first=`${m}-01`;const lead=dow(first);const dim=new Date(Date.UTC(y,mo,0)).getUTCDate();const yy=S.settings.yearStyle==='be'?y+543:y;
  const legend=`<div class="legend"><span><i style="background:var(--sage)"></i>งาน</span><span><i style="background:var(--champ)"></i>ชำระเงิน/ลองชุด</span><span><i style="background:var(--rose)"></i>นัดผู้ให้บริการ/พิธี</span></div>`;
  let body;if(u.calView==='agenda'){const list=items.filter(i=>i.d>=t).slice(0,80);const grp={};list.forEach(i=>(grp[i.d]=grp[i.d]||[]).push(i));body=list.length?`<div class="card"><ul class="list">${Object.keys(grp).map(d=>`<li class="li"><span class="datebox"><b>${d.slice(8)}</b><small>${TH_MON[+d.slice(5,7)-1]}</small></span><div class="grow" style="display:flex;flex-direction:column;gap:6px">${grp[d].map(evLine).join('')}</div></li>`).join('')}</ul></div>`:`<div class="card">${empty('calendar','ไม่มีกำหนดการข้างหน้า','เพิ่มนัดดูสถานที่ ลองชุด หรือนัดครอบครัว',`<button class="btn primary" data-act="newEvent">เพิ่มนัดหมาย</button>`)}</div>`}
- else{let cells='';for(let i=0;i<lead;i++)cells+='<div class="day other" aria-hidden="true"></div>';for(let d=1;d<=dim;d++){const iso=`${m}-${String(d).padStart(2,'0')}`;const its=by[iso]||[];cells+=`<button class="day ${iso===t?'today':''} ${iso===u.calDay?'sel':''} ${iso===S.settings.weddingDate?'wed':''}" data-act="calDay" data-id="${iso}" aria-label="${fmtD(iso)} ${its.length?its.length+' รายการ':''}"><span class="n">${d}</span>${its.slice(0,3).map(i=>`<span class="ev ${i.c} ${i.done?'done':''}">${i.time?i.time+' ':''}${esc(i.t)}</span>`).join('')}${its.length>3?`<span class="muted" style="font-size:.7rem">+${its.length-3}</span>`:''}</button>`}
+ else{let cells='';for(let i=0;i<lead;i++)cells+='<div class="day other" aria-hidden="true"></div>';for(let d=1;d<=dim;d++){const iso=`${m}-${String(d).padStart(2,'0')}`;const its=by[iso]||[];cells+=`<button class="day ${iso===t?'today':''} ${iso===u.calDay?'sel':''} ${iso===S.settings.weddingDate?'wed':''} ${its.length?'has':''}" data-act="calDay" data-id="${iso}" aria-label="${fmtD(iso)} ${its.length?its.length+' รายการ':''}"><span class="n">${d}</span>${iso===S.settings.weddingDate?'<img class="wseal" src="rsvp/img/deco/seal-wm.webp" alt="" width="196" height="200">':''}${its.slice(0,3).map(i=>`<span class="ev ${i.c} ${i.done?'done':''}">${i.time?i.time+' ':''}${esc(i.t)}</span>`).join('')}${its.length>3?`<span class="muted" style="font-size:.7rem">+${its.length-3}</span>`:''}</button>`}
   for(let i=(lead+dim)%7;i&&i<7;i++)cells+='<div class="day other" aria-hidden="true"></div>';
   const sd=u.calDay&&u.calDay.startsWith(m)?u.calDay:null;const dayList=sd?(by[sd]||[]):[];
-  body=`<div class="cal" aria-label="${TH_MONTH[mo-1]} ${yy}">${TH_DOW.map(d=>`<div class="dow">${d}</div>`).join('')}${cells}</div>${sd?`<section class="card"><div class="card-h"><h2>${esc(longThai(sd))}</h2><button class="btn sm primary" data-act="newEvent" data-id="${sd}">${icon('plus','sm')} นัดหมายวันนี้</button></div>${dayList.length?`<div style="display:flex;flex-direction:column;gap:8px">${dayList.map(evLine).join('')}</div>`:'<p class="muted">วันนี้ยังว่าง</p>'}</section>`:''}`}
- return ph('ปฏิทิน','กำหนดการทั้งหมด',`<button class="btn primary" data-act="newEvent">${icon('plus','sm')} เพิ่มนัดหมาย</button>`)+`<div class="toolbar"><span class="seg" role="group" aria-label="มุมมองปฏิทิน">${[['month','รายเดือน'],['agenda','รายการ']].map(([k,l])=>`<button type="button" data-act="setUi" data-id="calView:${k}" aria-pressed="${u.calView===k}">${l}</button>`).join('')}</span>${u.calView==='month'?`<span class="calnav toolbar" style="flex-wrap:nowrap;gap:2px"><button class="icon-btn" data-act="calNav" data-id="-1" aria-label="เดือนก่อน">${icon('left')}</button><h2 style="min-width:150px;text-align:center">${TH_MONTH[mo-1]} ${yy}</h2><button class="icon-btn" data-act="calNav" data-id="1" aria-label="เดือนถัดไป">${icon('right')}</button></span><button class="btn sm ghost" data-act="calNav" data-id="0">วันนี้</button>${isISO(S.settings.weddingDate)?`<button class="btn sm ghost" data-act="calNav" data-id="wed">เดือนแต่งงาน</button>`:''}`:''}</div>`+legend+body}
+  const cnt=Object.keys(by).filter(d=>d.startsWith(m)).reduce((n,d)=>n+by[d].length,0),wm=isISO(S.settings.weddingDate)&&S.settings.weddingDate.startsWith(m);
+  body=`<section class="calbox ${wm?'wm':''}"><header class="cal-h"><button class="icon-btn" data-act="calNav" data-id="-1" aria-label="เดือนก่อน">${icon('left')}</button><div><h2>${TH_MONTH[mo-1]} <span>${yy}</span></h2><p>${wm?'เดือนแต่งงานของเรา · ':''}${cnt?cnt+' รายการ':'ยังไม่มีรายการ'}</p></div><button class="icon-btn" data-act="calNav" data-id="1" aria-label="เดือนถัดไป">${icon('right')}</button></header><div class="cal" aria-label="${TH_MONTH[mo-1]} ${yy}">${TH_DOW.map(d=>`<div class="dow">${d}</div>`).join('')}${cells}</div></section>${sd?`<section class="card"><div class="card-h"><h2>${esc(longThai(sd))}</h2><button class="btn sm primary" data-act="newEvent" data-id="${sd}">${icon('plus','sm')} นัดหมายวันนี้</button></div>${dayList.length?`<div style="display:flex;flex-direction:column;gap:8px">${dayList.map(evLine).join('')}</div>`:'<p class="muted">วันนี้ยังว่าง</p>'}</section>`:''}`}
+ return ph('ปฏิทิน','กำหนดการทั้งหมด',`<button class="btn primary" data-act="newEvent">${icon('plus','sm')} เพิ่มนัดหมาย</button>`)+`<div class="toolbar"><span class="seg" role="group" aria-label="มุมมองปฏิทิน">${[['month','รายเดือน'],['agenda','รายการ']].map(([k,l])=>`<button type="button" data-act="setUi" data-id="calView:${k}" aria-pressed="${u.calView===k}">${l}</button>`).join('')}</span>${u.calView==='month'?`<button class="btn sm ghost" data-act="calNav" data-id="0">วันนี้</button>${isISO(S.settings.weddingDate)?`<button class="btn sm ghost" data-act="calNav" data-id="wed">เดือนแต่งงาน</button>`:''}`:''}</div>`+legend+body}
 function evLine(i){return `<button class="trow-main" data-act="${i.act}" data-id="${i.id}" style="flex-direction:row;align-items:center;gap:10px"><span class="ev ${i.c} ${i.done?'done':''}" style="flex:none">${esc(i.k||'')}</span><span>${i.time?`<b class="num">${esc(i.time)}</b> `:''}${esc(i.t)}</span></button>`}
 
 /* ================= DAY MODE ================= */
