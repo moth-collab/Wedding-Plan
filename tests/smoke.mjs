@@ -194,6 +194,14 @@ async function app(s, base) {
   await s.check('app budget starter');
   await s.evaluate(`document.getElementById('bsSave')?.click()`); await sleep(500);
   await s.check('app budget starter saved');
+  // the small invitation card opens the real one in a phone, from its envelope, and leaves nothing behind
+  await s.evaluate(`location.hash = '#invite'`); await sleep(500);
+  await s.evaluate(`document.querySelector('.mini')?.click()`);
+  for (let i = 0; i < 40 && !(await s.evaluate(`!!document.querySelector('.peek.on iframe')?.contentDocument?.querySelector('#env.in')`)); i++) await sleep(150);
+  if (!(await s.evaluate(`!!document.querySelector('.peek.on iframe')?.contentDocument?.querySelector('#env.in')`))) fail('app card preview', 'the invitation did not open in the phone');
+  await s.check('app card preview');
+  await s.evaluate(`document.querySelector('#modal-root [data-close]')?.click()`); await sleep(500);
+  if (await s.evaluate(`document.querySelectorAll('iframe, .pg-clip, .modal-bye').length + document.querySelectorAll('main').length !== 1`)) fail('app card preview', 'something was left on the page');
   await s.evaluate(`location.hash = '#guests'`); await sleep(400);
   await s.evaluate(`document.querySelector('[data-id="gview:seating"]')?.click()`); await sleep(400);
   await s.check('app #guests seating');
@@ -264,6 +272,7 @@ async function rsvp(s, base) {
     const n = await s.evaluate(`document.querySelectorAll('main section, section.page').length`);
     for (let i = 0; i < n; i++) { await s.evaluate(`(document.querySelectorAll('main section, section.page')[${i}] || {}).scrollIntoView?.()`); await sleep(120); }
     await sleep(400);
+    if (await s.evaluate(`!!document.querySelector('.tl.draw') && !document.querySelector('.tl.draw li:last-child.lit')`)) fail('rsvp ' + label, 'the schedule line did not reach the last stop');
     await s.check('rsvp ' + label);
   }
 }

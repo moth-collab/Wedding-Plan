@@ -85,6 +85,13 @@ html[lang=th] h1,html[lang=th] h2,html[lang=th] h3{font-family:var(--f-body);fon
 .demo{margin:0 0 8px;padding:8px 14px;border-radius:12px;background:#FFF8E6;border:1px dashed #E3CF9E;color:#6E5527;font-size:.8125rem;text-align:center}
 
 /* ---- screens ---- */
+/* going between the invitation and the game, the wax seal travels from one page to the other instead of the screen going blank
+   (browsers without cross-page view transitions simply change page) */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+::view-transition-group(wm-seal){animation-duration:.75s;animation-timing-function:cubic-bezier(.22,1,.36,1);z-index:2}
+.seal .wax{view-transition-name:wm-seal}
+html.vt .screen.in>.seal{animation:none}
 .screen{flex:1;display:flex;flex-direction:column;gap:20px;padding:12px 0 24px}
 .screen.in>*{animation:rise .7s var(--ease) backwards}
 .screen.in>:nth-child(2){animation-delay:.07s}.screen.in>:nth-child(3){animation-delay:.14s}.screen.in>:nth-child(4){animation-delay:.21s}.screen.in>:nth-child(5){animation-delay:.28s}.screen.in>:nth-child(6){animation-delay:.35s}.screen.in>:nth-child(n+7){animation-delay:.42s}
@@ -341,6 +348,12 @@ body.embed .app{min-height:100vh}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.later{opacity:1;transform:none}.petals,.foil{display:none}}
 </style>
 <script src="../rsvp/config.js"></script>
+<script>
+/* page to page: the seal only travels when it is on screen, and it does not play its own entrance as well */
+addEventListener('pageswap',function(e){if(!e.viewTransition)return;document.querySelectorAll('.seal .wax').forEach(function(s){var r=s.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)s.style.viewTransitionName='none'})});
+addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt')});
+addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll('.seal .wax').forEach(function(s){s.style.viewTransitionName=''})});
+</script>
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 </head>
 <body>

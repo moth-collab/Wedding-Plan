@@ -41,7 +41,7 @@ const STR = {
     usedIntro: u => `งานของเราใช้ ${u} เลือกโซนแล้วกด “เข้าไปเดินชม” เพื่อดูในมุมสายตาจริง`, noUse:'เลือกโซนบนภาพหรือด้านล่าง แล้วกด “เข้าไปเดินชม” เพื่อเดินดูในห้อง',
     ourDay:'ในงานของเรา', fail:'อุปกรณ์นี้แสดงภาพสามมิติไม่ได้', fail2:'ดูรายละเอียดแต่ละโซนได้จากปุ่มด้านล่าง',
     enter:'เข้าไปเดินชม', walk:'เดินชมสถานที่', exit:'กลับไปด้านนอก', full:'เต็มจอ', unfull:'ออกจากเต็มจอ', photo:'ถ่ายรูปมุมนี้', tour:'พาเดินชม', stop:'หยุดพาชม', snd:'เปิดเสียง', sndOff:'ปิดเสียง', sndOn:'เปิดเสียงแล้ว ลองกดปุ่มสีทองดู',
-    magic:{out:'จุดพลุ', garden:'โปรยกลีบกุหลาบ', hall:'เพลงแรกของเรา', ballad:'ดูพลุริมน้ำ', rooftop:'ปล่อยโคมลอย', moonlight:'จุดเทียนทั้งห้อง'},
+    magic:{out:'จุดพลุ', garden:'โปรยกุหลาบ', hall:'เพลงแรก', ballad:'ดูพลุริมน้ำ', rooftop:'ปล่อยโคมลอย', moonlight:'จุดเทียน'},
     cat: n => `ตามหาแมวส้ม เจอแล้ว ${n} จาก 5`, catHint:'แมวส้มแอบอยู่ห้องละที่ เจอแล้วแตะตัวแมวได้เลย', catGot: n => `เจอแมวส้มแล้ว ${n} จาก 5`, catAll:'เจอครบทุกห้องแล้ว เก่งมาก!', catOld:'ตัวนี้เจอแล้ว ลองหาห้องอื่นดู', coupleTap:'ขอบคุณที่มาร่วมงานของเรานะ',
     save:'บันทึกรูป', share:'แชร์รูป', again:'ถ่ายใหม่', close:'ปิด', shot:'รูปจากสถานที่จำลอง', at:'ที่', saved:'บันทึกรูปแล้ว', tourEnd:'ชมครบทุกโซนแล้ว',
     ariaOut:'ภาพจำลองสามมิติของสถานที่จัดงาน ตึกโค้งสีขาวสามชั้นโอบสวนวงกลมริมแม่น้ำ ใช้ลูกศรเพื่อหมุนและปุ่มบวกลบเพื่อซูม',
@@ -52,7 +52,7 @@ const STR = {
     usedIntro: u => `Our day uses ${u}. Pick a space, then “Walk inside” to see it at eye level.`, noUse:'Pick a space on the model or below, then “Walk inside” to look around.',
     ourDay:'On our day', fail:'This device can’t show the 3D view', fail2:'Tap the spaces below for details.',
     enter:'Walk inside', walk:'Step inside', exit:'Back outside', full:'Full screen', unfull:'Leave full screen', photo:'Take a photo here', tour:'Show me around', stop:'Stop the tour', snd:'Turn sound on', sndOff:'Turn sound off', sndOn:'Sound is on. Try the gold button',
-    magic:{out:'Light the fireworks', garden:'Shower of petals', hall:'Our first dance', ballad:'Riverside fireworks', rooftop:'Release the lanterns', moonlight:'Light the candles'},
+    magic:{out:'Fireworks', garden:'Rose petals', hall:'First dance', ballad:'Fireworks', rooftop:'Sky lanterns', moonlight:'Candlelight'},
     cat: n => `Find the orange cat: ${n} of 5 found`, catHint:'The orange cat hides once in every space. Tap it when you spot it.', catGot: n => `You found the cat: ${n} of 5`, catAll:'You found it in every space. Well done!', catOld:'You already found this one. Try another space.', coupleTap:'Thank you for being part of our day',
     save:'Save photo', share:'Share photo', again:'Retake', close:'Close', shot:'A photo from the 3D venue', at:'at', saved:'Photo saved', tourEnd:'That’s every space',
     ariaOut:'3D illustration of the venue: a curved white three-storey building around a circular riverside garden. Use the arrow keys to turn and plus or minus to zoom.',
@@ -453,13 +453,17 @@ export function createVenue(opts = {}) {
   }
   requestAnimationFrame(watch);
   let booting = false;
+  // The page must stay free to scroll while the model gets ready: build a piece, let the browser draw, build the next.
+  const breath = () => new Promise(r => { let done = 0; const go = () => { if (!done) { done = 1; setTimeout(r); } }; requestAnimationFrame(go); setTimeout(go, 120); });
   async function boot() {
     booting = true;
     try {
       const T = await import(THREE_URL);
       await Promise.race([Promise.all(['62px Allura', '62px Charm', '30px "Cormorant Garamond"'].map(f => document.fonts.load(f, 'Aก'))).catch(() => {}), wait(1500)]);
       if (destroyed) return;
-      E = buildEngine(T, stage, labelBtns, {mode, reduce, en, L, names, onCat: gotCat, onCouple: () => { note(L.coupleTap, 1); sfx('hearts'); }, onTouch: stopTour, onShowEnd: () => { magicBtn.classList.remove('go'); dance(false); }, sfx});
+      const eng = await buildEngine(T, stage, labelBtns, {mode, reduce, en, L, names, onCat: gotCat, onCouple: () => { note(L.coupleTap, 1); sfx('hearts'); }, onTouch: stopTour, onShowEnd: () => { magicBtn.classList.remove('go'); dance(false); }, sfx, breath});
+      if (destroyed) { eng.dispose(); return; }
+      E = eng; E.setMode(mode, 1); E.start();
       const w = $f('.v3d-wait'); w.classList.add('bye'); setTimeout(() => w.remove(), 800);
       if (sel) E.flyTo(sel);
       syncUI(); seg();
@@ -493,7 +497,7 @@ export function createVenue(opts = {}) {
 }
 
 /* ---------------- the three.js scene ---------------- */
-function buildEngine(T, stage, labelBtns, o) {
+async function buildEngine(T, stage, labelBtns, o) {
   const canvas = document.createElement('canvas');
   canvas.className = 'v3d-gl'; canvas.tabIndex = 0;
   canvas.setAttribute('role', 'img');
@@ -507,7 +511,9 @@ function buildEngine(T, stage, labelBtns, o) {
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;   // nothing that casts a shadow moves, so shadows are drawn once per scene and light
   const reshade = () => { renderer.shadowMap.needsUpdate = true; };
+  await o.breath();
   const K = createKit(T), X = K.geo, at = K.at;
+  await o.breath();
   const scene = new T.Scene();
   scene.fog = new T.Fog(0xF3EBDD, 84, 290);
   const camera = new T.PerspectiveCamera(34, 1.6, 1, 700);
@@ -532,6 +538,7 @@ function buildEngine(T, stage, labelBtns, o) {
     const chunk = T.ShaderChunk.normal_fragment_maps.replace('texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0', '(texture2D(normalMap,vNormalMapUv).xyz+texture2D(normalMap,vNormalMapUv.yx*.37-vNormalMapUv*.19).xyz)-1.0');
     M.water.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', chunk); };
   }
+  await o.breath();
   const IM = {
     wallC: std(0xF6EDE4, .9), wallIn: std(0xF6EDE4, .9, {side: T.DoubleSide}), ceil: std(0xFFFBF5, 1, {emissive: 0xFFE9D3, emissiveIntensity: .3}),
     gold: std(0xDDB366, .27, {metalness: 1}), blush: std(0xE9BDB8, .8), cocoa: std(0x5C3A33, .55), carpet: std(0xF3DAD5, 1), carpetEdge: std(0x6B1B2A, .9),
@@ -553,6 +560,8 @@ function buildEngine(T, stage, labelBtns, o) {
   const GR = new T.TorusGeometry(1, .04, 8, 56), GP = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
   const NOCAST = new Set([M.bulb, IM.bulb1, IM.flame, IM.blob, IM.streak, IM.beam, M.water, M.city, IM.petal]);
 
+  await o.breath();
+
   /* ---------------- the time of day: three painted skies and everything in between ---------------- */
   const KF = {
     top: [0x5E9CCB, 0x58578F, 0x0A0F26], mid: [0xAFD3E6, 0xE8998F, 0x1A2348], hor: [0xF5ECDF, 0xFCD5AA, 0x454669], cloud: [0xFFFFFF, 0xF9B7A8, 0x2C3459], sunC: [0xFFF1D2, 0xFFAE62, 0xBFCBF2],
@@ -569,12 +578,16 @@ function buildEngine(T, stage, labelBtns, o) {
 
   /* what shiny things reflect: the sky of the hour outside, a warm lit room inside */
   const pmrem = new T.PMREMGenerator(renderer), ENV = [];
-  function envSky(i) {
-    if (ENV[i]) return ENV[i];
+  function skyBox(i) {
     const s = new T.Scene(), k = K.sky(); setSky(k.u, i); s.add(k.mesh);
     const g = new T.Mesh(new T.CylinderGeometry(60, 60, 1, 32), new T.MeshBasicMaterial({color: [0xBDB79C, 0x968C86, 0x1D2136][i]})); g.position.y = -9; s.add(g);
     if (i === 2) for (let j = 0; j < 16; j++) { const b = new T.Mesh(GB, new T.MeshBasicMaterial({color: C(0xFFC27A).multiplyScalar(3)})); b.position.set(Math.cos(j * .4) * 40, 1 + j % 3, Math.sin(j * .4) * 40); b.scale.set(3, 2, 3); s.add(b); }
-    return ENV[i] = pmrem.fromScene(s, .02, .1, 200).texture;
+    return s;
+  }
+  const envSky = i => ENV[i] || (ENV[i] = pmrem.fromScene(skyBox(i), .02, .1, 200).texture);
+  async function warmSky(i) {   // link the sky's shader ahead of the reflections, with the settings they are drawn with
+    const rt = new T.WebGLRenderTarget(4, 4, {type: T.HalfFloatType}), tone = renderer.toneMapping; renderer.toneMapping = T.NoToneMapping; renderer.setRenderTarget(rt);
+    const p = compile(skyBox(i), new T.PerspectiveCamera(90, 1, .1, 200)); renderer.setRenderTarget(null); renderer.toneMapping = tone; await p; rt.dispose();
   }
   let envRoomT = null;
   function envRoom() {
@@ -706,6 +719,7 @@ function buildEngine(T, stage, labelBtns, o) {
     { const l = [], r2 = prng(41); for (let x = -260; x < 260; x += 9 + r2() * 10) l.push({x, y: 0, z: 118 + r2() * 40, w: 8 + r2() * 9, d: 8, h: 5 + r2() * r2() * 34, c: [0xFFFFFF, 0xF6E9DF, 0xDFE7EE][Math.floor(r2() * 3)]}); root.add(new T.Mesh(K.city(l), M.city)); }
     bridge(root, -92, [-6], -.4, -76, 124, 34); bridge(root, 104, [-28, 24], -.4, -76, 124, 30);
     const b1 = cruise(), b2 = longtail(); b1.position.set(-30, -.45, -44); b2.position.set(34, -.45, -24); root.add(b1, b2); boats = [[b1, 1.7, 110], [b2, -3.6, 90]];
+    await o.breath();
     // lawn, path, deck
     root.add(flat(new T.CircleGeometry(9, 72), zoneMat('garden', M.lawn), 0, .04, 0));
     const pg = new T.RingGeometry(9, 10.7, 72); root.add(flat(pg, M.path, 0, .03, 0));
@@ -719,6 +733,7 @@ function buildEngine(T, stage, labelBtns, o) {
     O.put(GB, IM.tint, -5.4, 1.35, -1.6, 3.2, 2.7, .12, .75, 0xF3E6DF); for (let i = 0; i < 60; i++) { const u = (i % 10) / 9 - .5, v = Math.floor(i / 10) / 5; for (const s of [-1, 1]) O.put(GI, M.flower, -5.4 + Math.cos(.75) * u * 3 + s * Math.sin(.75) * .1, .25 + v * 2.2, -1.6 - Math.sin(.75) * u * 3 + s * Math.cos(.75) * .1, .15 + rnd() * .06, .15, .15, 0, FLW[Math.floor(rnd() * 6)]); }
     O.put(GB, IM.blush, 5.4, 1.4, -1.6, 2.6, 2.8, .05, -.75); for (const [u, y, a, h] of [[0, 2.8, 2.6, .14], [0, .08, 2.6, .14], [-1.25, 1.44, .14, 2.8], [1.25, 1.44, .14, 2.8]]) O.put(GB, IM.gold, 5.4 + Math.cos(-.75) * u, y, -1.6 + Math.sin(.75) * u, a, h, .16, -.75);
     O.put(GB, IM.carpet, 0, .05, 1.8, 1.7, .03, 12);
+    await o.breath();
     // the curved building: three storeys and a roof
     const glassHall = zoneMat('hall', M.glass), glassBallad = zoneMat('ballad', M.glass), glassMoon = zoneMat('moonlight', M.glass), HALL_A1 = 80 * D, MOON_A0 = 178 * D;
     for (let f = 0; f < 3; f++) {
@@ -737,6 +752,7 @@ function buildEngine(T, stage, labelBtns, o) {
     for (let a = -22 * D; a < 72 * D; a += 9 * D) for (const r of [12.6, 15]) { const p = P(r + (rnd() - .5) * .4, a + (r > 13 ? 4 * D : 0), .32); O.put(X.cocktailCloth, M.clothVC, p.x, p.y, p.z, 1.25, .9, 1.25); O.put(GI, M.flower, p.x, p.y + 1.15, p.z, .19, .17, .19, 0, FLW[Math.floor(rnd() * 6)]); }
     add(slab(R_IN - .45, R_OUT + .35, A0, A1, 3 * FL, .36, zoneMat('rooftop', M.slab))); { const rf = new T.Mesh(new T.ShapeGeometry(sector(R_IN, R_OUT, A0 + .02, A1 - .02)), std(0xD9C2A3, .85)); rf.rotation.x = -Math.PI / 2; rf.position.y = 3 * FL + .37; rf.receiveShadow = true; root.add(rf); }
     for (const r of [R_IN - .3, R_OUT + .2]) { add(wall(r, 3 * FL + .36, 1.05, A0, A1, M.rail), false, false); const t = new T.Mesh(new T.TorusGeometry(r, .045, 6, 90, A1 - A0), IM.gold); t.rotation.x = Math.PI / 2; t.rotation.z = 0; t.position.y = 3 * FL + 1.42; t.rotation.order = 'YXZ'; t.rotation.y = -A0; add(t, false, false); }
+    await o.breath();
     // glass drum: ground floor belongs to the hall, level two is Ballad Riverside
     for (const [f, m] of [[0, glassHall], [1, glassBallad]]) { const g = new T.Mesh(new T.CylinderGeometry(3.4, 3.4, FL - .32, 48, 1, true), m); g.position.set(drumC.x, f * FL + .32 + (FL - .32) / 2, drumC.z); add(g, false, false); }
     for (let f = 0; f <= 2; f++) { const d = new T.Mesh(new T.CylinderGeometry(3.75, 3.75, .32, 48), M.slab); d.position.set(drumC.x, f * FL + .16, drumC.z); add(d); O.put(GR, IM.gold, drumC.x, f * FL + .06, drumC.z, 3.76, 3.76, 1.2, 0, null, Math.PI / 2); }
@@ -754,6 +770,7 @@ function buildEngine(T, stage, labelBtns, o) {
     for (let a = A0 + 8 * D; a < A1 - 8 * D; a += 16 * D) { const p = P(R_IN + .2, a, 3 * FL + 2.5), q = P(R_OUT - .2, a + 8 * D, 3 * FL + 2.5); strand(root, O, p.toArray(), q.toArray(), .5, 8, .07); O.put(GC, M.white, p.x, 3 * FL + 1.4, p.z, .04, 2.2, .04); O.put(GC, M.white, q.x, 3 * FL + 1.4, q.z, .04, 2.2, .04); }
     [12, 40, 68, 96, 124, 152].forEach((deg, i) => { const c = P(14, deg * D, 3 * FL + .37); O.put(GC, M.white, c.x, c.y + 1.1, c.z, .05, 2.2, .05); O.put(GK, i % 2 ? M.wine : M.umbrella, c.x, c.y + 2.3, c.z, 1.35, .55, 1.35); O.put(GC, IM.cocoa, c.x, c.y + .22, c.z, .4, .44, .4); for (const s of [-1, 1]) O.put(GB, IM.tint, c.x + Math.cos(deg * D + 1.57) * s, c.y + .24, c.z + Math.sin(deg * D + 1.57) * s, 1.3, .46, .6, -deg * D, 0xF0D6D0); });
     for (let a = 5 * D; a < 170 * D; a += 9 * D) { const p = P(R_OUT - .35, a, 3 * FL + .37); O.put(X.bush, M.leafVC, p.x, p.y + .15, p.z, .5, .6, .5, a, GREENS[Math.floor(rnd() * 4)]); }
+    await o.breath();
     // trees around the building and along the bank
     for (let i = 0; i < 48; i++) { const a = (-25 + rnd() * 230) * D, r = 21 + rnd() * 20; tree(O, r * Math.cos(a), r * Math.sin(a), .9 + rnd() * .75, rnd, i % 9 === 4); }
     for (let i = 0; i < 70; i++) { const a = (-8 + rnd() * 196) * D, r = 46 + rnd() * 62; tree(O, r * Math.cos(a) * 1.25, r * Math.sin(a), .9 + rnd() * .8, rnd, i % 11 === 5); }
@@ -761,7 +778,9 @@ function buildEngine(T, stage, labelBtns, o) {
     for (let i = 0; i < 26; i++) { const a = (-20 + i * 8.8) * D, p = P(18.6, a); O.put(X.bush, M.leafVC, p.x, .15, p.z, .75, .7, .75, a, GREENS[i % 4]); }
     people.push(couple(root, 0, .06, -3.1, Math.PI, 1.3)); const kc = kitty(root, 1.45, .06, -3.2, Math.PI, 1.35); people.cat = kc;
   }
+  await o.breath();
   O.done();
+  await o.breath();
   const birds = [];
   if (!o.reduce) for (let i = 0; i < 7; i++) { const g = new T.Group(), w = [-1, 1].map(s => { const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute([0, 0, -.16, 0, 0, .2, s * .85, 0, .12], 3)); b.computeVertexNormals(); const m = new T.Mesh(b, birdMat); g.add(m); return m; }); root.add(g); birds.push({g, w, a: i * .16 + (i % 2) * .05, r: 34 + (i % 3) * 1.6, h: 20 + (i % 4) * .8}); }
 
@@ -1118,9 +1137,14 @@ function buildEngine(T, stage, labelBtns, o) {
   const clampP = v => Math.min(.75, Math.max(-.65, v)), clampF = v => Math.min(78, Math.max(28, v));
   const labelsEl = stage.querySelector('.v3d-labels'), veil = stage.querySelector('.v3d-veil');
   const floorPlane = new T.Plane(V3(0, 1, 0), 0), ray = new T.Raycaster(), hit = V3(), ndc = new T.Vector2();
-  let room = null, swapT = 0, swapSeq = 0, spotEls = [];
+  let gone = false, room = null, swapT = 0, swapSeq = 0, spotEls = [];
   const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 1500}) : f => setTimeout(f, 400);
-  function prep(zone) { if (!ZONE_ORDER.includes(zone) || rooms[zone]) return; idle(() => { if (!rooms[zone]) rooms[zone] = buildRoom(zone); }); }
+  const compile = (S, c) => Promise.race([renderer.compileAsync(S, c).catch(() => {}), new Promise(r => setTimeout(r, 9000))]);   // the graphics card links the shaders on its own time; the page never waits for it
+  let prepT = 0;
+  function prep(zone) {   // once the camera has landed, build that room and warm its shaders, so walking in is instant
+    if (!ZONE_ORDER.includes(zone) || rooms[zone]) return; clearTimeout(prepT);
+    prepT = setTimeout(() => idle(async () => { if (gone || rooms[zone] || selected !== zone || room) return; const r = rooms[zone] = buildRoom(zone); await o.breath(); if (room || gone) return; r.applyMode(modeT); await compile(r.scene, rcam); r.ready = true; }), 1900);
+  }
   function fence(x, z) {   // keep the walker inside the room, and out of the dinner table
     if (room.ring) { const [rx, rz, rr] = room.ring, dx = x - rx, dz = z - rz, d = Math.hypot(dx, dz); if (d > rr) { x = rx + dx / d * rr; z = rz + dz / d * rr; } }
     if (room.box) { const b = room.box; x = Math.min(b[1], Math.max(b[0], x)); z = Math.min(b[3], Math.max(b[2], z)); }
@@ -1162,7 +1186,7 @@ function buildEngine(T, stage, labelBtns, o) {
     veilSwap(async seq => {
       const r = rooms[zone] || (rooms[zone] = buildRoom(zone)); endShow(); clearFX();
       r.v = 0; r.applyMode(modeT); r.scene.add(walkMark, FXG);
-      if (!r.ready) { try { if (renderer.compileAsync) await renderer.compileAsync(r.scene, rcam); } catch (e) {} r.ready = true; }
+      if (!r.ready) { await compile(r.scene, rcam); r.ready = true; }
       if (seq !== swapSeq) return;
       room = r; walkMark.material.opacity = 0; reshade(); size();   // interiors are fill-heavy, so they draw at a slightly lower density
       const v = room.view;
@@ -1229,17 +1253,27 @@ function buildEngine(T, stage, labelBtns, o) {
     place(list);
   }
 
+  await warmSky(modeT);
+  await o.breath();
   applyMode(modeT);
+  await o.breath();
+  await compile(scene, camera);
+  {   // hand the shapes to the graphics card a few at a time, unseen, instead of all in the first picture
+    const kids = root.children.filter(c => c.visible), n = 6; kids.forEach(c => { c.visible = false; }); camera.position.set(0, 60, -90); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
+    for (let i = 0; i < n; i++) { kids.forEach((c, j) => { c.visible = j % n === i; }); reshade(); renderer.render(scene, camera); await o.breath(); if (gone) break; }
+    kids.forEach(c => { c.visible = true; }); reshade();
+  }
   return {
+    start() { last = fly.t0 = idleSince = performance.now(); },   // the opening flight begins when there is something to see
     frame, flyTo, fireworks, lanterns, show, visit, enterRoom, exitRoom, petals: shower,
     where: () => room && room.zone, spots: () => room ? room.spots : [],
     zoom(f) { if (room) { look.fov = clampF(look.fov * f); look.idle = performance.now(); return; } fly.dur = 0; fly.to = null; cur.r = clampR(cur.r * f); idleSince = performance.now(); },
-    setMode(m) { modeGoal = Math.max(0, MODES.indexOf(m)); envSky(modeGoal); if (o.reduce) { modeT = modeGoal; if (room) room.applyMode(modeT); else applyMode(modeT); } },
+    setMode(m, now) { modeGoal = Math.max(0, MODES.indexOf(m)); envSky(modeGoal); if (o.reduce || now) { modeT = modeGoal; if (room) room.applyMode(modeT); else applyMode(modeT); } },
     resetLook() { if (!room) return; look.yaw = room.view.yaw; look.pitch = room.view.pitch; look.fov = 62; look.gx = room.view.pos[0]; look.gz = room.view.pos[2]; look.aim = null; look.idle = performance.now(); },
     pose(yaw, x, z, pitch) { if (room) { look.yaw = look.cy = yaw; if (x != null) look.x = look.gx = x; if (z != null) look.z = look.gz = z; look.pitch = look.cp = pitch || 0; look.t0 = -9999; look.aim = null; look.idle = performance.now() + 1e5; } else { fly.dur = 0; fly.to = null; cur.th = yaw; if (x != null) cur.r = x; if (z != null) cur.ph = z; idleSince = performance.now() + 1e5; } },
     capture() {   // draw once more and copy it at once: the drawing buffer is cleared after the browser paints
       const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height; renderer.render(room ? room.scene : scene, room ? rcam : camera); c.getContext('2d').drawImage(canvas, 0, 0); return c;
     },
-    dispose() { ro.disconnect(); clearTimeout(swapT); pmrem.dispose(); [scene, ...Object.values(rooms).map(r => r.scene)].forEach(sc => sc.traverse(n => { if (n.geometry) n.geometry.dispose(); })); renderer.dispose(); canvas.remove(); }
+    dispose() { gone = true; ro.disconnect(); clearTimeout(swapT); clearTimeout(prepT); pmrem.dispose(); [scene, ...Object.values(rooms).map(r => r.scene)].forEach(sc => sc.traverse(n => { if (n.geometry) n.geometry.dispose(); })); renderer.dispose(); canvas.remove(); }
   };
 }

@@ -549,7 +549,12 @@ body{background:var(--bg) var(--paper-grain);background-attachment:fixed}
 .check{border-color:color-mix(in srgb,var(--ink-3) 70%,transparent);transition:background .2s,border-color .2s,transform .15s}
 .check[aria-pressed="true"]{transform:scale(1.04)}
 /* --el = minus the time since the page was entered (set in render), so a redraw half-way carries on instead of starting over */
-main.enter>*{animation:rise .45s cubic-bezier(.16,1,.3,1) var(--el,0ms) both}
+main.enter>*{animation:pgIn .45s cubic-bezier(.16,1,.3,1) var(--el,0ms) both}
+/* --ex: a page to the right in the menu comes in from the right, one to the left from the left (pageDir); others rise a little */
+@keyframes pgIn{from{opacity:.001;transform:translate(var(--ex,0px),var(--ey,6px))}to{opacity:1;transform:none}}
+.pg-clip{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.pg-clip main{position:absolute;margin:0;animation:pgOut .17s ease-in both}.pg-clip.sub .subnav{visibility:hidden}
+@keyframes pgOut{to{opacity:0;transform:translateX(calc(var(--ex,0px) * -1))}}
 main.enter>*:nth-child(2){animation-delay:calc(var(--el,0ms) + .04s)}main.enter>*:nth-child(3){animation-delay:calc(var(--el,0ms) + .08s)}main.enter>*:nth-child(4){animation-delay:calc(var(--el,0ms) + .12s)}
 main.enter>.subnav{animation:none}
 @keyframes rise{from{opacity:.001;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -624,7 +629,7 @@ main.enter>.subnav{animation:none}
 #topwho{display:flex;align-items:center;gap:6px}
 .top-gear{color:var(--ink-2)} .top-gear[aria-current="page"]{color:var(--sage-ink)}
 .linkval{font-size:.82rem;word-break:break-all;font-family:ui-monospace,Menlo,monospace;color:var(--ink-2)}
-.inv-share{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;background:linear-gradient(120deg,var(--surface),color-mix(in srgb,var(--champ-soft) 55%,var(--surface)))}
+.inv-share{display:grid;grid-template-columns:auto minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;background:linear-gradient(120deg,var(--surface),color-mix(in srgb,var(--champ-soft) 55%,var(--surface)))}
 .inv-share-main{display:flex;flex-direction:column;gap:10px;min-width:0}
 .inv-figs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .inv-figs a{color:inherit;text-decoration-color:var(--champ);text-underline-offset:4px}
@@ -901,10 +906,23 @@ p.wish-wall{justify-content:flex-start;gap:6px}
 .winner b{font-family:var(--f-display);font-size:2rem;font-weight:400}
 .winner-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--champ-soft);color:var(--champ)}
 .winner-ic .ic{width:30px;height:30px}
+.mini{position:relative;display:block;width:150px;aspect-ratio:9/15;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#FAF1EE;cursor:pointer;box-shadow:0 18px 30px -18px rgba(91,23,37,.55),0 2px 5px rgba(91,23,37,.1);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+.mini-go{position:absolute;left:50%;bottom:9px;translate:-50% 0;display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:#7D2638;color:#fff;font:400 13px/1.5 var(--f-body);white-space:nowrap}
+@media (hover:hover){.mini:hover{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 26px 36px -20px rgba(91,23,37,.6),0 2px 5px rgba(91,23,37,.1)}}
+.mini:active{transform:scale(.98)}
+.mini,.peek{container-type:inline-size}
+.mc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:19cqw 8cqw 0;background:radial-gradient(75% 40% at 50% 46%,#F2E3DC,transparent),#FAF1EE;color:#39252A;text-align:center}
+.mc::before{content:'';position:absolute;inset:3cqw;border:1px solid rgba(199,164,106,.5);border-radius:1cqw}
+.mc>*{position:relative}.mc .mc-a,.mc .mc-b{position:absolute;height:auto}.mc-a{left:-1.5cqw;top:-1cqw;width:31cqw}.mc-b{right:-2cqw;bottom:-1cqw;width:36cqw}
+.mc-seal{width:21cqw;height:auto;filter:drop-shadow(0 1.2cqw 1.6cqw rgba(91,23,37,.28))}
+.mc-inv{margin-top:6cqw;font:italic 400 5.1cqw/1.4 var(--f-display);color:#6E5852}.mc-n{font:400 14.5cqw/1.25 var(--f-script);white-space:nowrap}.mc-n i{font:italic 400 .36em/1 var(--f-display);color:#8A6A35;position:relative;top:-.18em}
+.mc-div{width:64cqw;height:auto;margin:4cqw 0 5cqw}.mc-wd{font:400 3.3cqw/1.6 var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:#7D2638}.mc-d{font:500 6.7cqw/1.35 var(--f-display);font-variant-numeric:lining-nums}
+.mc-s{margin-top:1cqw;font:400 3.8cqw/1.5 var(--f-body);color:#6E5852}.mc-m{margin-top:5cqw;font:400 4.3cqw/1.7 var(--f-body);color:#6E5852;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.peek{position:relative}.peek iframe{position:absolute;inset:0;opacity:0;transition:opacity .5s}.peek.on iframe{opacity:1}
 .phone-frame{width:min(100%,380px);height:min(70vh,680px);margin:0 auto;border-radius:28px;overflow:hidden;border:6px solid var(--ink);background:var(--bg)}
 .phone-frame iframe{width:100%;height:100%;border:0;display:block}
 @media (max-width:760px){
-  .inv-share{grid-template-columns:1fr}
+  .inv-share{grid-template-columns:auto minmax(0,1fr)}.inv-share .mini{width:132px}.inv-share .inv-figs{grid-column:1/-1}
   .home-inv-row{grid-template-columns:1fr}
   .ready code{display:none}
   .game-hero h2{font-size:1.4rem}
@@ -1426,6 +1444,12 @@ function navKey(r){return PLAN_ROUTES.includes(r)?'tasks':INVITE_ROUTES.includes
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE='cubic-bezier(.16,1,.3,1)';let enterAt=0,changedAt=-1e4,wasRoute='',opened=false;
 function enterPage(ms){const m=$('#main');enterAt=performance.now();m.classList.add('enter');clearTimeout(enterPage.t);enterPage.t=setTimeout(()=>{m.classList.remove('enter','first');m.style.removeProperty('--el')},ms||760)}
+/* a change of page: the old one slips out towards where the new one is not coming from */
+const PAGE_ORDER=['home','tasks','budget','gifts','ideas','pool','guests','gsum','checkin','vendors','invite','wishes','game','calendar'];let leaving=false;
+function pageDir(a,b){const i=PAGE_ORDER.indexOf(a),j=PAGE_ORDER.indexOf(b);return i<0||j<0||i===j?0:Math.sign(j-i)}
+function pageBye(main){leaving=false;document.querySelectorAll('.pg-clip').forEach(e=>e.remove());const to=route(),d=pageDir(wasRoute,to);main.style.setProperty('--ex',d*16+'px');main.style.setProperty('--ey',d?'0px':'6px');
+ if(calm()||document.hidden||!main.firstChild||to===wasRoute||['wall','live'].some(k=>k===to||k===wasRoute)||main.querySelector('.v3d,canvas,video,iframe')||main.getElementsByTagName('*').length>1600)return null;
+ const r=main.getBoundingClientRect(),c=document.createElement('div'),g=document.createElement('main');c.className='pg-clip';c.inert=true;c.setAttribute('aria-hidden','true');c.style.setProperty('--ex',d*16+'px');g.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px`;g.append(...main.childNodes);g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.appendChild(g);return c}
 /* what is on screen before a redraw: rows by data-fl, and where the current tab / pill sits */
 function motionSnap(main){if(!opened&&(S.mode==='live'||S.mode==='demo')&&S.settings&&S.me){opened=true;main.classList.add('first');enterPage(1500)}
  if(calm()||document.hidden)return null;const rows=new Map();if(wasRoute===route()&&performance.now()-changedAt<900)main.querySelectorAll('[data-fl]').forEach(e=>{const r=e.getBoundingClientRect();rows.set(e.dataset.fl,{e,x:r.left,y:r.top,w:r.width,h:r.height})});return {rows,marks:marksOf(main),y:scrollY}}
@@ -1453,7 +1477,7 @@ function renderChrome(){const r=navKey(route());const on=(S.mode==='live'||S.mod
  $('#sidefoot').innerHTML=(ready?`<div class="who-chip"><span class="dot ${S.me}"></span><span>คุณคือ <b>${esc(nameOf(S.me))}</b></span></div>`:'')+modeP;
  $('#fab').hidden=!ready||['day','options','checkin','game'].includes(route())||INVITE_ROUTES.includes(route())||!!PSEL;{const sc=$('#sidecouple');if(sc){const wd=S.settings&&S.settings.weddingDate;const dd=isISO(wd)?dayDiff(todayISO(),wd):null;sc.innerHTML=ready?`<a class="side-couple" href="#home"><img class="sc-seal" src="rsvp/img/deco/seal-wm.webp" alt="" width="58" height="59"><span class="sc-names">${esc(nameOf('A'))} &amp; ${esc(nameOf('B'))}</span><span class="sc-date">${isISO(wd)?fmtD(wd):''}${dd!==null&&dd>0?` · อีก ${dd} วัน`:''}</span></a>`:''}}$('#topwho').innerHTML=ready?`<span class="chip"><span class="dot ${S.me}"></span>${esc(nameOf(S.me))}</span><a class="icon-btn top-gear" href="#options" aria-label="ตั้งค่า" ${route()==='options'?'aria-current="page"':''}>${icon('options')}</a>`:''}
 function render(){const main=$('#main');const snap=motionSnap(main);if(main.classList.contains('enter'))main.style.setProperty('--el',Math.min(0,enterAt-performance.now()).toFixed(0)+'ms');if(route()==='live'&&LV.poll&&document.getElementById('live')&&(S.mode==='live'||S.mode==='demo')){renderChrome();return}const ae=document.activeElement;const fid=ae&&ae.id&&main.contains(ae)?ae.id:null;let sel=null;try{if(ae&&'selectionStart' in ae&&ae.selectionStart!=null)sel=[ae.selectionStart,ae.selectionEnd]}catch(e){}
- renderChrome();main.innerHTML=view();mountVenue();if(route()==='game')mountGameQR();if(route()==='wall'&&(S.mode==='live'||S.mode==='demo'))mountWall();else if(WALL.timer||document.body.classList.contains('wall-on'))stopWall();if(route()==='live'&&(S.mode==='live'||S.mode==='demo'))mountLive();else if(LV.poll||document.body.classList.contains('live-on'))stopLive();
+ const bye=leaving?pageBye(main):null;renderChrome();main.innerHTML=view();if(bye){bye.classList.toggle('sub',!!main.querySelector('.subnav'));document.body.appendChild(bye);setTimeout(()=>bye.remove(),260)}mountVenue();if(route()==='game')mountGameQR();if(route()==='wall'&&(S.mode==='live'||S.mode==='demo'))mountWall();else if(WALL.timer||document.body.classList.contains('wall-on'))stopWall();if(route()==='live'&&(S.mode==='live'||S.mode==='demo'))mountLive();else if(LV.poll||document.body.classList.contains('live-on'))stopLive();
  if(fid){const el=document.getElementById(fid);if(el){el.focus({preventScroll:true});try{if(sel)el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
  pselSync();motionPlay(main,snap);checkMilestones()}
 function view(){if(S.mode==='loading')return vLoading();if(S.mode==='login')return vLogin();if(S.mode==='error')return vError();if(S.mode==='choose'||!S.settings)return vSetup();resolveMe();if(!S.me)return vWho();const r=route();const banner=topBanner();const map={home:vHome,tasks:vTasks,budget:vBudget,guests:vGuests,ideas:vIdeas,vendors:vVendors,us:vUs,calendar:vCalendar,options:vOptions,day:vDay,gifts:vGifts,invite:vInvite,wishes:vWishes,game:vGame,gsum:vGSum,checkin:vCheckin,pool:vPool,wall:vWall,live:vLive};return banner+map[r]()}
@@ -2137,7 +2161,7 @@ function partnerHtml(){const ms=S.members||[];const full=ms.length>=2;const link
 
 /* ================= modal / form infra ================= */
 let closeModal=()=>{};
-function modalBye(root){if(calm()||!root.firstChild)return;const b=root.querySelector('.mbody');const y=b?b.scrollTop:0;const g=document.createElement('div');g.className='modal-bye';g.inert=true;g.setAttribute('aria-hidden','true');g.append(...root.childNodes);g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));document.body.appendChild(g);if(b)b.scrollTop=y;setTimeout(()=>g.remove(),210)}
+function modalBye(root){root.querySelectorAll('iframe').forEach(f=>f.remove());if(calm()||!root.firstChild)return;const b=root.querySelector('.mbody');const y=b?b.scrollTop:0;const g=document.createElement('div');g.className='modal-bye';g.inert=true;g.setAttribute('aria-hidden','true');g.append(...root.childNodes);g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));document.body.appendChild(g);if(b)b.scrollTop=y;setTimeout(()=>g.remove(),210)}
 function openModal({title,body,foot,wide,onMount,calmFocus}){const root=$('#modal-root');document.querySelectorAll('.modal-bye').forEach(e=>e.remove());const prev=document.activeElement;root.innerHTML=`<div class="scrim" data-close></div><div class="modal ${wide?'wide':''}" role="dialog" aria-modal="true" aria-labelledby="mh"><header class="mhead"><h2 id="mh">${esc(title)}</h2><button type="button" class="icon-btn" data-close aria-label="ปิด">${icon('x')}</button></header><div class="mbody">${body}</div>${foot?`<footer class="mfoot">${foot}</footer>`:''}</div>`;root.hidden=false;document.body.classList.add('modal-open');
  closeModal=()=>{modalBye(root);root.hidden=true;root.innerHTML='';document.body.classList.remove('modal-open');closeModal=()=>{};try{prev&&prev.focus&&prev.focus()}catch(e){}};
  root.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal()));const m=root.querySelector('.modal');if(onMount)onMount(m);setTimeout(()=>{const f=calmFocus?null:m.querySelector('.mbody input:not([type=hidden]):not([type=checkbox]),.mbody select,.mbody textarea');(f||m.querySelector('[data-close]')).focus()},30)}
@@ -2394,7 +2418,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal-root').h
 document.addEventListener('change',e=>{const el=e.target.closest('[data-chg]');if(el&&CHG[el.dataset.chg])CHG[el.dataset.chg](el.dataset.id,el)});
 document.addEventListener('input',e=>{const el=e.target.closest('[data-ui]');if(el){S.ui[el.dataset.ui]=el.type==='checkbox'?el.checked:el.value;debounced()}});
 document.addEventListener('submit',e=>{const f=e.target;if(f.id==='setupForm'){e.preventDefault();submitSetup(f);return}const k=f.dataset&&f.dataset.form;if(k&&FORMS[k]){e.preventDefault();FORMS[k](f)}});
-window.addEventListener('hashchange',()=>{PSEL=null;enterPage();render();window.scrollTo(0,0);$('#main').focus({preventScroll:true})});
+window.addEventListener('hashchange',()=>{PSEL=null;leaving=true;enterPage();render();window.scrollTo(0,0);$('#main').focus({preventScroll:true})});
 
 /* ================= INVITE · WISHES · GAME ================= */
 /* Invitation content lives in rsvp/config.js (one file the couple edits); the app shows how ready it is,
@@ -2548,7 +2572,7 @@ function vInvite(){const R=RC(),V=R.venue||{};const rd=inviteReady();const done=
  const mapQ=encodeURIComponent([V.name,V.address].filter(Boolean).join(' '));const dir=V.mapUrl||(mapQ?'https://www.google.com/maps/dir/?api=1&destination='+mapQ:'');
  const zones=Object.entries(V.zones||{}).filter(([,v])=>v);
  return ph('การ์ดเชิญ','หน้าเชิญ สถานที่ และกิจกรรมของแขก',`<a class="btn ghost" href="${esc(link||siteUrl('rsvp/'))}" target="_blank" rel="noopener">${icon('ext','sm')} เปิดหน้าเชิญ</a>`)+inviteNav()+
- `<section class="inv-share card"><div class="inv-share-main"><p class="eyebrow">ลิงก์สำหรับแขก</p>${live&&link?`<div class="copy-row"><span class="val linkval">${esc(link)}</span></div><div class="toolbar"><button class="btn primary sm" data-act="copy" data-id="${esc(link)}">${icon('copy','sm')} คัดลอกลิงก์การ์ด</button><a class="btn sm ghost" href="https://line.me/R/share?text=${encodeURIComponent('การ์ดเชิญงานแต่งของเรา '+link)}" target="_blank" rel="noopener">ส่งทาง LINE</a></div>`:`<p class="muted">${live?'ยังไม่มีลิงก์ของพื้นที่นี้ ลองรีเฟรชหน้า':'โหมดตัวอย่างยังไม่มีลิงก์จริง กด “เปิดหน้าเชิญ” เพื่อดูหน้าตาการ์ดพร้อมคำแนะนำ'}</p>`}</div>
+ `<section class="inv-share card"><button type="button" class="mini" data-act="cardPeek" aria-label="เปิดดูการ์ดแบบที่แขกเห็น">${miniCard()}<span class="mini-go">${icon('eye','sm')} เปิดดู</span></button><div class="inv-share-main"><p class="eyebrow">ลิงก์สำหรับแขก</p>${live&&link?`<div class="copy-row"><span class="val linkval">${esc(link)}</span></div><div class="toolbar"><button class="btn primary sm" data-act="copy" data-id="${esc(link)}">${icon('copy','sm')} คัดลอกลิงก์การ์ด</button><a class="btn sm ghost" href="https://line.me/R/share?text=${encodeURIComponent('การ์ดเชิญงานแต่งของเรา '+link)}" target="_blank" rel="noopener">ส่งทาง LINE</a></div>`:`<p class="muted">${live?'ยังไม่มีลิงก์ของพื้นที่นี้ ลองรีเฟรชหน้า':'โหมดตัวอย่างยังไม่มีลิงก์จริง กด “เปิดหน้าเชิญ” เพื่อดูหน้าตาการ์ดพร้อมคำแนะนำ'}</p>`}</div>
  <div class="figs inv-figs"><div class="fig"><span class="lbl">ตอบรับมา</span><span class="val">${gs.yes} คน</span></div><div class="fig"><span class="lbl">รอคำตอบ</span><span class="val">${gs.pending+gs.maybe} คน</span></div><div class="fig"><span class="lbl">คำอวยพร</span><span class="val"><a href="#wishes">${arr('wishes').length}</a></span></div><div class="fig"><span class="lbl">เล่นเกมแล้ว</span><span class="val"><a href="#game">${arr('plays').length} คน</a></span></div></div></section>
  ${invWordsCard()}
  <section class="grid g2 inv-top"><article class="card"><div class="card-h"><div><h2>พร้อมส่งการ์ดไหม</h2><p class="s muted">${done===rd.items.length?'ครบทุกข้อแล้ว ส่งลิงก์ให้แขกได้เลย':'ข้อที่ยังไม่ครบอยู่ด้านบน กดแก้ได้ทันที'}</p></div><span class="chip ${done===rd.items.length?'ok':'champ'}">${done}/${rd.items.length}</span></div>
@@ -2558,6 +2582,11 @@ function vInvite(){const R=RC(),V=R.venue||{};const rd=inviteReady();const done=
  <article class="card"><div class="card-h"><h2>กำหนดการบนการ์ด</h2>${sc.sample?'<span class="chip rose">ตัวอย่าง</span>':''}</div>${sc.list.length?`<ol class="sched">${sc.list.map(x=>`<li><time>${esc(x.time||'')}</time><div class="grow"><b>${esc(x.title)}</b>${x.zone&&ZONE_NAME[x.zone]?`<button type="button" class="zlink" data-act="venueZone" data-id="${esc(x.zone)}">${icon('pin','sm')} ${esc(ZONE_NAME[x.zone])}</button>`:''}</div></li>`).join('')}</ol>`:empty('calendar','ยังไม่มีกำหนดการ','ใส่ช่วงเวลาใน schedule ของ rsvp/config.js ระบุ zone เพื่อให้แขกกดดูตำแหน่งในภาพสามมิติได้')}</article></section>
  <section class="card inv-venue"><div class="card-h"><div><h2>${esc(V.name||'ยังไม่ได้ใส่สถานที่')}${V.sub?` <small class="muted">${esc(V.sub)}</small>`:''}</h2><p class="muted s">สถานที่จัดงาน</p></div><button type="button" class="btn sm ghost" data-act="venueZone" data-id="">${icon('pin','sm')} ดูภาพ 3 มิติและเดินชมห้อง</button></div><p class="help">ภาพจำลองสถานที่ย้ายไปอยู่ในเมนูผู้ให้บริการแล้ว แขกยังเห็นและเดินชมได้บนการ์ดเชิญเหมือนเดิม</p></section>`}
 
+/* the front of the invitation, drawn small with the card's own pictures, words and colours; sizes are in cqw, so the same
+   markup fills the phone in cardPeek() */
+function miniCard(){const R=RC(),en=R.en||{},V=R.venue||{};const d=isISO(R.weddingDate)?new Date(R.weddingDate+'T00:00:00Z'):null;const f=o=>d?new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:'UTC'},o)).format(d):'';
+ const own=cardSchedPayload();const t=((own.length?own:inviteSched().list).find(x=>x.time)||{}).time;const D='rsvp/img/deco/';
+ return `<span class="mc" aria-hidden="true"><img class="mc-a" src="${D}roses-red-tl-s.webp" alt=""><img class="mc-b" src="${D}roses-red-br-s.webp" alt=""><img class="mc-seal" src="${D}seal-wm.webp" alt=""><span class="mc-inv">You are invited to the wedding of</span><span class="mc-n">${esc(en.nameA||R.nameA||'')} <i>&amp;</i> ${esc(en.nameB||R.nameB||'')}</span><img class="mc-div" src="${D}divider-gold.webp" alt=""><span class="mc-wd">${f({weekday:'long'})}</span><span class="mc-d">${f({day:'numeric',month:'long',year:'numeric'})}</span><span class="mc-s">${esc([t?'From '+t:'',(en.venue||{}).name||V.name||''].filter(Boolean).join(' · '))}</span><span class="mc-m">${esc(invCur().en.heroMessage||'Together with our families, we would be honoured to have you with us as we begin our life together.')}</span></span>`}
 function homeInvite(){const R=RC(),V=R.venue||{};const gs=guestStats();const rd=inviteReady();const done=rd.items.filter(i=>i.ok).length;const g=gameCfg();const w=arr('wishes').sort((a,b)=>(b.at||'').localeCompare(a.at||''))[0];
  return `<section class="card home-inv"><a class="home-inv-h" href="#invite"><span class="home-inv-ic">${icon('mail')}</span><span class="grow"><b>การ์ดเชิญ${V.name?' · '+esc(V.name):''}</b><span class="s muted">การ์ดพร้อม ${done}/${rd.items.length} · ตอบรับมา ${gs.yes} คน · รอคำตอบ ${gs.pending+gs.maybe} คน</span></span>${icon('right')}</a>
  <div class="home-inv-row"><a href="#wishes" class="home-inv-tile">${icon('heart')}<span><b>${arr('wishes').length} คำอวยพร</b><span class="s">${w?esc((w.name||'แขก')+(w.message?' · “'+w.message.slice(0,40)+(w.message.length>40?'…':'')+'”':' ส่งรูปมา')):'ยังไม่มีใครเขียน'}</span></span></a><a href="#game" class="home-inv-tile">${icon('game')}<span><b>เกมทายใจ</b><span class="s">${g.open?'เปิดอยู่':'ปิดอยู่'} · ${g.questions.length} คำถาม · ${arr('plays').length} คนเล่น</span></span></a></div></section>`}
@@ -2624,6 +2653,12 @@ Object.assign(ACT,{
  delPlay(id){const x=S.data.plays.get(id);if(x)openConfirm(`ลบผลของ “${x.name}”? คนนี้จะเล่นใหม่ได้`,()=>undoable(()=>{Store.del('plays',id)&&toast('ลบแล้ว')}))},
  drawWinner(mode){const rk=ranked();if(!rk.length)return;const best=num(rk[0].score);const pool=mode==='top'?rk.filter(p=>num(p.score)===best):rk;const w=pool[pick(pool.length)];
   openModal({title:'ผู้โชคดี',body:`<div class="winner"><span class="winner-ic">${icon('trophy')}</span><b>${esc(w.name)}</b><span class="muted">${num(w.score)}/${num(w.total)} คะแนน · สุ่มจาก ${pool.length} คน${mode==='top'?' ที่ได้คะแนนสูงสุด':''}</span></div>`,foot:`<span></span><div class="foot-right"><button type="button" class="btn ghost" data-close>ปิด</button><button type="button" class="btn primary" data-act="drawWinner" data-id="${mode}">สุ่มอีกครั้ง</button></div>`});celebrate('ยินดีด้วย',w.name)},
+ /* the real invitation in a phone, starting from its envelope; the small card grows into it. Nothing is sent (pv=1) and it does not count as opened */
+ cardPeek(){const from=document.querySelector('.mini');const r=from&&from.getBoundingClientRect();let lang='en';const src=()=>{const u=new URL('rsvp/',location.href.split('#')[0]);if(S.wsMeta&&S.wsMeta.token)u.searchParams.set('k',S.wsMeta.token);u.searchParams.set('pv','1');u.searchParams.set('lang',lang);return u.href};
+  openModal({title:'การ์ดแบบที่แขกเห็น',body:`<div class="toolbar" style="justify-content:center"><span class="seg" role="group" aria-label="ภาษาของการ์ด"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="th" aria-pressed="false">ไทย</button></span></div><div class="phone-frame peek">${miniCard()}<iframe title="ตัวอย่างการ์ดเชิญ"></iframe></div><p class="help" style="text-align:center">เล่นได้เหมือนจริงตั้งแต่เปิดซอง คำตอบจากหน้านี้จะไม่ถูกส่ง</p>`,onMount(m){const p=m.querySelector('.peek'),f=p.querySelector('iframe');
+   const load=()=>{try{sessionStorage.removeItem('inv-open')}catch(e){}p.classList.remove('on');f.src=src()};f.addEventListener('load',()=>{if(f.src)p.classList.add('on')});
+   m.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.dataset.l===lang)return;lang=b.dataset.l;m.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));load()});
+   if(r&&r.width&&!calm()){const box=m.closest('.modal')||m;box.style.animation='none';const t=p.getBoundingClientRect();const k=r.width/t.width;p.animate([{transform:`translate(${r.left-t.left}px,${r.top-t.top}px) scale(${k})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:480,easing:EASE});box.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});setTimeout(load,420)}else load()}})},
  playGame(){const g=gameCfg();if(!g.questions.length){toast('เพิ่มคำถามอย่างน้อย 1 ข้อก่อนลองเล่น','bad');return}
   openModal({title:'ลองเล่นแบบแขก',body:`<div class="phone-frame"><iframe src="game/?embed=1" title="ตัวอย่างเกมทายใจ"></iframe></div><p class="help">ตัวอย่างนี้ใช้คำถามล่าสุด และไม่บันทึกคะแนน</p>`,onMount(m){const f=m.querySelector('iframe');if(f)f.addEventListener('load',()=>{try{f.contentWindow.postMessage({type:'ourday-game',game:clone(gameCfg()),nameA:nameOf('A'),nameB:nameOf('B')},location.origin)}catch(e){}})}})}
 });
