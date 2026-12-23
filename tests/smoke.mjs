@@ -257,7 +257,7 @@ async function venue(s, base) {
 }
 
 async function rsvp(s, base) {
-  for (const [label, q] of [['card EN', '?pv=1'], ['card TH', '?pv=1&lang=th'], ['card day-of', '?pv=1&day=09:30']]) {
+  for (const [label, q] of [['card EN', '?pv=1'], ['card TH', '?pv=1&lang=th'], ['card day-of', '?pv=1&day=09:30'], ['card after the wedding', '?pv=1&after=1']]) {
     await s.goto(base + '/rsvp/' + q);
     await sleep(1200); // rose loader
     // first visit in the tab: the letter leaves the envelope and opens as a pop-up card, then "Enter the invitation" lifts the
@@ -272,6 +272,8 @@ async function rsvp(s, base) {
     const n = await s.evaluate(`document.querySelectorAll('main section, section.page').length`);
     for (let i = 0; i < n; i++) { await s.evaluate(`(document.querySelectorAll('main section, section.page')[${i}] || {}).scrollIntoView?.()`); await sleep(120); }
     await sleep(400);
+    // the page scrolls smoothly, so on a busy computer it may still be on its way down: give the line up to 3 s to arrive
+    for (let i = 0; i < 30 && await s.evaluate(`!!document.querySelector('.tl.draw') && !document.querySelector('.tl.draw li:last-child.lit')`); i++) await sleep(100);
     if (await s.evaluate(`!!document.querySelector('.tl.draw') && !document.querySelector('.tl.draw li:last-child.lit')`)) fail('rsvp ' + label, 'the schedule line did not reach the last stop');
     await s.check('rsvp ' + label);
   }
