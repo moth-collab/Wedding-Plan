@@ -590,15 +590,6 @@ main.enter>.subnav{animation:none}
 .arch-set{color:#FBF8F1;font-weight:500}
 
 /* login */
-.setup.login{max-width:460px;padding-top:12px}
-.login .ph{border:none;padding:0;text-align:center;justify-content:center}
-.login .ph>div{align-items:center}
-.login-arch{position:relative;align-self:center;width:220px;height:230px;border-radius:50% 50% 20px 20px/112px 112px 20px 20px;background:linear-gradient(175deg,color-mix(in srgb,var(--sage) 82%,white),var(--sage-ink));color:#FBF8F1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;isolation:isolate;box-shadow:var(--lift)}
-.login-arch::before{content:"";position:absolute;inset:8px;border-radius:50% 50% 14px 14px/106px 106px 14px 14px;border:1px solid rgba(255,250,240,.35)}
-.login-arch .sprigs{position:absolute;inset:0;width:100%;height:100%;color:rgba(255,250,240,.32);z-index:-1}
-.login-rings{width:84px;height:56px;color:#FBF8F1}
-.login-arch b{font-family:var(--f-display);font-weight:500;letter-spacing:.24em}
-.login-arch small{font-family:var(--f-display);font-style:italic;font-size:.75rem;opacity:.85}
 
 @media (max-width:880px){
   .invite{grid-template-columns:minmax(0,1fr);padding:16px;gap:18px;border-radius:24px}
@@ -613,7 +604,6 @@ main.enter>.subnav{animation:none}
   .tabbar{background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-top-color:var(--hair)}
   .fab{border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--sage) 85%,white),var(--sage-ink));box-shadow:0 0 0 4px color-mix(in srgb,var(--bg) 70%,transparent),0 12px 26px -8px rgba(42,14,22,.45)}
   .card{border-radius:18px;padding:18px}
-  .login-arch{width:190px;height:200px}
 }
 @media (prefers-reduced-motion: reduce){main.enter>*{animation:none}}
 
@@ -765,7 +755,7 @@ body.wall-on .tabbar,body.wall-on .fab,body.wall-on .topbar,body.wall-on .side{d
 @media (max-width:760px){.wall{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;overflow:auto;padding-top:64px}.wall-bg{position:fixed}.wall-feat{min-height:auto}.wf:not(.wf-empty){max-height:none}.wall-feat:has(.wf-empty){min-height:52vh}.wf.has-ph{grid-template-columns:1fr}.wf.has-ph .wf-ph img{max-height:36vh}.wf.has-ph .wf-ph.demo{width:70vw}.wall-demo{top:62px;right:14px;text-align:center}.wall.is-demo{padding-top:104px}.wall-side{flex-direction:row;flex-wrap:wrap}.wall-qr{max-width:120px;padding:8px}}
 /* live quiz big screen (#live): always the light invitation palette, also in dark mode, so it reads on a projector */
 body.live-on .tabbar,body.live-on .fab,body.live-on .topbar,body.live-on .side,body.live-on #netpill{display:none!important}
-.live{--ink:#39252A;--ink-2:#5B4944;--ink-3:#8A716B;--surface:#FFFCFA;--surface-2:#F4E1DC;--line:#E4D3C5;--sage:#7D2638;--sage-ink:#5B1725;--sage-soft:#F6E4E2;color-scheme:light;position:fixed;inset:0;z-index:60;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(110% 80% at 0% 0%,#F6E2DE 0%,rgba(250,241,238,0) 60%),radial-gradient(90% 70% at 100% 100%,#F3E6D3 0%,rgba(250,241,238,0) 55%),#FAF3EF;color:#39252A;font-family:var(--f-body);overflow:auto}
+.live{--ink:#39252A;--ink-2:#5B4944;--ink-3:#8A716B;--surface:#FFFCFA;--surface-2:#F4E1DC;--line:#E4D3C5;--sage:#7D2638;--sage-ink:#5B1725;--sage-soft:#F6E4E2;color-scheme:light;position:fixed;inset:0;z-index:60;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);background:radial-gradient(110% 80% at 0% 0%,#F6E2DE 0%,rgba(250,241,238,0) 60%),radial-gradient(90% 70% at 100% 100%,#F3E6D3 0%,rgba(250,241,238,0) 55%),#FAF3EF;color:#39252A;font-family:var(--f-body);overflow:auto}
 .lv-top{display:flex;align-items:baseline;gap:6px 16px;padding:clamp(14px,2vw,28px) clamp(18px,3vw,48px) 0;flex-wrap:wrap}
 .lv-title{margin:0;font-weight:500;line-height:1.4;font-family:var(--f-display);font-size:clamp(1.1rem,.9rem + 1vw,1.9rem);color:#7D2638}
 .lv-meta{margin:0;color:#8A716B;font-size:clamp(.9rem,.8rem + .3vw,1.15rem)}
@@ -809,23 +799,29 @@ body.live-on .tabbar,body.live-on .fab,body.live-on .topbar,body.live-on .side,b
 .lv-top5 .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lv-top5 .pt{font-variant-numeric:lining-nums tabular-nums;color:#7D2638;font-weight:600}
 .lv-top5 .lv-none{background:none;color:#8A716B}
 .lv-end{width:100%;max-width:1100px;text-align:center}.lv-end h2{margin:0 0 clamp(16px,3vh,36px);font-family:var(--f-display);font-size:clamp(2rem,1.2rem + 3vw,4.4rem);color:#5B1725}
-.lv-pod{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(8px,1.4vw,20px);max-width:900px}
-.lv-pod li{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;animation:lvRise .8s cubic-bezier(.2,.8,.2,1) both}.lv-pod .p1{animation-delay:.6s}.lv-pod .p2{animation-delay:.3s}
+.lv-pod{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;max-width:900px}
+.lv-pod::after{content:"";grid-column:1/-1;height:4px;margin:0 -14px;border-radius:2px;background:linear-gradient(90deg,#B98A45,#F0DDB4 22%,#C7A46A 50%,#F0DDB4 78%,#B98A45);box-shadow:0 14px 18px -4px rgba(74,17,32,.45)}
+.lv-pod li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;animation:lvRise .8s cubic-bezier(.2,.8,.2,1) both}.lv-pod .p1{animation-delay:.6s;z-index:1}.lv-pod .p2{animation-delay:.3s}
 .lv-pod .nm{font-family:var(--f-display);font-size:clamp(1.2rem,.9rem + 1.4vw,2.4rem);color:#39252A;max-width:100%;overflow-wrap:anywhere;line-height:1.35}.lv-pod .pt{color:#8A716B;font-size:clamp(.9rem,.8rem + .4vw,1.2rem)}
-.lv-pod .blk{width:100%;display:grid;place-items:start center;padding-top:14px;border-radius:18px 18px 0 0;font-family:var(--f-display);font-size:clamp(2rem,1.4rem + 2vw,3.6rem);color:#fff}
-.lv-pod .p1 .blk{height:clamp(120px,24vh,240px);background:linear-gradient(180deg,#C7A46A,#8F7038)}.lv-pod .p2 .blk{height:clamp(90px,17vh,170px);background:linear-gradient(180deg,#B8ADA6,#857A74)}.lv-pod .p3 .blk{height:clamp(70px,12vh,120px);background:linear-gradient(180deg,#C9976C,#94653F)}
+/* the winners' steps in wine velvet with gilded edges, like the scoreboard of the self-paced game */
+.lv-pod .blk{position:relative;width:100%;margin-top:14px;padding-top:8px;display:grid;place-items:center;font-family:var(--f-display);font-weight:500;font-size:clamp(2.2rem,8vh,5rem);line-height:1;color:#EBD3A0;font-variant-numeric:lining-nums;background:url(rsvp/img/env/grain.webp) 0 0/64px,url(rsvp/img/env/grain.webp) 31px 17px/92px,linear-gradient(180deg,#7E253B,#571529 52%,#36091A);background-blend-mode:soft-light,soft-light,normal;box-shadow:inset 0 14px 14px -10px rgba(20,2,7,.55)}
+.lv-pod .blk::before{content:"";position:absolute;top:-9px;left:-7px;right:-7px;height:12px;border-radius:3px;background:linear-gradient(180deg,#F3E3BF,#CFAC70 45%,#94702F);box-shadow:0 6px 9px -2px rgba(20,2,7,.5)}
+.lv-pod .blk::after{content:"";position:absolute;inset:16px 12px 0;border:1px solid rgba(227,198,140,.5);border-bottom:0;border-radius:44px 44px 0 0}
+/* on a wide screen places four to ten stand beside the steps, so nothing is cut off on a low projector */
+@media (min-width:1000px){.lv-end:has(.lv-rest){max-width:1240px;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);column-gap:clamp(32px,4vw,64px);align-items:end}.lv-end:has(.lv-rest)>*{grid-column:1/-1}.lv-end:has(.lv-rest)>.lv-pod{grid-column:1;width:calc(100% - 28px)}.lv-end:has(.lv-rest)>.lv-rest{grid-column:2;grid-template-columns:minmax(0,1fr);margin:0;width:100%}}
+.lv-pod .p1 .blk{height:clamp(130px,25vh,260px);font-size:clamp(3rem,11vh,7rem)}.lv-pod .p2 .blk{height:clamp(100px,18.500vh,190px)}.lv-pod .p3 .blk{height:clamp(78px,13.500vh,140px)}
 .lv-rest{list-style:none;margin:clamp(14px,2.4vh,28px) auto 0;padding:0;max-width:760px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;counter-reset:r 3}
 .lv-rest li{counter-increment:r;display:flex;gap:10px;align-items:center;padding:8px 14px;border-radius:12px;background:#FFFCFA;border:1px solid #E4D3C5;font-size:clamp(.95rem,.85rem + .3vw,1.2rem)}.lv-rest li::before{content:counter(r);color:#8F7038;font-variant-numeric:lining-nums tabular-nums}.lv-rest .nm{flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lv-rest .pt{color:#7D2638;font-variant-numeric:lining-nums tabular-nums}
 .lv-prize{margin:clamp(14px,2.4vh,28px) 0 0;color:#8F7038;font-size:clamp(1rem,.9rem + .5vw,1.4rem)}
 .lv-still *{animation:none!important}
 .lv-bar{transition:opacity .35s,transform .35s}.live.idle{cursor:none}.live.idle .lv-bar{opacity:0;transform:translateY(40%);pointer-events:none}
-.lv-seal{display:inline-grid;grid-auto-flow:column;align-items:center;gap:.08em;width:clamp(64px,9vh,104px);aspect-ratio:1;justify-content:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9E3A4E,#6B1E2E 70%);box-shadow:0 0 0 3px #FFFCFA,0 0 0 4.5px #C7A46A,0 14px 28px -14px rgba(57,37,42,.7);color:#F7E9D3;font-family:var(--f-display);font-size:clamp(1.3rem,2.6vh,2.1rem);line-height:1;margin:0 auto clamp(10px,1.6vh,18px)}
-.lv-seal b{font-weight:400;font-size:.6em;color:#E3C892}
-.lv-rule{display:flex;align-items:center;gap:14px;max-width:420px;margin:0 auto clamp(12px,2vh,22px);color:#C7A46A}.lv-rule::before,.lv-rule::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#C7A46A)}.lv-rule::after{background:linear-gradient(90deg,#C7A46A,transparent)}.lv-rule i{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor}
+/* the couple's own wax seal and gold divider, as everywhere else */
+.lv-seal{display:block;width:clamp(64px,10.5vh,124px);height:auto;margin:0 auto clamp(8px,1.4vh,16px);filter:drop-shadow(0 8px 10px rgba(57,15,25,.35))}
+.lv-rule{display:block;width:clamp(170px,17vw,290px);height:auto;margin:0 auto clamp(12px,2.2vh,24px)}
 .lv-join{position:relative}.lv-join::after{content:'';position:absolute;inset:8px;border:1px solid rgba(199,164,106,.45);border-radius:26px;pointer-events:none}
 @keyframes lvPop{from{opacity:0;transform:scale(.6)}}@keyframes lvIn{from{opacity:0;transform:translateY(14px)}}@keyframes lvWin{from{transform:scale(.94)}}@keyframes lvBar{from{transform:scaleX(0)}}@keyframes lvRise{from{opacity:0;transform:translateY(40px)}}
 @media (prefers-reduced-motion:reduce){.live *{animation:none!important;transition:none!important}}
-@media (max-width:760px){.lv-lobby,.lv-rv{grid-template-columns:1fr}.lv-ch{grid-template-columns:1fr}.lv-qr{width:min(70vw,300px)}.lv-names{max-height:none}.lv-stage{align-items:flex-start}.lv-bar .btn.primary{min-width:0;flex:1 1 100%}.lv-qhead{flex-wrap:wrap}}
+@media (max-width:760px){.lv-top{flex-wrap:wrap}.lv-sim{white-space:normal}.lv-lobby,.lv-rv{grid-template-columns:1fr}.lv-ch{grid-template-columns:1fr}.lv-qr{width:min(70vw,300px)}.lv-names{max-height:none}.lv-stage{align-items:flex-start}.lv-bar .btn.primary{min-width:0;flex:1 1 100%}.lv-qhead{flex-wrap:wrap}}
 .live-card.is-on{border-color:var(--sage);box-shadow:0 0 0 3px var(--sage-soft)}
 #netpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;background:var(--ink,#5b4944);color:#fff;font-size:13px;padding:7px 14px;border-radius:999px;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#netpill.off{background:#8a5a2b}@media (min-width:900px){#netpill{bottom:20px}}
 .btn.warnb{background:var(--gold-ink,#8A6A2F);border-color:transparent;color:var(--on-accent)}
@@ -989,18 +985,76 @@ input,select,textarea{border-radius:14px}
 .arch-lbl{color:#F1D9D4;opacity:1}
 .arch-date{border-top-color:rgba(199,164,106,.5);color:#E3C68C;opacity:1}
 .arch-set{color:#FFF8F4}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--wash:#33232A}:root:not([data-theme="light"]) .invite::after{display:none}:root:not([data-theme="light"]) .login-arch{background:linear-gradient(180deg,#34242A,#281B1F)}:root:not([data-theme="light"]) .login-arch b{color:var(--ink)}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--wash:#33232A}:root:not([data-theme="light"]) .invite::after{display:none}}
 :root[data-theme="dark"]{--wash:#33232A}
 :root[data-theme="dark"] .invite::after{display:none}
-:root[data-theme="dark"] .login-arch{background:linear-gradient(180deg,#34242A,#281B1F)}:root[data-theme="dark"] .login-arch b{color:var(--ink)}
-/* login */
-.login-arch{background:linear-gradient(180deg,#FFFDFB 0%,#F8EBE7 100%);color:var(--ink);border:1px solid rgba(199,164,106,.6);box-shadow:0 20px 40px -28px rgba(91,23,37,.55);gap:8px}
-.login-arch::before{border-color:rgba(199,164,106,.55)}
-.login-seal{width:86px;height:auto;margin-top:10px;filter:drop-shadow(0 8px 10px rgba(91,23,37,.3))}
-.login-orn{width:118px;height:auto;opacity:.9}
-.login-arch .sprigs{display:none}
-.login-arch b{font-family:var(--f-display);letter-spacing:.22em;color:var(--wine)}
-.login-arch small{color:var(--ink-2);opacity:1}
+/* nowhere to go yet (opening, signed out, first set-up): no empty menu beside the page */
+body.solo #app{grid-template-columns:minmax(0,1fr)}
+body.solo .side,body.solo .tabbar{display:none}
+body.solo main{padding-bottom:64px}
+/* opening the app: the couple's seal in a turning gold ring */
+.ld-seal{position:relative;display:grid;place-items:center;width:104px;height:104px;margin:0 auto 14px}
+.ld-seal img{width:74px;height:auto;filter:drop-shadow(0 6px 9px rgba(91,23,37,.28))}
+.ld-seal::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(199,164,106,.16),#C7A46A 82%,#EBD6AC 96%,rgba(199,164,106,.16));-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 1.5px));mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 1.5px))}
+/* signing in: a letter on the wine table, the way the invitation's own pictures are laid */
+:root{--letter:linear-gradient(180deg,#FFFDFA,#FBF2EC);--plate:radial-gradient(90% 130% at 50% 40%,#FFFDFC,#F6E5DF);--plate-rim:#FFFDFC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--letter:linear-gradient(180deg,#2E2024,#24181B);--plate:radial-gradient(90% 130% at 50% 40%,#472C33,#2C1D21);--plate-rim:#2C1D21}}
+:root[data-theme="dark"]{--letter:linear-gradient(180deg,#2E2024,#24181B);--plate:radial-gradient(90% 130% at 50% 40%,#472C33,#2C1D21);--plate-rim:#2C1D21}
+.gate-bye,body.gate::before{background:radial-gradient(clamp(340px,52vw,760px) clamp(320px,46vw,640px) at 50% 36%,rgba(232,140,112,.24),rgba(232,140,112,0) 100%),url("rsvp/img/env/grain.webp") 0 0/64px,url("rsvp/img/env/grain.webp") 31px 17px/92px,radial-gradient(120% 90% at 50% 34%,#5E172A 0%,#3B0D1A 55%,#1D060E 100%);background-blend-mode:normal,soft-light,soft-light,normal}
+body.gate{background:#3B0D1A}
+body.gate #app{overflow-x:clip}
+body.gate::before{inset:0;height:auto;z-index:-2}
+body.gate::after{content:"";position:fixed;inset:clamp(10px,2vw,24px);z-index:-1;border:1px solid rgba(199,164,106,.42);border-radius:6px;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(199,164,106,.17);pointer-events:none}
+body.gate .topbar{display:none}
+body.gate main{min-height:calc(100svh - 32px);padding:max(86px,calc(50svh - 364px)) 0 28px}
+.setup.login{position:relative;max-width:464px;gap:26px}
+.login-card{position:relative;display:flex;flex-direction:column;gap:18px;padding:74px clamp(26px,8vw,44px) 34px;border-radius:7px;background:var(--letter);box-shadow:0 1px 2px rgba(20,2,7,.4),0 14px 24px -8px rgba(20,2,7,.5),0 44px 70px -26px rgba(20,2,7,.8)}
+.login-card>.gf{position:absolute;inset:9px;border:1px solid rgba(199,164,106,.55);border-radius:3px;pointer-events:none}
+.login-card::before,.login-card::after{content:"";position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 7px 8px rgba(40,4,14,.42))}
+.login-card::before{top:-62px;left:-74px;width:192px;aspect-ratio:268/247;background:url("rsvp/img/deco/roses-red-tl-s.webp") no-repeat 0 0/contain}
+.login-card::after{right:-62px;bottom:-88px;width:158px;aspect-ratio:1;background:url("rsvp/img/deco/roses-red-br-s.webp") no-repeat 100% 100%/contain}
+.gate-seal{position:absolute;z-index:2;top:-48px;left:50%;margin-left:-52px;width:104px;height:auto;filter:drop-shadow(0 9px 10px rgba(40,4,14,.45))}
+.login-head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.login-head b{font:500 1.05rem/1.2 var(--f-display);letter-spacing:.24em;margin-right:-.24em;color:var(--sage-ink)}
+.login-orn{width:128px;height:auto}
+.login-head h1{margin-top:4px;font-size:1.65rem;line-height:1.45;text-wrap:balance}
+.login-head p{color:var(--ink-2)}.login-head p span,.gate-more p span{display:inline-block}
+.login form{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px}
+.login form .seg{align-self:center}
+.login .btn.primary{width:100%;min-height:48px;font-size:1rem}
+.gate-alt{display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:12px;border-top:1px solid rgba(199,164,106,.4)}
+.gate-alt .btn{border:0;background:none;padding:9px 12px;font-size:.9rem;color:var(--sage-ink)}
+@media (hover:hover){.gate-alt .btn:hover{text-decoration:underline;text-underline-offset:4px}}
+.gate-more{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.gate-more .btn{min-height:46px;padding-inline:24px;background:rgba(60,12,26,.55);border:1px solid rgba(227,198,140,.6);color:#FBEFE6}
+@media (hover:hover){.gate-more .btn:hover{background:rgba(100,24,44,.75);border-color:#E3C68C}}
+.gate-more .btn:focus-visible{outline-color:#E3C68C}
+.gate-more p{max-width:34ch;color:#EFD5CE;font-size:.875rem;line-height:1.7}
+/* gold sprigs in the two free corners of a wide table */
+#app::before,#app::after{content:none}
+@media (min-width:881px){
+  body.gate #app::before,body.gate #app::after{content:"";position:fixed;z-index:-1;width:clamp(170px,17vw,250px);aspect-ratio:1;background:url("rsvp/img/env/sprig-1.webp") no-repeat 50%/contain;opacity:.85;pointer-events:none;filter:drop-shadow(0 6px 7px rgba(20,2,7,.5))}
+  body.gate #app::before{top:44px;right:48px}
+  body.gate #app::after{left:48px;bottom:44px;background-image:url("rsvp/img/env/sprig-2.webp")}
+  .login-card{gap:16px;padding-bottom:28px}.gate-alt{padding-top:8px}.gate-alt .btn{padding-block:6px}.setup.login{gap:22px}.gate-more{gap:12px}.gate-more p{max-width:none}
+  .login-card::before{top:-98px;left:-146px;width:270px}
+  .login-card::after{right:-150px;bottom:-90px;width:236px}
+}
+@media (max-width:380px){.login-card{padding-inline:22px}.login-card::before{width:166px;top:-54px;left:-64px}.login-card::after{width:140px;right:-58px;bottom:-82px}}
+/* the letter is laid down, the roses settle on it, then the seal is pressed; signing in lifts the velvet away */
+@media (prefers-reduced-motion:no-preference){
+  .ld-seal::before{animation:sp 1.5s linear infinite}
+  body.gate main.enter>*{animation:none}
+  body.gate main.enter .login-card{animation:gateLay .85s cubic-bezier(.16,1,.3,1) var(--el,0ms) both}
+  body.gate main.enter .login-card::before,body.gate main.enter .login-card::after{animation:gateRose .9s cubic-bezier(.16,1,.3,1) calc(var(--el,0ms) + .32s) both}
+  body.gate main.enter .gate-seal{animation:gateSeal .6s cubic-bezier(.3,.7,.3,1) calc(var(--el,0ms) + .7s) both}
+  body.gate main.enter .gate-more{animation:pgIn .5s cubic-bezier(.16,1,.3,1) calc(var(--el,0ms) + .9s) both}
+}
+.gate-bye{position:fixed;inset:0;z-index:70;pointer-events:none;animation:gateBye .7s ease both}
+@keyframes gateLay{from{opacity:0;transform:translateY(46px) rotate(-1.8deg)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes gateRose{from{opacity:0;transform:scale(.86) rotate(-5deg)}to{opacity:1;transform:none}}
+@keyframes gateSeal{0%{opacity:0;transform:scale(1.65) rotate(-10deg)}55%{opacity:1;transform:scale(.93)}100%{opacity:1;transform:none}}
+@keyframes gateBye{from{opacity:1}to{opacity:0}}
 /* invite / wishes / game screens */
 .inv-share{background:linear-gradient(120deg,var(--surface),var(--wash))}
 .home-inv-ic,.winner-ic{background:var(--rose-soft);color:var(--sage-ink)}
@@ -1170,14 +1224,14 @@ main.enter .selbar,.selbar.in{animation:rise .3s cubic-bezier(.16,1,.3,1) both}
 /* ================= layout fixes ================= */
 .game-hero .toolbar,.live-card .toolbar{margin-top:12px}.live-card .toolbar+.help{margin-top:12px}
 .vcard{overflow:hidden}
-.vcard .plate{position:relative;height:96px;margin:-16px -16px 2px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(90% 130% at 50% 40%,#FFFDFC,#F6E5DF)}
+.vcard .plate{position:relative;height:96px;margin:-16px -16px 2px;overflow:hidden;display:grid;place-items:center;background:var(--plate)}
 .vcard .plate img{position:absolute;width:auto;height:auto;max-width:none;filter:drop-shadow(0 5px 6px rgba(91,23,37,.2))}
-.vcard .plate .vm{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#E3C68C;background:var(--velvet);box-shadow:0 0 0 1px #C7A46A,0 0 0 4px #FFFDFC,0 0 0 5px rgba(199,164,106,.55),0 10px 16px -6px rgba(91,23,37,.45)}
+.vcard .plate .vm{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#E3C68C;background:var(--velvet);box-shadow:0 0 0 1px #C7A46A,0 0 0 4px var(--plate-rim),0 0 0 5px rgba(199,164,106,.55),0 10px 16px -6px rgba(91,23,37,.45)}
 .vcard .plate .vm svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .vcard.off .plate{filter:saturate(.35);opacity:.75}
-.icard .img.ph-pattern{position:relative;aspect-ratio:auto;height:132px;background:radial-gradient(90% 120% at 50% 40%,#FFFDFC,#F6E5DF)}
+.icard .img.ph-pattern{position:relative;aspect-ratio:auto;height:132px;background:var(--plate)}
 .icard .ph-pattern img{position:absolute;width:auto;height:auto;max-width:none;filter:drop-shadow(0 5px 6px rgba(91,23,37,.2))}
-.icard .ph-pattern i{position:absolute;width:56px;height:56px;border-radius:50%;translate:-50% -50%;background:var(--c);box-shadow:0 0 0 3px #FFFDFC,0 6px 10px -3px rgba(91,23,37,.35)}
+.icard .ph-pattern i{position:absolute;width:56px;height:56px;border-radius:50%;translate:-50% -50%;background:var(--c);box-shadow:0 0 0 3px var(--plate-rim),0 6px 10px -3px rgba(91,23,37,.35)}
 @media (max-width:640px){.g4.kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kp>.card{padding:14px;gap:8px}.kp .bar{margin-top:auto}.kp .val{font-size:1.25rem}}
 
 /* ================= motion: shows what changed, then gets out of the way =================
@@ -1211,7 +1265,7 @@ body:has(.selbar) #toasts{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 <script src="config.js"></script>
 <script src="rsvp/config.js"></script>
 </head>
-<body>
+<body class="solo">
 <div id="app">
   <aside class="side" aria-label="เมนูหลัก">
     <div class="brand"><b>OUR DAY</b><small>One journey. Two hearts. Our day.</small></div>
@@ -1220,7 +1274,7 @@ body:has(.selbar) #toasts{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     <div class="side-foot" id="sidefoot"></div>
   </aside>
   <header class="topbar"><b>OUR DAY</b><div id="topwho"></div></header>
-  <main id="main" tabindex="-1"><div class="loading"><div><div class="spin"></div><p>กำลังเปิดพื้นที่ของเรา…</p></div></div></main>
+  <main id="main" tabindex="-1"><div class="loading"><div><span class="ld-seal"><img src="rsvp/img/deco/seal-wm.webp" alt="" width="98" height="100"></span><p>กำลังเปิดพื้นที่ของเรา…</p></div></div></main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="เมนูหลัก"></nav>
 <button class="fab" id="fab" type="button" data-act="fab" aria-label="เพิ่มรายการใหม่" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -1504,7 +1558,11 @@ function moveRows(main,old,dy){const vh=innerHeight,seen=r=>r.y+r.h>-40&&r.y<vh+
   const a=r.e.querySelector('.check'),b=e.querySelector('.check');if(a&&b&&a.getAttribute('aria-pressed')==='false'&&b.getAttribute('aria-pressed')==='true')drawTick(b);
   r.e.querySelectorAll('.pool-ok .dot').forEach((d,i)=>{const n=e.querySelectorAll('.pool-ok .dot')[i];if(n&&d.classList.contains('off')&&!n.classList.contains('off'))n.animate([{transform:'scale(.2)',boxShadow:'0 0 0 0 var(--champ)'},{transform:'scale(1.25)',boxShadow:'0 0 0 5px color-mix(in srgb,var(--champ) 60%,transparent)',offset:.55},{transform:'none',boxShadow:'0 0 0 9px transparent'}],{duration:520,easing:'ease-out'})})})}
 function drawTick(c){const i=c.querySelector('.ic');if(i)i.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:240,easing:EASE,fill:'backwards'});c.animate([{transform:'scale(.86)'},{transform:'scale(1.04)'}],{duration:240,easing:EASE})}
-function renderChrome(){const r=navKey(route());const on=(S.mode==='live'||S.mode==='demo')&&S.settings&&S.me;const link=([k,l,i])=>`<a href="#${k}" ${r===k?'aria-current="page"':''}>${icon(i)}<span>${l}</span></a>`;$('#nav').innerHTML=on?NAV.map(link).join(''):'';$('#tabbar').innerHTML=on?NAV.filter(n=>n[0]!=='options').map(link).join(''):'';
+/* signed out = the letter on the velvet table; pages with nowhere to go yet have no menu */
+function gateChrome(on){const B=document.body.classList,gate=S.mode==='login',was=B.contains('gate');B.toggle('solo',!on);B.toggle('gate',gate);if(gate===was)return;
+ document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.dataset.c=m.dataset.c||m.content;m.content=gate?'#551527':m.dataset.c});
+ if(gate)enterPage(1900);else if(!calm()){const b=document.createElement('div');b.className='gate-bye';document.body.appendChild(b);setTimeout(()=>b.remove(),720)}}
+function renderChrome(){const r=navKey(route());const on=(S.mode==='live'||S.mode==='demo')&&S.settings&&S.me;gateChrome(!!on);const link=([k,l,i])=>`<a href="#${k}" ${r===k?'aria-current="page"':''}>${icon(i)}<span>${l}</span></a>`;$('#nav').innerHTML=on?NAV.map(link).join(''):'';$('#tabbar').innerHTML=on?NAV.filter(n=>n[0]!=='options').map(link).join(''):'';
  const ready=S.settings&&S.me;const modeP=S.mode==='demo'?'<span class="mode-pill">โหมดตัวอย่าง · ไม่บันทึก</span>':S.mode==='live'?`<span class="mode-pill live">${S.canWrite?'ซิงก์ร่วมกันแล้ว':'ดูได้อย่างเดียว'}</span>`:'';
  $('#sidefoot').innerHTML=(ready?`<div class="who-chip"><span class="dot ${S.me}"></span><span>คุณคือ <b>${esc(nameOf(S.me))}</b></span></div>`:'')+modeP;
  $('#fab').hidden=!ready||['day','options','checkin','game'].includes(route())||INVITE_ROUTES.includes(route())||!!PSEL;{const sc=$('#sidecouple');if(sc){const wd=S.settings&&S.settings.weddingDate;const dd=isISO(wd)?dayDiff(todayISO(),wd):null;sc.innerHTML=ready?`<a class="side-couple" href="#home"><img class="sc-seal" src="rsvp/img/deco/seal-wm.webp" alt="" width="58" height="59"><span class="sc-names">${esc(nameOf('A'))} &amp; ${esc(nameOf('B'))}</span><span class="sc-date">${isISO(wd)?fmtD(wd):''}${dd!==null&&dd>0?` · อีก ${dd} วัน`:''}</span></a>`:''}}$('#topwho').innerHTML=ready?`<span class="chip"><span class="dot ${S.me}"></span>${esc(nameOf(S.me))}</span><a class="icon-btn top-gear" href="#options" aria-label="ตั้งค่า" ${route()==='options'?'aria-current="page"':''}>${icon('options')}</a>`:''}
@@ -1517,16 +1575,15 @@ function topBanner(){if(S.mode==='demo')return `<div class="banner"><span><b>โ
 function ph(eyebrow,title,actions=''){return `<header class="ph"><div><h1>${title}</h1></div><div class="ph-actions">${actions}</div></header>`}
 function empty(ic,title,text,btn=''){return `<div class="empty">${icon(ic)}<h3>${title}</h3><p>${text}</p>${btn}</div>`}
 function planNav(){const r=route();return `<nav class="subnav" aria-label="ส่วนของการวางแผน">${[['tasks','เช็กลิสต์','เช็กลิสต์'],['budget','งบประมาณ','งบ'],['gifts','ซองและเงินสมทบ','ซอง'],['ideas','ห้องตัดสินใจ','ตัดสินใจ']].map(([k,l,sh])=>`<a href="#${k}" ${r===k?'aria-current="page"':''}><span class="full">${l}</span><span class="short">${sh}</span></a>`).join('')}</nav>`}
-function vLoading(){return `<div class="loading"><div style="display:flex;flex-direction:column;gap:14px;align-items:center"><div class="spin"></div><p>กำลังเปิดพื้นที่ของเรา…</p></div></div>`}
+function vLoading(){return `<div class="loading"><div><span class="ld-seal"><img src="rsvp/img/deco/seal-wm.webp" alt="" width="98" height="100"></span><p>กำลังเปิดพื้นที่ของเรา…</p></div></div>`}
 function vError(){return `<section class="setup"><div class="card">${empty('alert','เปิดข้อมูลไม่สำเร็จ',esc(S.err||'ลองรีเฟรชหน้าอีกครั้ง'),`<span class="toolbar"><button class="btn primary" data-act="reload">ลองอีกครั้ง</button><button class="btn ghost" data-act="signOut">ออกจากระบบ</button></span>`)}</div></section>`}
-function vLogin(){const m=S.loginMode||'pw';const em=esc(S.loginEmail||S.loginSent||'');return `<section class="setup login"><div class="login-arch" aria-hidden="true"><img class="login-seal" src="rsvp/img/deco/seal-wm.webp" alt="" width="98" height="100"><b>OUR DAY</b><img class="login-orn" src="rsvp/img/deco/divider-gold.webp" alt="" width="227" height="23"></div><header class="ph"><div><h1>เข้าสู่พื้นที่วางแผนของเรา</h1><p class="muted">${m==='pw'?'ใช้อีเมลกับรหัสผ่าน ครั้งแรกกด “สร้างบัญชีใหม่”':'ระบบจะส่งลิงก์เข้าสู่ระบบไปที่อีเมล ส่งได้จำกัดต่อชั่วโมง'}</p></div></header>
-${S.ui.ciKey?'<div class="banner"><span>สแกน QR ของแขกอยู่ใช่ไหม คนช่วยลงทะเบียนไม่ต้องล็อกอิน ขอ “ลิงก์โต๊ะลงทะเบียน” จากบ่าวสาว แล้วเปิดบนมือถือเครื่องนี้ครั้งเดียว ครั้งต่อไปสแกน QR แล้วจะเข้าหน้าลงทะเบียนเอง</span></div>':''}<form class="card" data-form="login" novalidate><span class="seg" role="group" aria-label="วิธีเข้าสู่ระบบ" style="align-self:flex-start"><button type="button" data-act="loginMode" data-id="pw" aria-pressed="${m==='pw'}">รหัสผ่าน</button><button type="button" data-act="loginMode" data-id="link" aria-pressed="${m==='link'}">ลิงก์ทางอีเมล</button></span>
+function vLogin(){const m=S.loginMode||'pw';const em=esc(S.loginEmail||S.loginSent||'');return `<section class="setup login"><div class="login-card"><span class="gf" aria-hidden="true"></span><img class="gate-seal" src="rsvp/img/deco/seal-wm.webp" alt="" width="98" height="100"><header class="login-head"><b aria-hidden="true">OUR DAY</b><img class="login-orn" src="rsvp/img/deco/divider-gold.webp" alt="" width="227" height="23"><h1>เข้าสู่พื้นที่วางแผนของเรา</h1><p>${m==='pw'?'<span>ใช้อีเมลกับรหัสผ่าน</span> <span>ครั้งแรกกด “สร้างบัญชีใหม่”</span>':'<span>ระบบจะส่งลิงก์เข้าสู่ระบบไปที่อีเมล</span> <span>ส่งได้จำกัดต่อชั่วโมง</span>'}</p></header>
+${S.ui.ciKey?'<div class="banner"><span>สแกน QR ของแขกอยู่ใช่ไหม คนช่วยลงทะเบียนไม่ต้องล็อกอิน ขอ “ลิงก์โต๊ะลงทะเบียน” จากบ่าวสาว แล้วเปิดบนมือถือเครื่องนี้ครั้งเดียว ครั้งต่อไปสแกน QR แล้วจะเข้าหน้าลงทะเบียนเอง</span></div>':''}<form data-form="login" novalidate><span class="seg" role="group" aria-label="วิธีเข้าสู่ระบบ"><button type="button" data-act="loginMode" data-id="pw" aria-pressed="${m==='pw'}">รหัสผ่าน</button><button type="button" data-act="loginMode" data-id="link" aria-pressed="${m==='link'}">ลิงก์ทางอีเมล</button></span>
 ${m==='link'&&S.loginSent?`<div class="banner" style="background:var(--sage-soft)"><span>ส่งลิงก์ไปที่ <b>${esc(S.loginSent)}</b> แล้ว เปิดอีเมลบนอุปกรณ์นี้แล้วกดลิงก์ (ถ้าไม่เห็น ลองดูในจดหมายขยะ)</span></div>`:''}
 <div class="field"><label for="loginEmail">อีเมล</label><input id="loginEmail" name="email" type="email" autocomplete="email" inputmode="email" value="${em}"></div>
-${m==='pw'?`<div class="field"><label for="loginPw">รหัสผ่าน</label><input id="loginPw" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="อย่างน้อย 8 ตัวอักษร"></div><div class="toolbar" style="justify-content:space-between"><button class="btn ghost" type="button" data-act="signUp">สร้างบัญชีใหม่</button><button class="btn primary" type="submit">เข้าสู่ระบบ</button></div><button type="button" class="btn sm ghost" style="align-self:flex-start;border:none" data-act="resetPw">ลืมรหัสผ่าน / ยังไม่เคยตั้งรหัสผ่าน</button>`:`<div class="toolbar" style="justify-content:flex-end"><button class="btn primary" type="submit">${S.loginSent?'ส่งลิงก์อีกครั้ง':'ส่งลิงก์เข้าสู่ระบบ'}</button></div>`}
-</form>
-<div class="toolbar" style="justify-content:center"><button class="btn ghost" type="button" data-act="startDemo">ลองดูโหมดตัวอย่าง</button></div>
-<p class="help" style="text-align:center">ข้อมูลงานแต่งเห็นได้เฉพาะคุณกับคู่ที่เข้าร่วมด้วยรหัสเชิญเท่านั้น</p></section>`}
+${m==='pw'?`<div class="field"><label for="loginPw">รหัสผ่าน</label><input id="loginPw" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="อย่างน้อย 8 ตัวอักษร"></div><button class="btn primary" type="submit">เข้าสู่ระบบ</button><div class="gate-alt"><button class="btn" type="button" data-act="signUp">สร้างบัญชีใหม่</button><button type="button" class="btn" data-act="resetPw">ลืมรหัสผ่าน / ยังไม่เคยตั้งรหัสผ่าน</button></div>`:`<button class="btn primary" type="submit">${S.loginSent?'ส่งลิงก์อีกครั้ง':'ส่งลิงก์เข้าสู่ระบบ'}</button>`}
+</form></div>
+<div class="gate-more"><button class="btn" type="button" data-act="startDemo">ลองดูโหมดตัวอย่าง</button><p><span>ข้อมูลงานแต่งเห็นได้เฉพาะคุณ</span><span>กับคู่ที่เข้าร่วมด้วยรหัสเชิญเท่านั้น</span></p></div></section>`}
 function joinCard(){return `<form class="card" data-form="join" novalidate><div class="card-h"><h2>มีรหัสเชิญจากคู่แล้ว?</h2><span class="toolbar"><button type="button" class="btn sm ghost" data-act="setPassword">ตั้งรหัสผ่าน</button><button type="button" class="btn sm ghost" data-act="signOut">ออกจากระบบ</button></span></div><p class="muted">ล็อกอินเป็น ${esc((S.session&&S.session.user.email)||'')} · ใส่รหัส 8 ตัวที่คู่ของคุณเห็นในหน้าตั้งค่า เพื่อเข้าร่วมพื้นที่เดียวกัน</p><div class="quickadd"><label class="sr" for="joinCode">รหัสเชิญ</label><input id="joinCode" name="code" autocomplete="off" maxlength="12" placeholder="เช่น K7Q2M9XA" style="text-transform:uppercase"><button class="btn primary" type="submit">เข้าร่วม</button></div></form><p class="muted" style="text-align:center">หรือเริ่มพื้นที่ใหม่ของคุณเอง</p>`}
 
 /* ================= setup & identity ================= */
@@ -2126,8 +2183,8 @@ function liveLabel(d,k){const q=d.q||{};if(q.who==='true')return k===0?(d.nameA|
 function liveChoices(d,reveal){const q=d.q||{};const nc=q.who==='true'?2:Math.max((q.choices||[]).length,2);const dist=d.dist||[];const tot=dist.reduce((a,b)=>a+b,0)||1;
  return `<ol class="lv-ch n${nc}">${Array.from({length:nc},(_,k)=>{const ok=reveal&&k===d.answer,c=dist[k]||0;return `<li class="${reveal?(ok?'ok':'no'):''}" style="--c:${LV_COL[k]}"><span class="k" aria-hidden="true">${ok?'✓':LV_KEY[k]}</span><span class="t">${esc(liveLabel(d,k))}</span>${reveal?`<span class="cnt">${c} คน</span><span class="bar" style="--w:${(c/tot).toFixed(3)}" aria-hidden="true"></span>`:''}</li>`}).join('')}</ol>`}
 const liveScored=top=>(top||[]).filter(p=>num(p.points)>0);
-function liveSeal(){const en=RC().en||{};const a=String(en.nameA||nameOf('A')||'').trim().charAt(0),b=String(en.nameB||nameOf('B')||'').trim().charAt(0);return a&&b?`<span class="lv-seal" aria-hidden="true"><i>${esc(a)}</i><b>&amp;</b><i>${esc(b)}</i></span>`:''}
-const LV_RULE='<span class="lv-rule" aria-hidden="true"><i></i></span>';
+function liveSeal(){return '<img class="lv-seal" src="rsvp/img/deco/seal-wm.webp" alt="" width="98" height="100">'}
+const LV_RULE='<img class="lv-rule" src="rsvp/img/deco/divider-gold.webp" alt="" width="227" height="23">';
 function liveTop(top,n){return `<ol class="lv-top5">${liveScored(top).slice(0,n).map((p,i)=>`<li><span class="r">${i+1}</span><span class="nm">${esc(p.name)}</span><span class="pt">${num(p.points).toLocaleString('th-TH')}</span></li>`).join('')||'<li class="lv-none">ยังไม่มีใครได้คะแนน</li>'}</ol>`}
 function lvStage(ph,d,still){const g=gameCfg();
  if(ph==='load')return '<p class="lv-wait">กำลังเชื่อมต่อห้องเกม…</p>';
@@ -2135,7 +2192,7 @@ function lvStage(ph,d,still){const g=gameCfg();
  if(ph==='off')return `<div class="lv-off"><h2>ห้องยังไม่เปิด</h2><p>กด “เปิดห้อง” แล้วให้แขกสแกน QR ชื่อจะขึ้นบนจอนี้ จากนั้นกดเริ่มทีละข้อ ทุกคนตอบพร้อมกันภายใน ${liveSecs()} วินาที ตอบถูกและเร็วได้คะแนนมากกว่า</p><p class="lv-small">${g.questions.length} คำถาม · ระหว่างที่ห้องเปิด แขกที่สแกนจะเข้าห้องนี้แทนการเล่นเอง</p></div>`;
  if(ph==='lobby')return `<div class="lv-lobby"><div class="lv-join">${liveSeal()}<p class="lv-eye">สแกนเพื่อร่วมเล่น</p><div class="lv-qr" id="lvQR" role="img" aria-label="QR Code เข้าเกม"></div><p class="lv-small">หรือเปิดลิงก์เกมในการ์ดเชิญ</p></div>
   <div class="lv-room"><p class="lv-count"><b id="lvJoined">${num(d.joined)}</b> คนเข้าห้องแล้ว</p><ul class="lv-names" id="lvNames"></ul><p class="lv-small">${d.n} คำถาม · ข้อละ ${liveSecs()} วินาที${g.prize?' · รางวัล: '+esc(g.prize):''}</p></div></div>`;
- if(ph==='q')return `<div class="lv-q${still?' lv-still':''}"><div class="lv-qhead"><span class="lv-qn">ข้อ ${d.i+1} / ${d.n}</span><div class="lv-clock" id="lvClock"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="ar" cx="60" cy="60" r="52" pathLength="100"/></svg><b id="lvSec"></b></div><span class="lv-ans"><b id="lvAns">${num(d.answered)}</b> / ${num(d.joined)} คนตอบแล้ว</span></div><h2 class="lv-qt">${esc((d.q||{}).q||'')}</h2>${liveChoices(d,false)}</div>`;
+ if(ph==='q')return `<div class="lv-q${still?' lv-still':''}"><div class="lv-qhead"><span class="lv-qn">ข้อ ${d.i+1} / ${d.n}</span><div class="lv-clock" id="lvClock"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="ar" cx="60" cy="60" r="52" pathLength="100"/></svg><b id="lvSec"></b></div><span class="lv-ans"><b id="lvAns">${num(d.answered)}</b> / <span id="lvTot">${num(d.joined)}</span> คนตอบแล้ว</span></div><h2 class="lv-qt">${esc((d.q||{}).q||'')}</h2>${liveChoices(d,false)}</div>`;
  if(ph==='reveal')return `<div class="lv-rv${still?' lv-still':''}"><div class="lv-main"><div class="lv-qhead"><span class="lv-qn">ข้อ ${d.i+1} / ${d.n} · เฉลย</span><span class="lv-ans">${num((d.dist||[]).reduce((a,b)=>a+b,0))} / ${num(d.joined)} คนตอบ</span></div><h2 class="lv-qt">${esc((d.q||{}).q||'')}</h2>${liveChoices(d,true)}${d.note?`<p class="lv-note">${esc(d.note)}</p>`:''}</div><aside class="lv-side"><p class="lv-eye">5 อันดับแรก</p>${liveTop(d.top,5)}</aside></div>`;
  const t=liveScored(d.top);const pod=[1,0,2].filter(k=>t[k]).map(k=>`<li class="p${k+1}"><span class="nm">${esc(t[k].name)}</span><span class="pt">${num(t[k].points).toLocaleString('th-TH')} คะแนน</span><span class="blk">${k+1}</span></li>`).join('');
  return `<div class="lv-end${still?' lv-still':''}"><p class="lv-eye">ผลรวม ${Math.max(0,Math.min(num(d.i)+1,num(d.n)))} ข้อ · ${num(d.joined)} คนร่วมเล่น</p>${liveSeal()}<h2>ขอแสดงความยินดี</h2>${LV_RULE}${t.length?`<ol class="lv-pod" style="grid-template-columns:repeat(${Math.min(3,t.length)},minmax(0,1fr));max-width:${Math.min(3,t.length)*300}px">${pod}</ol>${t.length>3?`<ol class="lv-rest" start="4">${t.slice(3,10).map(p=>`<li><span class="nm">${esc(p.name)}</span><span class="pt">${num(p.points).toLocaleString('th-TH')}</span></li>`).join('')}</ol>`:''}`:'<p class="lv-small">ยังไม่มีใครได้คะแนน</p>'}${g.prize?`<p class="lv-prize">รางวัล: ${esc(g.prize)}</p>`:''}</div>`}
@@ -2148,7 +2205,7 @@ function liveNames(d){const el=document.getElementById('lvNames'),j=document.get
  el.innerHTML=list.length?list.map(n=>{const fresh=!LV.names.has(n);LV.names.add(n);return `<li class="${fresh?'new':''}">${esc(n)}</li>`}).join('')+(num(d.joined)>list.length?`<li class="more">และอีก ${num(d.joined)-list.length} คน</li>`:''):'<li class="lv-none">รอแขกคนแรก…</li>'}
 function liveQR(){const q=document.getElementById('lvQR');if(q&&!q.firstChild)loadQR().then(Q=>{if(q.isConnected)q.innerHTML=qrSvg(qrMods(Q,gameLink()))}).catch(()=>{if(q.isConnected)q.innerHTML='<span class="help">สร้าง QR ไม่ได้</span>'})}
 function liveClock(){const d=LV.st;if(!d||livePh()!=='q')return;const rem=Math.max(0,num(d.t1)-(Date.now()+LV.off)),span=Math.max(1,num(d.t1)-num(d.t0));const s=document.getElementById('lvSec'),c=document.getElementById('lvClock'),a=document.getElementById('lvAns');
- if(s)s.textContent=Math.ceil(rem/1000);if(c){c.style.setProperty('--p',(rem/span).toFixed(3));c.classList.toggle('low',rem<=5000)}if(a)a.textContent=num(d.answered)}
+ if(s)s.textContent=Math.ceil(rem/1000);if(c){c.style.setProperty('--p',(rem/span).toFixed(3));c.classList.toggle('low',rem<=5000)}if(a)a.textContent=num(d.answered);const t=document.getElementById('lvTot');if(t)t.textContent=num(d.joined)}
 function liveBar(){const el=document.getElementById('lvBar');if(!el)return;const d=LV.st||{},ph=livePh(),last=d.i+1>=d.n;const k=[ph,last,LV.acting,liveSecs(),!!LV.sim].join('|');if(k===LV.barKey)return;LV.barKey=k;
  const b=(a,l,cls='ghost')=>`<button type="button" class="btn ${cls}" data-act="liveDo" data-id="${a}" ${LV.acting?'disabled':''}>${l}</button>`;
  const secs=`<span class="seg lv-secs" role="group" aria-label="เวลาต่อข้อ">${[10,20,30].map(s=>`<button type="button" data-act="liveSecs" data-id="${s}" aria-pressed="${liveSecs()===s}">${s} วิ</button>`).join('')}</span>`;

@@ -50,7 +50,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px;border-radius:8px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.2;text-wrap:balance;color:var(--cocoa)}
-html[lang=th] h1,html[lang=th] h2,html[lang=th] h3{font-family:var(--f-body);font-weight:400;line-height:1.45}
+html[lang=th] h1,html[lang=th] h2{font-weight:500;line-height:1.5}html[lang=th] h3{font-family:var(--f-body);font-weight:400;line-height:1.45}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .th{font-family:var(--f-body)}
 .th-sub{font:300 1.0625rem/1.5 var(--f-body);color:var(--ink-2)}
@@ -111,7 +111,7 @@ html.vt .screen.in>.seal{animation:none}
 .share-h{display:flex;align-items:center;gap:14px}
 .share-h img{width:64px;height:auto;flex:none}
 .fb .bh-img{width:30px;height:auto;animation:beat 1s var(--spring)}
-html[lang=th] .intro h1{font-size:clamp(1.9rem,8vw,2.6rem);font-weight:300}
+html[lang=th] .intro h1{font-size:clamp(1.75rem,7.4vw,2.4rem)}
 .names{font:400 clamp(2.1rem,9vw,2.75rem)/1.5 var(--f-script);color:var(--rose-deep);margin-top:-6px}
 .swash{width:150px;height:14px;color:var(--gold);margin:-4px auto 0}
 .lead{max-width:30em;color:var(--ink-2)}
@@ -134,7 +134,7 @@ html[lang=th] .intro h1{font-size:clamp(1.9rem,8vw,2.6rem);font-weight:300}
 /* question */
 .qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px}
 .qnum{font-size:.9375rem;color:var(--ink-2);font-variant-numeric:lining-nums tabular-nums}
-.qnum b{font:500 1.25rem var(--f-display);color:var(--cocoa)}
+.qnum b{font:500 1.25rem var(--f-display);font-variant-numeric:lining-nums tabular-nums;color:var(--cocoa)}
 .stats{display:flex;gap:6px;align-items:center}
 .chip{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font:500 .875rem var(--f-body);color:var(--cocoa);font-variant-numeric:lining-nums tabular-nums}
 .chip .hrt{width:14px;height:14px;background:var(--rose);-webkit-mask:var(--hm) center/contain no-repeat;mask:var(--hm) center/contain no-repeat}
@@ -152,7 +152,7 @@ html[lang=th] .intro h1{font-size:clamp(1.9rem,8vw,2.6rem);font-weight:300}
 .qcard.out{transition:opacity .2s ease-in,transform .2s ease-in;opacity:0;transform:translateX(-28px)}
 @keyframes inR{from{opacity:0;transform:translateX(32px)}}
 .qtext{font-size:clamp(1.55rem,6.4vw,2.05rem);line-height:1.3;text-align:center;padding:0 4px}
-html[lang=th] .qtext{font-weight:400;font-size:clamp(1.4rem,5.8vw,1.85rem)}
+html[lang=th] .qtext{font-family:var(--f-body);font-weight:400;font-size:clamp(1.4rem,5.8vw,1.85rem)}
 .opts{display:grid;gap:10px}
 .opts.two{grid-template-columns:1fr 1fr}
 .opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--cocoa);text-align:left;font-size:1.0625rem;line-height:1.4;transition:border-color .2s,background-color .25s,box-shadow .2s,transform .15s}
@@ -227,7 +227,7 @@ html[lang=th] .fb .fh{font-family:var(--f-body)}
 .dial.land{animation:pop .6s var(--spring)}
 .rank-t{font-size:clamp(2rem,8vw,2.6rem)}
 .rank-t .sc{display:block;font:400 1.0625rem/1.5 var(--f-body);color:var(--gold-ink);margin-top:4px}
-html[lang=th] .rank-t{font-weight:400}
+html[lang=th] .rank-t{font-weight:500}
 .rank-m{max-width:28em;color:var(--ink-2)}
 .place{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--cream);font-size:.9375rem;color:var(--cocoa)}
 .medal{width:64px;height:86px;margin:0 auto -6px;transform-origin:50% 0;animation:drop 1s var(--spring) .2s backwards}
@@ -277,22 +277,38 @@ body.bigboard .bb-t{text-align:center;font-size:clamp(2rem,5vw,3.4rem)}
 body.bigboard .board{font-size:1.5rem;padding:16px}
 body.bigboard .board li{grid-template-columns:60px minmax(0,1fr) auto;padding:clamp(6px,1.3vh,14px) 22px;font-size:clamp(1.05rem,2.4vh,1.5rem)}
 body.bigboard .board li:nth-child(-n+3) .n{width:auto;height:auto;background:none;color:var(--gold-ink)}
-.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(8px,2vw,22px);width:min(100%,900px);margin:6px auto 22px}
-.pod{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+/* the winners' steps: one piece of wine velvet with gilded edges, each score worked on the face of its step */
+.podium{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr) minmax(0,1fr);align-items:end;width:min(100% - 28px,860px);margin:6px auto 26px}
+.podium::after{content:'';grid-column:1/-1;height:4px;margin:0 -14px;border-radius:2px;background:linear-gradient(90deg,#B98A45,#F0DDB4 22%,#C7A46A 50%,#F0DDB4 78%,#B98A45);box-shadow:0 14px 18px -4px rgba(74,17,32,.45)}
+.pod{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.pod.p1{z-index:1}
+.pod-w{max-width:100%;padding:0 6px}
 .pod-m{width:clamp(44px,6vw,66px);aspect-ratio:64/86;margin-bottom:4px}
 .pod-m svg{width:100%;height:100%}
 .pod-n{font:400 clamp(1.1rem,2.4vw,2rem) var(--f-display);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--cocoa)}
-.pod-s{font:400 clamp(1.2rem,2.6vw,2.2rem)/1.2 var(--f-display);color:var(--gold-ink);font-variant-numeric:lining-nums tabular-nums}
-.pod-s small{font-size:.6em;color:var(--ink-2)}
-.pod-b{width:100%;margin-top:10px;border-radius:18px 18px 4px 4px;background:var(--cream);border:1px solid rgba(199,164,106,.55);border-bottom:0}
-.p1 .pod-b{height:clamp(110px,22vh,220px)}.p2 .pod-b{height:clamp(76px,15vh,150px)}.p3 .pod-b{height:clamp(52px,10vh,104px)}
+.pod-s{position:relative;font:500 clamp(1.5rem,5vh,3.3rem)/1 var(--f-display);color:#EBD3A0;font-variant-numeric:lining-nums tabular-nums}
+.pod-s small{font-size:.5em;color:#F1D9D4}
+.p1 .pod-s{font-size:clamp(1.9rem,6.6vh,4.4rem)}
+.pod-b{position:relative;width:100%;margin-top:18px;padding-top:8px;display:grid;place-items:center;background:url(../rsvp/img/env/grain.webp) 0 0/64px,url(../rsvp/img/env/grain.webp) 31px 17px/92px,linear-gradient(180deg,#7E253B,#571529 52%,#36091A);background-blend-mode:soft-light,soft-light,normal;box-shadow:inset 0 14px 14px -10px rgba(20,2,7,.55)}
+.pod-b::before{content:'';position:absolute;top:-9px;left:-7px;right:-7px;height:12px;border-radius:3px;background:linear-gradient(180deg,#F3E3BF,#CFAC70 45%,#94702F);box-shadow:0 6px 9px -2px rgba(20,2,7,.5)}
+.pod-b::after{content:'';position:absolute;inset:16px 12px 0;border:1px solid rgba(227,198,140,.5);border-bottom:0;border-radius:44px 44px 0 0}
+.p1 .pod-b{height:clamp(150px,27vh,280px);box-shadow:inset 0 14px 14px -10px rgba(20,2,7,.55),-14px 0 18px -10px rgba(20,2,7,.7),14px 0 18px -10px rgba(20,2,7,.7)}.p2 .pod-b{height:clamp(112px,20vh,206px)}.p3 .pod-b{height:clamp(86px,14.500vh,150px)}
+@media (max-width:560px){.pod-b::after{inset:14px 7px 0;border-radius:28px 28px 0 0}}
 .pod.empty .pod-m{opacity:.25}
 .podium.first .pod{animation:rise .9s var(--ease) backwards}.podium.first .p2{animation-delay:.2s}.podium.first .p1{animation-delay:.45s}.podium.first .p3{animation-delay:.7s}
 .pod.crowned .pod-m{animation:drop 1s var(--spring)}
-.pod.flash .pod-n{animation:flashT 2.6s ease-out}
+.pod-w.flash .pod-n{animation:flashT 2.6s ease-out}
 @keyframes flashT{0%,30%{color:var(--gold-ink)}}
 @media (min-width:900px){body.bigboard .board ol{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:1fr;column-gap:24px}body.bigboard .board li:nth-child(5){border-top:0}}
-@media (max-height:820px){body.bigboard .screen{padding:8px 0;gap:10px}body.bigboard .bb-t{font-size:clamp(1.8rem,6vh,2.6rem)}.bb-names{font-size:clamp(1.4rem,4.4vh,2rem);margin-top:-.2em}.podium{margin:0 auto 10px}.pod-m{width:clamp(36px,6.5vh,56px)}.p1 .pod-b{height:13vh}.p2 .pod-b{height:8.5vh}.p3 .pod-b{height:5vh}.pod-n,.pod-s{font-size:clamp(1.1rem,3.6vh,1.8rem)}}
+/* a wide screen shows it all at once: the steps on the left, places four to ten beside them, nothing to scroll */
+@media (min-width:1100px){
+  body.bigboard .app{max-width:1320px}
+  #bd:has(>.board){display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);column-gap:clamp(36px,4vw,64px);align-items:end}
+  #bd:has(>.board) .podium{margin-bottom:0;width:calc(100% - 28px)}
+  body.bigboard #bd .board ol{display:block}
+  body.bigboard #bd .board li{grid-template-columns:44px minmax(0,1fr) auto;padding:clamp(6px,1.150vh,12px) 14px;font-size:clamp(1.05rem,2.2vh,1.4rem)}
+}
+@media (max-height:820px){body.bigboard .screen{padding:8px 0;gap:10px}body.bigboard .bb-t{font-size:clamp(1.8rem,6vh,2.6rem)}.bb-names{font-size:clamp(1.4rem,4.4vh,2rem);margin-top:-.2em}.podium{margin:0 auto 10px}.pod-m{width:clamp(36px,6.5vh,56px)}.pod-b{margin-top:14px}.p1 .pod-b{height:20vh}.p2 .pod-b{height:14.500vh}.p3 .pod-b{height:10vh}.pod-b::after{inset:13px 11px 0;border-radius:30px 30px 0 0}.pod-n{font-size:clamp(1.1rem,3.6vh,1.8rem)}.pod-s{font-size:clamp(1.3rem,4.600vh,2.2rem)}.p1 .pod-s{font-size:clamp(1.6rem,6.4vh,3rem)}}
 
 /* roses in the page corners on wider screens, petals for big moments */
 /* the invitation's red and blush roses (rsvp/img/deco/roses-red-*, feathered, so they run off the page) */
@@ -302,7 +318,7 @@ body.bigboard .board li:nth-child(-n+3) .n{width:auto;height:auto;background:non
 body.embed .corner,body.playing .corner{opacity:.35}
 .petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}   /* under .app (z 1): petals drift behind the cards */
 .foil{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}   /* gold foil over the cards for a high score, under toasts (60) */
-.petals i{position:absolute;top:-24px;background:center/contain no-repeat;opacity:.75;animation:fall linear forwards}
+.petals i{position:absolute;top:-24px;background:center/contain no-repeat;opacity:.9;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.2}}
 
 body.embed .app{min-height:100vh}
@@ -475,7 +491,7 @@ const ROLE_SVG={groom:'<svg viewBox="0 0 32 32" aria-hidden="true"><path class="
  bride:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.6 3.5c.6 1.9 1.7 2.8 3.4 2.8s2.8-.9 3.4-2.8"/><path d="M12.6 3.5 11.6 12h8.8l-1-8.5"/><path d="M11.6 12C10.2 17 7.2 22.4 5 28.5h22C24.8 22.4 21.8 17 20.4 12"/><path d="M11 15.5c2.6 1.4 7.4 1.4 10 0" opacity=".55"/></svg>'};
 function whoKey(c,i){const r=roleOf(c);if(r)return ROLE_SVG[r];const a=initial(label(c)),b=initial(label(c==='A'?'B':'A'));return esc(a&&a!==b?a:KEYS[i])}
 const MEDAL=['','#D9B877','#D8D2CB','#C9976C'];
-const medalSVG=n=>`<svg viewBox="0 0 64 86" aria-hidden="true"><path d="M17 1h13l6 25H23z" fill="#7D2638"/><path d="M47 1H34l-6 25h13z" fill="#A34D5B"/><circle cx="32" cy="55" r="25" fill="${MEDAL[n]}"/><circle cx="32" cy="55" r="19" fill="none" stroke="rgba(57,37,42,.3)" stroke-width="1.5"/><text x="32" y="63.5" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="23" fill="#39252A">${n}</text></svg>`;
+const medalSVG=n=>`<svg viewBox="0 0 64 86" aria-hidden="true"><path d="M17 1h13l6 25H23z" fill="#7D2638"/><path d="M47 1H34l-6 25h13z" fill="#A34D5B"/><circle cx="32" cy="55" r="25" fill="${MEDAL[n]}"/><circle cx="32" cy="55" r="19" fill="none" stroke="rgba(57,37,42,.3)" stroke-width="1.5"/><text x="32" y="63.5" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="23" style="font-variant-numeric:lining-nums" fill="#39252A">${n}</text></svg>`;
 const DECO='../rsvp/img/deco/';
 const deco=(n,cls,w,h)=>`<img class="deco ${cls||''}" src="${DECO}${n}.webp" width="${w}" height="${h}" alt="" aria-hidden="true" decoding="async">`;
 const seal=()=>`<div class="seal" aria-hidden="true"><img class="bow" src="${DECO}bow.webp" width="326" height="304" alt="" decoding="async"><img class="wax" src="${DECO}seal-wm.webp" width="196" height="200" alt="" decoding="async"></div>`;   // the couple's WM wax seal, as on the invitation
@@ -799,7 +815,7 @@ async function fillBoard(el,local,me){if(!el)return;let rows=local;if(!rows){if(
 let bPrev=null,bTop=null;const rowKey=r=>`${r.name}|${r.ms||0}`;
 function renderBig(rows){const el=$('bd');const first=bPrev===null;const before=new Map();el.querySelectorAll('[data-k]').forEach(n=>before.set(n.dataset.k,n.getBoundingClientRect()));
  const top=rows.slice(0,3),rest=rows.slice(3);
- const pod=[1,0,2].map(i=>{const r=top[i];return r?`<div class="pod p${i+1}" data-k="${esc(rowKey(r))}"><div class="pod-m">${medalSVG(i+1)}</div><p class="pod-n">${esc(r.name)}</p><p class="pod-s">${r.score}<small> / ${r.total}</small></p><div class="pod-b"></div></div>`:`<div class="pod p${i+1} empty"><div class="pod-m">${medalSVG(i+1)}</div><p class="pod-n">&nbsp;</p><p class="pod-s">&nbsp;</p><div class="pod-b"></div></div>`}).join('');
+ const pod=[1,0,2].map(i=>{const r=top[i];return `<div class="pod p${i+1}${r?'':' empty'}"><div class="pod-m">${medalSVG(i+1)}</div><div class="pod-w"${r?` data-k="${esc(rowKey(r))}"`:''}><p class="pod-n">${r?esc(r.name):'&nbsp;'}</p></div><div class="pod-b"><p class="pod-s">${r?`${r.score}<small> / ${r.total}</small>`:''}</p></div></div>`}).join('');
  el.innerHTML=`<div class="podium${first?' first':''}">${pod}</div>${rest.length?`<div class="board${first?' anim':''}"><ol>${rest.map((r,i)=>`<li data-k="${esc(rowKey(r))}" style="--i:${i}"><span class="n">${i+4}</span><span class="who">${esc(r.name)}</span><span class="pts">${r.score}/${r.total}</span></li>`).join('')}</ol></div>`:''}${rows.length?'':`<p class="small" style="text-align:center">${T('ยังไม่มีใครเล่น สแกน QR บนโต๊ะเพื่อเริ่มเลย','No one has played yet. Scan the QR code on your table to start!')}</p>`}`;
  if(!first&&!REDUCE)el.querySelectorAll('[data-k]').forEach(n=>{const o=before.get(n.dataset.k);if(o){const r=n.getBoundingClientRect();const dx=o.left-r.left,dy=o.top-r.top;if(Math.abs(dx)>1||Math.abs(dy)>1)n.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'})}else n.classList.add('flash')});
  const k=rows[0]?rowKey(rows[0]):null;if(!first&&k&&k!==bTop){const p=el.querySelector('.pod.p1');if(p)p.classList.add('crowned');petals(30)}
@@ -815,8 +831,8 @@ function board(){setTitle();paint('screen bb',`${deco('trophy','bb-trophy',240,2
 /* ---- rose petals (the invitation's own) for the welcome and high scores ---- */
 let petalLayer=null;
 function petals(n){if(REDUCE)return;if(!petalLayer){petalLayer=document.createElement('div');petalLayer.className='petals';petalLayer.setAttribute('aria-hidden','true');document.body.appendChild(petalLayer)}
- for(let i=0;i<(n||20);i++){if(petalLayer.childElementCount>70)break;const p=document.createElement('i');const z=9+Math.random()*11;
-  p.style.cssText=`left:${(Math.random()*104-2).toFixed(1)}vw;width:${(z*1.25).toFixed(1)}px;height:${(z*1.05).toFixed(1)}px;background-image:url(../rsvp/img/petal-${1+(Math.random()*3|0)}.webp);--dx:${((Math.random()*2-1)*140).toFixed(0)}px;--r:${((Math.random()*2-1)*620).toFixed(0)}deg;animation-duration:${(3.4+Math.random()*3).toFixed(2)}s;animation-delay:${(Math.random()*.8).toFixed(2)}s`;
+ for(let i=0;i<(n||20);i++){if(petalLayer.childElementCount>70)break;const p=document.createElement('i');const z=12+Math.random()*13;
+  p.style.cssText=`left:${(Math.random()*104-2).toFixed(1)}vw;width:${(z*1.25).toFixed(1)}px;height:${(z*1.05).toFixed(1)}px;background-image:url(../rsvp/img/env/petal-${'abcde'[Math.random()*5|0]}.webp);--dx:${((Math.random()*2-1)*140).toFixed(0)}px;--r:${((Math.random()*2-1)*620).toFixed(0)}deg;animation-duration:${(3.4+Math.random()*3).toFixed(2)}s;animation-delay:${(Math.random()*.8).toFixed(2)}s`;
   petalLayer.appendChild(p);p.addEventListener('animationend',()=>p.remove())}}
 /* ---- gold foil and paper hearts: the invitation's pop-up card burst, for a high score (70% or more, or a top-3 place) ---- */
 let foilCv=null,foilCx=null,foilPs=[],foilRaf=0,foilLast=0;

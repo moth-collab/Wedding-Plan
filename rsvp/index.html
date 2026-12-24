@@ -146,8 +146,7 @@ html[lang=en] .menu a{font:400 1.25rem var(--f-display)}
 .rsvp-bar p{flex:1;margin:0;font-size:.875rem;line-height:1.45;color:var(--ink-2);min-width:0}
 .rsvp-bar .cta{min-height:48px;padding:0 24px;flex:none}
 .rsvp-bar.away,html.typing .rsvp-bar,html.env-lock .rsvp-bar,html.loading .rsvp-bar,html.menu-open .rsvp-bar,body.dayof .rsvp-bar{transform:translateY(110%);opacity:0;pointer-events:none}
-#closing{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
-@media (min-width:1100px){.rsvp-bar{display:none}#closing{padding-bottom:56px}}
+@media (min-width:1100px){.rsvp-bar{display:none}}
 
 /* ---- envelope: wine room, a velvet envelope lined in ivory with gold edges (the couple's set, img/env/), a wax seal with a gold heart;
    the flap opens in 3D and the card slides up ---- */
@@ -215,7 +214,7 @@ html[lang=en] .env-go{letter-spacing:.02em}
 .env-lay{position:absolute;inset:0;z-index:-1;pointer-events:none}
 @media (max-width:560px){.el-rb,.el-sh{display:none}}
 .el-sh{position:absolute;left:50%;top:84%;width:250%;aspect-ratio:1140/129;translate:-50% -50%;rotate:-5deg;overflow:hidden;pointer-events:none;-webkit-mask:url(img/env/ribbon.webp) center/100% 100% no-repeat;mask:url(img/env/ribbon.webp) center/100% 100% no-repeat}
-.el-sh i{position:absolute;inset:0 auto 0 0;width:13%;background:linear-gradient(100deg,rgba(255,232,220,0) 0,rgba(255,232,220,.26) 50%,rgba(255,232,220,0) 100%);mix-blend-mode:screen;transform:translateX(-120%);opacity:0}
+.el-sh i{position:absolute;inset:0 auto 0 0;width:13%;background:linear-gradient(100deg,rgba(246,104,108,0) 8%,rgba(246,104,108,.2) 30%,rgba(255,126,124,.48) 50%,rgba(246,104,108,.2) 70%,rgba(246,104,108,0) 92%);transform:translateX(-120%);opacity:0}
 .el-rb{position:absolute;left:50%;top:84%;width:250%;max-width:none;height:auto;translate:-50% -50%;rotate:-5deg;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
 .el-pt{position:absolute;height:auto;filter:drop-shadow(0 5px 6px rgba(0,0,0,.5))}
 .el-p1{right:-7%;top:-12%;width:14%;rotate:24deg}
@@ -374,10 +373,10 @@ html.vt .hero.in .hero-mono:has(img){animation:none}
 .hero{position:relative;display:flex;align-items:center;padding:calc(var(--nav-h) + clamp(28px,6vw,56px)) 0 clamp(48px,8vw,72px);overflow:hidden}
 /* section colours sit on ::before at z -2, so the falling petals (z -1) pass behind text and cards but over the paper */
 .hero::before,.sec.tone::before,.closing::before{content:'';position:absolute;inset:0;z-index:-2;background:var(--ivory)}
-.sec.tone::before,.closing::before{background:var(--cream)}
+.sec.tone::before{background:var(--cream)}
 /* the ivory pages are sheets of handmade paper lying on the blush ones: their torn edge shows where the two meet */
 .sec.tone::after{content:'';position:absolute;inset:-1px 0;z-index:-2;pointer-events:none;background:url(img/deco/edge-top.webp) 0 0/640px 28px repeat-x,url(img/deco/edge-bot.webp) 210px 100%/640px 28px repeat-x}
-#wishes::after{background:url(img/deco/edge-top.webp) 120px 0/640px 28px repeat-x}   /* the closing page carries on in the same blush */
+#wishes::after{background:url(img/deco/edge-top.webp) 120px 0/640px 28px repeat-x}   /* its lower edge lies over the closing page's velvet (.closing::after) */
 #location::after{background-position:330px 0,80px 100%}#faqSec::after{background-position:500px 0,400px 100%}
 body.preview .hero{padding-top:clamp(36px,6vw,56px)}
 /* a typography-first invitation: no photo up here, just type, a thin gold frame and two small watercolour corners */
@@ -479,7 +478,7 @@ body.after #heroCta .pvnote{flex-basis:100%}
 .today-acts .btn2{min-height:46px;padding:0 16px;font-size:.875rem}
 
 /* ---- sections ---- */
-.sec{position:relative;padding:clamp(76px,11vw,132px) 0}
+.sec{position:relative;padding:clamp(72px,8.500vw,112px) 0}
 .sec.tone{background:none}
 /* ornaments in the empty margins of two sections, wide screens only: gold sprigs beside the questions, loose petals beside the venue heading.
    display:none below that, so phones never download them */
@@ -577,6 +576,17 @@ html[lang=en] .tl h3{font:400 1.35rem/1.35 var(--f-display);margin-top:9px}
 .sch-acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:clamp(44px,7vw,64px) auto 0;max-width:780px;padding-top:28px;border-top:1px solid rgba(199,164,106,.45)}
 .sch-k{flex-basis:100%;margin:0 0 4px;text-align:center;color:var(--ink-2)}
 @media (min-width:640px){.tl{--tc:104px}.tl time{font-size:1.5rem}}
+/* wide screens: the day runs down the middle of the page, the hours large on one side and what happens on the other, changing sides */
+@media (min-width:1000px){
+  .tl{max-width:1000px}
+  .tl::before,.tl.draw::before{left:calc(50% - .5px)}.tl.draw::after{left:calc(50% - 1px)}
+  .tl li{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);column-gap:40px;padding-bottom:44px}
+  .tl time{font-size:2.75rem;font-weight:400}
+  .tl li:nth-child(even) time{order:3;text-align:left}.tl li:nth-child(even) .dot{order:2}.tl li:nth-child(even)>div{order:1;text-align:right}
+  html[lang=en] .tl h3{font-size:1.625rem;margin-top:4px}html[lang=th] .tl h3{font-size:1.25rem;margin-top:6px}
+  .tl li.main time{color:var(--burgundy);font-weight:500}
+  .sch-acts{max-width:1000px}
+}
 @media (prefers-reduced-motion:no-preference){html.rv-on .tl li.rv .dot{transition:background-color .3s,box-shadow .3s,transform .7s var(--ease) calc(var(--i,0) * 80ms + .1s);transform:scale(.6)}html.rv-on .tl li.rv.in .dot{transform:none}}
 
 /* venue */
@@ -590,10 +600,43 @@ html[lang=en] .tl h3{font:400 1.35rem/1.35 var(--f-display);margin-top:9px}
 .travel{margin:20px 0 0;padding-left:1.2em;color:var(--ink-2)}
 .map{position:relative;min-height:300px;background:var(--cream)}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.8) sepia(.08)}
-@media (min-width:880px){.venue-card{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.map{min-height:100%}}
+/* the couple's own map (config venue.mapArt): the real streets and river round the venue, engraved in the card's colours, the wax seal on the
+   spot. It opens Google Maps; the button swaps in the live Google map, which only loads then */
+.map.drawn{min-height:0;aspect-ratio:1/1.07;background:#FBF3EC;overflow:hidden}
+.map-art{position:absolute;inset:0;display:block}
+.map-art svg{display:block;width:100%;height:100%}
+.map-art:focus-visible{outline-offset:-4px}
+/* folded in thirds, like a map that came in the envelope (the folds stay clear of the seal) */
+.map-art::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(33.3% - 16px),rgba(120,72,50,.07) 33.3%,rgba(255,255,255,.28) calc(33.3% + 1px),rgba(255,255,255,0) calc(33.3% + 16px),transparent calc(72% - 16px),rgba(120,72,50,.07) 72%,rgba(255,255,255,.28) calc(72% + 1px),rgba(255,255,255,0) calc(72% + 16px)),linear-gradient(180deg,transparent calc(48% - 14px),rgba(120,72,50,.06) 48%,rgba(255,255,255,.28) calc(48% + 1px),rgba(255,255,255,0) calc(48% + 14px));box-shadow:inset 0 0 0 1px rgba(199,164,106,.3)}
+.map .ml{font:600 19px var(--f-display);fill:#5E4A45;paint-order:stroke;stroke:#FBF3EC;stroke-width:4.5px;stroke-linejoin:round;font-variant-numeric:lining-nums}
+.map .ml.m2{font-size:15.5px}.map .ml.mw{font-style:italic;font-size:22px;fill:#8C4A50;stroke:#EFD6D0;letter-spacing:.05em}
+html[lang=th] .map .ml{font:500 16px var(--f-display)}html[lang=th] .map .ml.m2{font-size:14px}html[lang=th] .map .ml.mw{font-size:18.5px;letter-spacing:0}
+.map .mt{font:600 25px var(--f-display);letter-spacing:.08em;fill:var(--burgundy)}.map .mu{font:400 16.5px var(--f-body);fill:#5E4A45;font-variant-numeric:lining-nums}
+html[lang=th] .map .mu{font-size:15.5px}
+.map-sw{position:absolute;top:12px;right:12px;z-index:2;min-height:44px;padding:0 16px;border-radius:var(--r-pill);border:1px solid rgba(199,164,106,.6);background:rgba(255,253,250,.94);color:var(--cocoa);font:500 .8125rem/1.2 var(--f-body);box-shadow:0 8px 16px -10px rgba(91,23,37,.5);transition:background-color var(--dur-1),border-color var(--dur-1)}
+@media (hover:hover){.map-sw:hover{background:#fff;border-color:var(--gold)}}
+.map-cr{position:absolute;left:8px;bottom:6px;z-index:1;margin:0;font-size:.6875rem;line-height:1.4}
+.map-cr a{display:inline-block;padding:3px 6px;border-radius:6px;background:rgba(251,243,236,.82);color:var(--ink-2);text-decoration:none}.map-cr a:hover{text-decoration:underline}
+.map.gmap .map-cr{display:none}
+/* a phone-sized panel: cropped closer, bigger lettering, the button at the foot, clear of the bridge's name */
+.map.nar .m-w{display:none}.map.nar .map-sw{top:auto;bottom:10px;right:10px}.map.nar.gmap .map-sw{bottom:34px}
+.map.nar .ml{font-size:20px}.map.nar .ml.m2{font-size:17px}.map.nar .ml.mw{font-size:22px}.map.nar .mu{font-size:17px}
+.map.nar .m-ss{transform:translate(14px,-36px)}.map.nar .ml.mb{font-size:17px;transform:translateX(-14px)}
+html[lang=th] .map.nar .ml{font-size:18.5px}html[lang=th] .map.nar .ml.m2{font-size:17px}html[lang=th] .map.nar .ml.mw{font-size:21px}html[lang=th] .map.nar .mu{font-size:17px}
+@media (min-width:600px) and (max-width:879px){.map.drawn{aspect-ratio:760/520}}
+@media (min-width:880px){.venue-card{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.map{min-height:100%}.map.drawn{min-height:440px;aspect-ratio:auto}.venue-card:has(.map.drawn) .venue-info{align-self:center}}
+/* when the guest gets there the drawing spreads out from the venue, the lane is inked in and the seal is pressed on */
+@media (prefers-reduced-motion:no-preference){
+  html.rv-on .map.drawn .map-art svg{clip-path:circle(0 at var(--mx,43%) var(--my,60%))}
+  html.rv-on .map.drawn.show .map-art svg{clip-path:circle(145% at var(--mx,43%) var(--my,60%));transition:clip-path 2s cubic-bezier(.3,.1,.2,1)}
+  html.rv-on .map.drawn .m-soi{stroke-dasharray:1;stroke-dashoffset:1}html.rv-on .map.drawn.show .m-soi{stroke-dashoffset:0;transition:stroke-dashoffset .8s ease .9s}
+  html.rv-on .map.drawn .m-pin{opacity:0;transform-box:fill-box;transform-origin:50% 50%}html.rv-on .map.drawn.show .m-pin{animation:mapPin .55s cubic-bezier(.2,.9,.3,1) 1.5s both}
+  html.rv-on .map.drawn .m-tag{opacity:0}html.rv-on .map.drawn.show .m-tag{opacity:1;transition:opacity .5s ease 1.95s}
+}
+@keyframes mapPin{0%{opacity:0;transform:scale(1.7) rotate(-9deg)}55%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:none}}
 .v-sub{margin:clamp(56px,8vw,80px) 0 0}
-.v-h{margin:0 0 8px;text-align:center;font:500 clamp(1.5rem,1.35rem + .7vw,1.75rem)/1.3 var(--f-display);color:var(--cocoa)}
-html[lang=th] .v-h{font:500 clamp(1.3rem,1.2rem + .5vw,1.5rem)/1.5 var(--f-display)}
+.v-h{margin:0 0 8px;text-align:center;font:500 clamp(1.5rem,1.35rem + .7vw,1.75rem)/1.3 var(--f-display);font-variant-numeric:lining-nums;color:var(--cocoa)}
+html[lang=th] .v-h{font:500 clamp(1.3rem,1.2rem + .5vw,1.5rem)/1.5 var(--f-display);font-variant-numeric:lining-nums}
 .v-sub>.lead{margin-top:6px;text-align:center}
 .getthere{display:grid;gap:0 40px;margin-top:26px}
 .gt{display:flex;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
@@ -678,24 +721,31 @@ html[lang=en] .sos-h{font:400 1.5rem/1.3 var(--f-display)}
 .ess-t{margin:0;font:500 clamp(1.75rem,1.5rem + 1vw,2.125rem)/1.3 var(--f-display);color:var(--cocoa)}
 html[lang=th] .ess-t{font:500 clamp(1.5rem,1.35rem + .6vw,1.75rem)/1.5 var(--f-display)}
 .divider{display:block;width:min(240px,70vw);height:auto;margin:10px auto 26px}
-.ess-card{background:#fff;border:1px solid rgba(199,164,106,.5);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:clamp(8px,2vw,14px) clamp(18px,4vw,30px) clamp(20px,4vw,28px);text-align:left}
-.ess-rows{margin:0}
-.ess-r{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(199,164,106,.32)}
-.ess-ic{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--rose-soft);color:var(--burgundy)}
-.ess-ic svg{width:20px;height:20px}
-.ess-k{margin:0;font-size:.8125rem;line-height:1.4;color:var(--ink-2)}
-.ess-v{margin:0;font:500 1.1875rem/1.45 var(--f-display);font-variant-numeric:lining-nums;color:var(--cocoa);overflow-wrap:anywhere}
-html[lang=th] .ess-v{font:500 1.0625rem/1.55 var(--f-body)}
-.ess-v small{display:block;margin-top:2px;font:400 .9375rem/1.6 var(--f-body);color:var(--ink-2)}
-.ess-acts{display:flex;flex-wrap:wrap;gap:10px;padding-top:20px}
-.ess-acts>*{flex:1 1 180px}
+/* set in type like the details card of a printed invitation: the day in the middle, the hour and the place either side */
+.ess-card{position:relative;background:var(--paper);border:1px solid rgba(199,164,106,.6);border-radius:6px;box-shadow:var(--shadow);padding:clamp(30px,5vw,48px) clamp(24px,4.500vw,48px) clamp(28px,4vw,38px);text-align:center}
+.ess-card::before{content:'';position:absolute;inset:7px;border:1px solid rgba(199,164,106,.32);border-radius:3px;pointer-events:none}
+.ess-rows{position:relative;display:grid;margin:0}
+.ess-r p{margin:0}
+.ess-r+.ess-r{margin-top:22px;padding-top:24px;background:linear-gradient(90deg,rgba(199,164,106,0),var(--gold) 50%,rgba(199,164,106,0)) 50% 0/min(190px,60%) 1px no-repeat}
+.ess-n{font:500 clamp(6.5rem,5.200rem + 5.5vw,9.5rem)/.8 var(--f-display);color:var(--burgundy);letter-spacing:-.02em}
+.ess-b{font:500 clamp(2.5rem,2.1rem + 1.6vw,3.25rem)/1.1 var(--f-display);color:var(--cocoa);overflow-wrap:anywhere}
+.ess-b.lt{letter-spacing:.06em;margin-right:-.06em}
+.ess-b.long{font-size:clamp(1.5rem,1.3rem + .9vw,2rem);letter-spacing:0;line-height:1.3}
+.ess-m{font:500 clamp(1.3rem,1.2rem + .5vw,1.55rem)/1.4 var(--f-display);color:var(--cocoa)}
+.ess-r .ess-n{margin-top:12px}.ess-r .ess-n+.ess-m{margin-top:10px}
+html[lang=th] .ess-m{font:500 clamp(1.15rem,1.05rem + .45vw,1.35rem)/1.6 var(--f-display);font-variant-numeric:lining-nums}
+.ess-s{margin-top:6px!important;font-size:.9375rem;line-height:1.7;color:var(--ink-2);text-wrap:balance}
+.ess-b+.ess-m{margin-top:6px;font-size:1.125rem}
+.ess-r p{font-variant-numeric:lining-nums}.ess-b small{font-size:.5em;font-weight:400;margin-left:.1em}
+.ess-acts{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-top:clamp(26px,4vw,36px)}
+@media (max-width:559px){.ess-acts>*{flex:1 1 100%}}
 @media (min-width:760px){
-  .ess .narrow{width:min(100% - 40px,900px)}
-  .ess-rows{display:grid;grid-template-columns:1fr .8fr 1.3fr;padding:12px 0 4px;border-bottom:1px solid rgba(199,164,106,.32)}
-  .ess-r{grid-template-columns:minmax(0,1fr);gap:6px;border-bottom:0;padding:10px 24px 16px;align-items:start;align-content:start}
-  .ess-ic{grid-row:auto;margin-bottom:6px}
-  .ess-r+.ess-r{border-left:1px solid rgba(199,164,106,.32)}
-  .ess-r:first-child{padding-left:0}
+  .ess .narrow{width:min(100% - 40px,1000px)}
+  .ess-rows{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center}
+  .ess-r+.ess-r{margin:0;padding:0 clamp(14px,2.5vw,32px);background:none}
+  .ess-rows:has(>:nth-child(3)) .ess-time{order:-1;padding-left:0}
+  .ess-date:not(:only-child){padding:6px clamp(14px,2.500vw,32px);background:linear-gradient(rgba(199,164,106,0),var(--gold) 50%,rgba(199,164,106,0)) 0 0/1px 100% no-repeat,linear-gradient(rgba(199,164,106,0),var(--gold) 50%,rgba(199,164,106,0)) 100% 0/1px 100% no-repeat}
+  .ess-place{padding-right:0!important}
 }
 
 /* ---- RSVP: a reply card in three steps ---- */
@@ -715,7 +765,7 @@ html[lang=th] .ess-v{font:500 1.0625rem/1.55 var(--f-body)}
 .steps::before{right:16.66%}
 .steps::after{width:calc(66.66% * var(--p));height:1.5px;background:var(--gold);transition:width .6s var(--ease)}
 .steps li{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.8125rem;line-height:1.35;color:var(--muted);text-align:center;transition:color .3s}
-.st-n{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(199,164,106,.65);color:var(--muted);font:400 .9375rem/1 var(--f-display);transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s,transform .45s var(--spring)}
+.st-n{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(199,164,106,.65);color:var(--muted);font:400 .9375rem/1 var(--f-display);font-variant-numeric:lining-nums;transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s,transform .45s var(--spring)}
 .st-n svg{width:15px;height:15px}
 .steps li[aria-current]{color:var(--burgundy);font-weight:500}
 .steps li[aria-current] .st-n{background:var(--burgundy);border-color:var(--burgundy);color:#fff;transform:scale(1.08);box-shadow:0 0 0 5px rgba(125,38,56,.09)}
@@ -885,9 +935,9 @@ html.th-names .pc-names{font-size:clamp(1.35rem,1.2rem + .8vw,1.7rem);line-heigh
 .pc-post{position:relative;display:flex;align-items:center;flex:none}
 .pc-stamp{width:62px;height:76px;rotate:4deg;filter:drop-shadow(0 2px 3px rgba(57,37,42,.18))}
 .pc-s-paper{fill:#fff}.pc-s-perf{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:2 4}.pc-s-face{fill:var(--rose-soft)}
-.pc-s-t{font:400 8px var(--f-display);fill:var(--cocoa);text-anchor:middle}
+.pc-s-t{font:400 8px var(--f-display);font-variant-numeric:lining-nums;fill:var(--cocoa);text-anchor:middle}
 .pc-mark{width:96px;height:52px;margin-left:-30px;fill:none;stroke:rgba(125,38,56,.5);stroke-width:1.2}
-.pc-mark text{fill:rgba(125,38,56,.75);stroke:none;font:500 7px var(--f-display);text-anchor:middle;letter-spacing:.12em}
+.pc-mark text{fill:rgba(125,38,56,.75);stroke:none;font:500 7px var(--f-display);font-variant-numeric:lining-nums;text-anchor:middle;letter-spacing:.12em}
 .pc-mark .pc-m-d{letter-spacing:.04em}
 @media (max-width:420px){.pc-mark{display:none}}
 .picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -907,11 +957,50 @@ html.th-names .pc-names{font-size:clamp(1.35rem,1.2rem + .8vw,1.7rem);line-heigh
 .wsend .cta{flex:1}
 @media (min-width:560px){.wsend .cta{flex:0 1 auto;min-width:210px;margin-left:auto}}
 
-/* ---- closing ---- */
-.closing{position:relative;padding:clamp(80px,12vw,128px) 20px 56px;text-align:center;overflow:hidden}
-/* a hand-tied bouquet made from the couple's own roses and satin bow (img/deco/bouquet.webp) */
-.close-art{position:relative;width:clamp(176px,46vw,230px);margin:0 auto 6px}
-.close-rose{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 10px 12px rgba(91,23,37,.18))}
+/* ---- closing: the last sheet of paper ends in a torn edge and shows the velvet table the envelope lay on at the start. On it: the couple's
+   bouquet (img/deco/bouquet.webp, their own roses and satin bow), the satin ribbon, a few petals and the gold sprigs from the opening ---- */
+#wishes{padding-bottom:clamp(60px,8vw,96px)}
+.closing{position:relative;padding:clamp(92px,11vw,132px) clamp(28px,6vw,72px) calc(44px + env(safe-area-inset-bottom));color:#F6E7DF;text-align:center;overflow:hidden}
+.closing::before{background:radial-gradient(clamp(300px,46vw,640px) clamp(280px,40vw,520px) at var(--lx,50%) var(--ly,250px),rgba(232,140,112,.24),rgba(232,140,112,0) 100%),url(img/env/grain.webp) 0 0/64px,url(img/env/grain.webp) 31px 17px/92px,radial-gradient(120% 90% at 50% 34%,#5E172A 0%,#3B0D1A 50%,#1D060E 100%);background-blend-mode:normal,soft-light,soft-light,normal}
+.closing::after{content:'';position:absolute;inset:-2px 0 auto;height:56px;pointer-events:none;background:url(img/deco/edge-table.webp) 0 0/640px 56px repeat-x}
+.closing.ivory::after{background-image:url(img/deco/edge-top.webp);background-size:640px 28px}
+.cl-table{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.cl-table::before,.cl-table::after{content:'';position:absolute;inset:clamp(52px,6vw,72px) clamp(12px,3vw,24px) clamp(12px,3vw,24px);border:1px solid rgba(199,164,106,.42);border-radius:6px}
+.cl-table::after{inset:calc(clamp(52px,6vw,72px) + 5px) calc(clamp(12px,3vw,24px) + 5px) calc(clamp(12px,3vw,24px) + 5px);border-color:rgba(199,164,106,.17);border-radius:4px}
+.cl-table>*{position:absolute}.cl-table img{height:auto}
+.cl-sp{width:clamp(74px,11vw,140px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.cl-sp.a{right:clamp(18px,3.4vw,42px);top:clamp(60px,7.4vw,92px);scale:-1 -1}
+.cl-sp.b{left:clamp(18px,3.4vw,42px);bottom:clamp(18px,3.4vw,42px)}
+.cl-rb{left:50%;top:300px;width:clamp(620px,150vw,1180px);aspect-ratio:1140/129;translate:-50% 0;rotate:-6deg}
+.cl-rb img{display:block;width:100%;filter:drop-shadow(0 9px 10px rgba(0,0,0,.5))}
+.cl-sh{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(img/env/ribbon.webp) center/100% 100% no-repeat;mask:url(img/env/ribbon.webp) center/100% 100% no-repeat}
+.cl-sh i{position:absolute;inset:0 auto 0 0;width:13%;background:linear-gradient(100deg,rgba(246,104,108,0) 8%,rgba(246,104,108,.2) 30%,rgba(255,126,124,.48) 50%,rgba(246,104,108,.2) 70%,rgba(246,104,108,0) 92%);transform:translateX(-120%);opacity:0}
+.cl-pt{filter:drop-shadow(0 5px 6px rgba(0,0,0,.5))}
+.cl-pt.p1{left:12%;top:150px;width:46px;rotate:-24deg}.cl-pt.p2{right:15%;top:330px;width:34px;rotate:52deg}.cl-pt.p3{left:9%;top:545px;width:30px;rotate:12deg}
+.close-in{position:relative}
+.close-art{position:relative;width:clamp(196px,54vw,250px);margin:0 auto 18px;rotate:-13deg}
+.close-rose{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 16px 14px rgba(8,0,3,.6))}
+@media (min-width:900px){
+  .closing{--lx:29%;--ly:44%;text-align:left}
+  .cl-rb{top:auto;bottom:124px;width:min(1240px,94vw);rotate:-3deg}
+  .cl-sp.b{display:none}   /* the date and the links have that corner here */
+  .cl-pt.p1{left:14%;top:170px}.cl-pt.p2{right:22%;top:200px}.cl-pt.p3{left:44%;top:62%}
+  .close-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,5vw,84px);max-width:1120px;margin:0 auto}
+  .close-art{width:clamp(280px,26vw,350px);margin:0 auto;rotate:-31deg}
+}
+/* it is laid down on the table as the guest gets there: it comes in turned and a little closer, its shadow draws in, then the gold light
+   crosses the names once and petals drift down (script: "closing") */
+@media (prefers-reduced-motion:no-preference){
+  html.rv-on .close-art{transition:transform 1.25s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
+  html.rv-on .close-rose{transition:filter 1.25s cubic-bezier(.2,.8,.2,1)}
+  html.rv-on .closing:not(.cl-on) .close-art{opacity:0;transform:translate(-7%,-9%) rotate(-10deg) scale(1.1)}
+  html.rv-on .closing:not(.cl-on) .close-rose{filter:drop-shadow(0 56px 34px rgba(8,0,3,.3))}
+  .closing.cl-live .cl-sp.a{animation:clSway 8.5s ease-in-out -2s infinite alternate}.closing.cl-live .cl-sp.b{animation:clSway 7.2s ease-in-out -5s infinite alternate-reverse}
+  .closing.cl-live .cl-sh i{animation:sheen 8s cubic-bezier(.45,.05,.55,.95) 2.5s infinite}
+  .closing.cl-live .cl-pt{animation:drift 8s ease-in-out infinite alternate}.closing.cl-live .cl-pt.p2{animation-delay:-3s}.closing.cl-live .cl-pt.p3{animation-delay:-6s}
+  .names-s.sheen{padding:.18em .35em;margin:-.18em -.35em;background:linear-gradient(100deg,#F2DDB4 0 41%,#FFF 50%,#F2DDB4 59% 100%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:nameSheen 1.8s cubic-bezier(.45,.05,.3,1) both}
+}
+@keyframes clSway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.6deg)}}
 /* watercolour pieces from the couple's sheet (img/deco): a bow tying the reply card, rings over the day, a sealed envelope for wishes */
 .fc-pt{position:absolute;z-index:1;height:auto;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(91,23,37,.28))}
 .fc-pt.fp-1{left:-14px;top:22px;width:clamp(34px,7vw,52px);rotate:-28deg}
@@ -924,13 +1013,21 @@ html.th-names .pc-names{font-size:clamp(1.35rem,1.2rem + .8vw,1.7rem);line-heigh
 .ty-wish img{display:block;width:110px;height:auto;margin:0 auto 8px}
 .ty-wish p{margin:0 auto 16px;max-width:40ch;color:var(--ink-2)}
 .ty-wish .cta svg{width:18px;height:18px}
-.names-s{margin:0;font:400 clamp(2.8rem,2.2rem + 3vw,4.25rem)/1.3 var(--f-script);color:var(--cocoa);cursor:default}
-html.th-names .names-s{font-size:clamp(1.9rem,1.6rem + 1.6vw,2.8rem);line-height:1.6}
-.close-thanks{margin:10px auto 30px;max-width:40ch;font:italic 500 1.2rem/1.6 var(--f-display);color:var(--ink-2)}
-html[lang=th] .close-thanks{font:400 1.125rem/1.7 var(--f-display)}
-.close-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.close-foot{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(199,164,106,.45);max-width:520px;margin-inline:auto}
-.foot-date{margin:0;font:500 1.125rem var(--f-display);color:#7A5C2C;letter-spacing:.14em}
+.names-s{margin:0;font:400 clamp(3.4rem,1.2rem + 5.6vw,6.6rem)/1.2 var(--f-script);color:#F2DDB4;cursor:default}
+html.th-names .names-s{font-size:clamp(2.1rem,1.6rem + 2.4vw,3.8rem);line-height:1.6}
+.close-thanks{margin:12px auto 30px;max-width:30ch;font:italic 400 clamp(1.3rem,1.15rem + .7vw,1.65rem)/1.5 var(--f-display);color:#F1D9D4;text-wrap:balance}
+html[lang=th] .close-thanks{max-width:none;font:400 clamp(1.15rem,1.05rem + .5vw,1.4rem)/1.7 var(--f-display)}
+.close-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.closing .cta{background:var(--ivory);color:var(--wine);border-color:rgba(199,164,106,.75);box-shadow:0 16px 28px -18px rgba(0,0,0,.8)}
+.closing .btn2{background:rgba(255,248,244,.06);color:#FFF8F4;border-color:rgba(227,198,140,.55)}
+@media (hover:hover){.closing .cta:hover{background:#fff}.closing .btn2:hover{background:rgba(255,248,244,.14);border-color:#E3C68C}}
+.closing .linkbtn{color:#F1D9D4;text-decoration-color:rgba(227,198,140,.6)}
+.closing .linkbtn:hover{color:#FFF8F4}
+.closing :focus-visible{outline-color:#E3C68C}
+.close-foot{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;margin:clamp(40px,7vw,64px) auto 0;padding-top:20px;border-top:1px solid rgba(199,164,106,.4);max-width:1120px}
+.foot-date{margin:0 0 4px;font:500 1.25rem var(--f-display);font-variant-numeric:lining-nums;color:#E3C68C;letter-spacing:.14em}
+@media (min-width:900px){.close-thanks{margin-inline:0;max-width:none}.close-acts{justify-content:flex-start}.close-foot{flex-direction:row;gap:12px;margin-top:clamp(84px,9vw,128px);padding:0 0 4px;border-top:0}.foot-date{margin:0 auto 0 0}}
+@media print{.closing,.closing *{color:#39252A!important}}
 
 /* ---- dialogs ---- */
 dialog{border:0;padding:0;color:var(--ink)}
@@ -1275,10 +1372,15 @@ addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll
 </main>
 
 <footer class="closing" id="closing">
-  <div class="close-art"><img class="close-rose" src="img/deco/bouquet.webp" width="400" height="580" alt="" loading="lazy" decoding="async"></div>
-  <p class="names-s" id="footNames"></p>
-  <p class="close-thanks">ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา</p>
-  <div class="close-acts" id="closeActs"></div>
+  <div class="cl-table" aria-hidden="true"><span class="cl-rb"><img src="img/env/ribbon.webp" width="1140" height="129" alt="" loading="lazy" decoding="async"><span class="cl-sh"><i></i></span></span><img class="cl-sp a" src="img/env/sprig-1.webp" width="310" height="371" alt="" loading="lazy" decoding="async"><img class="cl-sp b" src="img/env/sprig-2.webp" width="310" height="377" alt="" loading="lazy" decoding="async"><img class="cl-pt p1" src="img/env/petal-a.webp" width="190" height="163" alt="" loading="lazy" decoding="async"><img class="cl-pt p2" src="img/env/petal-c.webp" width="143" height="139" alt="" loading="lazy" decoding="async"><img class="cl-pt p3" src="img/env/petal-e.webp" width="159" height="96" alt="" loading="lazy" decoding="async"></div>
+  <div class="close-in">
+    <div class="close-art"><img class="close-rose" src="img/deco/bouquet.webp" width="400" height="580" alt="" loading="lazy" decoding="async"></div>
+    <div class="close-copy">
+      <p class="names-s" id="footNames"></p>
+      <p class="close-thanks">ขอบคุณที่เป็นส่วนหนึ่งของเรื่องราวของเรา</p>
+      <div class="close-acts" id="closeActs"></div>
+    </div>
+  </div>
   <div class="close-foot"><p class="foot-date" id="footDate"></p><button type="button" class="linkbtn" id="envAgain">เปิดซองการ์ดอีกครั้ง</button><button type="button" class="linkbtn" id="toTop">กลับขึ้นด้านบน</button></div>
 </footer>
 
@@ -1506,7 +1608,18 @@ const mapLink=safeUrl(V.mapUrl)||(q?'https://www.google.com/maps/search/?api=1&q
 const dirLink=q?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q):'';
 $('addr').innerHTML=`${V.address?`<p>${esc(V.address)}</p>`:''}<div class="addr-acts">${mapLink?`<a class="cta" href="${esc(mapLink)}" target="_blank" rel="noopener">${ic('map')} ${T('เปิดใน Google Maps','Open in Google Maps')}</a>`:''}${V.address?`<button type="button" class="btn2" id="copyAddr">${ic('copy')} ${T('คัดลอกที่อยู่','Copy address')}</button>`:''}${safeUrl(V.tour3dUrl)?`<a class="btn2" href="${esc(V.tour3dUrl)}" target="_blank" rel="noopener">${ic('cube')} ${T('ทัวร์เสมือนจริง','Virtual tour')}</a>`:''}</div>${(V.travel||[]).filter(Boolean).length?`<ul class="travel">${V.travel.filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`;
 let mapLoad=null;
-if(q){const m=$('map');m.hidden=false;const load=mapLoad=()=>{if(m.firstChild)return;m.innerHTML=`<iframe title="${T('แผนที่','Map of')} ${esc(V.name||'')}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed"></iframe>`};if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){load();io.disconnect()}},{rootMargin:'300px'});io.observe(m)}else load()}
+if(q){const m=$('map');m.hidden=false;const frame=()=>{const d=document.createElement('div');d.innerHTML=`<iframe title="${T('แผนที่','Map of')} ${esc(V.name||'')}" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed"></iframe>`;m.appendChild(d.firstChild)};
+ // the drawn map; if it can't be fetched, Google's is shown as before
+ const art=async()=>{const r=await fetch(V.mapArt);if(!r.ok)throw new Error('map '+r.status);const s=await r.text();m.classList.add('drawn');
+  m.innerHTML=`<a class="map-art" href="${esc(mapLink)}" target="_blank" rel="noopener" aria-label="${esc(T(`แผนที่ไป ${V.name||'สถานที่จัดงาน'} เปิดใน Google Maps`,`Map to ${V.name||'the venue'}, opens in Google Maps`))}">${s}</a><p class="map-cr"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p><button type="button" class="map-sw"></button>`;
+  const g=m.querySelector('svg'),sw=m.querySelector('.map-sw'),NARROW=[104,12,456,487],WIDE=[0,0,760,560],VEN=[330,335];g.setAttribute('aria-hidden','true');g.setAttribute('preserveAspectRatio','xMidYMid slice');
+  g.querySelectorAll('[data-en]').forEach(t=>{t.textContent=t.dataset[EN?'en':'th']});
+  const fit=()=>{const w=m.clientWidth,h=m.clientHeight,nar=innerWidth<880&&w<560,v=nar?NARROW:WIDE,k=Math.max(w/v[2],h/v[3]);if(!w||!h)return;m.classList.toggle('nar',nar);g.querySelectorAll('[data-n]').forEach(t=>t.setAttribute('startOffset',nar?t.dataset.n:t.dataset.w));g.setAttribute('viewBox',v.join(' '));m.style.setProperty('--mx',((VEN[0]-v[0]-v[2]/2)*k+w/2).toFixed(0)+'px');m.style.setProperty('--my',((VEN[1]-v[1]-v[3]/2)*k+h/2).toFixed(0)+'px')};fit();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(m);else addEventListener('resize',fit);
+  const name=()=>{sw.textContent=m.classList.contains('gmap')?T('แผนที่ของเรา','Our map'):T('แผนที่ Google','Google map')};name();
+  sw.onclick=()=>{const f=m.querySelector('iframe'),on=!m.classList.contains('gmap');m.classList.toggle('gmap',on);if(on&&!f)frame();else if(f)f.hidden=!on;name()};
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){m.classList.add('show');io.disconnect()}},{threshold:.35});io.observe(m)}else m.classList.add('show')};
+ let asked=false;const load=mapLoad=()=>{if(asked)return;asked=true;if(V.mapArt)art().catch(()=>{m.classList.remove('drawn');m.textContent='';frame()});else frame()};if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){load();io.disconnect()}},{rootMargin:'300px'});io.observe(m)}else load()}
 const ca=$('copyAddr');if(ca)ca.onclick=async()=>{try{await navigator.clipboard.writeText([V.name,V.address].filter(Boolean).join(' '));ca.lastChild.textContent=' '+T('คัดลอกแล้ว','Copied')}catch(e){ca.lastChild.textContent=' '+T('คัดลอกไม่ได้','Couldn’t copy')}};
 /* ---- getting there: cards from config.venue.getThere; driving, transit and places to stay always link to Google Maps */
 {const G=V.getThere||{};const dest=q?encodeURIComponent(q):'';const gm=m=>dest?'https://www.google.com/maps/dir/?api=1&destination='+dest+'&travelmode='+m:'';
@@ -1621,9 +1734,15 @@ const RBY=isISO(C.rsvpBy)&&todayBKK()<=C.rsvpBy;   // the reply-by date is still
  if('IntersectionObserver' in window){const bar=$('rsvpBar'),st={};const io2=new IntersectionObserver(es=>{es.forEach(e=>st[e.target.id]=e.isIntersecting);bar.classList.toggle('away',!!(st.heroCta||st.rsvp||st.wishes||st.closing))},{threshold:0});['heroCta','rsvp','wishes','closing'].forEach(id=>{const el=$(id);if(el&&!el.hidden)io2.observe(el)})}}
 
 /* ---- scroll reveal: each block rises into place once as it comes into view ---- */
-const RV='.sec-head,.letter-body>p,.song,.tl li,.sch-acts,.venue-card,.v-sub>.v-h,.gt,.swatches .sw,.dress>div,.qa,.formcard,#closing>*';
+const RV='.sec-head,.letter-body>p,.song,.tl li,.sch-acts,.venue-card,.v-sub>.v-h,.gt,.swatches .sw,.dress>div,.qa,.formcard';
 document.querySelectorAll('main>section').forEach(sec=>{let i=0;sec.querySelectorAll(RV).forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',Math.min(i++,6))})});
-{let i=0;$('closing').querySelectorAll(':scope>*').forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',i++)})}
+{let i=0;$('closing').querySelectorAll('.names-s,.close-thanks,.close-acts,.close-foot').forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',i++)});
+ // the bouquet is laid down once, when the guest gets there; the table only moves while it is on screen
+ if(!REDUCE&&'IntersectionObserver' in window){const c=$('closing'),nm=$('footNames'),io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();c.classList.add('cl-on');setTimeout(()=>celebrate(12),650);
+   if(CSS.supports('(-webkit-background-clip:text) or (background-clip:text)'))setTimeout(()=>{nm.classList.add('sheen');setTimeout(()=>nm.classList.remove('sheen'),1950)},900)},{threshold:.3});io.observe(c.querySelector('.close-in'));
+  new IntersectionObserver(es=>c.classList.toggle('cl-live',es[es.length-1].isIntersecting)).observe(c)}
+ // the torn sheet over the velvet is the colour of the page before it (blush, or ivory when the wishes are switched off)
+ const last=[...document.querySelectorAll('main>section')].filter(s=>!s.hidden&&getComputedStyle(s).display!=='none').pop();$('closing').classList.toggle('ivory',!(last&&last.classList.contains('tone')))}
 /* the schedule's gold line follows the reader: its tip stays about two thirds down the screen */
 if(!REDUCE&&$('tl').children.length>1){const tl=$('tl'),lis=[...tl.children];let rq=0,best=0;tl.classList.add('draw');
  const drawLine=()=>{rq=0;const r=tl.getBoundingClientRect(),h=Math.max(1,r.height-52),y=Math.min(h,Math.max(0,innerHeight*.66-r.top-22));if(y<=best)return;best=y;tl.style.setProperty('--tl',(y/h).toFixed(4));lis.forEach(li=>{if(y>=h||li.offsetTop<=y+4)li.classList.add('lit')})};
@@ -2001,14 +2120,15 @@ function thanks(d,res){form.hidden=true;celebrate();const t=$('thanks');const ye
  if(!$('w_name').value)$('w_name').value=d.name}
 
 /* ---- the essentials card (only what the couple's config really has; nothing is made up) ---- */
-{const rows=[];const t0=START,t1=C.endTime;
- if(isISO(C.weddingDate))rows.push(['cal',T('วันงาน','Date'),esc(thaiDate(C.weddingDate)),'']);
- if(isTime(t0))rows.push(['clock',T('เวลา','Time'),esc(isTime(t1)?`${t0} – ${t1}`:t0)+T(' น.',''),T('เวลาประเทศไทย','Bangkok time')]);
- if(V.name||V.address)rows.push(['pin',T('สถานที่','Venue'),esc(V.name||V.address),V.name&&V.address?esc(V.address):'']);
+{const rows=[];const t0=START,t1=C.endTime,part=o=>{try{return new Intl.DateTimeFormat(LOC,Object.assign({timeZone:'UTC'},o)).format(new Date(toUTC(C.weddingDate)))}catch(e){return ''}};
+ const row=(c,label,h)=>`<div class="ess-r ess-${c}"><span class="sr">${label}: </span>${h}</div>`;
+ if(isISO(C.weddingDate))rows.push(row('date',T('วันงาน','Date'),`<p class="ess-m">${esc(part({weekday:'long'}))}</p><p class="ess-n">${Number(C.weddingDate.slice(8))}</p><p class="ess-m">${esc(part({month:'long'}))} ${EN?C.weddingDate.slice(0,4):+C.weddingDate.slice(0,4)+543}</p>`));
+ if(isTime(t0))rows.push(row('time',T('เวลา','Time'),`<p class="ess-b">${esc(t0)}${T('<small> น.</small>','')}</p>${sched[0]&&sched[0].time===t0&&!sampleUsed?`<p class="ess-m">${esc(sched[0].title)}</p>`:''}<p class="ess-s">${isTime(t1)?T(`ถึงประมาณ ${esc(t1)} น. เวลาประเทศไทย`,`until about ${esc(t1)}, Bangkok time`):T('เวลาประเทศไทย','Bangkok time')}</p>`));
+ if(V.name||V.address){const nm=V.name||V.address;rows.push(row('place',T('สถานที่','Venue'),`<p class="ess-b${nm.length>12?' long':/^[A-Z0-9 .&-]+$/.test(nm)?' lt':''}">${esc(nm)}</p>${V.name&&V.sub?`<p class="ess-m">${esc(V.sub)}</p>`:''}${V.name&&V.address?`<p class="ess-s">${esc(V.address)}</p>`:''}`))}
  if(rows.length){const acts=[];
   if(mapLink)acts.push(`<a class="cta" href="${esc(mapLink)}" target="_blank" rel="noopener">${ic('map')} ${T('ดูแผนที่','View location')}</a>`);
   if(isISO(C.weddingDate)&&isTime(t0)){acts.push(`<a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${ic('cal')} ${T('เพิ่มใน Google Calendar','Add to Google Calendar')}</a>`);acts.push(`<a class="btn2" href="${icsUrl()}" download="wedding.ics">${ic('cal')} ${T('ปฏิทิน iPhone และอื่นๆ','iPhone & other calendars')}</a>`)}
-  $('essCard').innerHTML=`<div class="ess-rows">${rows.map(([i,k,v,sub])=>`<div class="ess-r"><span class="ess-ic">${ic(i)}</span><p class="ess-k">${k}</p><p class="ess-v">${v}${sub?`<small>${sub}</small>`:''}</p></div>`).join('')}</div>${acts.length?`<div class="ess-acts">${acts.join('')}</div>`:''}`;
+  $('essCard').innerHTML=`<div class="ess-rows">${rows.join('')}</div>${acts.length?`<div class="ess-acts">${acts.join('')}</div>`:''}`;
   $('essentials').hidden=false}}
 
 /* ---- save the date right under the schedule ---- */
