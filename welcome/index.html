@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>จอต้อนรับแขก</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FAF1EE">
+<link rel="icon" href="../icons/favicon-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@400;700&family=Sarabun:wght@400;600&family=Trirong:wght@400;500&display=swap">
+<style>
+/* The welcome screen beside the registration desk: a TV, a laptop or an iPad. Two velvet doors under a rose arch wait with the couple's
+   names; when the desk checks a guest in they swing open and the guest's name and table are inside. Light walls, because the wedding is in
+   the morning and the room is bright. Reads desk_list with the desk's own token: no login, and nothing but name, table and head count. */
+:root{--paper:#FAF1EE;--ivory:#FFFDFC;--ink:#39252A;--ink-2:#64504C;--burgundy:#7D2638;--wine:#5B1725;--gold:#C7A46A;--gold-ink:#7A5C2C;
+  --f-display:"Cormorant Garamond","Trirong","Noto Serif Thai",Georgia,serif;--f-body:"Lato","Sarabun","Noto Sans Thai",system-ui,sans-serif;--f-script:"Allura","Charm",cursive;
+  --ease:cubic-bezier(.22,.8,.24,1);--ah:min(88vh,128vw);--aw:min(calc(var(--ah)*1.32),82vw);--u:calc(var(--aw)/100)}
+*{box-sizing:border-box}
+html{font-synthesis-style:none;font-variant-numeric:lining-nums}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--f-body);font-variant-numeric:lining-nums}
+[hidden]{display:none!important}
+.wall{position:fixed;inset:0;background:radial-gradient(70% 60% at 50% 42%,#FFFBF6,rgba(255,251,246,0) 75%),linear-gradient(180deg,#F8ECE6,#F3E2DA)}
+.wall::before,.wall::after{content:'';position:absolute;top:7vh;bottom:15vh;width:calc((100vw - var(--aw))/2 - 7vw);border:1px solid rgba(199,164,106,.6);box-shadow:inset 0 0 0 7px var(--paper),inset 0 0 0 8px rgba(199,164,106,.35)}
+.wall::before{left:3vw}.wall::after{right:3vw}
+.floor{position:fixed;left:0;right:0;bottom:0;height:9vh;background:linear-gradient(180deg,#E3CDC1,#EFDFD6);border-top:1px solid rgba(199,164,106,.65)}
+/* the archway */
+.gate{position:fixed;left:50%;bottom:6vh;width:var(--aw);height:var(--ah);max-height:90vh;translate:-50% 0}
+.frame{position:absolute;inset:0;border-radius:50% 50% 0 0/42% 42% 0 0;padding:calc(var(--u)*1.1);background:linear-gradient(100deg,#B08A4A,#F1DDAE 22%,#C39C5B 48%,#F3E2B8 70%,#A98343);box-shadow:0 calc(var(--u)*2) calc(var(--u)*5) calc(var(--u)*-2) rgba(57,20,26,.45)}
+.in{position:relative;width:100%;height:100%;border-radius:inherit;overflow:hidden;background:var(--ivory);perspective:calc(var(--u)*140);isolation:isolate}
+/* inside: morning light and the guest's name */
+.room{position:absolute;inset:0;display:grid;place-items:center;padding:calc(var(--u)*9) calc(var(--u)*9) calc(var(--u)*7);background:radial-gradient(62% 56% at 50% 44%,#FFFFFF,#FFF8EE 52%,#F5E4D6);text-align:center}
+.rays{position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(226,190,120,.2) 0 5deg,rgba(226,190,120,0) 9deg 15deg);-webkit-mask-image:radial-gradient(circle at 50% 46%,#000 12%,transparent 60%);mask-image:radial-gradient(circle at 50% 46%,#000 12%,transparent 60%);opacity:0;transition:opacity 1.4s}
+.open .rays{opacity:1;animation:turn 90s linear infinite}
+@keyframes turn{to{rotate:360deg}}
+.hello{position:relative;display:flex;flex-direction:column;align-items:center;width:100%}
+.hi{margin:0;font:400 calc(var(--u)*4.2)/1.5 var(--f-display);color:var(--ink-2)}
+.who{margin:0;width:100%;font:400 calc(var(--u)*13)/1.45 var(--f-script);background:linear-gradient(96deg,#7E5B22,#B98C42 28%,#8F6A2C 50%,#C09449 74%,#7E5B22);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere;padding:.16em .12em .06em;margin-bottom:-.06em}
+.plus{margin:0;font-size:calc(var(--u)*2.7);color:var(--ink-2)}
+.orn{display:block;width:calc(var(--u)*24);height:auto;margin:calc(var(--u)*1.4) 0}
+.tb{display:flex;align-items:baseline;justify-content:center;gap:.35em;margin:0;font:400 calc(var(--u)*4.4)/1.3 var(--f-display);color:var(--ink)}
+.tb b{font-weight:500;font-size:calc(var(--u)*10.5);line-height:1;color:var(--burgundy)}
+.many{list-style:none;margin:calc(var(--u)*1) 0 0;padding:0;width:100%;display:grid;gap:calc(var(--u)*.6)}
+.many li{display:flex;align-items:baseline;justify-content:center;gap:calc(var(--u)*2.4);font:400 calc(var(--u)*6.8)/1.5 var(--f-script);color:var(--gold-ink)}
+.many li span{white-space:nowrap}.many li small{font:400 calc(var(--u)*4)/1.3 var(--f-display);color:var(--burgundy);white-space:nowrap}
+.hello>*,.many li{opacity:0;transform:translateY(calc(var(--u)*2.2))}
+.told .hello>*,.told .many li{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.told .hello>:nth-child(2){transition-delay:.18s}.told .hello>:nth-child(3){transition-delay:.42s}.told .hello>:nth-child(4){transition-delay:.55s}.told .hello>:nth-child(5){transition-delay:.68s}
+.told .many li{transition-delay:calc(.15s*var(--i) + .25s)}
+/* the doors */
+.door{position:absolute;top:0;bottom:0;width:50.05%;overflow:hidden;background:linear-gradient(180deg,#8F2036,#6B1526 60%,#560F1E);transition:transform 1.7s cubic-bezier(.6,.02,.2,1);backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.door.l{left:0;transform-origin:0 50%}.door.r{right:0;transform-origin:100% 50%}
+.door::before{content:'';position:absolute;inset:0;background:url(../rsvp/img/env/grain.webp) 0 0/calc(var(--u)*16);opacity:.85}
+.door::after{content:'';position:absolute;top:calc(var(--u)*2.4);bottom:calc(var(--u)*2.4);width:calc(200% - var(--u)*4.8);border-radius:50% 50% 0 0/42% 42% 0 0;border:max(1px,calc(var(--u)*.2)) solid rgba(227,198,140,.7)}
+.door.l::after{left:calc(var(--u)*2.4)}.door.r::after{right:calc(var(--u)*2.4)}
+.door i{position:absolute;top:0;bottom:0;width:calc(var(--u)*7);background:linear-gradient(90deg,rgba(30,3,10,0),rgba(30,3,10,.42))}
+.door.l i{right:0}.door.r i{left:0;transform:scaleX(-1)}
+.open .door.l{transform:rotateY(98deg)}.open .door.r{transform:rotateY(-98deg)}
+.sill{position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 calc(var(--u)*1.2) calc(var(--u)*4) rgba(60,20,20,.35)}
+/* what the closed doors say */
+.idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--u)*7) calc(var(--u)*8) calc(var(--u)*4);text-align:center;color:#FFF8F4;transition:opacity .5s var(--ease)}
+.idle p{margin:0}
+.idle .w1{font:italic 400 calc(var(--u)*3.9)/1.4 var(--f-display);color:#F1D9D4}
+.idle .w2{font:400 calc(var(--u)*13)/1.3 var(--f-script)}.idle .w2 i{font:italic 400 .5em/1 var(--f-display);color:#E3C68C;margin:0 .1em}
+.idle img.orn{width:calc(var(--u)*26);margin:calc(var(--u)*1.2) 0 calc(var(--u)*1.6);filter:brightness(1.25)}
+.idle .w3{font:400 calc(var(--u)*3.5)/1.5 var(--f-display);color:#F1D9D4}
+.idle .seal{width:calc(var(--u)*13.5);margin-top:calc(var(--u)*2.6);filter:drop-shadow(0 calc(var(--u)*.6) calc(var(--u)*.7) rgba(20,1,6,.6));transition:transform .5s var(--ease)}
+.knock .idle .seal{transform:scale(.9)}
+.open .idle{opacity:0}
+/* roses on the arch's shoulders and at its feet */
+.fl{position:absolute;pointer-events:none;width:calc(var(--u)*33);filter:drop-shadow(0 calc(var(--u)*.7) calc(var(--u)*.8) rgba(57,20,26,.28))}
+.fl.a{left:calc(var(--u)*-9);top:calc(var(--u)*-1)}.fl.b{right:calc(var(--u)*-9);top:calc(var(--u)*-1);scale:-1 1}
+.fl.c{right:calc(var(--u)*-13);bottom:calc(var(--u)*-3);width:calc(var(--u)*30)}.fl.d{left:calc(var(--u)*-13);bottom:calc(var(--u)*-3);width:calc(var(--u)*30);scale:-1 1}
+.fl{animation:sway 9s ease-in-out infinite alternate;transform-origin:50% 60%}.fl.b{animation-delay:-3s}.fl.c{animation-delay:-5s}.fl.d{animation-delay:-7s}
+@keyframes sway{from{rotate:-1deg}to{rotate:1.2deg}}
+.hi,.tb,.tb b,.idle p,.many li small{font-variant-numeric:lining-nums}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#petals img{position:absolute;top:-8vh;left:0;will-change:transform}
+/* controls: gone after a few seconds without a touch */
+.bar{position:fixed;left:50%;bottom:max(1.4vh,env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:8px;padding:6px;border-radius:999px;background:rgba(255,253,252,.94);box-shadow:0 10px 26px -14px rgba(57,20,26,.6);transition:opacity .4s;z-index:5;max-width:96vw}
+.bar button{font:400 15px/1 var(--f-body);color:var(--ink);background:none;border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;white-space:nowrap}
+.bar button[aria-pressed=true]{background:#F6E5E7;color:var(--wine)}
+.bar button.go{background:var(--burgundy);color:#fff}
+.bar button:focus-visible{outline:2px solid var(--burgundy);outline-offset:2px}
+.quiet .bar{opacity:0;pointer-events:none}.quiet{cursor:none}
+.note{position:fixed;left:50%;top:max(1.6vh,env(safe-area-inset-top));translate:-50% 0;margin:0;padding:6px 18px;border-radius:999px;background:rgba(255,253,252,.94);color:var(--ink-2);font-size:15px;z-index:5;text-align:center;max-width:94vw}
+.net{position:fixed;right:14px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--gold);z-index:5}
+.msg{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:var(--paper);z-index:9}
+.msg h1{font:500 1.6rem/1.4 var(--f-display);margin:0 0 8px}.msg p{margin:0 auto;max-width:44ch;color:var(--ink-2)}
+@media (max-aspect-ratio:1/1){:root{--ah:min(80vh,140vw);--aw:min(86vw,calc(var(--ah)*.82))}.wall::before,.wall::after{display:none}.fl{width:calc(var(--u)*36)}.gate{bottom:8vh}.fl.a{left:calc(var(--u)*-7)}.fl.b{right:calc(var(--u)*-7)}.fl.c{right:calc(var(--u)*-7)}.fl.d{left:calc(var(--u)*-7)}}
+@media (prefers-reduced-motion:reduce){.fl,.open .rays{animation:none}.door{transition:opacity .6s}.open .door.l,.open .door.r{transform:none;opacity:0}.hello>*,.many li{transform:none}#petals{display:none}}
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true"></div><div class="floor" aria-hidden="true"></div>
+<main class="gate" id="gate">
+  <div class="frame"><div class="in">
+    <div class="room"><div class="rays" aria-hidden="true"></div><div class="hello" id="hello" aria-live="polite"></div></div>
+    <div class="door l" aria-hidden="true"><i></i></div><div class="door r" aria-hidden="true"><i></i></div>
+    <div class="idle"><p class="w1">Welcome to the wedding of</p><p class="w2" id="names"></p><img class="orn" src="../rsvp/img/deco/divider-gold.webp" alt=""><p class="w3" id="date"></p><img class="seal" src="../rsvp/img/deco/seal-wm.webp" alt=""></div>
+    <div class="sill" aria-hidden="true"></div>
+  </div></div>
+  <img class="fl a" src="../rsvp/img/deco/roses-red-tl.webp" alt=""><img class="fl b" src="../rsvp/img/deco/roses-red-tl.webp" alt=""><img class="fl c" src="../rsvp/img/deco/roses-red-br.webp" alt=""><img class="fl d" src="../rsvp/img/deco/roses-red-br.webp" alt="">
+</main>
+<div id="petals" aria-hidden="true"></div>
+<p class="note" id="note" hidden></p><span class="net" id="net" role="img" aria-label="ต่อเน็ตไม่ได้ กำลังลองใหม่" hidden></span>
+<div class="bar" id="bar"><button type="button" class="go" id="full">เปิดเต็มจอ</button><button type="button" id="snd" aria-pressed="false">เสียงระฆัง</button><button type="button" id="try">ลองดู 1 ชื่อ</button></div>
+<div class="msg" id="msg" hidden><div><h1 id="mT"></h1><p id="mP"></p></div></div>
+
+<script src="../rsvp/config.js"></script>
+<script>
+(function(){
+"use strict";
+const C=window.RSVP_CONFIG||{},E=C.en||{},$=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qs=new URLSearchParams(location.search),DEMO=qs.has('demo'),TOKEN=(qs.get('t')||'').trim();
+const API=String(C.supabaseUrl||'').replace(/\/$/,'')+'/rest/v1/rpc/';
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const HONOR=/^(คุณ|พี่|น้อง|ป้า|ลุง|น้า|อา|ปู่|ย่า|ตา|ยาย|พ่อ|แม่|ครู|อาจารย์|ดร\.|หมอ|ท่าน|นาย|นาง|ครอบครัว|บ้าน|เพื่อน|ทีม)/;
+const call=n=>{n=String(n||'').trim();return !n||HONOR.test(n)||!/[\u0E00-\u0E7F]/.test(n)?n:'คุณ'+n};
+$('names').innerHTML=`${esc(E.nameA||C.nameA||'')} <i>&amp;</i> ${esc(E.nameB||C.nameB||'')}`;
+if(/^\d{4}-\d\d-\d\d$/.test(C.weddingDate||''))$('date').textContent=new Date(C.weddingDate+'T05:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Bangkok'});
+function stop(t,p){$('mT').textContent=t;$('mP').textContent=p;$('msg').hidden=false}
+
+/* ---- the show: one guest at a time, or several together when a queue forms ---- */
+const gate=$('gate'),hello=$('hello'),Q=[];let busy=false;
+function fit(el,max,min,lines){let z=max;const lh=()=>el.scrollHeight/(z*(parseFloat(getComputedStyle(gate).width)/100)*1.45);const set=()=>{el.style.fontSize=`calc(var(--u)*${z})`};set();while(z>min&&(el.scrollWidth>el.clientWidth+1||lh()>lines+.3)){z-=.5;set()}}
+const tableOf=t=>{t=String(t||'').trim();return t?t.replace(/^โต๊ะ\s*/,''):''};
+function write(list){
+ if(list.length===1){const g=list[0],t=tableOf(g.table),n=Math.max(0,(+g.heads||1+(+g.plus||0))-1);
+  hello.innerHTML=`<p class="hi">ยินดีต้อนรับ</p><p class="who">${esc(call(g.name))}</p><p class="plus"${n?'':' hidden'}>และผู้ติดตาม ${n} ท่าน</p><img class="orn" src="../rsvp/img/deco/divider-gold.webp" alt="">${t?`<p class="tb">โต๊ะ <b>${esc(t)}</b></p>`:'<p class="tb">เชิญด้านในได้เลย</p>'}`;
+  const w=hello.querySelector('.who');fit(w,[...call(g.name)].length>16?10.5:14,6,1);if(w.scrollHeight>w.clientHeight*1.2)fit(w,8,5,2)}
+ else{hello.innerHTML=`<p class="hi">ยินดีต้อนรับ</p><ul class="many">${list.map((g,i)=>{const t=tableOf(g.table);return `<li style="--i:${i}"><span>${esc(call(g.name))}</span>${t?`<small>โต๊ะ ${esc(t)}</small>`:''}</li>`}).join('')}</ul>`;
+  hello.querySelectorAll('li').forEach(li=>{let z=6.8;while(z>3&&li.scrollWidth>li.clientWidth+1){z-=.4;li.style.fontSize=`calc(var(--u)*${z})`}})}}
+async function play(){if(busy)return;busy=true;
+ while(Q.length){const list=Q.splice(0,Q.length>2?Math.min(4,Q.length):1);const first=!gate.classList.contains('open');
+  if(!first){gate.classList.remove('told');await sleep(450)}
+  write(list);
+  if(first){gate.classList.add('knock');chime();await sleep(calm?0:420);gate.classList.remove('knock');gate.classList.add('open');rain();await sleep(calm?200:850)}else{chime();rain()}
+  void hello.offsetWidth;gate.classList.add('told');
+  await sleep(Q.length?(list.length>1?6500:4600):(list.length>1?8500:6800))}
+ gate.classList.remove('open');await sleep(1700);if(!gate.classList.contains('open')){gate.classList.remove('told');hello.innerHTML=''}
+ busy=false;if(Q.length)play()}
+const push=g=>{Q.push(g);play()};
+
+/* petals: red ones over the open arch, now and then a single one while it waits */
+const PT=['a','b','c','d','e'].map(k=>`../rsvp/img/env/petal-${k}.webp`);
+function petal(delay){if(calm||document.hidden||!Element.prototype.animate)return;const im=new Image(),w=2.2+Math.random()*2.6,x=Math.random()*100,d=(Math.random()-.5)*22,r=Math.random()*360,s=(Math.random()<.5?-1:1)*(200+Math.random()*260);im.alt='';im.src=PT[Math.random()*5|0];im.style.width=w+'vmin';$('petals').appendChild(im);
+ im.animate([{transform:`translate(${x}vw,0) rotate(${r}deg)`},{transform:`translate(${x+d}vw,58vh) rotate(${r+s*.6}deg) rotateY(160deg)`,offset:.55},{transform:`translate(${x+d*.4}vw,118vh) rotate(${r+s}deg) rotateY(320deg)`}],{duration:5200+Math.random()*3200,delay,easing:'linear',fill:'backwards'}).onfinish=()=>im.remove()}
+const rain=()=>{for(let i=0;i<22;i++)petal(300+Math.random()*2600)};
+setInterval(()=>{if(!busy)petal(0)},4200);
+
+/* a soft bell, only when the button is on */
+let AC=null,ring=false;
+function chime(){if(!ring||!AC)return;const t=AC.currentTime+.02;[[659.3,0],[830.6,.16],[987.8,.34],[1318.5,.56]].forEach(([f,d])=>[[1,.09],[2.76,.022]].forEach(([m,v])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(v,t+d+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d+2.2);o.connect(g).connect(AC.destination);o.start(t+d);o.stop(t+d+2.3)}))}
+$('snd').onclick=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){return}ring=!ring;$('snd').setAttribute('aria-pressed',String(ring));chime()};
+
+/* full screen, screen kept awake, controls that step aside */
+let lock=null;const awake=async()=>{try{if('wakeLock' in navigator&&!document.hidden)lock=await navigator.wakeLock.request('screen')}catch(e){}};
+const root=document.documentElement;if(!root.requestFullscreen)$('full').hidden=true;
+$('full').onclick=()=>{awake();if(document.fullscreenElement)document.exitFullscreen();else root.requestFullscreen().catch(()=>{})};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'ออกจากเต็มจอ':'เปิดเต็มจอ'});
+let qt=0;const wake=()=>{document.body.classList.remove('quiet');clearTimeout(qt);qt=setTimeout(()=>{if(!$('bar').matches(':focus-within'))document.body.classList.add('quiet')},6000)};
+['pointermove','pointerdown','keydown'].forEach(n=>addEventListener(n,wake));wake();awake();
+
+const TRY=[{name:'คุณนิดา',table:'5',heads:2},{name:'ป้าเพ็ญศรี',table:'2',heads:3},{name:'คุณสมชาย ใจดี',table:'1',heads:2},{name:'Aunt May',table:'7',heads:1},{name:'น้องแพรว',table:'',heads:1},{name:'ครอบครัวรักษ์ไทย',table:'4',heads:4}];let ti=0;
+$('try').onclick=e=>{e.currentTarget.blur();push(TRY[ti++%TRY.length])};
+
+/* ---- who has just arrived: the desk's list every 3 s; anyone already in when the screen starts is not announced ---- */
+let seen=null,bad=0;
+async function poll(){let wait=3000;
+ if(!document.hidden){try{const r=await fetch(API+'desk_list',{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify({p_token:TOKEN})});if(r.status>=500)throw new Error('server');const j=await r.json();
+   if(!j||!j.ok){if(seen===null||j&&j.error==='link'){stop('ลิงก์นี้ใช้ไม่ได้แล้ว','ขอลิงก์จอต้อนรับใหม่จากคู่บ่าวสาว หรือเปิดจากหน้าเช็กอินในแอป');return}throw new Error('list')}
+   bad=0;$('net').hidden=true;take(j.guests||[],Date.parse(j.now)||Date.now())}catch(e){bad++;if(bad>1)$('net').hidden=false;wait=Math.min(12000,3000+bad*1500)}}
+ setTimeout(poll,wait)}
+function take(list,now){const first=seen===null,was=seen||new Set();seen=new Set(list.filter(g=>g.in).map(g=>g.id));if(first)return;
+ // taps kept on a helper's phone while it had no signal land late: nobody is welcomed ten minutes after walking in
+ list.filter(g=>g.in&&!was.has(g.id)&&!(now-Date.parse(g.at)>6e5)).sort((a,b)=>String(a.at).localeCompare(String(b.at))).forEach(push)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
+
+if(DEMO){$('note').hidden=false;$('note').textContent='ตัวอย่าง: ชื่อสมมติ ในวันงานชื่อจะขึ้นเองเมื่อโต๊ะลงทะเบียนกดเช็กอิน';setTimeout(()=>push(TRY[ti++]),1600);let n=0;setInterval(()=>{if(document.hidden||busy)return;n++;if(n%3===0)TRY.slice(1,4).forEach(g=>Q.push(g));else Q.push(TRY[ti++%TRY.length]);play()},9000)}
+else if(!TOKEN)stop('ยังไม่มีลิงก์จอต้อนรับ','เปิดหน้านี้จากแอป ที่หน้าเช็กอินหรือโหมดวันงาน แล้วกด “จอต้อนรับ”');
+else poll();
+})();
+</script>
+</body>
+</html>

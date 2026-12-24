@@ -530,6 +530,13 @@ html[lang=th] .song-k{font-size:1.3rem;line-height:1.6}
    (clusters of three on wide screens, two on phones, each cluster the mirror of the last), so 1–10
    photos all sit well. No captions. With no photos the section is hidden. ---- */
 .journey{position:relative;max-width:920px;margin-inline:auto}
+/* prints from the guests' film camera, on the thank-you card */
+.film-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);max-width:860px;margin:0 auto}
+.fp{display:block;padding:clamp(5px,.9vw,9px) clamp(5px,.9vw,9px) 0;background:#FFFEFC;border-radius:3px;box-shadow:0 14px 26px -18px rgba(57,37,42,.6),0 0 0 1px rgba(228,211,197,.7);text-decoration:none;color:var(--ink-2);text-align:center;transition:rotate .6s var(--ease),translate .6s var(--ease)}
+.fp:nth-child(3n+1){rotate:-1.6deg}.fp:nth-child(3n){rotate:1.8deg;translate:0 8px}.fp:nth-child(4){rotate:1.2deg}.fp:nth-child(5){rotate:-1.1deg;translate:0 6px}.fp:hover,.fp:focus-visible{rotate:0deg}
+.fp img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;background:#3A1710}
+.fp span{display:block;padding:3px 2px 6px;font:400 clamp(1rem,.9rem + .5vw,1.25rem)/1.5 var(--f-script);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.film-go{text-align:center;margin:34px 0 0}
 .j-wall{position:relative;width:100%}
 .jp{position:absolute;margin:0;rotate:var(--rot,0deg);z-index:var(--z,1);transition:rotate .6s var(--ease),translate .6s var(--ease)}
 .jp[hidden]{display:none}
@@ -1231,6 +1238,14 @@ addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll
     </div>
   </section>
 
+  <section class="sec" id="filmSec" aria-labelledby="filmT" hidden>
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="filmT">วันของเรา ผ่านกล้องของทุกคน</h2><p class="lead" id="filmLead"></p></div>
+      <div class="film-row" id="filmRow"></div>
+      <p class="film-go"><a class="btn2" id="filmAll" href="#">ดูทั้งหมด</a></p>
+    </div>
+  </section>
+
   <section class="sec tone" id="story" aria-labelledby="galT" hidden>
     <div class="wrap">
       <div class="sec-head"><h2 class="sec-title" id="galT">เส้นทางของเรา</h2><p class="lead">เรื่องราวเล็ก ๆ ของเราสองคน</p></div>
@@ -1463,7 +1478,7 @@ const thaiShort=s=>{try{return new Intl.DateTimeFormat(LOC,{day:'numeric',month:
 /* static wording: written in Thai in the markup, swapped to English here */
 const DICT={'ถึง แขกคนสำคัญของเรา':'To our dear guest','เปิดซองการ์ดเชิญ':'Open the invitation','เส้นทางของเรา':'Our Journey','เรื่องราวเล็ก ๆ ของเราสองคน':'A little story of us','รูปก่อนหน้า':'Previous photo','รูปถัดไป':'Next photo','ขอเชิญร่วมงานมงคลสมรส':'You are invited to the wedding of','แตะซองเพื่อเปิดการ์ด':'Tap the envelope to open',
  'ตัวอย่างการ์ดเชิญ · คำตอบจากหน้านี้จะยังไม่ถูกส่ง กรอบสีครีมคือคำแนะนำที่แขกจะไม่เห็น':'Invitation preview · replies from this page are not sent. Cream-framed notes are hints guests won’t see.',
- 'ตอบรับคำเชิญ':'RSVP','ดูกำหนดการ':'See the day','ถึงแขกคนสำคัญของเรา':'Dear friends & family','เรื่องราวของเรา':'Our story','ภาพพรีเวดดิ้งของเราสองคน แตะเพื่อดูภาพใหญ่':'A few of our pre-wedding photos. Tap one to see it larger.',
+ 'วันของเรา ผ่านกล้องของทุกคน':'Our day, through your eyes','ดูทั้งหมด':'See them all','ตอบรับคำเชิญ':'RSVP','ดูกำหนดการ':'See the day','ถึงแขกคนสำคัญของเรา':'Dear friends & family','เรื่องราวของเรา':'Our story','ภาพพรีเวดดิ้งของเราสองคน แตะเพื่อดูภาพใหญ่':'A few of our pre-wedding photos. Tap one to see it larger.',
  'ใส่รูปพรีเวดดิ้งใน rsvp/config.js › photos (รูปแรกจะเป็นภาพหน้าปก) กรอบลายนี้แขกจะไม่เห็น':'Add pre-wedding photos in rsvp/config.js › photos (the first one becomes the cover). Guests won’t see this note.',
  'กำหนดการ':'The day','นี่คือกำหนดการตัวอย่าง ใส่กำหนดการจริงใน rsvp/config.js › schedule':'This is a sample schedule. Put the real one in rsvp/config.js › schedule','สถานที่จัดงาน':'The venue','ธีมงาน':'Theme & dress code',
  'ตั้งชื่อธีม บรรยากาศ และการแต่งกายได้ในแอป › การ์ดเชิญ › ข้อความบนการ์ด':'Set the theme name, mood and dress code in the app › Invitation › Card wording','ชื่อ-นามสกุล':'Full name','จะมาร่วมงานไหม':'Will you join us?',
@@ -1514,7 +1529,7 @@ const GKEY=(new URLSearchParams(location.search).get('g')||'').toLowerCase().rep
 {const lb=document.getElementById('langBtn');lb.textContent=EN?'ไทย':'EN';lb.lang=EN?'th':'en';lb.setAttribute('aria-label',EN?'อ่านการ์ดเป็นภาษาไทย':'Read the invitation in English');
  lb.onclick=()=>{const next=EN?'th':'en';try{localStorage.setItem('inv-lang',next);sessionStorage.setItem('inv-open','1');const at=[...document.querySelectorAll('#cover,main>section,#closing')].filter(x=>!x.hidden).find(x=>{const r=x.getBoundingClientRect();return r.bottom>innerHeight*.4});if(at&&at.id)sessionStorage.setItem('inv-page',at.id)}catch(e){}
   const u=new URL(location.href);u.searchParams.delete('lang');u.hash='';location.replace(u.toString())}}
-const ICON={car:'<path d="M5 16V11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11v5"/><path d="M4 16h16v2H4zM5 11h14"/><circle cx="8" cy="13.6" r=".6"/><circle cx="16" cy="13.6" r=".6"/>',park:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>',train:'<rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10.5h12M9 20l1.5-3.5M15 20l-1.5-3.5"/><circle cx="9.5" cy="13.5" r=".6"/><circle cx="14.5" cy="13.5" r=".6"/>',boat:'<path d="M3.5 15.5h17l-2 4H5.5z"/><path d="M12 4v11.5M12 5l6 8h-6"/>',taxi:'<path d="M5 16v-4.5L6.8 7h10.4L19 11.5V16"/><path d="M4 16h16v2H4zM9.5 7l.5-2.5h4l.5 2.5"/>',bed:'<path d="M3.5 18V7M3.5 14h17v4M20.5 14v-2.5a3 3 0 0 0-3-3H11v5.5"/><circle cx="7.5" cy="11" r="1.8"/>',qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 19.5h1.5M19.5 14H20"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',dress:'<path d="M9 3h6l-1 4 4 13H6l4-13z"/>',avoid:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',cube:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',map:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',share:'<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/>'};
+const ICON={camera:'<path d="M4 8.5h3.2L8.8 6h6.4l1.6 2.5H20v10H4z"/><circle cx="12" cy="13.2" r="3.2"/>',car:'<path d="M5 16V11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11v5"/><path d="M4 16h16v2H4zM5 11h14"/><circle cx="8" cy="13.6" r=".6"/><circle cx="16" cy="13.6" r=".6"/>',park:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>',train:'<rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10.5h12M9 20l1.5-3.5M15 20l-1.5-3.5"/><circle cx="9.5" cy="13.5" r=".6"/><circle cx="14.5" cy="13.5" r=".6"/>',boat:'<path d="M3.5 15.5h17l-2 4H5.5z"/><path d="M12 4v11.5M12 5l6 8h-6"/>',taxi:'<path d="M5 16v-4.5L6.8 7h10.4L19 11.5V16"/><path d="M4 16h16v2H4zM9.5 7l.5-2.5h4l.5 2.5"/>',bed:'<path d="M3.5 18V7M3.5 14h17v4M20.5 14v-2.5a3 3 0 0 0-3-3H11v5.5"/><circle cx="7.5" cy="11" r="1.8"/>',qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 19.5h1.5M19.5 14H20"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',pin:'<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',dress:'<path d="M9 3h6l-1 4 4 13H6l4-13z"/>',avoid:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',cube:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',map:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',share:'<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 const ZONE_NAMES={garden:'Ring Garden',hall:'Rarin Hall',ballad:'Ballad Riverside',rooftop:'Rooftop',moonlight:'Moonlight'};
 if(PREVIEW)document.body.classList.add('preview');
@@ -1653,10 +1668,12 @@ const tmin=t=>{if(!isTime(t))return null;const [h,m]=t.split(':').map(Number);re
 const isDay=()=>DAYQ!==null||bkk().iso===C.weddingDate;
 const gameLink=(()=>{const u=new URL('../game/',location.href);if(TOKEN)u.searchParams.set('k',TOKEN);return u.toString()})();
 /* the guest's own table: guest_card() sends it on the wedding day only; the preview shows a made-up one */
+/* the film camera (cam/): its button is on the card on the wedding day; the prints come after the opening time */
+let FILM=null;const camLink=al=>{const u=new URL('../cam/',location.href);if(LIVE){u.searchParams.set('k',TOKEN);if(GKEY)u.searchParams.set('g',GKEY)}else u.searchParams.set('demo','1');if(al)u.searchParams.set('album','1');u.searchParams.set('lang',LANG);return u.toString()};
 let dayKey='',MYTB=null;if(PREVIEW&&DAYQ!==null)MYTB={n:'5',w:T('คุณนิดา +1 (ตัวอย่าง)','Khun Nida +1 (sample)')};
 function dayRender(){const el=$('today');if(!isDay()){if(!el.hidden){el.hidden=true;document.body.classList.remove('dayof')}return}
  const now=isTime(DAYQ)?tmin(DAYQ):bkk().min;let cur=-1;sched.forEach((x,i)=>{const m=tmin(x.time);if(m!==null&&m<=now)cur=i});
- const endM=tmin(C.endTime);const over=endM!==null&&now>=endM;const key=cur+':'+over+':'+(MYTB?MYTB.n+MYTB.w:'');if(key===dayKey)return;dayKey=key;
+ const endM=tmin(C.endTime);const over=endM!==null&&now>=endM;const key=cur+':'+over+':'+(MYTB?MYTB.n+MYTB.w:'')+(FILM?FILM.shown?'s':'f':'');if(key===dayKey)return;dayKey=key;
  document.body.classList.add('dayof');el.hidden=false;
  const c=sched[cur],n=sched[cur+1];const L=s=>`<span class="live"><i aria-hidden="true"></i>${s}</span>`;
  const head=over?`${L(T('จบงานแล้ว','That’s a wrap'))}<b>${T('ขอบคุณที่มาเป็นส่วนหนึ่งของวันนี้','Thank you for celebrating with us')}</b>`
@@ -1664,8 +1681,17 @@ function dayRender(){const el=$('today');if(!isDay()){if(!el.hidden){el.hidden=t
   :`${L(T('วันนี้คือวันงาน','Today is the day'))}${n?`<b>${T(`เริ่ม ${esc(n.time)} น.`,`From ${esc(n.time)}`)}</b><span class="next">${esc(n.title)}</span>`:''}`;
  const wishOn=$('wishes')&&!$('wishes').hidden;
  const tb=MYTB&&!over?`<p class="today-tb"><span class="tt-k">${T('โต๊ะของคุณ','Your table')}</span><b class="tt-n"${[...MYTB.n].length>3?' data-long':''}>${esc(MYTB.n)}</b>${MYTB.w?`<span class="tt-w">${esc(MYTB.w)}</span>`:''}</p>`:'';
- el.innerHTML=`<div class="today-h">${head}</div>${tb}<div class="today-acts">${dirLink&&!over?`<a class="btn2" href="${esc(dirLink)}" target="_blank" rel="noopener">${ic('pin')} ${T('นำทางไปงาน','Directions')}</a>`:''}${LIVE&&GKEY&&!over?`<button type="button" class="btn2" id="qrBtn">${ic('qr')} ${T('QR เช็กอินหน้างาน','Check-in QR')}</button>`:''}<a class="btn2" href="${esc(gameLink)}">${ic('spark')} ${T('เล่นเกมทายใจ','Play the quiz')}</a>${wishOn?`<a class="btn2" href="#wishes">${ic('heart')} ${T('ส่งคำอวยพรและรูป','Send a wish & photo')}</a>`:''}</div>`;
+ el.innerHTML=`<div class="today-h">${head}</div>${tb}<div class="today-acts">${dirLink&&!over?`<a class="btn2" href="${esc(dirLink)}" target="_blank" rel="noopener">${ic('pin')} ${T('นำทางไปงาน','Directions')}</a>`:''}${LIVE&&GKEY&&!over?`<button type="button" class="btn2" id="qrBtn">${ic('qr')} ${T('QR เช็กอินหน้างาน','Check-in QR')}</button>`:''}${FILM?`<a class="btn2" href="${esc(camLink(FILM.shown))}">${ic('camera')} ${FILM.shown?T('ดูรูปจากกล้องทุกคน','See everyone’s pictures'):T('กล้องฟิล์ม','Film camera')}</a>`:''}<a class="btn2" href="${esc(gameLink)}">${ic('spark')} ${T('เล่นเกมทายใจ','Play the quiz')}</a>${wishOn?`<a class="btn2" href="#wishes">${ic('heart')} ${T('ส่งคำอวยพรและรูป','Send a wish & photo')}</a>`:''}</div>`;
  $('tl').querySelectorAll('li').forEach((li,i)=>{li.classList.toggle('past',over||i<cur);li.classList.toggle('now',!over&&i===cur);const h=li.querySelector('h3');if(h)h.dataset.now=T('ตอนนี้','Now')})}
+async function filmLoad(){if(!isDay()&&!AFTER)return;
+ if(LIVE){try{const j=await rpc('film_album',{p_token:TOKEN});FILM=j&&j.ok&&j.on?j:null}catch(e){return}}else FILM=PREVIEW?{shown:AFTER,sample:true,total:48,shots:[]}:null;
+ dayRender();if(FILM&&FILM.shown)filmPrints()}
+/* a handful of the prints on the thank-you card, spread over the day; the rest is in the album */
+function filmPrints(){const el=$('filmSec');const l=FILM.sample?photos.slice(0,6).map(p=>({u:p.thumb||p.src,n:''})):(()=>{const a=FILM.shots||[],n=Math.min(6,a.length);return Array.from({length:n},(_,i)=>a[Math.floor((i+.5)*a.length/n)]).map(s=>({u:`${C.supabaseUrl.replace(/\/$/,'')}/storage/v1/object/public/film/${FILM.dir}/${s.id}-s.jpg`,n:s.name||''}))})();
+ if(!l.length)return;const n=FILM.sample?FILM.total:FILM.shots.length;$('filmLead').textContent=T(`${n} รูปที่ทุกคนช่วยกันถ่ายในวันงาน`,`${n} pictures you all took on the day`);
+ $('filmRow').innerHTML=l.map(p=>`<a href="${esc(camLink(true))}" class="fp" aria-label="${esc(T('เปิดอัลบั้ม','Open the album'))}"><img src="${esc(p.u)}" alt="" loading="lazy"><span>${esc(p.n)}&nbsp;</span></a>`).join('');$('filmAll').href=camLink(true);
+ $('filmRow').querySelectorAll('img').forEach(i=>i.onerror=()=>i.closest('.fp').remove());el.hidden=false}
+filmLoad();setInterval(()=>{if(!document.hidden&&(isDay()||AFTER)&&!(FILM&&FILM.shown))filmLoad()},18e4);
 dayRender();setInterval(()=>{if(!document.hidden)dayRender()},30000);
 let QRL=null;const loadQR=()=>QRL||(QRL=new Promise((ok,no)=>{if(window.qrcode)return ok(window.qrcode);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';s.onload=()=>window.qrcode?ok(window.qrcode):no(new Error('qr'));s.onerror=()=>{QRL=null;s.remove();no(new Error('qr'))};document.head.appendChild(s)}));
 async function openQR(){const d=$('qrDlg');const nm=(ME&&(ME.callName||ME.name))||TO||'';$('qrT').textContent=T('QR เช็กอินหน้างาน','Your check-in QR');$('qrS').textContent=T(`แสดง QR นี้ที่จุดลงทะเบียน${nm?' · '+nm:''}`,`Show this at the welcome desk${nm?' · '+nm:''}`);$('qrBox').innerHTML='';

@@ -1,11 +1,11 @@
 // Smoke test for OUR DAY. No dependencies: Node 22+ and a local Chrome or Edge.
 //
 //   node tests/smoke.mjs            all checks
-//   node tests/smoke.mjs app rsvp   only some groups (app, venue, rsvp, game, team, desk)
+//   node tests/smoke.mjs app rsvp   only some groups (app, venue, rsvp, game, team, desk, screens)
 //   node tests/smoke.mjs app --w=360 only one width (360, 390, 1280), so parts can run side by side
 //
 // What it checks:
-//   1. every inline <script> of index.html, rsvp/, game/, team/ parses
+//   1. every inline <script> of index.html, rsvp/, game/, team/, checkin/, welcome/, cam/ parses
 //   2. each page loads in a headless browser at phone (360, 390) and desktop (1280) width
 //      - the app: login screen, then demo mode, then every route
 //      - the invitation, the quiz game (intro, countdown, projector board), the team sheet
@@ -34,7 +34,7 @@ const VIEWPORTS = [
   { name: '1280', width: 1280, height: 800, mobile: false },
 ].filter(v => !process.argv.some(a => a.startsWith('--w=')) || process.argv.includes('--w=' + v.name));
 const APP_ROUTES = ['home', 'tasks', 'budget', 'gifts', 'ideas', 'pool', 'guests', 'seating', 'gsum', 'checkin',
-  'vendors', 'invite', 'wishes', 'game', 'calendar', 'options', 'day', 'wall', 'live'];
+  'vendors', 'invite', 'wishes', 'game', 'film', 'calendar', 'options', 'day', 'wall', 'live', 'mosaic'];
 // Never let the test talk to the real backend or the sheet.
 const BLOCK = ['*supabase.co*', '*supabase.in*', '*script.google.com*', '*script.googleusercontent.com*'];
 // Console noise that is not a bug in our pages.
@@ -47,7 +47,7 @@ const pass = where => results.push({ ok: true, where });
 
 // ---------- 1. syntax ----------
 function syntax() {
-  for (const f of ['index.html', 'rsvp/index.html', 'game/index.html', 'team/index.html', 'checkin/index.html']) {
+  for (const f of ['index.html', 'rsvp/index.html', 'game/index.html', 'team/index.html', 'checkin/index.html', 'welcome/index.html', 'cam/index.html']) {
     const p = path.join(ROOT, f);
     if (!fs.existsSync(p)) continue;
     const html = fs.readFileSync(p, 'utf8');
@@ -374,6 +374,39 @@ async function desk(s, base) {
   await s.check('desk demo');
 }
 
+// the screen beside the desk, and the film camera: one shot, taken back, a whole roll, then the album
+async function screens(s, base) {
+  await s.goto(base + '/welcome/');
+  await s.check('welcome no-token');
+  await s.goto(base + '/welcome/?demo=1');
+  await sleep(4000);
+  await s.check('welcome demo');
+  await s.goto(base + '/cam/');
+  await s.check('cam no-token');
+  await s.goto(base + '/cam/?demo=1&lang=th');
+  await sleep(600);
+  await s.evaluate(`(() => { document.getElementById('nm').value = 'Smoke'; document.getElementById('hi').requestSubmit(); })()`);
+  for (let i = 0; i < 40 && await s.evaluate(`!document.getElementById('shoot') || document.getElementById('shoot').disabled`); i++) await sleep(250);
+  await s.evaluate(`document.getElementById('shoot').click()`);
+  for (let i = 0; i < 20 && await s.evaluate(`document.getElementById('toast').hidden`); i++) await sleep(250);
+  const one = await s.evaluate(`document.getElementById('n').textContent`);
+  await s.evaluate(`document.querySelector('#toast button')?.click()`);
+  await sleep(300);
+  const back = await s.evaluate(`document.getElementById('n').textContent`);
+  if (one !== '11' || back !== '12') await s.evaluate(`console.error('film camera: a shot or taking it back did not count (${one}, ${back})')`);
+  await s.check('cam camera');
+  for (let i = 0; i < 16; i++) {
+    if (!await s.evaluate(`(() => { const b = document.getElementById('shoot'); if (b) b.click(); return !!b; })()`)) break;
+    await sleep(1100);
+  }
+  await sleep(6000);
+  const full = await s.evaluate(`(() => { const b = document.getElementById('seeAl'); if (b) b.click(); return !!b; })()`);
+  if (!full) await s.evaluate(`console.error('film camera: the roll did not end')`);
+  await sleep(5000);
+  if (!await s.evaluate(`(() => { const l = document.querySelectorAll('.ph'); if (l.length) l[0].click(); return l.length > 12 && document.getElementById('lb').open; })()`)) await s.evaluate(`console.error('film camera: the album did not open')`);
+  await s.check('cam album');
+}
+
 // ---------- main ----------
 const t0 = Date.now();
 syntax();
@@ -384,7 +417,7 @@ let br;
 try {
   br = await launch();
   console.log(`Browser: ${path.basename(br.exe)} · site: ${base} · Supabase and Apps Script blocked`);
-  const groups = [['app', app], ['venue', venue], ['rsvp', rsvp], ['game', game], ['team', team], ['desk', desk]].filter(([g]) => want(g));
+  const groups = [['app', app], ['venue', venue], ['rsvp', rsvp], ['game', game], ['team', team], ['desk', desk], ['screens', screens]].filter(([g]) => want(g));
   for (const vp of VIEWPORTS) {
     for (const [g, fn] of groups) {
       const s = await session(br.port, base, vp);

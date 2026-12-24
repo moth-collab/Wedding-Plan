@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Our wedding film</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2B0811">
+<link rel="icon" href="../icons/favicon-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@400;700&family=Sarabun:wght@400;600&family=Trirong:wght@400;500&display=swap">
+<style>
+/* The wedding's film camera. A guest has one roll: press the WM seal, the frame winds on, and nobody sees a picture until the evening,
+   when the whole album opens at once (the same page, on ivory paper). ?k= the invitation's token, ?g= the guest's key, ?demo=1 a try-out
+   that sends nothing, &album=1 the album. Film look: film.js. Server: film_info / film_add / film_album. */
+:root{--velvet:#2B0811;--wine:#5B1725;--burgundy:#7D2638;--gold:#C7A46A;--gold-l:#E3C68C;--gold-ink:#7A5C2C;--ivory:#FAF1EE;--paper:#FFFDFA;--blush:#F1D9D4;--cocoa:#39252A;--ink-2:#64504C;--line:#E4D3C5;
+  --f-display:"Cormorant Garamond","Trirong",Georgia,serif;--f-body:"Lato","Sarabun",system-ui,sans-serif;--f-script:"Allura","Charm",cursive;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{font-synthesis-style:none;font-variant-numeric:lining-nums;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;font:400 16px/1.6 var(--f-body);font-variant-numeric:lining-nums;color:#FFF8F4;background:radial-gradient(110% 80% at 50% 34%,#4C1120,#2B0811 58%,#170409);-webkit-font-smoothing:antialiased}
+body.day{background:var(--ivory);color:var(--cocoa)}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:999px;border:0;background:var(--burgundy);color:#fff;font-size:1rem;text-decoration:none;box-shadow:0 14px 26px -16px rgba(0,0,0,.8)}
+.b.line{background:none;border:1px solid currentColor;box-shadow:none;color:inherit}
+.b[disabled]{opacity:.55}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* camera */
+#cam{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(8px,1.6vh,16px);padding:max(10px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));max-width:620px;margin:0 auto;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.top a,.top button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(227,198,140,.4);background:rgba(20,2,8,.25);color:#FFF8F4;text-decoration:none;font-size:.9rem}
+.top p{margin:0;font:400 1.6rem/1.4 var(--f-script);white-space:nowrap}
+.vf{position:relative;min-height:0;display:grid;place-items:center;container-type:size}
+.vf-in{position:relative;width:min(100cqw,75cqh);aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#12030A;box-shadow:0 0 0 1px rgba(227,198,140,.75),0 0 0 6px rgba(20,2,8,.6),0 0 0 7px rgba(227,198,140,.3),0 30px 50px -30px #000}
+.land .vf-in{width:min(100cqw,133.33cqh);aspect-ratio:4/3}
+.vf video,.vf .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.16) saturate(.95) contrast(1.04)}
+.vf video.me{transform:scaleX(-1)}
+.cor{position:absolute;inset:7%;pointer-events:none;background:linear-gradient(#FFF8F4,#FFF8F4) 0 0/26px 1.5px,linear-gradient(#FFF8F4,#FFF8F4) 0 0/1.5px 26px,linear-gradient(#FFF8F4,#FFF8F4) 100% 0/26px 1.5px,linear-gradient(#FFF8F4,#FFF8F4) 100% 0/1.5px 26px,linear-gradient(#FFF8F4,#FFF8F4) 0 100%/26px 1.5px,linear-gradient(#FFF8F4,#FFF8F4) 0 100%/1.5px 26px,linear-gradient(#FFF8F4,#FFF8F4) 100% 100%/26px 1.5px,linear-gradient(#FFF8F4,#FFF8F4) 100% 100%/1.5px 26px;background-repeat:no-repeat;opacity:.7}
+.vf-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10%;color:#F1D9D4}
+.flash{position:absolute;inset:0;background:#FFF9EE;opacity:0;pointer-events:none}
+.shut{position:absolute;inset:0;pointer-events:none;background:#0D0206;clip-path:inset(0 0 100% 0)}
+.snap .flash{animation:flash .5s ease-out}.snap .shut{animation:shut .34s ease-in-out}
+@keyframes flash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+@keyframes shut{0%{clip-path:inset(0 0 100% 0)}45%{clip-path:inset(0)}100%{clip-path:inset(100% 0 0 0)}}
+/* the roll: used frames are wound on and sealed with a heart */
+.roll{position:relative;overflow:hidden;height:64px;border-radius:8px;background:#170409;box-shadow:inset 0 0 0 1px rgba(227,198,140,.22);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+.roll ol{list-style:none;margin:0;padding:0;position:absolute;left:50%;top:0;display:flex;transform:translateX(calc(var(--at)*-72px - 36px));transition:transform .75s var(--ease)}
+.roll li{position:relative;width:72px;height:64px;flex:none;display:grid;place-items:center;font:400 1.15rem/1 var(--f-display);color:rgba(241,217,212,.6);background:radial-gradient(circle at 50% 50%,transparent 0) 0 0,repeating-linear-gradient(90deg,transparent 0 5px,rgba(241,217,212,.34) 5px 12px,transparent 12px 18px) 0 5px/100% 6px no-repeat,repeating-linear-gradient(90deg,transparent 0 5px,rgba(241,217,212,.34) 5px 12px,transparent 12px 18px) 0 53px/100% 6px no-repeat}
+.roll li::before{content:'';position:absolute;inset:16px 4px;border-radius:3px;background:rgba(241,217,212,.07);box-shadow:inset 0 0 0 1px rgba(227,198,140,.2)}
+.roll li.now::before{box-shadow:inset 0 0 0 1.5px var(--gold-l);background:rgba(227,198,140,.14)}.roll li.now{color:#FFF8F4}
+.roll li span{position:relative}
+.roll li.used::before{background:linear-gradient(150deg,#6E3A22,#3A1710)}
+.roll li.used svg{position:relative;width:15px;height:15px;fill:var(--gold-l)}
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:98px}
+.seal{position:relative;width:94px;height:94px;border-radius:50%;border:0;padding:0;background:none;display:grid;place-items:center}
+.seal::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold-l);box-shadow:0 0 0 4px rgba(20,2,8,.5),0 0 26px -4px rgba(227,198,140,.5)}
+.seal img{width:78px;height:auto;filter:drop-shadow(0 5px 6px rgba(0,0,0,.6));transition:transform .16s var(--ease)}
+.seal:active img,.busy .seal img{transform:scale(.88)}
+.seal[disabled]{opacity:.5}.seal:focus-visible{border-radius:50%}
+.ctl .l{justify-self:start}.ctl .r{justify-self:end;text-align:center}
+.rnd{width:52px;height:52px;border-radius:50%;border:1px solid rgba(227,198,140,.45);background:rgba(20,2,8,.3);display:grid;place-items:center;padding:0}
+#flip[hidden]{display:grid!important;visibility:hidden}
+.rnd svg{width:23px;height:23px;fill:none;stroke:#FFF8F4;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.left b{display:block;font:400 2.3rem/1 var(--f-display);font-variant-numeric:lining-nums;color:var(--gold-l)}.left span{font-size:.82rem;color:var(--blush)}
+.left b.tick{animation:tick .5s var(--ease)}@keyframes tick{from{transform:translateY(-60%);opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(196px + env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:6px;padding:4px 6px 4px 18px;min-height:46px;border-radius:999px;background:#FFFDFA;color:var(--cocoa);box-shadow:0 18px 34px -18px #000;z-index:8;max-width:94vw;font-size:.95rem;animation:up .3s var(--ease)}
+#toast button{border:0;background:#F6E5E7;color:var(--wine);border-radius:999px;min-height:44px;padding:0 16px;font-weight:700}
+#toast.plain{padding:4px 20px}#toast span,#toast button{white-space:nowrap}#toast.plain span{white-space:normal}
+@keyframes up{from{transform:translateY(12px);opacity:0}}
+.sent{position:absolute;left:50%;bottom:10px;translate:-50% 0;margin:0;padding:3px 12px;border-radius:999px;background:rgba(20,2,8,.6);font-size:.82rem;color:var(--blush);white-space:nowrap}
+
+/* the letter: hello, before the day, the roll is finished */
+.sheet{min-height:100dvh;display:grid;place-items:center;padding:24px 18px}
+.card{position:relative;width:min(440px,100%);padding:52px 26px 30px;border-radius:8px;background:var(--paper);color:var(--cocoa);text-align:center;box-shadow:0 40px 70px -34px #000,inset 0 0 0 9px var(--paper),inset 0 0 0 10px rgba(199,164,106,.5)}
+.card>img.s{position:absolute;left:50%;top:-40px;width:84px;translate:-50% 0;filter:drop-shadow(0 8px 9px rgba(20,1,6,.5))}
+.card h1{font:400 1.85rem/1.4 var(--f-display);margin:0 0 6px}
+.card p{margin:0 0 14px;color:var(--ink-2)}
+.card .orn{width:170px;height:auto;margin:2px 0 12px}
+.card label{display:block;text-align:left;font-weight:700;margin:6px 2px}
+.card input[type=text]{width:100%;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid #D5BFB1;background:#fff;font-size:1rem;margin-bottom:16px}
+.card .b{width:100%}.card .b+.b{margin-top:10px}
+.card ul{list-style:none;margin:0 0 18px;padding:0;text-align:left;display:grid;gap:9px}
+.card li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:baseline}
+.card li b{font:400 1.35rem/1 var(--f-display);color:var(--burgundy);text-align:center}
+.card .fine{font-size:.88rem;margin:14px 0 0}
+.count{display:flex;justify-content:center;gap:18px;margin:4px 0 16px}.count div{min-width:52px}.count b{display:block;font:400 2.2rem/1.1 var(--f-display);font-variant-numeric:lining-nums tabular-nums;color:var(--burgundy)}.count span{font-size:.85rem;color:var(--ink-2)}
+
+/* the album, on ivory paper */
+.al{max-width:1180px;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) 16px 60px}
+.al header{text-align:center;margin-bottom:22px}
+.al .names{font:400 clamp(2.6rem,1.8rem + 3.4vw,4rem)/1.4 var(--f-script);margin:0}
+.al h1{font:400 clamp(1.35rem,1.1rem + 1vw,1.8rem)/1.4 var(--f-display);margin:0}
+.al header p{margin:4px 0 0;color:var(--ink-2)}
+.seg{display:inline-flex;gap:4px;padding:4px;margin-top:16px;border-radius:999px;background:#F6EAE5}
+.seg button{min-height:44px;border:0;border-radius:999px;background:none;padding:0 18px;color:var(--ink-2)}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--wine);box-shadow:0 5px 12px -8px rgba(57,37,42,.6)}
+.grid{columns:2;column-gap:12px}@media (min-width:640px){.grid{columns:3;column-gap:16px}}@media (min-width:980px){.grid{columns:4;column-gap:20px}}
+.ph{break-inside:avoid;display:block;width:100%;margin:0 0 12px;padding:7px 7px 0;border:0;border-radius:3px;background:#FFFEFC;box-shadow:0 12px 22px -16px rgba(57,37,42,.6),0 0 0 1px rgba(228,211,197,.7);text-align:center}
+@media (min-width:640px){.ph{margin-bottom:18px;padding:9px 9px 0}}
+.ph img{display:block;width:100%;height:auto;background:#3A1710;border-radius:2px}
+.ph span{display:block;padding:5px 4px 7px;font:400 1.1rem/1.5 var(--f-script);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev .ph img{filter:brightness(.16) sepia(1) saturate(2.2)}.dev .ph.on img{animation:dev 1.9s var(--ease) both;animation-delay:var(--w,0s)}
+@keyframes dev{0%{filter:brightness(.16) sepia(1) saturate(2.2)}55%{filter:brightness(.75) sepia(.7) saturate(1.3)}100%{filter:none}}
+.al footer{text-align:center;margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(23,4,9,.96);color:#FFF8F4}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+dialog .im{min-height:0;display:grid;place-items:center;padding:0 10px}dialog .im img{max-width:100%;max-height:100%;min-height:0;border:8px solid #FFFEFC;border-radius:3px}
+dialog .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+dialog .bar.f{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+dialog .cap{margin:0;text-align:center;font:400 1.35rem/1.4 var(--f-script)}dialog .cap small{display:block;font:400 .85rem var(--f-body);color:var(--blush)}
+dialog .rnd{color:#fff}
+@media (orientation:landscape) and (max-height:520px){#cam{grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:auto auto minmax(0,1fr);max-width:none}.vf{grid-row:1/4}.top{grid-column:2;flex-wrap:wrap;justify-content:center}.top p{display:none}.roll{grid-column:2}.ctl{grid-column:2}#toast{bottom:20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dev .ph img{filter:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="toast" role="status" hidden></div>
+<dialog id="lb"></dialog>
+<script src="../rsvp/config.js"></script>
+<script type="module">
+import { develop, files } from './film.js';
+const C = window.RSVP_CONFIG || {}, E = C.en || {}, qs = new URLSearchParams(location.search), $ = s => document.querySelector(s), app = $('#app');
+const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null') } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } } };
+const LANG = (() => { let l = qs.get('lang'); if (!l) try { l = localStorage.getItem('inv-lang') } catch (e) { } return (l || C.lang || 'en') === 'th' ? 'th' : 'en' })(), EN = LANG === 'en', T = (th, en) => EN ? en : th;
+document.documentElement.lang = LANG; document.title = T('กล้องฟิล์มของงาน', 'Our wedding film');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DEMO = qs.has('demo'), TOKEN = (qs.get('k') || '').trim().toLowerCase(), KEY = (qs.get('g') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 40), HOST = String(C.supabaseUrl || '').replace(/\/$/, '');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, NAMES = `${esc(E.nameA || C.nameA)} &amp; ${esc(E.nameB || C.nameB)}`, SEAL = '../rsvp/img/deco/seal-wm.webp', ORN = '<img class="orn" src="../rsvp/img/deco/divider-gold.webp" alt="" width="227" height="23">';
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>';
+const rid = (n, p = '') => { const a = new Uint8Array(n); crypto.getRandomValues(a); return p + Array.from(a, x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join('') };
+/* one roll a guest: their own link gives the same roll on any phone, otherwise the roll belongs to this phone */
+const LK = 'film:' + (DEMO ? 'demo' : TOKEN), me = Object.assign({ roll: '', name: '', mine: [], met: false }, DEMO ? {} : ls.get(LK)); if (KEY.length >= 8) me.roll = KEY; if (!me.roll) me.roll = rid(20, 'r'); const keep = () => { if (!DEMO) ls.set(LK, me) }; keep();
+const card = () => { const u = new URL('../rsvp/', location.href); if (TOKEN) u.searchParams.set('k', TOKEN); if (KEY) u.searchParams.set('g', KEY); u.searchParams.set('lang', LANG); return u.toString() };
+
+/* ---- server, or a pretend one ---- */
+const demo = { used: 0, async rpc(fn) { if (fn === 'film_add') { demo.used++; return { ok: true, dir: 'demo', used: demo.used, shots: 12 } } const at = new Date(Date.now() + 5.4 * 36e5).toISOString(); return { ok: true, on: true, shots: 12, early: false, late: false, shown: qs.has('album'), openAt: at, used: 0, total: 48 } } };
+async function rpc(fn, args) { if (DEMO) return demo.rpc(fn, args); const r = await fetch(HOST + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: C.supabaseKey, Authorization: 'Bearer ' + C.supabaseKey }, body: JSON.stringify(args) }); if (r.status === 404) return { ok: false, error: 'off' }; if (r.status >= 500) throw new Error('server'); const j = await r.json(); if (!j || typeof j !== 'object') throw new Error('server'); return j }
+async function put(path, blob) { if (DEMO) return; const r = await fetch(`${HOST}/storage/v1/object/film/${path}`, { method: 'POST', headers: { apikey: C.supabaseKey, Authorization: 'Bearer ' + C.supabaseKey, 'Content-Type': 'image/jpeg', 'cache-control': 'max-age=31536000', 'x-upsert': 'false' }, body: blob }); if (r.ok || r.status === 409) return; const t = await r.text().catch(() => ''); if (/duplicate|already exists/i.test(t)) return; throw new Error('upload ' + r.status) }
+
+/* ---- shots wait on the phone until the server has them (weak signal, a closed tab) ---- */
+const mem = new Map(); let dbp = null;
+const db = () => dbp || (dbp = new Promise((ok, no) => { if (DEMO || !window.indexedDB) return no(new Error('no db')); const q = indexedDB.open('ourday-film', 1); q.onupgradeneeded = () => q.result.createObjectStore('shots', { keyPath: 'id' }); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error) }));
+const tx = async (mode, f) => { const d = await db(); return new Promise((ok, no) => { const t = d.transaction('shots', mode), r = f(t.objectStore('shots')); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error) }) };
+const box = { async add(s) { mem.set(s.id, s); try { await tx('readwrite', o => o.put(s)) } catch (e) { } }, async del(id) { mem.delete(id); try { await tx('readwrite', o => o.delete(id)) } catch (e) { } }, async load() { try { (await tx('readonly', o => o.getAll()) || []).filter(s => s.token === TOKEN).forEach(s => { if (!mem.has(s.id)) mem.set(s.id, s) }) } catch (e) { } } };
+let sending = false;
+async function flush() { if (sending) return; sending = true; try { for (const s of [...mem.values()].sort((a, b) => a.t - b.t)) { if (s.hold > Date.now()) continue;
+    const j = await rpc('film_add', { p_token: TOKEN, p: { id: s.id, roll: s.roll, name: s.name, w: s.w, h: s.h } });
+    if (!j.ok) { if (j.error === 'busy') break; await box.del(s.id); if (j.error === 'full') { info.used = Math.max(info.used, info.shots); draw() } continue }
+    await put(`${j.dir}/${s.id}-s.jpg`, s.s); await put(`${j.dir}/${s.id}-l.jpg`, s.l); await box.del(s.id); if (!DEMO) info.used = j.used } } catch (e) { } sending = false; status() }
+setInterval(() => { if (mem.size && !document.hidden) flush() }, 9000); addEventListener('online', flush);
+addEventListener('beforeunload', e => { if (mem.size && dbp === null) e.preventDefault() });
+
+/* ---- pages ---- */
+let info = null, stream = null, facing = 'environment', live = false;
+const used = () => Math.min(info.shots, info.used + [...mem.values()].filter(s => !s.counted).length);
+const letter = (h, body) => { stopCam(); document.body.className = ''; app.innerHTML = `<div class="sheet"><section class="card"><img class="s" src="${SEAL}" alt=""><h1>${h}</h1>${ORN}${body}</section></div>` };
+const when = iso => { const d = new Date(iso); return isNaN(d) ? '' : EN ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Asia/Bangkok' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }) : d.toLocaleDateString('th-TH', { day: 'numeric', month: 'long', timeZone: 'Asia/Bangkok' }) + ' เวลา ' + d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }) + ' น.' };
+const back = `<a class="b line" href="${esc(card())}">${T('กลับไปที่การ์ดเชิญ', 'Back to the invitation')}</a>`;
+
+function hello() { letter(T('กล้องฟิล์มของงาน', 'A roll of film for you'), `<p>${T(`คุณมีฟิล์มหนึ่งม้วน ถ่ายได้ ${info.shots} รูป`, `You have one roll, ${info.shots} pictures.`)}</p>
+  <ul><li><b>1</b><span>${T('เล็งแล้วกดตราครั่งเพื่อถ่าย', 'Aim, then press the wax seal.')}</span></li><li><b>2</b><span>${T('รูปจะยังไม่ให้ดู เหมือนกล้องฟิล์มจริง', 'You won’t see the picture yet, just like real film.')}</span></li><li><b>3</b><span>${T(`${when(info.openAt)} รูปของทุกคนเปิดพร้อมกันบนการ์ดเชิญ`, `Everyone’s pictures open together on the invitation: ${when(info.openAt)}.`)}</span></li></ul>
+  <form id="hi"><label for="nm">${T('ชื่อของคุณ', 'Your name')}</label><input type="text" id="nm" maxlength="40" autocomplete="name" value="${esc(me.name)}"><button class="b">${T('หยิบกล้อง', 'Pick up the camera')}</button></form><p class="fine">${T('รูปและชื่อของคุณจะเห็นได้โดยทุกคนที่มีการ์ดเชิญ', 'Everyone with an invitation will be able to see your pictures and your name.')}</p>`);
+  $('#hi').onsubmit = e => { e.preventDefault(); me.name = $('#nm').value.trim().slice(0, 40); me.met = true; keep(); camera() } }
+
+function camera() { document.body.className = ''; app.innerHTML = `<div id="cam"><div class="top"><a href="${esc(card())}">${T('การ์ดเชิญ', 'Invitation')}</a><p>${NAMES}</p>${info.shown ? `<button type="button" id="toAl">${T('อัลบั้ม', 'Album')}</button>` : '<span style="width:84px"></span>'}</div>
+  <div class="vf" id="vf"><div class="vf-in"><video id="v" playsinline muted autoplay></video><div class="vf-msg" id="vm"><p>${T('กำลังเปิดกล้อง', 'Opening the camera')}</p></div><i class="cor" aria-hidden="true"></i><i class="shut" aria-hidden="true"></i><i class="flash" aria-hidden="true"></i><p class="sent" id="sent" role="status" hidden></p></div></div>
+  <div class="roll" aria-hidden="true"><ol id="roll"></ol></div>
+  <div class="ctl"><button type="button" class="rnd l" id="flip" aria-label="${T('สลับกล้องหน้าหลัง', 'Switch between front and back camera')}"><svg viewBox="0 0 24 24"><path d="M4 9.5A8.5 8.5 0 0 1 19 7M20 14.5A8.5 8.5 0 0 1 5 17M19 3v4h-4M5 21v-4h4"/></svg></button>
+  <button type="button" class="seal" id="shoot" disabled aria-label="${T('ถ่ายรูป', 'Take a picture')}"><img src="${SEAL}" alt=""></button><div class="r left"><b id="n"></b><span>${T('รูปที่เหลือ', 'left')}</span></div></div></div>`;
+  $('#flip').onclick = () => { facing = facing === 'environment' ? 'user' : 'environment'; openCam() }; $('#shoot').onclick = shoot; const a = $('#toAl'); if (a) a.onclick = album; turn(); draw(); openCam() }
+const turn = () => { const v = $('#vf'); if (v) v.classList.toggle('land', matchMedia('(orientation:landscape)').matches && innerHeight < 700) }; addEventListener('resize', turn);
+function draw(tick) { const r = $('#roll'); if (!r) return; const u = used(), left = info.shots - u; r.style.setProperty('--at', Math.min(u, info.shots - 1)); r.innerHTML = Array.from({ length: info.shots }, (_, i) => `<li class="${i < u ? 'used' : i === u ? 'now' : ''}">${i < u ? HEART : `<span>${i + 1}</span>`}</li>`).join(''); const n = $('#n'); n.textContent = left; if (tick) { n.classList.remove('tick'); void n.offsetWidth; n.classList.add('tick') } status(); if (left <= 0 && !undo) setTimeout(done, 900) }
+function status() { const s = $('#sent'); if (!s || !info) return; const n = [...mem.values()].filter(x => !(x.hold > Date.now())).length; s.hidden = !n || DEMO; s.textContent = navigator.onLine === false ? T(`${n} รูปรอสัญญาณ เก็บไว้ในเครื่องแล้ว`, `${n} waiting for a signal, safe on this phone`) : T(`กำลังส่ง ${n} รูป`, `Sending ${n}`) }
+
+function stopCam() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null } live = false }
+/* a live viewfinder when the browser allows it; otherwise the seal opens the phone's own camera */
+async function openCam() { stopCam(); const v = $('#v'), m = $('#vm'); if (!v) return; $('#shoot').disabled = true;
+  // no answer after 5 s (a question left open, an in-app browser that never replies): offer the phone's own camera meanwhile
+  const slow = setTimeout(() => { if (!v.isConnected || live || DEMO) return; m.hidden = false; m.innerHTML = `<p>${T('อนุญาตให้ใช้กล้อง<br>หรือกดตราครั่งเพื่อเปิดกล้องของมือถือ', 'Allow the camera,<br>or press the seal to use your phone’s own.')}</p>`; picker(true); $('#shoot').disabled = false }, 5000); try { if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('none'); const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1440 } } }); if (!v.isConnected) { s.getTracks().forEach(t => t.stop()); return } clearTimeout(slow); stream = s; v.srcObject = s; v.classList.toggle('me', facing === 'user'); await v.play(); live = true; m.hidden = true; $('#flip').hidden = false; picker(false); $('#shoot').disabled = false }
+  catch (e) { clearTimeout(slow); if (!v.isConnected) return; if (DEMO) { stage(); return } m.hidden = false; const no = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError'); m.innerHTML = `<p>${no ? T('ยังไม่ได้อนุญาตให้ใช้กล้อง<br>กดตราครั่งเพื่อเปิดกล้องของมือถือแทนได้เลย', 'The camera isn’t allowed yet.<br>Press the seal to use your phone’s own camera instead.') : T('กดตราครั่งเพื่อเปิดกล้องของมือถือ', 'Press the seal to open your phone’s camera.')}</p>`; $('#flip').hidden = true; picker(true); $('#shoot').disabled = false } }
+/* the input sits beside the seal, not inside it: some browsers give a control inside a button no taps */
+let pick = null; function picker(on) { if (pick) pick.remove(); pick = null; if (!on) return; const b = $('#shoot'), i = pick = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.setAttribute('capture', 'environment'); i.className = 'sr'; i.tabIndex = -1; i.setAttribute('aria-hidden', 'true'); i.onchange = async () => { const f = i.files[0]; if (!f) return; b.classList.add('busy'); const u = URL.createObjectURL(f); try { const im = await pic(u); await expose(im, im.naturalWidth > im.naturalHeight) } catch (e) { say(T('เปิดรูปนี้ไม่ได้ ลองถ่ายใหม่', 'That picture didn’t open. Please try again.')) } URL.revokeObjectURL(u); i.value = '' }; b.after(i) }
+const pic = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src });
+/* try-out without a camera: the couple's own photos stand in for the view */
+let scene = 0, sceneIm = null; async function stage() { const l = (C.photos || []).filter(p => p && p.src); if (!l.length) return; sceneIm = await pic('../rsvp/' + (l[scene++ % l.length].src)); const m = $('#vm'); if (!m) return; m.hidden = false; m.innerHTML = ''; const i = sceneIm.cloneNode(); i.className = 'still'; i.alt = ''; m.appendChild(i); $('#shoot').disabled = false }
+
+let undo = null, busy = false;
+async function shoot() { if (busy || used() >= info.shots) { if (used() >= info.shots) done(); return } if (pick) { pick.click(); return } const v = $('#v'); if (live && v.videoWidth) await expose(v, v.videoWidth > v.videoHeight && $('#vf').classList.contains('land')); else if (sceneIm) { await expose(sceneIm, false); stage() } }
+async function expose(src, land) { if (busy || used() >= info.shots) return; busy = true; settle(); const vf = $('#vf'), cam = $('#cam'); cam.classList.add('busy'); vf.classList.remove('snap'); void vf.offsetWidth; vf.classList.add('snap'); try { navigator.vibrate && navigator.vibrate(18) } catch (e) { }
+  try { // take the frame at once; developing it comes after the flash has been painted
+    const w = src.videoWidth || src.naturalWidth || src.width, h = src.videoHeight || src.naturalHeight || src.height, k = Math.min(1, 2200 / Math.max(w, h)), c = document.createElement('canvas'); c.width = w * k; c.height = h * k; c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); await new Promise(r => setTimeout(r, calm ? 0 : 380));
+    const f = await files(develop(c, { land })), s = { id: rid(20, 'f'), token: TOKEN, roll: me.roll, name: me.name, t: Date.now(), hold: Date.now() + 5000, l: f.l, s: f.s, w: f.w, h: f.h }; await box.add(s); if (DEMO) taken.push(s); undo = { s, t: setTimeout(() => { settle(); draw() }, 5000) }; draw(true); say(T('เก็บลงม้วนแล้ว', 'On the roll'), T('ยกเลิกรูปนี้', 'Undo'), async () => { if (!undo) return; const u = undo; clearTimeout(u.t); undo = null; await box.del(u.s.id); draw(true) }) }
+  catch (e) { console.warn(e); say(T('ถ่ายไม่สำเร็จ ลองอีกครั้ง', 'That didn’t work. Please try again.')) } cam.classList.remove('busy'); busy = false }
+const taken = [];
+/* the undo time is over: the shot counts and goes to the server */
+function settle() { if (!undo) return; clearTimeout(undo.t); const s = undo.s; undo = null; s.hold = 0; if (!me.mine.includes(s.id)) { me.mine.push(s.id); keep() } if (DEMO) { info.used++; mem.delete(s.id) } else box.add(s).then(flush); hush() }
+let tt = 0; const hush = () => { clearTimeout(tt); $('#toast').hidden = true };
+function say(t, act, fn) { const b = $('#toast'); clearTimeout(tt); b.className = act ? '' : 'plain'; b.innerHTML = `<span>${t}</span>${act ? `<button type="button">${act}</button>` : ''}`; b.hidden = false; if (act) b.querySelector('button').onclick = () => { hush(); fn() }; tt = setTimeout(() => { b.hidden = true }, act ? 5000 : 3500) }
+addEventListener('pagehide', () => { if (undo) { undo.s.hold = 0; box.add(undo.s) } }); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (undo) settle(); stopCam() } else if ($('#cam')) { openCam(); flush() } });
+
+let ct = 0; function countdown(iso) { clearInterval(ct); const el = $('#ct'); if (!el) return; const f = () => { if (!el.isConnected) { clearInterval(ct); return } const d = Math.max(0, new Date(iso) - Date.now()); if (!d) { clearInterval(ct); setTimeout(start, 1500); return } const u = [[Math.floor(d / 864e5), T('วัน', 'days')], [Math.floor(d / 36e5) % 24, T('ชั่วโมง', 'hours')], [Math.floor(d / 6e4) % 60, T('นาที', 'min')], [Math.floor(d / 1e3) % 60, T('วินาที', 'sec')]]; if (!u[0][0]) u.shift(); el.innerHTML = u.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('') }; f(); ct = setInterval(f, 1000) }
+function done() { if (info.shown) { album(); return } if (undo) return; hush(); letter(T('หมดม้วนแล้ว', 'That’s the whole roll'), `<p>${T('ฟิล์มของคุณอยู่ในห้องล้างแล้ว<br>รูปของทุกคนจะเปิดพร้อมกันในอีก', 'Your film is in the darkroom.<br>Everyone’s pictures open together in')}</p><div class="count" id="ct"></div>${DEMO ? `<button type="button" class="b" id="seeAl">${T('ดูตัวอย่างอัลบั้ม', 'See a sample album')}</button>` : ''}${back}<p class="fine" id="pend" role="status"></p>`); countdown(info.openAt); const s = $('#seeAl'); if (s) s.onclick = album; const p = () => { const e = $('#pend'); if (!e) return; e.textContent = mem.size && !DEMO ? T(`อีก ${mem.size} รูปกำลังส่ง เปิดหน้านี้ไว้สักครู่`, `Still sending ${mem.size}. Please keep this page open for a moment.`) : ''; if (mem.size) setTimeout(p, 1500) }; p() }
+
+/* ---- the album ---- */
+let shots = [], only = false, base = '';
+async function sample() { const l = (C.photos || []).filter(p => p && p.src), nm = ['Nida', 'พี่ปอย', 'Aunt May', 'ต้นกล้า', 'Jenny', 'ลุงชัย', 'น้องแพรว', 'Mark'], o = taken.map(s => ({ id: s.id, name: me.name || T('คุณ', 'You'), at: new Date(s.t).toISOString(), w: s.w, h: s.h, l: URL.createObjectURL(s.l), s: URL.createObjectURL(s.s) })); const ims = []; for (const p of l) ims.push(await pic('../rsvp/' + (p.thumb || p.src)));
+  for (let i = 0; i < 14 && ims.length; i++) { const im = ims[i % ims.length], land = i % 4 === 3, z = 1 + (i * 37 % 50) / 60, c = document.createElement('canvas'), w = im.naturalWidth / z, h = Math.min(im.naturalHeight, land ? w * .75 : w * 4 / 3); c.width = land ? 800 : 600; c.height = land ? 600 : 800; c.getContext('2d').drawImage(im, (im.naturalWidth - w) * (i * 53 % 100 / 100), (im.naturalHeight - h) * (i * 29 % 100 / 100), w, h, 0, 0, c.width, c.height); const f = await files(develop(c, { land, long: 800, date: new Date(2027, 9, 27), seed: (i * 61 % 100) / 100 })); o.push({ id: 'x' + i, name: nm[i % nm.length], at: `2027-10-27T0${2 + i % 4}:${10 + i * 3}:00Z`, w: f.w, h: f.h, l: URL.createObjectURL(f.l), s: URL.createObjectURL(f.l) }) } return o }
+const src = (s, k) => s[k] || `${base}${s.id}-${k}.jpg`;
+async function album() { stopCam(); hush(); clearInterval(ct); document.body.className = 'day'; app.innerHTML = `<div class="al"><header><p class="names">${NAMES}</p><h1>${T('กำลังล้างฟิล์ม', 'Developing the film')}</h1></header></div>`;
+  let j; if (DEMO) { shots = await sample(); j = { ok: true, shown: true } } else { try { j = await rpc('film_album', { p_token: TOKEN }) } catch (e) { app.innerHTML = `<div class="al"><header><h1>${T('เปิดอัลบั้มไม่ได้ ตรวจสัญญาณแล้วลองอีกครั้ง', 'The album didn’t open. Check your signal and try again.')}</h1></header><footer><button type="button" class="b" id="re">${T('ลองอีกครั้ง', 'Try again')}</button></footer></div>`; $('#re').onclick = album; return } if (!j.shown) { info.shown = false; info.openAt = j.openAt || info.openAt; wait(); return } base = `${HOST}/storage/v1/object/public/film/${j.dir}/`; shots = j.shots || [] }
+  const mine = shots.filter(s => me.mine.includes(s.id)), who = new Set(shots.map(s => s.name).filter(Boolean)).size, more = !info.late && info.on && !info.early && used() < info.shots;
+  app.innerHTML = `<div class="al"><header><p class="names">${NAMES}</p><h1>${T('วันของเรา ผ่านกล้องของทุกคน', 'Our day, through your eyes')}</h1><p>${shots.length ? T(`${shots.length} รูป${who > 1 ? ` จาก ${who} คน` : ''}`, `${shots.length} pictures${who > 1 ? ` by ${who} people` : ''}`) : T('ยังไม่มีรูปในอัลบั้ม', 'No pictures yet')}</p>${mine.length && mine.length < shots.length ? `<div class="seg" role="group" aria-label="${T('แสดงรูป', 'Show')}"><button type="button" data-o="0">${T('ทุกคน', 'Everyone')}</button><button type="button" data-o="1">${T(`ที่ฉันถ่าย ${mine.length}`, `Mine ${mine.length}`)}</button></div>` : ''}</header><div class="grid dev" id="grid"></div><footer>${more ? `<button type="button" class="b" id="again">${T(`ถ่ายต่อ เหลือ ${info.shots - used()} รูป`, `Keep shooting, ${info.shots - used()} left`)}</button>` : ''}${back}</footer></div>`;
+  app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { only = b.dataset.o === '1'; grid() }); const a = $('#again'); if (a) a.onclick = () => me.met ? camera() : hello(); grid() }
+const list = () => only ? shots.filter(s => me.mine.includes(s.id)) : shots;
+function grid() { app.querySelectorAll('[data-o]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.o === '1') === only))); const g = $('#grid'); g.innerHTML = list().map((s, i) => `<button type="button" class="ph" data-i="${i}" aria-label="${esc(T('รูปจาก ', 'Picture by ') + (s.name || T('แขก', 'a guest')))}"><img src="${esc(src(s, 's'))}" width="${+s.w || 3}" height="${+s.h || 4}" alt="" loading="lazy" decoding="async"><span>${esc(s.name || '')}&nbsp;</span></button>`).join('');
+  if (calm || !('IntersectionObserver' in window)) { g.classList.remove('dev') } else { let k = 0; const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const im = e.target.querySelector('img'), go = () => { e.target.style.setProperty('--w', (k++ % 6) * .12 + 's'); e.target.classList.add('on') }; im.complete ? go() : (im.onload = go, im.onerror = () => e.target.remove()) }), { rootMargin: '60px' }); g.querySelectorAll('.ph').forEach(p => io.observe(p)) }
+  g.onclick = e => { const b = e.target.closest('.ph'); if (b) big(+b.dataset.i) } }
+const lb = $('#lb'); let cur = 0;
+function big(i) { const l = list(); cur = (i + l.length) % l.length; const s = l[cur], ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`; lb.innerHTML = `<div class="bar"><span>${cur + 1} / ${l.length}</span><button type="button" class="rnd" data-x aria-label="${T('ปิด', 'Close')}">${ic('M6 6l12 12M18 6 6 18')}</button></div><div class="im"><img src="${esc(src(s, 'l'))}" alt="${esc(T('รูปจาก ', 'Picture by ') + (s.name || T('แขก', 'a guest')))}"></div><div class="bar f"><button type="button" class="rnd" data-p aria-label="${T('ก่อนหน้า', 'Previous')}">${ic('M15 5l-7 7 7 7')}</button><p class="cap">${esc(s.name || '')}<small>${esc(new Date(s.at).toLocaleTimeString(EN ? 'en-GB' : 'th-TH', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }))}${EN ? '' : ' น.'}</small></p><span style="display:flex;gap:8px"><button type="button" class="rnd" data-s aria-label="${T('บันทึกรูปนี้', 'Save this picture')}">${ic('M12 4v11M7 11l5 5 5-5M5 20h14')}</button><button type="button" class="rnd" data-n aria-label="${T('ถัดไป', 'Next')}">${ic('M9 5l7 7-7 7')}</button></span></div>`;
+  lb.querySelector('[data-x]').onclick = () => lb.close(); lb.querySelector('[data-p]').onclick = () => big(cur - 1); lb.querySelector('[data-n]').onclick = () => big(cur + 1); lb.querySelector('[data-s]').onclick = () => save(s); if (!lb.open) lb.showModal(); if (l[cur + 1]) new Image().src = src(l[cur + 1], 'l') }
+let tx0 = null; lb.addEventListener('touchstart', e => { tx0 = e.touches[0].clientX }, { passive: true }); lb.addEventListener('touchend', e => { if (tx0 === null) return; const d = e.changedTouches[0].clientX - tx0; tx0 = null; if (Math.abs(d) > 50) big(cur + (d < 0 ? 1 : -1)) }); lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') big(cur - 1); if (e.key === 'ArrowRight') big(cur + 1) }); lb.addEventListener('click', e => { if (e.target.classList.contains('im')) lb.close() });
+const got = new Map(); async function save(s) { try { if (!got.has(s.id)) got.set(s.id, await (await fetch(src(s, 'l'))).blob()); const b = got.get(s.id), f = new File([b], `wedding-${s.id.slice(0, 7)}.jpg`, { type: 'image/jpeg' }); if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) } catch (e) { if (e && e.name === 'AbortError') return; const c = lb.querySelector('.cap'); if (c) c.innerHTML = e && e.name === 'NotAllowedError' ? T('แตะปุ่มบันทึกอีกครั้ง', 'Tap save once more') : T('กดค้างที่รูปเพื่อบันทึก', 'Press and hold the picture to save it') } }
+
+function wait() { letter(T('ฟิล์มกำลังอยู่ในห้องล้าง', 'The film is in the darkroom'), `<p>${T('รูปของทุกคนจะเปิดพร้อมกันในอีก', 'Everyone’s pictures open together in')}</p><div class="count" id="ct"></div>${back}`); countdown(info.openAt) }
+async function start() { const no = (h, p) => letter(h, `<p>${p}</p>${TOKEN || DEMO ? back : ''}`);
+  if (!DEMO && !/^[a-z0-9]{24}$/.test(TOKEN)) return no(T('ลิงก์ไม่ครบ', 'This link isn’t complete'), T('เปิดกล้องจากการ์ดเชิญ หรือสแกน QR บนโต๊ะอีกครั้ง', 'Open the camera from your invitation, or scan the QR code on your table again.'));
+  await box.load(); try { info = await rpc('film_info', { p_token: TOKEN, p_roll: me.roll }) } catch (e) { info = ls.get(LK + ':i'); if (!info) { no(T('ต่อเน็ตไม่ได้', 'No connection'), T('ตรวจสัญญาณ แล้วเปิดหน้านี้อีกครั้ง', 'Check your signal, then open this page again.')); return } }
+  if (!info.ok) return no(info.error === 'link' ? T('ลิงก์นี้ใช้ไม่ได้', 'This link doesn’t work') : T('กล้องยังไม่เปิด', 'The camera isn’t open yet'), T('ลองเปิดจากการ์ดเชิญอีกครั้ง', 'Please try again from your invitation.')); if (!DEMO) ls.set(LK + ':i', info); info.used = +info.used || 0; if (mem.size) flush();
+  if (KEY && !me.name && !DEMO) try { const g = await rpc('guest_card', { p_token: TOKEN, p_key: KEY }); if (g && g.ok) { me.name = g.callName || g.name || ''; keep() } } catch (e) { }
+  if (info.shown && (qs.has('album') || info.late || !info.on || used() >= info.shots)) return album();
+  if (!info.on) return no(T('กล้องยังไม่เปิด', 'The camera isn’t open yet'), T('เจอกันในวันงาน', 'See you on the day.'));
+  if (info.early) return no(T('ฟิล์มรออยู่', 'Your film is waiting'), T(`กล้องจะเปิดในเช้าวันงาน เปิดลิงก์นี้อีกครั้งแล้วถ่ายได้ ${info.shots} รูป`, `The camera opens on the morning of the wedding. Come back to this link then for your ${info.shots} pictures.`));
+  if (qs.has('album') || info.late) return wait(); if (used() >= info.shots) return done(); me.met ? camera() : hello() }
+start();
+</script>
+</body>
+</html>
