@@ -474,6 +474,11 @@ body.after #heroCta .pvnote{flex-basis:100%}
 .live{display:inline-flex;align-items:center;gap:8px;font-size:.8125rem;color:var(--rose-deep);font-weight:500}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--rose-deep);animation:livePulse 1.6s ease-in-out infinite}
 @keyframes livePulse{50%{opacity:.35}}
+.today-tb{display:flex;flex-direction:column;align-items:center;gap:6px;margin:16px 0 0;padding-top:16px;border-top:1px solid rgba(199,164,106,.45)}
+.tt-k{font-size:.9375rem;color:var(--ink-2)}
+.tt-n{display:grid;place-items:center;min-width:92px;max-width:100%;min-height:92px;padding:0 20px;border-radius:999px;background:var(--ivory);border:1px solid var(--gold);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px rgba(199,164,106,.5);font-family:var(--f-display);font-weight:500;font-size:3rem;line-height:1.1;color:var(--burgundy);font-variant-numeric:lining-nums}
+.tt-n[data-long]{min-height:64px;padding:10px 26px;font-size:1.5rem;line-height:1.4;text-align:center}
+.tt-w{font-size:1rem}
 .today-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
 .today-acts .btn2{min-height:46px;padding:0 16px;font-size:.875rem}
 
@@ -1091,7 +1096,7 @@ addEventListener('pageswap',function(e){if(!e.viewTransition)return;document.que
 addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt')});
 addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll('.ld-rose,.hero-mono img').forEach(function(s){s.style.viewTransitionName=''})});
 </script>
-<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="../icons/favicon-96.png">
 </head>
 <body>
 <div class="loader" id="loader" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -1647,17 +1652,19 @@ const bkk=()=>{const d=new Date(Date.now()+7*36e5);return {iso:d.toISOString().s
 const tmin=t=>{if(!isTime(t))return null;const [h,m]=t.split(':').map(Number);return h*60+m};
 const isDay=()=>DAYQ!==null||bkk().iso===C.weddingDate;
 const gameLink=(()=>{const u=new URL('../game/',location.href);if(TOKEN)u.searchParams.set('k',TOKEN);return u.toString()})();
-let dayKey='';
+/* the guest's own table: guest_card() sends it on the wedding day only; the preview shows a made-up one */
+let dayKey='',MYTB=null;if(PREVIEW&&DAYQ!==null)MYTB={n:'5',w:T('คุณนิดา +1 (ตัวอย่าง)','Khun Nida +1 (sample)')};
 function dayRender(){const el=$('today');if(!isDay()){if(!el.hidden){el.hidden=true;document.body.classList.remove('dayof')}return}
  const now=isTime(DAYQ)?tmin(DAYQ):bkk().min;let cur=-1;sched.forEach((x,i)=>{const m=tmin(x.time);if(m!==null&&m<=now)cur=i});
- const endM=tmin(C.endTime);const over=endM!==null&&now>=endM;const key=cur+':'+over;if(key===dayKey)return;dayKey=key;
+ const endM=tmin(C.endTime);const over=endM!==null&&now>=endM;const key=cur+':'+over+':'+(MYTB?MYTB.n+MYTB.w:'');if(key===dayKey)return;dayKey=key;
  document.body.classList.add('dayof');el.hidden=false;
  const c=sched[cur],n=sched[cur+1];const L=s=>`<span class="live"><i aria-hidden="true"></i>${s}</span>`;
  const head=over?`${L(T('จบงานแล้ว','That’s a wrap'))}<b>${T('ขอบคุณที่มาเป็นส่วนหนึ่งของวันนี้','Thank you for celebrating with us')}</b>`
   :c?`${L(T('ตอนนี้','Happening now'))}<b>${esc(c.title)}</b>${n?`<span class="next">${T('ถัดไป','Next')} ${esc(n.time)} · ${esc(n.title)}</span>`:''}`
   :`${L(T('วันนี้คือวันงาน','Today is the day'))}${n?`<b>${T(`เริ่ม ${esc(n.time)} น.`,`From ${esc(n.time)}`)}</b><span class="next">${esc(n.title)}</span>`:''}`;
  const wishOn=$('wishes')&&!$('wishes').hidden;
- el.innerHTML=`<div class="today-h">${head}</div><div class="today-acts">${dirLink&&!over?`<a class="btn2" href="${esc(dirLink)}" target="_blank" rel="noopener">${ic('pin')} ${T('นำทางไปงาน','Directions')}</a>`:''}${LIVE&&GKEY&&!over?`<button type="button" class="btn2" id="qrBtn">${ic('qr')} ${T('QR เช็กอินหน้างาน','Check-in QR')}</button>`:''}<a class="btn2" href="${esc(gameLink)}">${ic('spark')} ${T('เล่นเกมทายใจ','Play the quiz')}</a>${wishOn?`<a class="btn2" href="#wishes">${ic('heart')} ${T('ส่งคำอวยพรและรูป','Send a wish & photo')}</a>`:''}</div>`;
+ const tb=MYTB&&!over?`<p class="today-tb"><span class="tt-k">${T('โต๊ะของคุณ','Your table')}</span><b class="tt-n"${[...MYTB.n].length>3?' data-long':''}>${esc(MYTB.n)}</b>${MYTB.w?`<span class="tt-w">${esc(MYTB.w)}</span>`:''}</p>`:'';
+ el.innerHTML=`<div class="today-h">${head}</div>${tb}<div class="today-acts">${dirLink&&!over?`<a class="btn2" href="${esc(dirLink)}" target="_blank" rel="noopener">${ic('pin')} ${T('นำทางไปงาน','Directions')}</a>`:''}${LIVE&&GKEY&&!over?`<button type="button" class="btn2" id="qrBtn">${ic('qr')} ${T('QR เช็กอินหน้างาน','Check-in QR')}</button>`:''}<a class="btn2" href="${esc(gameLink)}">${ic('spark')} ${T('เล่นเกมทายใจ','Play the quiz')}</a>${wishOn?`<a class="btn2" href="#wishes">${ic('heart')} ${T('ส่งคำอวยพรและรูป','Send a wish & photo')}</a>`:''}</div>`;
  $('tl').querySelectorAll('li').forEach((li,i)=>{li.classList.toggle('past',over||i<cur);li.classList.toggle('now',!over&&i===cur);const h=li.querySelector('h3');if(h)h.dataset.now=T('ตอนนี้','Now')})}
 dayRender();setInterval(()=>{if(!document.hidden)dayRender()},30000);
 let QRL=null;const loadQR=()=>QRL||(QRL=new Promise((ok,no)=>{if(window.qrcode)return ok(window.qrcode);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';s.onload=()=>window.qrcode?ok(window.qrcode):no(new Error('qr'));s.onerror=()=>{QRL=null;s.remove();no(new Error('qr'))};document.head.appendChild(s)}));
@@ -1986,6 +1993,7 @@ if(LIVE&&GKEY&&!new URLSearchParams(location.search).has('pv')){let mine=false;t
 if(LIVE&&GKEY)rpc('guest_card',{p_token:TOKEN,p_key:GKEY}).then(j=>{if(!j||!j.ok)return;ME=j;
  if(!TO&&(j.callName||j.name))greet(j.callName||j.name);
  if(j.name)$('name').value=j.name;
+ if(j.table){const w=j.callName||j.name||'';MYTB={n:String(j.table),w:w?T(thName(w),enName(w))+(j.plus>0?` +${j.plus}`:''):''};dayRender()}
  if(j.plusMax!=null)plusOpts(j.plusMax);
  if(j.side){const r=form.querySelector(`[name=side][value="${j.side}"]`);if(r)r.checked=true}
  if(j.rsvp){const r=form.querySelector(`[name=rsvp][value="${j.rsvp}"]`);if(r){r.checked=true;setAttend(j.rsvp)}$('plus').value=String(Math.min(j.plus||0,$('plus').options.length-1));if(j.diet)setDiet(j.diet);showAnswered()}
@@ -2079,33 +2087,40 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;$(
 const START=(sched[0]&&sched[0].time)||C.ceremonyTime||C.partyTime;
 const icsTime=t=>{const [h,m]=(isTime(t)?t:'18:00').split(':').map(Number);return new Date(toUTC(C.weddingDate)+((h-7)*60+m)*6e4).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')};
 const where=()=>[V.name,V.address].filter(Boolean).join(' ');
-function gcalLink(){if(!isISO(C.weddingDate))return '';const p=new URLSearchParams({action:'TEMPLATE',text:T(`งานแต่งงาน ${C.nameA} & ${C.nameB}`,`Wedding of ${C.nameA} & ${C.nameB}`),dates:`${icsTime(START)}/${icsTime(C.endTime||'22:00')}`,location:where(),details:mapLink||'',ctz:'Asia/Bangkok'});return 'https://calendar.google.com/calendar/render?'+p.toString()}
+/* links opened from a LINE chat stay in LINE's own browser, which can't save files or sign in to Google; LINE opens a link outside when it
+   carries openExternalBrowser=1 (developers.line.biz, "Use LINE features with the LINE URL scheme") */
+const INLINE=/\bLine\//i.test(navigator.userAgent),IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function gcalLink(){if(!isISO(C.weddingDate))return '';const p=new URLSearchParams({action:'TEMPLATE',text:T(`งานแต่งงาน ${C.nameA} & ${C.nameB}`,`Wedding of ${C.nameA} & ${C.nameB}`),dates:`${icsTime(START)}/${icsTime(C.endTime||'22:00')}`,location:where(),details:mapLink||'',ctz:'Asia/Bangkok'});if(INLINE)p.set('openExternalBrowser','1');return 'https://calendar.google.com/calendar/render?'+p.toString()}
 function icsUrl(){if(!isISO(C.weddingDate))return '';const e=s=>String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//OUR DAY//RSVP//TH','BEGIN:VEVENT','UID:ourday-'+C.weddingDate+'@rsvp','DTSTAMP:'+now,'DTSTART:'+icsTime(START),'DTEND:'+icsTime(C.endTime||'22:00'),'SUMMARY:'+e(T(`งานแต่งงาน ${C.nameA} & ${C.nameB}`,`Wedding of ${C.nameA} & ${C.nameB}`)),'LOCATION:'+e(where()),'DESCRIPTION:'+e(mapLink||''),'END:VEVENT','END:VCALENDAR'].join('\r\n');return URL.createObjectURL(new Blob([ics],{type:'text/calendar'}))}
+/* the calendar button: a file made here, but on an iPhone the one on the site (wedding.ics), which opens its own "Add to Calendar" sheet
+   instead of landing in Files; used only while it says the same start and end as config.js */
+let ICS='',ICS_SITE=false;const icsA=()=>`data-ics href="${ICS=ICS||icsUrl()}"${ICS_SITE?'':' download="wedding.ics"'}`;
+if(IOS&&isISO(C.weddingDate))fetch('wedding.ics').then(r=>r.ok?r.text():'').then(t=>{if(!t.includes('DTSTART:'+icsTime(START))||!t.includes('DTEND:'+icsTime(C.endTime||'22:00')))return;ICS='wedding.ics'+(INLINE?'?openExternalBrowser=1':'');ICS_SITE=true;document.querySelectorAll('a[data-ics]').forEach(a=>{a.href=ICS;a.removeAttribute('download')})}).catch(()=>{});
 const SPARKS='<span class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
 const sealArt=()=>'<span class="ty-seal" aria-hidden="true"><svg class="ty-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="1"/></svg><img src="img/deco/seal-wm.webp" width="196" height="200" alt="" decoding="async"></span>';   // the couple's WM wax seal in a drawn gold ring
 /* ---- a 1080×1920 card with the guest's name, for their photos or a story: the letter on the wine table, as the envelope opened.
    The scene is painted by letter-art.js (shared with the picture the app sends with each guest's link); the words are written here ---- */
 async function drawStory(d){const W=1080,H=1920;const cs=getComputedStyle(document.documentElement);const F=k=>cs.getPropertyValue(k).trim()||'serif';const fd=F('--f-display'),fb=F('--f-body'),fs=F('--f-script');
  const A=await import('./letter-art.js'),art=await A.loadArt('img/');
- const names=`${C.nameA} & ${C.nameB}`;try{await Promise.all([`100px ${fs}`,`44px ${fd}`,`italic 40px ${fd}`,`34px ${fb}`].map(f=>document.fonts.load(f,names+' 0123456789 กขคงวันที่')))}catch(e){}
+ const names=`${C.nameA} & ${C.nameB}`;try{await Promise.all([`100px ${fs}`,`44px ${fd}`,'44px Trirong',`italic 40px ${fd}`,`34px ${fb}`].map(f=>document.fonts.load(f,names+' 0123456789 กขคงวันที่')))}catch(e){}
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),mark=`${(C.nameA||'').trim().charAt(0)}${(C.nameB||'').trim().charAt(0)}`;
  // a story's own bars cover about the top and bottom 200px, so the words stay between them
- A.paint(x,{W,H,frame:40,letter:{x:110,y:300,w:860,h:1000},rose:{tl:390,br:370},seal:{r:86,mark,font:fs},lights:{y:146,sag:58},
+ A.paint(x,{W,H,frame:40,letter:{x:110,y:290,w:860,h:1020},rose:{tl:300,br:318},seal:{r:86,mark,font:fs},lights:{y:146,sag:58},
   petals:[[170,1500,66,-28,0],[910,1466,56,38,1],[236,1768,50,72,2],[852,1712,62,-14,0]]},art);
  const cx=W/2,t0=(sched.find(v=>isTime(v.time))||{}).time;
- A.line(x,d.name?T(`เรียน คุณ${d.name}`,`Dear ${d.name}`):'',`400 S ${fb}`,34,A.INK2,cx,538,600);
- A.line(x,T('ขอเชิญร่วมงานมงคลสมรส','You are invited to the wedding of'),EN?`italic 400 S ${fd}`:`400 S ${fb}`,EN?40:36,A.INK2,cx,614,640);
- A.names(x,C.nameA,C.nameB,cx,794,150,700,fs,fd);
- A.rule(x,cx,866,300);
- A.line(x,isISO(C.weddingDate)?thaiDate(C.weddingDate):'',`400 S ${fd}`,48,A.INK,cx,968,680);
- A.line(x,[t0?T(`เริ่ม ${t0} น.`,`From ${t0}`):'',V.name||''].filter(Boolean).join('  ·  '),`400 S ${fb}`,32,A.INK2,cx,1036,640);
+ A.line(x,d.name?T(`เรียน คุณ${d.name}`,`Dear ${d.name}`):'',`400 S ${fb}`,34,A.INK2,cx,648,640);
+ A.line(x,T('ขอเชิญร่วมงานมงคลสมรส','You are invited to the wedding of'),EN?`italic 400 S ${fd}`:`400 S ${fb}`,EN?40:36,A.INK2,cx,716,660);
+ A.names(x,C.nameA,C.nameB,cx,884,150,700,fs,fd);
+ A.rule(x,cx,950,300);
+ A.line(x,isISO(C.weddingDate)?thaiDate(C.weddingDate):'',`400 S ${fd}`,48,A.INK,cx,1046,680);
+ A.line(x,[t0?T(`เริ่ม ${t0} น.`,`From ${t0}`):'',V.name||''].filter(Boolean).join('  ·  '),`400 S ${fb}`,32,A.INK2,cx,1108,640);
  A.line(x,T('แล้วพบกันในวันงาน','See you on the day'),`400 S ${fs}`,104,A.IVORY,cx,1566,860);
  const p=cdParts();A.line(x,[d.plus?T(`มาด้วยกัน ${1+d.plus} คน`,`Party of ${1+d.plus}`):'',p?T(`อีก ${p.d} วัน`,`${p.d} days to go`):''].filter(Boolean).join('  ·  '),`400 S ${fb}`,34,A.IVORY2,cx,1648,860);
  if(isISO(C.weddingDate)){const [yy,mm,dd]=C.weddingDate.split('-');A.line(x,`${dd} · ${mm} · ${yy}`,`400 S ${fd}`,40,A.GOLD_LIGHT,cx,1726,600,'6px')}
  return cv}
 async function storyCard(d,box){const btn=box.querySelector('button');btn.disabled=true;btn.textContent=T('กำลังทำการ์ด…','Making your card…');
  try{const cv=await drawStory(d);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)throw new Error('no image');const url=URL.createObjectURL(blob);const file=new File([blob],'our-day-card.png',{type:'image/png'});const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
-  box.innerHTML=`<img class="story-img" src="${url}" alt="${esc(T('การ์ดของคุณ','Your card'))}"><div class="story-acts">${canShare?`<button type="button" class="cta story-share">${T('แชร์หรือบันทึกรูป','Share or save')}</button>`:''}<a class="${canShare?'btn2':'cta'}" href="${url}" download="our-day-card.png">${T('ดาวน์โหลดรูป','Download image')}</a></div><p class="hint">${T('เก็บไว้ดูในวันงาน หรือลงสตอรี่ได้เลย','Keep it for the day, or post it to your story')}</p>`;
+  box.innerHTML=`<img class="story-img" src="${url}" alt="${esc(T('การ์ดของคุณ','Your card'))}"><div class="story-acts">${canShare?`<button type="button" class="cta story-share">${T('แชร์หรือบันทึกรูป','Share or save')}</button>`:''}<a class="${canShare?'btn2':'cta'}" href="${url}" download="our-day-card.png">${T('ดาวน์โหลดรูป','Download image')}</a></div><p class="hint">${INLINE?T('แตะค้างที่รูปแล้วเลือกบันทึกรูป เก็บไว้ดูในวันงานหรือลงสตอรี่ได้เลย','Press and hold the picture to save it, then keep it for the day or post it to your story'):T('เก็บไว้ดูในวันงาน หรือลงสตอรี่ได้เลย','Keep it for the day, or post it to your story')}</p>`;
   const sb=box.querySelector('.story-share');if(sb)sb.onclick=()=>navigator.share({files:[file]}).catch(()=>{})}
  catch(e){console.warn(e);btn.disabled=false;btn.textContent=T('ทำการ์ดไม่สำเร็จ ลองอีกครั้ง','Could not make the card, try again')}}
 function thanks(d,res){form.hidden=true;celebrate();const t=$('thanks');const yes=d.rsvp==='yes';const who=(ME&&ME.callName)||d.name;const t0=(sched.find(x=>isTime(x.time))||{}).time;
@@ -2127,12 +2142,12 @@ function thanks(d,res){form.hidden=true;celebrate();const t=$('thanks');const ye
  if(V.name||V.address){const nm=V.name||V.address;rows.push(row('place',T('สถานที่','Venue'),`<p class="ess-b${nm.length>12?' long':/^[A-Z0-9 .&-]+$/.test(nm)?' lt':''}">${esc(nm)}</p>${V.name&&V.sub?`<p class="ess-m">${esc(V.sub)}</p>`:''}${V.name&&V.address?`<p class="ess-s">${esc(V.address)}</p>`:''}`))}
  if(rows.length){const acts=[];
   if(mapLink)acts.push(`<a class="cta" href="${esc(mapLink)}" target="_blank" rel="noopener">${ic('map')} ${T('ดูแผนที่','View location')}</a>`);
-  if(isISO(C.weddingDate)&&isTime(t0)){acts.push(`<a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${ic('cal')} ${T('เพิ่มใน Google Calendar','Add to Google Calendar')}</a>`);acts.push(`<a class="btn2" href="${icsUrl()}" download="wedding.ics">${ic('cal')} ${T('ปฏิทิน iPhone และอื่นๆ','iPhone & other calendars')}</a>`)}
+  if(isISO(C.weddingDate)&&isTime(t0)){acts.push(`<a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${ic('cal')} ${T('เพิ่มใน Google Calendar','Add to Google Calendar')}</a>`);acts.push(`<a class="btn2" ${icsA()}>${ic('cal')} ${T('ปฏิทิน iPhone และอื่นๆ','iPhone & other calendars')}</a>`)}
   $('essCard').innerHTML=`<div class="ess-rows">${rows.join('')}</div>${acts.length?`<div class="ess-acts">${acts.join('')}</div>`:''}`;
   $('essentials').hidden=false}}
 
 /* ---- save the date right under the schedule ---- */
-if(isISO(C.weddingDate))$('schActs').innerHTML=`<p class="sch-k">${T('บันทึกวันงานไว้ในปฏิทินของคุณ','Save the date to your calendar')}</p><a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${ic('cal')} Google Calendar</a><a class="btn2" href="${icsUrl()}" download="wedding.ics">${ic('cal')} ${T('ปฏิทิน iPhone และอื่นๆ','iPhone & other calendars')}</a>`;
+if(isISO(C.weddingDate))$('schActs').innerHTML=`<p class="sch-k">${T('บันทึกวันงานไว้ในปฏิทินของคุณ','Save the date to your calendar')}</p><a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${ic('cal')} Google Calendar</a><a class="btn2" ${icsA()}>${ic('cal')} ${T('ปฏิทิน iPhone และอื่นๆ','iPhone & other calendars')}</a>`;
 
 /* ---- closing: save the date + share ---- */
 {const acts=[AFTER?ALBUM?`<a class="cta" href="${esc(ALBUM)}" target="_blank" rel="noopener">${ic('image')} ${T('ดูอัลบั้มรูปงาน','See the photo album')}</a>`:'':`<a class="cta" href="#rsvp" id="footRsvp">${T('ตอบรับคำเชิญ','RSVP')}</a>`];$('footDate').textContent=isISO(C.weddingDate)?C.weddingDate.split('-').reverse().join(' . '):'';if(isISO(C.weddingDate)&&!AFTER)acts.push(`<a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${ic('cal')} ${T('บันทึกวันงานในปฏิทิน','Save the date')}</a>`);

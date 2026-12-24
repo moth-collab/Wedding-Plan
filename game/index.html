@@ -371,7 +371,7 @@ addEventListener('pageswap',function(e){if(!e.viewTransition)return;document.que
 addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt')});
 addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll('.seal .wax').forEach(function(s){s.style.viewTransitionName=''})});
 </script>
-<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="../icons/favicon-96.png">
 </head>
 <body>
 <img class="corner tl" src="../rsvp/img/deco/roses-red-tl.webp" width="418" height="384" alt="" aria-hidden="true" decoding="async">
@@ -782,7 +782,7 @@ const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);
 function arch(x,l,t,w,h){const r=w/2,c=26;x.beginPath();x.moveTo(l,t+h-c);x.lineTo(l,t+r);x.arc(l+r,t+r,r,Math.PI,0);x.lineTo(l+w,t+h-c);x.quadraticCurveTo(l+w,t+h,l+w-c,t+h);x.lineTo(l+c,t+h);x.quadraticCurveTo(l,t+h,l,t+h-c);x.closePath()}
 async function drawScore(res,pct,rk){const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  const FD='"Cormorant Garamond",Trirong,Georgia,serif',FS='Allura,Charm,cursive',FB='Lato,Sarabun,sans-serif';
- try{await Promise.all([`400 90px ${FD}`,`400 90px ${FS}`,`400 40px ${FB}`].map(f=>document.fonts.load(f,EN?'Aa':'กขAa')))}catch(e){}
+ try{await Promise.all([`400 90px ${FD}`,'400 90px Trirong',`400 90px ${FS}`,`400 40px ${FB}`].map(f=>document.fonts.load(f,EN?'Aa0123456789%':'กขAa0123456789%')))}catch(e){}
  x.fillStyle='#FAF1EE';x.fillRect(0,0,W,H);
  const [img,tl,br,bow]=await Promise.all([loadImg('img/rings.jpg'),loadImg(DECO+'roses-red-tl.webp').catch(()=>null),loadImg(DECO+'roses-red-br.webp').catch(()=>null),loadImg(DECO+'bow.webp').catch(()=>null)]);
  if(tl)x.drawImage(tl,0,0,422,422*tl.height/tl.width);if(br)x.drawImage(br,W-420,H-420*br.height/br.width,420,420*br.height/br.width);
@@ -792,13 +792,14 @@ async function drawScore(res,pct,rk){const W=1080,H=1920,cv=document.createEleme
  if(bow){const bw=300,bh=bw*bow.height/bow.width;x.drawImage(bow,W/2-bw*.46,ay-bh*.32,bw,bh)}
  const put=(t,font,size,color,y,max,w)=>{x.fillStyle=color;x.textAlign='center';x.textBaseline='alphabetic';let s=size;do{x.font=`${w||400} ${s}px ${font}`;s-=2}while(x.measureText(t).width>max&&s>20);x.fillText(t,W/2,y)};
  put(title(),EN?FD:FB,EN?64:58,'#39252A',760,900);put(`${names.A} & ${names.B}`,FS,96,'#7D2638',880,860);
- x.font=`400 250px ${FD}`;const a=String(pct);const aW=x.measureText(a).width;x.font=`400 90px ${FD}`;const b='%';const bW=x.measureText(b).width;const sx=(W-aW-bW)/2;
- x.textAlign='left';x.fillStyle='#39252A';x.font=`400 250px ${FD}`;x.fillText(a,sx,1200);x.fillStyle='#8A6A35';x.font=`400 90px ${FD}`;x.fillText(b,sx+aW,1200);
+ /* figures in Trirong: Cormorant's are old-style (100 reads IOO) and a canvas can't ask for lining ones */
+ const FN='Trirong,"Cormorant Garamond",serif';x.font=`400 214px ${FN}`;const a=String(pct);const aW=x.measureText(a).width+8;x.font=`400 82px ${FN}`;const b='%';const bW=x.measureText(b).width;const sx=(W-aW-bW)/2;
+ x.textAlign='left';x.fillStyle='#39252A';x.font=`400 214px ${FN}`;x.fillText(a,sx,1196);x.fillStyle='#8A6A35';x.font=`400 82px ${FN}`;x.fillText(b,sx+aW,1196);
  put(T(`ถูก ${res.score} จาก ${res.total} ข้อ`,`${res.score} of ${res.total} correct`),FB,40,'#6E5852',1290,860);
  put(rk,EN?FD:FB,76,'#39252A',1430,900);
  if(!res.again&&res.rank)put(T(`อันดับที่ ${res.rank} บนกระดานคะแนน`,`No. ${res.rank} on the scoreboard`),FB,38,'#8A6A35',1510,860);
  x.strokeStyle='rgba(199,164,106,.6)';x.lineWidth=2;x.beginPath();x.moveTo(W/2-120,1640);x.lineTo(W/2+120,1640);x.stroke();
- if(/^\d{4}-\d\d-\d\d$/.test(C.weddingDate||'')){const [yy,mm,dd]=C.weddingDate.split('-');put(`${dd} · ${mm} · ${yy}`,FD,40,'#8A6A35',1712,600)}
+ if(/^\d{4}-\d\d-\d\d$/.test(C.weddingDate||'')){const [yy,mm,dd]=C.weddingDate.split('-');put(`${dd} · ${mm} · ${yy}`,FN,36,'#8A6A35',1712,600)}
  return cv}
 async function scoreCard(res,pct,rk){const box=$('cardBox'),btn=$('shCard');btn.disabled=true;const was=btn.innerHTML;btn.innerHTML=`${IC.img} ${T('กำลังทำการ์ด…','Making your card…')}`;
  try{const cv=await drawScore(res,pct,rk);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)throw new Error('no image');const url=URL.createObjectURL(blob);const file=new File([blob],'how-well-do-you-know-us.png',{type:'image/png'});const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));

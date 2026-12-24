@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//OUR DAY//RSVP//TH
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ourday-2027-10-27@rsvp
+DTSTAMP:20261224T000000Z
+DTSTART:20271027T003000Z
+DTEND:20271027T060000Z
+SUMMARY:งานแต่งงาน วชิรพงศ์ & มน
+ ชนก (Moth & Mon)
+LOCATION:RARIN 59 Soi Rat Burana 11\, Bang Pakok\, Rat Burana\, Bangkok 1
+ 0140
+DESCRIPTION:https://www.google.com/maps/search/?api=1&query=RARIN%2059%20
+ Soi%20Rat%20Burana%2011%2C%20Bang%20Pakok%2C%20Rat%20Burana%2C%20Bangkok
+ %2010140
+URL:https://www.google.com/maps/search/?api=1&query=RARIN%2059%20Soi%20Ra
+ t%20Burana%2011%2C%20Bang%20Pakok%2C%20Rat%20Burana%2C%20Bangkok%2010140
+END:VEVENT
+END:VCALENDAR

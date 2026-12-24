@@ -33,7 +33,7 @@ const VIEWPORTS = [
   { name: '390', width: 390, height: 844, mobile: true },
   { name: '1280', width: 1280, height: 800, mobile: false },
 ].filter(v => !process.argv.some(a => a.startsWith('--w=')) || process.argv.includes('--w=' + v.name));
-const APP_ROUTES = ['home', 'tasks', 'budget', 'gifts', 'ideas', 'pool', 'guests', 'gsum', 'checkin',
+const APP_ROUTES = ['home', 'tasks', 'budget', 'gifts', 'ideas', 'pool', 'guests', 'seating', 'gsum', 'checkin',
   'vendors', 'invite', 'wishes', 'game', 'calendar', 'options', 'day', 'wall', 'live'];
 // Never let the test talk to the real backend or the sheet.
 const BLOCK = ['*supabase.co*', '*supabase.in*', '*script.google.com*', '*script.googleusercontent.com*'];
@@ -62,6 +62,16 @@ function syntax() {
     }
     if (!bad) pass(`syntax ${f} (${i} scripts)`);
   }
+}
+
+// rsvp/wedding.ics is what "add to calendar" opens on an iPhone. It is a plain file, so it must be kept in step with rsvp/config.js.
+function calendarFile() {
+  const win = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'rsvp/config.js'), 'utf8'))(win);
+  const c = win.RSVP_CONFIG, ics = fs.readFileSync(path.join(ROOT, 'rsvp/wedding.ics'), 'utf8'), get = k => (ics.match(new RegExp('^' + k + ':(\\S+)', 'm')) || [])[1];
+  const utc = hm => { const [h, m] = hm.split(':').map(Number); return new Date(Date.parse(c.weddingDate + 'T00:00:00Z') + ((h - 7) * 60 + m) * 6e4).toISOString().replace(/[-:]|\.\d{3}/g, ''); };
+  const want = [utc(c.schedule[0].time), utc(c.endTime)], got = [get('DTSTART'), get('DTEND')];
+  if (want.join() !== got.join()) fail('wedding.ics', `says ${got.join(' to ')}, but config.js means ${want.join(' to ')}`);
+  else pass('wedding.ics matches config.js');
 }
 
 // ---------- static server ----------
@@ -165,7 +175,8 @@ async function session(port, base, vp) {
   })()`);
   const check = async where => {
     await sleep(150);
-    let ov = null; try { ov = await overflow(); } catch (e) { errs.push('check failed: ' + e.message); }
+    // something gliding past the edge for a moment (a row on the projector board) is not sideways scroll: it has to be there a second time
+    let ov = null; try { ov = await overflow(); if (ov) { await sleep(1200); ov = await overflow(); } } catch (e) { errs.push('check failed: ' + e.message); }
     const list = [...new Set(errs.filter(e => !IGNORE.some(r => r.test(e)))), ...(ov ? ['sideways scroll: ' + ov] : [])];
     errs = [];
     if (list.length) list.forEach(w => fail(`${where} @${vp.name}`, w)); else pass(`${where} @${vp.name}`);
@@ -202,13 +213,53 @@ async function app(s, base) {
   await s.check('app card preview');
   await s.evaluate(`document.querySelector('#modal-root [data-close]')?.click()`); await sleep(500);
   if (await s.evaluate(`document.querySelectorAll('iframe, .pg-clip, .modal-bye').length + document.querySelectorAll('main').length !== 1`)) fail('app card preview', 'something was left on the page');
+  // drafts for the empty parts of the card: they fill the empty answers and nothing is saved until the couple saves
+  await s.evaluate(`document.querySelector('[data-act="invEdit"][data-id="faq"]')?.click()`); await sleep(500);
+  const empty = `[...document.querySelectorAll('.le-row [data-k="a"]')].filter(e => !e.value.trim()).length`;
+  const e0 = await s.evaluate(empty); await s.evaluate(`document.querySelector('[data-draft]')?.click()`); await sleep(300);
+  if (!(e0 > 0) || (await s.evaluate(empty)) !== 0) fail('app card drafts', 'the drafts did not fill the unanswered questions');
+  await s.check('app card drafts');
+  await s.evaluate(`document.querySelector('#modal-root [data-close]')?.click()`); await sleep(300);
+  await seating(s);
+  // a form for something new has nothing to delete; the same form for something that exists does
+  for (const [r, act] of [['tasks', 'newTask'], ['budget', 'newExpense'], ['guests', 'newGuest'], ['pool', 'newProspect'], ['vendors', 'newVendor'], ['gifts', 'newGift'], ['ideas', 'newIdea'], ['calendar', 'newEvent'], ['day', 'newWday'], ['game', 'newQ']]) {
+    await s.evaluate(`location.hash = '#${r}'`); await sleep(r === 'vendors' ? 700 : 350);
+    if (!(await s.evaluate(`(() => { const b = document.querySelector('main [data-act="${act}"]'); if (b) b.click(); return !!b; })()`))) { fail(`app ${act}`, 'no button for it on #' + r); continue; }
+    await sleep(300);
+    if (!(await s.evaluate(`!!document.querySelector('.modal form') && !document.querySelector('.modal [data-del]')`))) fail(`app ${act}`, 'the form did not open, or it offers to delete something that does not exist yet');
+    if (act === 'newGuest') await s.check('app add-guest form');
+    await s.evaluate(`document.querySelector('#modal-root [data-close]')?.click()`); await sleep(150);
+  }
   await s.evaluate(`location.hash = '#guests'`); await sleep(400);
-  await s.evaluate(`document.querySelector('[data-id="gview:seating"]')?.click()`); await sleep(400);
-  await s.check('app #guests seating');
-  await s.evaluate(`document.querySelector('[data-id="gview:list"]')?.click()`); await sleep(200);
-  await s.evaluate(`document.querySelector('[data-act="newGuest"]')?.click()`); await sleep(500);
-  await s.check('app add-guest form');
-  await s.evaluate(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+  await s.evaluate(`document.querySelector('main [data-act="editGuest"]')?.click()`); await sleep(400);
+  if (!(await s.evaluate(`!!document.querySelector('.modal [data-del]')`))) fail('app edit guest', 'no delete button on an existing guest');
+  await s.check('app edit guest');
+  await s.evaluate(`document.querySelector('#modal-root [data-close]')?.click()`);
+}
+
+// The seating chart in demo mode (table 5 starts empty, table 1 starts full): tap, drag, too many, undo, move a table.
+async function seating(s) {
+  await s.evaluate(`location.hash = '#seating'`); await sleep(600);
+  const at = n => s.evaluate(`(document.querySelector('.stb[data-id="${n}"] .c') || {}).textContent || ''`), left = () => s.evaluate(`+(document.querySelector('.str-u h2 b') || { textContent: -1 }).textContent`);
+  const tap = sel => s.evaluate(`(() => { const e = document.querySelector('${sel}'); if (e) e.click(); return !!e; })()`), mid = sel => s.evaluate(`(r => [r.x + r.width / 2, r.y + r.height / 2])(document.querySelector('${sel}').getBoundingClientRect())`);
+  const mouse = (type, x, y) => s.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1 });
+  const drag = async (a, b) => { const [x, y] = await mid(a); await mouse('mousePressed', x, y); for (let i = 1; i < 4; i++) await mouse('mouseMoved', x, y - i * 6); await sleep(500); const [tx, ty] = await mid(b); for (let i = 1; i <= 5; i++) { await mouse('mouseMoved', x + (tx - x) * i / 5, y + (ty - y) * i / 5); await sleep(16); } await mouse('mouseReleased', tx, ty); await sleep(500); };
+  const all = await left(); if (!(all > 0) || (await at(5)) !== '0/10') return fail('app seating', 'the sample room is not there');
+  await tap('.str-u .sch[data-id]:nth-of-type(1)'); await sleep(200); await tap('.str-u .sch[data-id]:nth-of-type(2)'); await sleep(500);
+  await tap('.stb[data-id="5"]'); await sleep(700);
+  const now = await left(), n5 = parseInt(await at(5), 10);
+  if (!(n5 > 0) || all - now !== n5) fail('app seating', `two names were tapped onto table 5: ${all} waiting became ${now}, the table says ${await at(5)}`);
+  await drag('.str-u .sch[data-id]', '.stb[data-id="1"]');
+  if (!/เกิน/.test(await at(1)) || !(await s.evaluate(`!!document.querySelector('.sg-over') && !!document.querySelector('.toast.warn')`))) fail('app seating', 'dragging one more name onto a full table gave no warning: ' + await at(1));
+  await s.check('app seating over-full');
+  await tap('.toast.undo button'); await sleep(400);
+  if (!/เต็ม/.test(await at(1)) || (await left()) !== now) fail('app seating', 'undo did not take the name off the full table');
+  await tap('[data-act="seatArr"]'); await sleep(500);
+  const pos = n => s.evaluate(`(e => e.style.left + e.style.top)(document.querySelector('.stb[data-id="${n}"]'))`), p5 = await pos(5), p6 = await pos(6);
+  await drag('.stb[data-id="5"]', '.stb[data-id="6"]');
+  if ((await pos(5)) !== p6 || (await pos(6)) !== p5) fail('app seating', 'dropping table 5 on table 6 did not swap them');
+  await s.check('app seating arranging');
+  await tap('[data-act="seatArr"]'); await sleep(300);
 }
 
 // The 3D venue in the app's vendors view (demo mode): walks through every space and tries each playful part.
@@ -268,6 +319,7 @@ async function rsvp(s, base) {
       await s.evaluate(`document.querySelector('#puUi.on') ? document.getElementById('puGo').click() : console.error('the pop-up card never opened')`);
       await sleep(1100);
     } else await sleep(400);
+    if (label === 'card day-of' && !(await s.evaluate(`!!document.querySelector('#today .tt-n')?.textContent.trim()`))) fail(label, 'the guest’s table is missing from the day-of box');
     // walk every page so lazy parts (map, 3D, gallery) get a chance to run
     const n = await s.evaluate(`document.querySelectorAll('main section, section.page').length`);
     for (let i = 0; i < n; i++) { await s.evaluate(`(document.querySelectorAll('main section, section.page')[${i}] || {}).scrollIntoView?.()`); await sleep(120); }
@@ -325,6 +377,7 @@ async function desk(s, base) {
 // ---------- main ----------
 const t0 = Date.now();
 syntax();
+calendarFile();
 const srv = await serve();
 const base = `http://127.0.0.1:${srv.address().port}`;
 let br;
