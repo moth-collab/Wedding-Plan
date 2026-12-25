@@ -34,7 +34,7 @@ const VIEWPORTS = [
   { name: '1280', width: 1280, height: 800, mobile: false },
 ].filter(v => !process.argv.some(a => a.startsWith('--w=')) || process.argv.includes('--w=' + v.name));
 const APP_ROUTES = ['home', 'tasks', 'budget', 'gifts', 'ideas', 'pool', 'guests', 'seating', 'gsum', 'checkin',
-  'vendors', 'invite', 'wishes', 'game', 'film', 'calendar', 'options', 'day', 'wall', 'live', 'mosaic'];
+  'vendors', 'invite', 'wishes', 'game', 'film', 'calendar', 'options', 'day', 'wall', 'live', 'mosaic', 'help'];
 // Never let the test talk to the real backend or the sheet.
 const BLOCK = ['*supabase.co*', '*supabase.in*', '*script.google.com*', '*script.googleusercontent.com*'];
 // Console noise that is not a bug in our pages.
@@ -185,6 +185,24 @@ async function session(port, base, vp) {
 }
 
 // ---------- 2. pages ----------
+// the manual (#help, words in guide.js): every button it names is in the pages, every row leads to a page, and it can be searched
+async function manual(s) {
+  const src = ['index.html', 'cam/index.html', 'rsvp/index.html', 'checkin/index.html', 'mosaic.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
+  const g = fs.readFileSync(path.join(ROOT, 'guide.js'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const gone = [...new Set([...g.matchAll(/“((?:[^“”]|“[^”]*”)+)”/g)].map(m => m[1]))].filter(n => !src.includes(n));
+  if (gone.length) fail('app manual', 'guide.js names buttons that are not in the pages: ' + gone.join(', '));
+  await s.evaluate(`location.hash = '#seating'`); await sleep(400);
+  await s.evaluate(`location.hash = '#help'`);
+  for (let i = 0; i < 30 && !(await s.evaluate(`!!document.querySelector('.hp-parts')`)); i++) await sleep(100);
+  if ((await s.evaluate(`(document.querySelector('.hp-here h2') || {}).textContent || ''`)) !== 'ผังโต๊ะ') fail('app manual', 'coming from #seating, the part about it is not on top');
+  const bad = await s.evaluate(`[...new Set([...document.querySelectorAll('main .card a[href^="#"]')].map(a => a.getAttribute('href').slice(1)))].join()`);
+  const lost = bad.split(',').filter(r => !APP_ROUTES.includes(r)); if (!bad || lost.length) fail('app manual', 'rows lead nowhere: ' + lost.join(', '));
+  await s.evaluate(`document.querySelectorAll('.hp-part, .hp-st details').forEach(d => { d.open = true; })`); await sleep(200);
+  await s.check('app manual, all open');
+  await s.evaluate(`(() => { const i = document.querySelector('#helpq'); i.value = 'qr'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); await sleep(400);
+  if (!(await s.evaluate(`document.querySelectorAll('.hp-dl mark').length > 2 && !document.querySelector('.hp-parts')`))) fail('app manual', 'the search found nothing for QR');
+  await s.check('app manual search');
+}
 async function app(s, base) {
   await s.goto(base + '/index.html');
   await s.check('app login');
@@ -198,6 +216,7 @@ async function app(s, base) {
     if (r !== 'wall' && !h.trim()) fail(`app #${r}`, 'nothing rendered (no heading)');
     await s.check(`app #${r}`);
   }
+  await manual(s);
   // a few views behind buttons
   await s.evaluate(`location.hash = '#budget'`); await sleep(400);
   await s.evaluate(`document.querySelector('[data-act="budgetStart"]')?.click()`); await sleep(400);

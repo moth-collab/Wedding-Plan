@@ -5,8 +5,8 @@
  * - Pinned libraries and fonts from jsDelivr / Google Fonts: cache first.
  * - Everything else (Supabase, Google Apps Script, YouTube, maps) is not touched.
  * Bump VERSION to drop old caches. */
-const VERSION = 'ourday-v8';
-const SHELL = ['./', './index.html', './config.js', './rsvp/config.js', './venue3d.js', './venue3d-kit.js', './venue3d-sound.js', './manifest.webmanifest',
+const VERSION = 'ourday-v9';
+const SHELL = ['./', './index.html', './config.js', './rsvp/config.js', './guide.js', './venue3d.js', './venue3d-kit.js', './venue3d-sound.js', './manifest.webmanifest',
   './rsvp/img/deco/seal-wm.webp', './rsvp/img/deco/roses-red-tl-s.webp', './rsvp/img/deco/roses-red-br-s.webp', './rsvp/img/deco/divider-gold.webp',
   './rsvp/img/env/grain.webp', './icons/favicon-96.png', './team/'];
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com|tessdata\.projectnaptha\.com)\//;
