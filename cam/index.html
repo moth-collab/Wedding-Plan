@@ -4,18 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Our wedding film</title>
+<meta property="og:title" content="Our wedding film · Moth &amp; Mon">
+<meta property="og:description" content="One roll of film for every guest · กล้องฟิล์มของงาน เปิดดูรูปพร้อมกันหลังงาน">
+<meta property="og:image" content="https://moth-collab.github.io/Wedding-Plan/rsvp/img/og-v6-en.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#2B0811">
 <link rel="icon" href="../icons/favicon-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@400;700&family=Sarabun:wght@400;600&family=Trirong:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@400;700&family=Sarabun:wght@400;600&family=Trirong:wght@300;400;500&display=swap">
 <style>
 /* The wedding's film camera. A guest has one roll: press the WM seal, the frame winds on, and nobody sees a picture until the evening,
    when the whole album opens at once (the same page, on ivory paper). ?k= the invitation's token, ?g= the guest's key, ?demo=1 a try-out
    that sends nothing, &album=1 the album. Film look: film.js. Server: film_info / film_add / film_album. */
 :root{--velvet:#2B0811;--wine:#5B1725;--burgundy:#7D2638;--gold:#C7A46A;--gold-l:#E3C68C;--gold-ink:#7A5C2C;--ivory:#FAF1EE;--paper:#FFFDFA;--blush:#F1D9D4;--cocoa:#39252A;--ink-2:#64504C;--line:#E4D3C5;
-  --f-display:"Cormorant Garamond","Trirong",Georgia,serif;--f-body:"Lato","Sarabun",system-ui,sans-serif;--f-script:"Allura","Charm",cursive;--ease:cubic-bezier(.22,1,.36,1)}
+  --f-display:"Cormorant Garamond","Trirong",Georgia,serif;--f-body:"Lato","Sarabun",system-ui,sans-serif;--f-script:"Allura","Charm",cursive;--f-num:"Cormorant Garamond","Trirong",Georgia,serif;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
 html{font-synthesis-style:none;font-variant-numeric:lining-nums;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100dvh;font:400 16px/1.6 var(--f-body);font-variant-numeric:lining-nums;color:#FFF8F4;background:radial-gradient(110% 80% at 50% 34%,#4C1120,#2B0811 58%,#170409);-webkit-font-smoothing:antialiased}
@@ -34,6 +39,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 .top a,.top button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(227,198,140,.4);background:rgba(20,2,8,.25);color:#FFF8F4;text-decoration:none;font-size:.9rem}
 .top p{margin:0;font:400 1.6rem/1.4 var(--f-script);white-space:nowrap}
+html[lang=th]{--f-display:"Trirong","Cormorant Garamond",Georgia,serif;--f-body:"Sarabun","Lato",system-ui,sans-serif}html[lang=th] .card h1{font-weight:300;line-height:1.5}
 .vf{position:relative;min-height:0;display:grid;place-items:center;container-type:size}
 .vf-in{position:relative;width:min(100cqw,75cqh);aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#12030A;box-shadow:0 0 0 1px rgba(227,198,140,.75),0 0 0 6px rgba(20,2,8,.6),0 0 0 7px rgba(227,198,140,.3),0 30px 50px -30px #000}
 .land .vf-in{width:min(100cqw,133.33cqh);aspect-ratio:4/3}
@@ -49,7 +55,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 /* the roll: used frames are wound on and sealed with a heart */
 .roll{position:relative;overflow:hidden;height:64px;border-radius:8px;background:#170409;box-shadow:inset 0 0 0 1px rgba(227,198,140,.22);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
 .roll ol{list-style:none;margin:0;padding:0;position:absolute;left:50%;top:0;display:flex;transform:translateX(calc(var(--at)*-72px - 36px));transition:transform .75s var(--ease)}
-.roll li{position:relative;width:72px;height:64px;flex:none;display:grid;place-items:center;font:400 1.15rem/1 var(--f-display);color:rgba(241,217,212,.6);background:radial-gradient(circle at 50% 50%,transparent 0) 0 0,repeating-linear-gradient(90deg,transparent 0 5px,rgba(241,217,212,.34) 5px 12px,transparent 12px 18px) 0 5px/100% 6px no-repeat,repeating-linear-gradient(90deg,transparent 0 5px,rgba(241,217,212,.34) 5px 12px,transparent 12px 18px) 0 53px/100% 6px no-repeat}
+.roll li{position:relative;width:72px;height:64px;flex:none;display:grid;place-items:center;font:400 1.15rem/1 var(--f-num);font-variant-numeric:lining-nums;color:rgba(241,217,212,.6);background:radial-gradient(circle at 50% 50%,transparent 0) 0 0,repeating-linear-gradient(90deg,transparent 0 5px,rgba(241,217,212,.34) 5px 12px,transparent 12px 18px) 0 5px/100% 6px no-repeat,repeating-linear-gradient(90deg,transparent 0 5px,rgba(241,217,212,.34) 5px 12px,transparent 12px 18px) 0 53px/100% 6px no-repeat}
 .roll li::before{content:'';position:absolute;inset:16px 4px;border-radius:3px;background:rgba(241,217,212,.07);box-shadow:inset 0 0 0 1px rgba(227,198,140,.2)}
 .roll li.now::before{box-shadow:inset 0 0 0 1.5px var(--gold-l);background:rgba(227,198,140,.14)}.roll li.now{color:#FFF8F4}
 .roll li span{position:relative}
@@ -65,7 +71,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 .rnd{width:52px;height:52px;border-radius:50%;border:1px solid rgba(227,198,140,.45);background:rgba(20,2,8,.3);display:grid;place-items:center;padding:0}
 #flip[hidden]{display:grid!important;visibility:hidden}
 .rnd svg{width:23px;height:23px;fill:none;stroke:#FFF8F4;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.left b{display:block;font:400 2.3rem/1 var(--f-display);font-variant-numeric:lining-nums;color:var(--gold-l)}.left span{font-size:.82rem;color:var(--blush)}
+.left b{display:block;font:400 2.3rem/1 var(--f-num);font-variant-numeric:lining-nums;color:var(--gold-l)}.left span{font-size:.82rem;color:var(--blush)}
 .left b.tick{animation:tick .5s var(--ease)}@keyframes tick{from{transform:translateY(-60%);opacity:0}}
 #toast{position:fixed;left:50%;bottom:calc(196px + env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:6px;padding:4px 6px 4px 18px;min-height:46px;border-radius:999px;background:#FFFDFA;color:var(--cocoa);box-shadow:0 18px 34px -18px #000;z-index:8;max-width:94vw;font-size:.95rem;animation:up .3s var(--ease)}
 #toast button{border:0;background:#F6E5E7;color:var(--wine);border-radius:999px;min-height:44px;padding:0 16px;font-weight:700}
@@ -85,9 +91,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 .card .b{width:100%}.card .b+.b{margin-top:10px}
 .card ul{list-style:none;margin:0 0 18px;padding:0;text-align:left;display:grid;gap:9px}
 .card li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:baseline}
-.card li b{font:400 1.35rem/1 var(--f-display);color:var(--burgundy);text-align:center}
+.card li b{font:400 1.35rem/1 var(--f-num);font-variant-numeric:lining-nums;color:var(--burgundy);text-align:center}
 .card .fine{font-size:.88rem;margin:14px 0 0}
-.count{display:flex;justify-content:center;gap:18px;margin:4px 0 16px}.count div{min-width:52px}.count b{display:block;font:400 2.2rem/1.1 var(--f-display);font-variant-numeric:lining-nums tabular-nums;color:var(--burgundy)}.count span{font-size:.85rem;color:var(--ink-2)}
+.count{display:flex;justify-content:center;gap:18px;margin:4px 0 16px}.count div{min-width:52px}.count b{display:block;font:400 2.2rem/1.1 var(--f-num);font-variant-numeric:lining-nums tabular-nums;color:var(--burgundy)}.count span{font-size:.85rem;color:var(--ink-2)}
 
 /* the album, on ivory paper */
 .al{max-width:1180px;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) 16px 60px}
@@ -122,8 +128,9 @@ dialog .rnd{color:#fff}
 <div id="toast" role="status" hidden></div>
 <dialog id="lb"></dialog>
 <script src="../rsvp/config.js"></script>
+<script src="../thai-lines.js"></script>
 <script type="module">
-import { develop, files } from './film.js';
+import { develop, files, caption, capReady } from './film.js';
 const C = window.RSVP_CONFIG || {}, E = C.en || {}, qs = new URLSearchParams(location.search), $ = s => document.querySelector(s), app = $('#app');
 const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null') } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } } };
 const LANG = (() => { let l = qs.get('lang'); if (!l) try { l = localStorage.getItem('inv-lang') } catch (e) { } return (l || C.lang || 'en') === 'th' ? 'th' : 'en' })(), EN = LANG === 'en', T = (th, en) => EN ? en : th;
@@ -131,6 +138,7 @@ document.documentElement.lang = LANG; document.title = T('กล้องฟิ�
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const DEMO = qs.has('demo'), TOKEN = (qs.get('k') || '').trim().toLowerCase(), KEY = (qs.get('g') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 40), HOST = String(C.supabaseUrl || '').replace(/\/$/, '');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, NAMES = `${esc(E.nameA || C.nameA)} &amp; ${esc(E.nameB || C.nameB)}`, SEAL = '../rsvp/img/deco/seal-wm.webp', ORN = '<img class="orn" src="../rsvp/img/deco/divider-gold.webp" alt="" width="227" height="23">';
+caption(`${E.nameA || C.nameA || ''} & ${E.nameB || C.nameB || ''}`, C.weddingDate);
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>';
 const rid = (n, p = '') => { const a = new Uint8Array(n); crypto.getRandomValues(a); return p + Array.from(a, x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join('') };
 /* one roll a guest: their own link gives the same roll on any phone, otherwise the roll belongs to this phone */
@@ -180,20 +188,21 @@ function status() { const s = $('#sent'); if (!s || !info) return; const n = [..
 function stopCam() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null } live = false }
 /* a live viewfinder when the browser allows it; otherwise the seal opens the phone's own camera */
 async function openCam() { stopCam(); const v = $('#v'), m = $('#vm'); if (!v) return; $('#shoot').disabled = true;
-  // no answer after 5 s (a question left open, an in-app browser that never replies): offer the phone's own camera meanwhile
-  const slow = setTimeout(() => { if (!v.isConnected || live || DEMO) return; m.hidden = false; m.innerHTML = `<p>${T('อนุญาตให้ใช้กล้อง<br>หรือกดตราครั่งเพื่อเปิดกล้องของมือถือ', 'Allow the camera,<br>or press the seal to use your phone’s own.')}</p>`; picker(true); $('#shoot').disabled = false }, 5000); try { if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('none'); const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1440 } } }); if (!v.isConnected) { s.getTracks().forEach(t => t.stop()); return } clearTimeout(slow); stream = s; v.srcObject = s; v.classList.toggle('me', facing === 'user'); await v.play(); live = true; m.hidden = true; $('#flip').hidden = false; picker(false); $('#shoot').disabled = false }
+  // no answer after 5 s (a question left open, an in-app browser that never replies): offer the phone's own camera meanwhile, or in the
+  // try-out the couple's own photos
+  const slow = setTimeout(() => { if (!v.isConnected || live) return; if (DEMO) { stage(); return } m.hidden = false; m.innerHTML = `<p>${T('อนุญาตให้ใช้กล้อง<br>หรือกดตราครั่งเพื่อเปิดกล้องของมือถือ', 'Allow the camera,<br>or press the seal to use your phone’s own.')}</p>`; picker(true); $('#shoot').disabled = false }, 5000); try { if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('none'); const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1440 } } }); if (!v.isConnected) { s.getTracks().forEach(t => t.stop()); return } clearTimeout(slow); stream = s; v.srcObject = s; v.classList.toggle('me', facing === 'user'); await v.play(); live = true; m.hidden = true; $('#flip').hidden = false; picker(false); $('#shoot').disabled = false }
   catch (e) { clearTimeout(slow); if (!v.isConnected) return; if (DEMO) { stage(); return } m.hidden = false; const no = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError'); m.innerHTML = `<p>${no ? T('ยังไม่ได้อนุญาตให้ใช้กล้อง<br>กดตราครั่งเพื่อเปิดกล้องของมือถือแทนได้เลย', 'The camera isn’t allowed yet.<br>Press the seal to use your phone’s own camera instead.') : T('กดตราครั่งเพื่อเปิดกล้องของมือถือ', 'Press the seal to open your phone’s camera.')}</p>`; $('#flip').hidden = true; picker(true); $('#shoot').disabled = false } }
 /* the input sits beside the seal, not inside it: some browsers give a control inside a button no taps */
 let pick = null; function picker(on) { if (pick) pick.remove(); pick = null; if (!on) return; const b = $('#shoot'), i = pick = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.setAttribute('capture', 'environment'); i.className = 'sr'; i.tabIndex = -1; i.setAttribute('aria-hidden', 'true'); i.onchange = async () => { const f = i.files[0]; if (!f) return; b.classList.add('busy'); const u = URL.createObjectURL(f); try { const im = await pic(u); await expose(im, im.naturalWidth > im.naturalHeight) } catch (e) { say(T('เปิดรูปนี้ไม่ได้ ลองถ่ายใหม่', 'That picture didn’t open. Please try again.')) } URL.revokeObjectURL(u); i.value = '' }; b.after(i) }
 const pic = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src });
 /* try-out without a camera: the couple's own photos stand in for the view */
-let scene = 0, sceneIm = null; async function stage() { const l = (C.photos || []).filter(p => p && p.src); if (!l.length) return; sceneIm = await pic('../rsvp/' + (l[scene++ % l.length].src)); const m = $('#vm'); if (!m) return; m.hidden = false; m.innerHTML = ''; const i = sceneIm.cloneNode(); i.className = 'still'; i.alt = ''; m.appendChild(i); $('#shoot').disabled = false }
+let scene = 0, sceneIm = null; async function stage() { const l = (C.photos || []).filter(p => p && p.src); if (!l.length) return; sceneIm = await pic('../rsvp/' + (l[scene++ % l.length].src)); const m = $('#vm'); if (!m || live) return; m.hidden = false; m.innerHTML = ''; const i = sceneIm.cloneNode(); i.className = 'still'; i.alt = ''; m.appendChild(i); $('#shoot').disabled = false }
 
 let undo = null, busy = false;
 async function shoot() { if (busy || used() >= info.shots) { if (used() >= info.shots) done(); return } if (pick) { pick.click(); return } const v = $('#v'); if (live && v.videoWidth) await expose(v, v.videoWidth > v.videoHeight && $('#vf').classList.contains('land')); else if (sceneIm) { await expose(sceneIm, false); stage() } }
 async function expose(src, land) { if (busy || used() >= info.shots) return; busy = true; settle(); const vf = $('#vf'), cam = $('#cam'); cam.classList.add('busy'); vf.classList.remove('snap'); void vf.offsetWidth; vf.classList.add('snap'); try { navigator.vibrate && navigator.vibrate(18) } catch (e) { }
   try { // take the frame at once; developing it comes after the flash has been painted
-    const w = src.videoWidth || src.naturalWidth || src.width, h = src.videoHeight || src.naturalHeight || src.height, k = Math.min(1, 2200 / Math.max(w, h)), c = document.createElement('canvas'); c.width = w * k; c.height = h * k; c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); await new Promise(r => setTimeout(r, calm ? 0 : 380));
+    const w = src.videoWidth || src.naturalWidth || src.width, h = src.videoHeight || src.naturalHeight || src.height, k = Math.min(1, 2200 / Math.max(w, h)), c = document.createElement('canvas'); c.width = w * k; c.height = h * k; c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); await Promise.all([capReady(), new Promise(r => setTimeout(r, calm ? 0 : 380))]);
     const f = await files(develop(c, { land })), s = { id: rid(20, 'f'), token: TOKEN, roll: me.roll, name: me.name, t: Date.now(), hold: Date.now() + 5000, l: f.l, s: f.s, w: f.w, h: f.h }; await box.add(s); if (DEMO) taken.push(s); undo = { s, t: setTimeout(() => { settle(); draw() }, 5000) }; draw(true); say(T('เก็บลงม้วนแล้ว', 'On the roll'), T('ยกเลิกรูปนี้', 'Undo'), async () => { if (!undo) return; const u = undo; clearTimeout(u.t); undo = null; await box.del(u.s.id); draw(true) }) }
   catch (e) { console.warn(e); say(T('ถ่ายไม่สำเร็จ ลองอีกครั้ง', 'That didn’t work. Please try again.')) } cam.classList.remove('busy'); busy = false }
 const taken = [];
@@ -208,8 +217,8 @@ function done() { if (info.shown) { album(); return } if (undo) return; hush(); 
 
 /* ---- the album ---- */
 let shots = [], only = false, base = '';
-async function sample() { const l = (C.photos || []).filter(p => p && p.src), nm = ['Nida', 'พี่ปอย', 'Aunt May', 'ต้นกล้า', 'Jenny', 'ลุงชัย', 'น้องแพรว', 'Mark'], o = taken.map(s => ({ id: s.id, name: me.name || T('คุณ', 'You'), at: new Date(s.t).toISOString(), w: s.w, h: s.h, l: URL.createObjectURL(s.l), s: URL.createObjectURL(s.s) })); const ims = []; for (const p of l) ims.push(await pic('../rsvp/' + (p.thumb || p.src)));
-  for (let i = 0; i < 14 && ims.length; i++) { const im = ims[i % ims.length], land = i % 4 === 3, z = 1 + (i * 37 % 50) / 60, c = document.createElement('canvas'), w = im.naturalWidth / z, h = Math.min(im.naturalHeight, land ? w * .75 : w * 4 / 3); c.width = land ? 800 : 600; c.height = land ? 600 : 800; c.getContext('2d').drawImage(im, (im.naturalWidth - w) * (i * 53 % 100 / 100), (im.naturalHeight - h) * (i * 29 % 100 / 100), w, h, 0, 0, c.width, c.height); const f = await files(develop(c, { land, long: 800, date: new Date(2027, 9, 27), seed: (i * 61 % 100) / 100 })); o.push({ id: 'x' + i, name: nm[i % nm.length], at: `2027-10-27T0${2 + i % 4}:${10 + i * 3}:00Z`, w: f.w, h: f.h, l: URL.createObjectURL(f.l), s: URL.createObjectURL(f.l) }) } return o }
+async function sample() { const l = (C.photos || []).filter(p => p && p.src), nm = ['Nida', 'พี่ปอย', 'Aunt May', 'ต้นกล้า', 'Jenny', 'ลุงชัย', 'น้องแพรว', 'Mark'], o = taken.map(s => ({ id: s.id, name: me.name || T('คุณ', 'You'), at: new Date(s.t).toISOString(), w: s.w, h: s.h, l: URL.createObjectURL(s.l), s: URL.createObjectURL(s.s) })); const ims = []; await capReady(); for (const p of l) ims.push(await pic('../rsvp/' + (p.thumb || p.src)));
+  for (let i = 0; i < 14 && ims.length; i++) { const im = ims[i % ims.length], land = i % 4 === 3, z = 1 + (i * 37 % 50) / 60, c = document.createElement('canvas'), w = im.naturalWidth / z, h = Math.min(im.naturalHeight, land ? w * .75 : w * 4 / 3); c.width = land ? 800 : 600; c.height = land ? 600 : 800; c.getContext('2d').drawImage(im, (im.naturalWidth - w) * (i * 53 % 100 / 100), (im.naturalHeight - h) * (i * 29 % 100 / 100), w, h, 0, 0, c.width, c.height); const f = await files(develop(c, { land, long: 800, seed: (i * 61 % 100) / 100 })); o.push({ id: 'x' + i, name: nm[i % nm.length], at: `2027-10-27T0${2 + i % 4}:${10 + i * 3}:00Z`, w: f.w, h: f.h, l: URL.createObjectURL(f.l), s: URL.createObjectURL(f.l) }) } return o }
 const src = (s, k) => s[k] || `${base}${s.id}-${k}.jpg`;
 async function album() { stopCam(); hush(); clearInterval(ct); document.body.className = 'day'; app.innerHTML = `<div class="al"><header><p class="names">${NAMES}</p><h1>${T('กำลังล้างฟิล์ม', 'Developing the film')}</h1></header></div>`;
   let j; if (DEMO) { shots = await sample(); j = { ok: true, shown: true } } else { try { j = await rpc('film_album', { p_token: TOKEN }) } catch (e) { app.innerHTML = `<div class="al"><header><h1>${T('เปิดอัลบั้มไม่ได้ ตรวจสัญญาณแล้วลองอีกครั้ง', 'The album didn’t open. Check your signal and try again.')}</h1></header><footer><button type="button" class="b" id="re">${T('ลองอีกครั้ง', 'Try again')}</button></footer></div>`; $('#re').onclick = album; return } if (!j.shown) { info.shown = false; info.openAt = j.openAt || info.openAt; wait(); return } base = `${HOST}/storage/v1/object/public/film/${j.dir}/`; shots = j.shots || [] }

@@ -100,13 +100,14 @@ export function seal(x, cx, cy, R, mark, font) {
 }
 
 // one centred line, made smaller until it fits; font has S where the size goes ('400 S Prompt')
-// Cormorant's own figures are old-style (its 10 reads "IO") and a canvas can't ask for lining ones, so numbers in its lines are set in Trirong
+// Cormorant's own figures are old-style (its 10 reads "IO") and a canvas can't ask for lining ones, so numbers in its lines are set in Trirong:
+// light and a little smaller beside Cormorant's fine letters, the same size and weight beside Thai, which is Trirong already
 export function line(x, t, font, size, color, cx, y, max, spacing) {
   if (!t) return;
-  const ls = spacing && 'letterSpacing' in x, serif = /Cormorant/.test(font);
+  const ls = spacing && 'letterSpacing' in x, serif = /Cormorant/.test(font), th = /[\u0E01-\u0E4E]/.test(t);
   if (ls) x.letterSpacing = spacing;
   const runs = (serif ? String(t).split(/(\d+)/).filter(Boolean) : [t]).map(s => [s, serif && /^\d/.test(s)]);
-  const set = (z, num) => { x.font = num ? `400 ${Math.round(z * .88)}px Trirong,serif` : font.replace('S', z + 'px') };
+  const set = (z, num) => { x.font = num ? `${th ? 400 : 300} ${Math.round(z * (th ? 1 : .88))}px Trirong,serif` : font.replace('S', z + 'px') };
   let z = size + 2, w; do { z -= 2; w = 0; for (const r of runs) { set(z, r[1]); r[2] = x.measureText(r[0]).width; w += r[2] } } while (w > max && z > 16);
   x.fillStyle = color; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
   let at = cx - w / 2; for (const [s, num, sw] of runs) { set(z, num); x.fillText(s, at, y); at += sw }

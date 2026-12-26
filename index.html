@@ -12,6 +12,11 @@
 <link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>OUR DAY</title>
+<meta property="og:title" content="OUR DAY">
+<meta property="og:description" content="แอปวางแผนงานแต่งของ Moth &amp; Mon">
+<meta property="og:image" content="https://moth-collab.github.io/Wedding-Plan/rsvp/img/og-v6-th.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:ital,wght@0,400;0,700;1,400&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Trirong:wght@300;400;500;600&display=swap">
@@ -24,7 +29,8 @@
   --shadow:0 1px 2px rgba(57,37,42,.05),0 6px 20px rgba(57,37,42,.07); --on-accent:#FFFFFF;
   --leaf:#A8B5A0; --leaf-ink:#58694F; --leaf-soft:#E8EEE3; --champ-ink:#735727; --blush:#E9D9D0; --taupe:#B5A29B; --gold-ink:#7A5C2C;
   --wine:#5B1725; --velvet:radial-gradient(130% 95% at 50% 0%,#8E3146 0%,#6B1D2F 46%,#4A1120 100%);
-  --f-display:"Cormorant Garamond","Trirong","Noto Serif Thai",Georgia,serif; --f-body:"Lato","Sarabun","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif; --f-script:"Allura","Charm",cursive;
+  --f-display:"Trirong","Cormorant Garamond","Noto Serif Thai",Georgia,serif; --f-body:"Sarabun","Lato","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif; --f-script:"Allura","Charm",cursive;
+  --f-num:"Cormorant Garamond","Trirong","Noto Serif Thai",Georgia,serif;
   --r:16px; --r-sm:10px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -62,8 +68,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 #app{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px;max-width:1440px;margin:0 auto}
 .side{position:sticky;top:16px;align-self:start;height:calc(100vh - 32px);display:flex;flex-direction:column;gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 14px}
 .brand{padding:0 10px}
-.brand b{font-family:var(--f-display);font-weight:600;font-size:1.35rem;letter-spacing:.16em}
-.brand small{display:block;font-family:var(--f-display);font-style:italic;color:var(--ink-3);font-size:.82rem;line-height:1.4;margin-top:2px}
+.brand b{font-family:var(--f-num);font-weight:600;font-size:1.35rem;letter-spacing:.16em}
+.brand small{display:block;font-family:var(--f-num);font-style:italic;color:var(--ink-3);font-size:.82rem;line-height:1.4;margin-top:2px}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink-2);font-weight:500}
 .nav a:hover{background:var(--surface-2);color:var(--ink)}
@@ -86,7 +92,7 @@ main{min-width:0;padding-block:8px 64px;display:flex;flex-direction:column;gap:2
   #app{grid-template-columns:minmax(0,1fr);padding-top:0}
   .side{display:none}
   .topbar{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);align-items:center;justify-content:space-between;padding-block:12px;gap:12px;border-bottom:1px solid var(--line);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .topbar b{font-family:var(--f-display);letter-spacing:.16em;font-weight:600}
+  .topbar b{font-family:var(--f-num);letter-spacing:.16em;font-weight:600}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
   .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;font-size:.68rem;color:var(--ink-3);text-decoration:none;min-width:0}
   .tabbar a[aria-current="page"]{color:var(--sage-ink)}
@@ -159,7 +165,7 @@ tbody tr.click:hover{background:var(--surface-2)}
 .couple{font-family:var(--f-display);font-size:clamp(1.8rem,1.2rem + 2vw,2.7rem);line-height:1.2}
 .couple i{color:var(--champ);font-weight:400;padding:0 .2em}
 .countdown{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.countdown .big{font-family:var(--f-display);font-size:clamp(3rem,2rem + 4vw,4.6rem);line-height:1;color:var(--sage-ink);font-variant-numeric:lining-nums tabular-nums}
+.countdown .big{font-family:var(--f-num);font-size:clamp(3rem,2rem + 4vw,4.6rem);line-height:1;color:var(--sage-ink);font-variant-numeric:lining-nums tabular-nums}
 .quote{background:var(--sage-soft);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:space-between}
 .quote blockquote{margin:0;font-family:var(--f-display);font-style:italic;font-size:1.2rem;line-height:1.55;color:var(--sage-ink)}
 @media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
@@ -302,7 +308,7 @@ button.paybtn:hover{border-style:solid;border-color:var(--sage);color:var(--sage
 .ans{background:var(--surface);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .quest{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .quest:last-child{border-bottom:none}
-.quest .pts{font-family:var(--f-display);font-size:1.1rem;color:var(--champ);width:48px;text-align:center;flex:none}
+.quest .pts{font-family:var(--f-num);font-size:1.1rem;color:var(--champ);width:48px;text-align:center;flex:none}
 .tl{list-style:none;margin:0;padding:0 0 0 20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
 .tl li{position:relative;display:flex;flex-direction:column;gap:6px}
 .tl li::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--surface);border:2px solid var(--champ)}
@@ -316,7 +322,7 @@ button.paybtn:hover{border-style:solid;border-color:var(--sage);color:var(--sage
 .sched{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .sched li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
 .sched li:last-child{border-bottom:none}
-.sched .time{font-family:var(--f-display);font-size:1.15rem;font-variant-numeric:lining-nums tabular-nums}
+.sched .time{font-family:var(--f-num);font-size:1.15rem;font-variant-numeric:lining-nums tabular-nums}
 .big-text{font-size:1.02rem}
 .copy-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .copy-row .val{user-select:all;font-variant-numeric:lining-nums tabular-nums;font-weight:500}
@@ -528,7 +534,7 @@ body{background:var(--bg) var(--paper-grain);background-attachment:fixed}
 .card-h h2::before,.card>h2::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--champ);flex:none;opacity:.9}
 .ph{padding-bottom:14px;border-bottom:1px solid var(--hair)}
 .ph h1{font-weight:400;font-size:clamp(1.7rem,1.2rem + 1.6vw,2.4rem)}
-.fig .val{font-family:var(--f-display);font-weight:400;font-size:1.4rem;letter-spacing:.01em}
+.fig .val{font-family:var(--f-num);font-weight:400;font-size:1.4rem;letter-spacing:.01em}
 .btn{transition:background .2s,box-shadow .2s,transform .12s,border-color .2s}
 .btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--sage) 88%,white) 0%,var(--sage) 100%);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 16px -8px color-mix(in srgb,var(--sage) 70%,transparent)}
 .btn.primary:hover{background:var(--sage-ink)}
@@ -541,7 +547,7 @@ body{background:var(--bg) var(--paper-grain);background-attachment:fixed}
 .stack::after{content:"";flex:1;background:var(--surface-2);border-radius:999px}
 .datebox{background:transparent;border:1px solid var(--hair);border-radius:12px;overflow:hidden;padding:0 0 4px;width:50px}
 .datebox::before{content:"";display:block;height:6px;background:var(--sage);opacity:.75;margin-bottom:3px}
-.datebox b{font-family:var(--f-display);font-weight:500}
+.datebox b{font-family:var(--f-num);font-weight:500}
 .datebox.bad::before{background:var(--bad)}
 .li{border-bottom-color:var(--hair)}
 .trow{border-bottom-color:var(--hair)}
@@ -564,7 +570,7 @@ main.enter>.subnav{animation:none}
 .side{background:color-mix(in srgb,var(--surface) 82%,transparent);border-color:var(--hair);box-shadow:var(--lift);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .brand b{letter-spacing:.22em;font-weight:500}
 .side-couple{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;text-decoration:none;color:var(--ink);padding:16px 10px 14px;margin:0 4px;border-radius:50% 50% 16px 16px/64px 64px 16px 16px;background:linear-gradient(180deg,var(--wash),transparent);border:1px solid var(--hair)}
-.side-couple .mono{font-family:var(--f-display);font-size:1.7rem;font-weight:300;line-height:1;display:flex;align-items:baseline;gap:4px}
+.side-couple .mono{font-family:var(--f-num);font-size:1.7rem;font-weight:300;line-height:1;display:flex;align-items:baseline;gap:4px}
 .mono-amp{font-style:italic;color:var(--champ);font-size:.7em}
 .sc-names{font-family:var(--f-display);font-size:.98rem}
 .sc-date{font-size:.75rem;color:var(--ink-3)}
@@ -583,10 +589,10 @@ main.enter>.subnav{animation:none}
 .arch::before{content:"";position:absolute;inset:10px;border-radius:50% 50% 16px 16px/162px 162px 16px 16px;border:1px solid rgba(255,250,240,.35);pointer-events:none}
 .arch .sprigs{position:absolute;inset:0;width:100%;height:100%;color:rgba(255,250,240,.38);z-index:-1}
 .arch-in{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:40px 18px 30px}
-.arch-num{font-family:var(--f-display);font-weight:300;font-size:clamp(4rem,2.6rem + 4vw,6.2rem);line-height:.95;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 2px 20px rgba(0,0,0,.08)}
+.arch-num{font-family:var(--f-num);font-weight:300;font-size:clamp(4rem,2.6rem + 4vw,6.2rem);line-height:.95;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 2px 20px rgba(0,0,0,.08)}
 .arch-num.sm{font-size:3.2rem}
 .arch-lbl{font-size:.95rem;opacity:.92}
-.arch-date{margin-top:10px;font-family:var(--f-display);letter-spacing:.32em;font-size:.86rem;opacity:.85;padding-top:10px;border-top:1px solid rgba(255,250,240,.35)}
+.arch-date{margin-top:10px;font-family:var(--f-num);letter-spacing:.32em;font-size:.86rem;opacity:.85;padding-top:10px;border-top:1px solid rgba(255,250,240,.35)}
 .arch-set{color:#FBF8F1;font-weight:500}
 
 /* login */
@@ -619,7 +625,7 @@ main.enter>.subnav{animation:none}
 .top-gear{color:var(--ink-2)} .top-gear[aria-current="page"]{color:var(--sage-ink)}
 .linkval{font-size:.82rem;word-break:break-all;font-family:ui-monospace,Menlo,monospace;color:var(--ink-2)}
 .inv-share{display:grid;grid-template-columns:auto minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;background:linear-gradient(120deg,var(--surface),color-mix(in srgb,var(--champ-soft) 55%,var(--surface)))}
-.inv-share-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.inv-share-main{display:flex;flex-direction:column;gap:10px;min-width:0}.inv-share-main .seg{align-self:flex-start}
 .inv-figs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .inv-figs a{color:inherit;text-decoration-color:var(--champ);text-underline-offset:4px}
 .ready{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -635,6 +641,21 @@ button.rd-mark{width:28px;height:28px;margin-top:0;padding:0;background:none;col
 .day-prep .ready li{align-items:center}
 .day-prep .ready .btn{flex:none}
 @media (max-width:560px){.day-prep .ready li{flex-wrap:wrap;align-items:flex-start;row-gap:8px}.day-prep .ready .grow{flex:1 1 calc(100% - 44px)}.day-prep .ready li>.btn{margin-left:40px}}
+.cp{margin-top:16px}.cp .card-h{align-items:flex-start;gap:12px}.cp .card-h .s{display:block;font-size:.86rem;margin-top:2px}.cp .help+.toolbar{margin-top:10px}
+/* the couple's photos on the card: the same loose prints the guests see, three to a row on a phone */
+.cp-grid{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(138px,29%),1fr));gap:18px 14px}
+.cp-ph{position:relative;min-width:0}
+.cp-im{display:block;width:100%;padding:6px;border:0;border-radius:3px;background:#FFFEFC;box-shadow:0 10px 20px -15px rgba(57,37,42,.7),0 0 0 1px var(--line);cursor:pointer}.cp-im[disabled]{cursor:default}
+.cp-im img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;background:var(--surface-2)}
+.cp-ph.wait .cp-im{display:grid;place-items:center;aspect-ratio:4/5;cursor:default}.cp-ph.wait .spin{margin:0}
+.cp-n{position:absolute;left:12px;bottom:11px;min-width:22px;padding:0 6px;border-radius:99px;background:rgba(43,8,17,.62);color:#FFF8F4;font-size:.76rem;line-height:22px;text-align:center;font-variant-numeric:lining-nums tabular-nums;pointer-events:none}
+.cp-x{position:absolute;right:-7px;top:-7px;width:30px;height:30px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 4px 10px -5px rgba(57,37,42,.6)}.cp-x:hover{color:var(--bad);border-color:currentColor}.cp-x::after{content:'';position:absolute;inset:-7px}
+.cp-fx{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px 20px;margin-bottom:18px}.cp-fx .help{grid-column:1/-1;margin:0}
+.cp-big{display:grid;place-items:center;border-radius:var(--r,14px);background:var(--surface-2);padding:10px}
+.cp-tap{position:relative;display:block;padding:0;border:0;background:none;cursor:crosshair;touch-action:manipulation;line-height:0}.cp-tap img{display:block;max-width:100%;max-height:min(46vh,420px);border-radius:4px}
+.cp-dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid #FFF8F4;border-radius:50%;box-shadow:0 0 0 1.5px #7D2638,inset 0 0 0 1px rgba(125,38,56,.55);opacity:0;pointer-events:none;transition:left .18s,top .18s}.cp-tap.on .cp-dot{opacity:1}
+.cp-see{display:flex;flex-direction:column;gap:12px;align-items:center;width:116px}.cp-see .lbl{font-size:.8rem;line-height:1.45;color:var(--ink-2);text-align:center}
+.cp-pr{display:block;width:104px;padding:5px;background:#FFFEFC;border-radius:2px;box-shadow:0 10px 20px -14px rgba(57,37,42,.7),0 0 0 1px var(--line);rotate:-2.5deg}.cp-pr.sq{width:92px;rotate:3deg}.cp-pr img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.cp-pr.sq img{aspect-ratio:1}
 .inv-words{margin-top:16px}
 .inv-words .card-h{align-items:flex-start;gap:12px}
 .inv-words .card-h .s{display:block;font-size:.86rem;margin-top:2px}
@@ -657,21 +678,24 @@ button.rd-mark{width:28px;height:28px;margin-top:0;padding:0;background:none;col
 .sched{list-style:none;margin:0;padding:0 0 0 4px;position:relative}
 .sched::before{content:"";position:absolute;left:55px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--champ),var(--sage))}
 .sched li{display:flex;gap:22px;align-items:flex-start;padding:9px 0}
-.sched time{flex:none;width:40px;font-family:var(--f-display);color:var(--ink-2);font-variant-numeric:lining-nums tabular-nums;padding-top:1px;position:relative}
+.sched time{flex:none;width:40px;font-family:var(--f-num);color:var(--ink-2);font-variant-numeric:lining-nums tabular-nums;padding-top:1px;position:relative}
 .sched time::after{content:"";position:absolute;right:-15px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--surface);border:1.5px solid var(--champ)}
 .sched b{display:block;font-weight:500}
 .zlink{display:inline-flex;align-items:center;gap:4px;border:none;background:none;padding:2px 0;color:var(--sage-ink);font:inherit;font-size:.84rem;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--sage) 40%,transparent);text-underline-offset:3px}
 .zlink:hover{text-decoration-color:var(--sage)}
 .zlink .ic{width:14px;height:14px}
-.venue-name{font-family:var(--f-display);font-weight:400;font-size:1.6rem}
+.venue-name{font-family:var(--f-num);font-weight:400;font-size:1.6rem}
 .venue-name small{font-family:var(--f-body);font-size:.9rem;color:var(--ink-2);font-weight:400;margin-left:6px}
 .venue-card>.card-h,.inv-venue>.card-h{flex-wrap:wrap;gap:10px}
 .gcard{display:flex;flex-direction:column;gap:14px}
 .gcard .gc-who{margin:0;font-size:.9rem}
 .gcard .seg{align-self:flex-start}
 .gcard textarea{min-height:150px;line-height:1.6}
-.gc-linkbox summary{cursor:pointer;font-size:.88rem;color:var(--ink-2)}
-.gcard .linkval{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface-2)}
+/* a link the way the chat shows it: picture, title, a line, the address */
+.lkc{display:block;width:min(100%,340px);border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.lkc-p{display:block;aspect-ratio:1200/630;background:var(--velvet)}.lkc-p img{display:block;width:100%;height:100%;object-fit:cover}
+.lkc-t{display:grid;gap:3px;padding:11px 14px 13px;min-width:0}.lkc-t b{font-weight:600;line-height:1.45;min-height:1.45em}.lkc-d{font-size:.84rem;line-height:1.55;color:var(--ink-2)}
+.lkc-u{margin-top:2px;font-size:.8rem;line-height:1.5;color:var(--ink-3);overflow-wrap:anywhere}
 .gc-acts{display:flex;flex-wrap:wrap;gap:8px}
 .gc-acts .btn{flex:1 1 auto;justify-content:center}
 .card.wel-card{display:flex;flex-direction:row;gap:20px;align-items:center}.wel-card>img{width:min(300px,38%);height:auto;border-radius:14px;box-shadow:0 14px 26px -18px rgba(57,20,26,.55)}.wel-card h2{margin:0 0 6px}
@@ -714,15 +738,20 @@ button.rd-mark{width:28px;height:28px;margin-top:0;padding:0;background:none;col
 .mz-stage{position:relative;z-index:1;min-width:0;min-height:0;height:100%;display:grid;place-items:center}
 .mz-pic{position:absolute;inset:clamp(10px,1.6vw,26px);display:grid;place-items:center}
 .mz-pic canvas{display:block;border-radius:2px;outline:clamp(5px,.7vw,12px) solid #FFFDFA;box-shadow:0 0 0 clamp(6px,.85vw,14px) #C9A45C,0 0 0 clamp(7px,.95vw,16px) #9F7A38,0 34px 70px -24px rgba(57,20,26,.6)}
-.mz-n{margin:0;font:400 clamp(2.6rem,1.6rem + 3vw,5rem)/1 var(--f-display);font-variant-numeric:lining-nums;color:var(--sage)}
+.mz-n{margin:0;font:400 clamp(2.6rem,1.6rem + 3vw,5rem)/1 var(--f-num);font-variant-numeric:lining-nums;color:var(--sage)}
 .mz-l{margin:0;color:var(--ink-2);font-size:clamp(1rem,.85rem + .5vw,1.25rem)}
 .mz-bar{width:100%;height:8px;border-radius:8px;background:var(--line);overflow:hidden}.mz-bar i{display:block;height:100%;background:linear-gradient(90deg,#B98C42,#E3C68C);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.2s var(--ease,ease)}
 .wall.mz{padding:clamp(52px,5vw,72px) clamp(24px,3vw,56px) clamp(20px,2vw,34px)}.wall.mz::before,.wall.mz::after{display:block;opacity:.95}
 .wall.mz::before{top:auto;bottom:-22px;left:-22px;transform:scaleY(-1);width:clamp(150px,17vw,280px)}.wall.mz::after{width:clamp(150px,17vw,280px)}
-.mz .wall-qr{max-width:220px}
+.mz .wall-qr{max-width:min(220px,24vh)}.mz .wall-side{gap:clamp(6px,1.4vh,14px)}
+@media (min-width:761px) and (max-height:800px){.mz .wall-side{padding-block:16px;gap:5px}.mz .wall-qr{max-width:22vh;padding:9px;border-radius:14px}.mz-chibi img{aspect-ratio:5/2}.mz .wall-names{font-size:2.1rem;line-height:1.5}.mz .mz-n{font-size:2.9rem}.mz .wall-cta{font-size:1rem;line-height:1.5}}
 .mz-load{margin:0;color:var(--ink-2)}
 .mz-card{display:flex;gap:20px;align-items:center;flex-direction:row}.mz-card>img{width:min(240px,34%);height:auto;border-radius:14px;box-shadow:0 14px 26px -18px rgba(57,20,26,.55)}.mz-card h2{margin:0 0 6px}
 .mz-card .toolbar,.wel-card .toolbar{margin-top:12px}
+.wl-pic{flex:none;width:min(400px,46%);border-radius:14px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(199,164,106,.55),0 0 0 5px var(--surface),0 0 0 6px rgba(199,164,106,.55),0 18px 30px -20px rgba(57,20,26,.6)}.wl-pic img{width:100%;height:auto}
+.scr-for{margin:0 0 6px;font-weight:600;color:var(--sage-ink)}
+.mz-chibi{align-self:stretch;overflow:hidden;line-height:0;border-radius:18px}.mz-chibi img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 34%}
+.mz-card .toolbar+.help{margin:10px 0 0}
 /* the film camera */
 .film-top{display:grid;gap:18px 32px}@media (min-width:820px){.film-top{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}}
 .film-top h2{margin:0 0 6px}.film-top .toolbar{margin-top:14px}
@@ -738,61 +767,109 @@ button.rd-mark{width:28px;height:28px;margin-top:0;padding:0;background:none;col
 .mz-opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .mz-opts input:checked+img{outline:3px solid var(--sage);outline-offset:2px}.mz-opts input:focus-visible+img{outline:3px solid var(--champ);outline-offset:2px}
 .mz-rain{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}.mz-rain img{position:absolute;top:-8vh;left:0}
-@media (max-width:640px){.card.mz-card{flex-direction:column;align-items:stretch}.mz-card>img{width:100%}}
-@media (max-width:760px){.mz-stage{height:calc((100vw - 48px)*1.36)}.mz .wall-side{gap:10px}}
+@media (max-width:640px){.card.mz-card{flex-direction:column;align-items:stretch}.mz-card>img{width:100%}.wl-pic{width:auto;margin:6px 6px 0}}
+@media (max-width:760px){.mz-stage{height:calc((100vw - 48px)*1.36)}.mz .wall-side{gap:10px;flex-flow:column}}
 body.wall-on .tabbar,body.wall-on .fab,body.wall-on .topbar,body.wall-on .side{display:none!important}
 .wall{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,380px);gap:clamp(20px,3vw,48px);padding:clamp(24px,4vw,64px);background:radial-gradient(120% 90% at 0% 0%,#F6E3DF 0%,#FAF1EE 55%) ,#FAF1EE;color:var(--ink);overflow:hidden}
 .wall::before,.wall::after{content:"";position:absolute;width:clamp(200px,24.5vw,378px);aspect-ratio:1;background:url("rsvp/img/deco/roses-red-tl.webp") no-repeat 0 0/contain;opacity:.95;pointer-events:none}
 .wall::before{top:-18px;left:-18px}.wall::after{bottom:-18px;right:-18px;background:url("rsvp/img/deco/roses-red-br.webp") no-repeat 100% 100%/contain}
 .wall-tools{position:absolute;top:14px;right:14px;display:flex;gap:8px;z-index:2;opacity:.25;transition:opacity .3s}.wall-tools:hover,.wall-tools:focus-within{opacity:1}
 .wall-feat{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
-.wf{margin:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2vw,28px);animation:wfIn .9s ease both}
+.wf{margin:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2vw,28px);animation:wfIn .9s cubic-bezier(.22,.8,.3,1) both}.wf.bye{animation:wfOut .6s cubic-bezier(.5,0,.8,.4) both}
 .wf.has-ph{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}
 .wf-ph{height:min(72vh,100%);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(57,37,42,.55);background:var(--blush)}
 .wf-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .wf-ph.demo{background:linear-gradient(135deg,#E9D9D0,#F4E1DC 60%,#C7A46A)}.wf-ph.demo.d1{background:linear-gradient(135deg,#A8B5A0,#F4E1DC)}.wf-ph.demo.d2{background:linear-gradient(135deg,#A34D5B,#FAF1EE)}
 .wf-txt{min-width:0}
-.wf-msg{margin:0;font-family:var(--f-display);font-size:clamp(1.8rem,1rem + 2.6vw,3.6rem);line-height:1.5;color:#3b2e2b;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
-.wf.mid .wf-msg{font-size:clamp(1.5rem,.9rem + 2vw,2.8rem)}.wf.long .wf-msg{font-size:clamp(1.25rem,.8rem + 1.5vw,2.2rem);-webkit-line-clamp:9}
+.wf-msg{margin:0;font-family:var(--f-display);font-size:clamp(1.8rem,1rem + 2.6vw,3.6rem);line-height:1.5;color:#3b2e2b}
+.wf.mid .wf-msg{font-size:clamp(1.5rem,.9rem + 2vw,2.8rem)}.wf.long .wf-msg{font-size:clamp(1.25rem,.8rem + 1.5vw,2.2rem)}
 .wf.has-ph .wf-msg{font-size:clamp(1.3rem,.8rem + 1.6vw,2.4rem)}
 .wf.has-ph.long{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-.wf.has-ph.long .wf-msg{font-size:clamp(1.1rem,.7rem + 1.05vw,1.85rem);line-height:1.6;-webkit-line-clamp:12}
-.wf.xlong .wf-msg{font-size:clamp(1rem,.65rem + .9vw,1.6rem);-webkit-line-clamp:16}
-.wf.has-ph.xlong .wf-msg{font-size:clamp(.95rem,.6rem + .8vw,1.45rem);-webkit-line-clamp:16}
+.wf.has-ph.long .wf-msg{font-size:clamp(1.1rem,.7rem + 1.05vw,1.85rem);line-height:1.6}
+.wf.xlong .wf-msg{font-size:clamp(1rem,.65rem + .9vw,1.6rem)}
+.wf.has-ph.xlong .wf-msg{font-size:clamp(.95rem,.6rem + .8vw,1.45rem)}
 .wf-msg::before{content:"“";display:block;font-size:2.2em;line-height:.6;color:var(--rose,#c98f91);margin-bottom:.15em}
 .wf-by{margin-top:clamp(14px,2vw,24px);font-family:var(--f-script);font-size:clamp(1.8rem,1rem + 2vw,3rem);line-height:1.6;color:var(--sage,#9e6266)}
 .wf-by span{display:block;font-family:var(--f-body);font-size:clamp(.9rem,.7rem + .5vw,1.15rem);color:var(--ink-3);line-height:1.5}
 .wf-empty{text-align:center;align-items:center}
 .wall-side{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
 .wall-names{margin:0;font-family:var(--f-script);font-size:clamp(2rem,1.2rem + 2vw,3.4rem);line-height:1.6;color:var(--sage,#9e6266)}.wall-names span{color:var(--champ,#c7a46a)}
-.wall-qr{width:100%;max-width:300px;aspect-ratio:1;background:#fff;border-radius:22px;padding:14px;box-shadow:0 20px 40px -24px rgba(91,73,68,.5)}.wall-qr svg{width:100%;height:100%;display:block}
+.wall-qr{width:100%;max-width:300px;aspect-ratio:1;background:#fff;border-radius:22px;padding:14px;box-shadow:0 20px 40px -24px rgba(91,73,68,.5)}.wall-qr svg{width:100%;height:auto;aspect-ratio:1;display:block}
 .wall-cta{margin:0;font-size:clamp(1rem,.8rem + .6vw,1.35rem);line-height:1.6;color:var(--ink)}
 .wall-count{margin:0;color:var(--ink-3);font-size:.95rem}
 /* the couple's chibi wedding art fills the wall; every wish and photo sits on its own opaque card so nothing is read through the art */
-.wall-bg{position:absolute;inset:0;z-index:0;display:block;pointer-events:none}
-.wall-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
-.wall-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,241,238,.08),rgba(250,241,238,.18))}
+/* the picture stands whole at the left, clear of the card with the QR, so nobody's face is ever behind it; a tiny soft copy carries its colours to the edges */
+.wall-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.wall-bg img{position:absolute;top:0;left:0;height:100%;width:min(100%,151.2vh);object-fit:cover;object-position:50% 30%}
+.wall-bg .wb-soft+.wb-soft{left:min(100%,151vh);width:320vh;object-fit:fill;transform:scaleX(-1)}
+.wb-pic{-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+/* words alone sit low, like a caption: the three of them look out over the card */
+.wall-feat:has(.wf:not(.has-ph)){align-items:flex-end}
+@media (max-aspect-ratio:3/2){.wall:not(.mz) .wall-side{align-self:end}}
+/* his face ends 130vh from the picture's left edge: on a 16:10 screen the picture moves left until the QR card is past it, on a 4:3 one the card stays below his chin */
+@media (min-aspect-ratio:3/2){.wall:not(.mz) .wall-bg{left:min(0px,calc(71vw - 130vh))}}
+@media (min-width:761px) and (min-aspect-ratio:1001/1000) and (max-aspect-ratio:3/2){.wall:not(.mz) .wall-side{gap:10px}.wall:not(.mz) .wall-side .wall-qr{max-width:23vh}.wall:not(.mz) .wall-count{display:none}}
 .wall::before,.wall::after{display:none}
 .wall-feat:has(.wf-empty){align-items:flex-end}
 .wf:not(.wf-empty){height:auto;max-height:100%}
 .wf-txt{position:relative;padding:clamp(22px,3vw,52px) clamp(24px,3.4vw,60px);border-radius:32px;background:#FFFCFA;border:1px solid rgba(199,164,106,.35);box-shadow:0 34px 70px -40px rgba(57,37,42,.6)}
 .wf:not(.has-ph){max-width:1080px;margin-inline:auto}
+.wf:not(.has-ph) .wf-msg::before{position:absolute;top:clamp(12px,1.5vw,26px);left:clamp(18px,2.4vw,42px);margin:0;font-size:2em;line-height:1}.wf:not(.has-ph) .wf-txt{padding-left:clamp(58px,6vw,112px)}
+.wf:not(.has-ph) .wf-txt{padding-block:clamp(20px,2.2vw,38px) clamp(12px,1.3vw,24px)}
+/* a short wish breaks into lines of about the same length, so no single word is left on the last one; thai-lines.js keeps its phrases whole */
+.wf-msg{text-wrap:balance;overflow-wrap:break-word}.wf.long .wf-msg{text-wrap:pretty}
+.wf:not(.has-ph) .wf-by{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5em;margin-top:clamp(4px,.5vw,10px)}
 .wf.has-ph .wf-ph{justify-self:center;height:auto;max-width:100%;padding:clamp(10px,1vw,16px);border-radius:10px;background:#fff;rotate:-1.6deg;box-shadow:0 34px 70px -34px rgba(57,37,42,.65);overflow:visible}
 .wf.has-ph .wf-ph img{width:auto;height:auto;max-width:100%;max-height:min(66vh,820px);object-fit:contain;border-radius:4px}
-.wf.has-ph .wf-ph.demo{width:min(40vw,560px);aspect-ratio:4/5}
+.wf.has-ph .wf-ph.demo{width:min(40vw,420px);max-height:min(62vh,760px);aspect-ratio:4/5;background:linear-gradient(135deg,#E9D9D0,#F4E1DC 55%,#C7A46A) content-box,#fff}
+.wf.has-ph .wf-ph.demo.d1{background:linear-gradient(135deg,#A8B5A0,#F4E1DC) content-box,#fff}.wf.has-ph .wf-ph.demo.d2{background:linear-gradient(135deg,#A34D5B,#F0D9D4) content-box,#fff}
 .wf.no-msg{grid-template-columns:1fr;justify-items:center;gap:clamp(14px,1.6vw,22px)}
 .wf.no-msg .wf-ph img{max-height:min(60vh,740px)}
 .wf.no-msg .wf-txt{padding:12px 34px 14px;border-radius:999px;text-align:center}
 .wf.no-msg .wf-by{margin:0}
 .wf-empty{height:auto;width:auto;margin:0 auto clamp(4px,2vh,24px);padding:clamp(18px,2.4vw,34px) clamp(28px,4vw,64px);border-radius:32px;background:#FFFCFA;border:1px solid rgba(199,164,106,.35);box-shadow:0 34px 70px -40px rgba(57,37,42,.6)}
-.wf-empty .wf-msg{font-size:clamp(1.6rem,1rem + 1.8vw,2.8rem)}.wf-empty .wf-msg::before{display:none}.wf-empty .wf-by{margin-top:6px}
+.wf-empty .wf-msg{font-size:clamp(1.6rem,1rem + 1.8vw,2.8rem)}.wf-empty .wf-msg::before{display:none}.wf-empty .wf-by{margin-top:10px;font:400 clamp(1.15rem,.8rem + 1vw,1.7rem)/1.6 var(--f-body);color:#6E5852}
 .wall-side{align-self:center;padding:clamp(20px,2.4vw,34px) clamp(16px,2vw,28px);border-radius:32px;background:#FFFCFA;border:1px solid rgba(199,164,106,.35);box-shadow:0 34px 70px -40px rgba(57,37,42,.6)}
 .wall-tools .btn{background:#FFFCFA}
 .wall.is-demo .wall-tools{opacity:1}
 .wall-demo{position:absolute;top:14px;left:14px;z-index:2;margin:0;padding:8px 16px;border-radius:999px;background:#FFFCFA;border:1px solid rgba(199,164,106,.5);color:var(--gold-ink,#8A6A35);font-size:.9rem;box-shadow:0 10px 24px -16px rgba(57,37,42,.5)}
 @keyframes wfIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.wf{animation:none}}
+@keyframes wfOut{to{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.wf{animation:none}.wf.bye{animation:none;visibility:hidden}}
 @media (max-width:760px){.wall{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;overflow:auto;padding-top:64px}.wall-bg{position:fixed}.wall-feat{min-height:auto}.wf:not(.wf-empty){max-height:none}.wall-feat:has(.wf-empty){min-height:52vh}.wf.has-ph{grid-template-columns:1fr}.wf.has-ph .wf-ph img{max-height:36vh}.wf.has-ph .wf-ph.demo{width:70vw}.wall-demo{top:62px;right:14px;text-align:center}.wall.is-demo{padding-top:104px}.wall-side{flex-direction:row;flex-wrap:wrap}.wall-qr{max-width:120px;padding:8px}}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+ .wall:not(.mz){grid-template-columns:minmax(0,1fr);grid-template-rows:none;align-content:start;justify-items:stretch;gap:0;padding:0 18px calc(92px + env(safe-area-inset-bottom));overflow:auto}
+ .wall:not(.mz) .wall-bg{position:relative;inset:auto;margin:0 -18px;overflow:visible}
+ .wall:not(.mz) .wb-soft{display:none}
+ .wf:not(.has-ph) .wf-txt{padding:34px 24px 20px 52px}
+ .wf.has-ph.long{grid-template-columns:minmax(0,1fr)}.wf.has-ph.long .wf-ph img{max-height:25vh}
+ .wall:not(.mz) .wb-pic{position:static;display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+ .wall:not(.mz) .wall-demo{position:static;justify-self:center;margin:0 0 14px}
+ .wall:not(.mz) .wall-feat{min-height:auto;margin-top:-10px}.wall:not(.mz) .wall-demo~.wall-feat{margin-top:0}
+ .wall:not(.mz) .wf-empty{width:100%}
+ .wall:not(.mz) .wall-side{align-self:start;margin-top:18px}
+ .wall:not(.mz) .wall-tools{position:fixed;top:auto;right:0;bottom:0;left:0;justify-content:center;flex-wrap:wrap;padding:22px 12px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(250,241,238,0),#FAF1EE 46%);opacity:1}}
+/* a wish with a photo needs the middle of a big screen: the moving picture then steps out from behind it and stands whole beside the photo, and only its
+   soft colours stay on the ground. A longer wish gets the whole right side, with the picture under the photo; long words alone stand beside the picture (.apart) */
+.wf-chibi{display:none}.wb-pic{transition:opacity .8s ease}.wf.lat .wf-msg{font-family:var(--f-num);font-variant-numeric:lining-nums;line-height:1.4}
+@media (min-width:761px) and (min-aspect-ratio:1001/1000){
+ .wall:has(.wf.has-ph:not(.bye),.wf.apart:not(.bye)) .wb-pic{opacity:0}
+ .wf.has-ph{grid-template:"ph ch" auto "ph tx" auto/minmax(0,1fr) minmax(0,1fr);align-content:center;gap:clamp(12px,1.5vw,24px) clamp(20px,2.2vw,36px)}
+ .wf.has-ph .wf-ph{grid-area:ph}
+ .wf-chibi{display:block;grid-area:ch;align-self:end;justify-self:stretch;overflow:hidden;border-radius:clamp(20px,2vw,32px);border:1px solid rgba(199,164,106,.35);box-shadow:0 34px 70px -40px rgba(57,37,42,.6)}
+ .wf-chibi img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+ .wf.has-ph .wf-txt{grid-area:tx;align-self:start}
+ .wf.has-ph:not(.no-msg) .wf-txt{padding:clamp(18px,1.9vw,34px) clamp(20px,2.4vw,44px) clamp(10px,1.1vw,20px) clamp(48px,4.4vw,84px)}
+ .wf.has-ph .wf-msg::before{position:absolute;top:clamp(12px,1.3vw,24px);left:clamp(16px,1.7vw,32px);margin:0;font-size:2em;line-height:1}
+ .wf.has-ph:not(.no-msg) .wf-by{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5em;margin-top:clamp(4px,.5vw,10px)}
+ .wf.no-msg{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.wf.no-msg .wf-ph img{max-height:min(68vh,860px)}
+ .wf.has-ph.mid,.wf.has-ph.long{grid-template:"ph tx" auto "ch tx" auto/minmax(0,.8fr) minmax(0,1.2fr)}
+ .wf.has-ph.mid .wf-ph,.wf.has-ph.long .wf-ph{align-self:end}.wf.has-ph.mid .wf-ph img,.wf.has-ph.long .wf-ph img{max-height:min(44vh,560px)}
+ .wall-feat:has(.wf.apart){align-items:center}
+ .wf.apart{display:grid;grid-template:"ch tx" auto/minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,2.2vw,36px);max-width:none}.wf.apart .wf-msg{font-size:clamp(1.3rem,.8rem + 1.6vw,2.4rem)}
+ .wf.apart.long .wf-msg{font-size:clamp(1.1rem,.7rem + 1.05vw,1.85rem);line-height:1.6}.wf.apart.xlong .wf-msg{font-size:clamp(.95rem,.6rem + .8vw,1.45rem)}
+ .wf.has-ph.mid .wf-chibi,.wf.has-ph.long .wf-chibi{align-self:start}.wf.apart .wf-chibi{align-self:center}.wf.apart .wf-txt{grid-area:tx}.wf.has-ph.mid .wf-txt,.wf.has-ph.long .wf-txt{align-self:center}}
+@media (prefers-reduced-motion:reduce){.wb-pic{transition:none}}
 /* live quiz big screen (#live): always the light invitation palette, also in dark mode, so it reads on a projector */
 body.live-on .tabbar,body.live-on .fab,body.live-on .topbar,body.live-on .side,body.live-on #netpill{display:none!important}
 .live{--ink:#39252A;--ink-2:#5B4944;--ink-3:#8A716B;--surface:#FFFCFA;--surface-2:#F4E1DC;--line:#E4D3C5;--sage:#7D2638;--sage-ink:#5B1725;--sage-soft:#F6E4E2;color-scheme:light;position:fixed;inset:0;z-index:60;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);background:radial-gradient(110% 80% at 0% 0%,#F6E2DE 0%,rgba(250,241,238,0) 60%),radial-gradient(90% 70% at 100% 100%,#F3E6D3 0%,rgba(250,241,238,0) 55%),#FAF3EF;color:#39252A;font-family:var(--f-body);overflow:auto}
@@ -810,21 +887,21 @@ body.live-on .tabbar,body.live-on .fab,body.live-on .topbar,body.live-on .side,b
 .lv-lobby{width:100%;max-width:1400px;display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,64px);align-items:center}
 .lv-join{text-align:center;background:#FFFCFA;border:1px solid rgba(199,164,106,.4);border-radius:32px;padding:clamp(18px,2.4vw,36px);box-shadow:0 30px 60px -40px rgba(57,37,42,.55)}
 .lv-qr{width:min(100%,46vh,420px);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:18px;padding:10px;display:grid;place-items:center}.lv-qr svg{width:100%;height:100%;display:block}
-.lv-count{margin:0 0 18px;font-size:clamp(1.1rem,.9rem + 1vw,2rem);color:#5B4944}.lv-count b{font-family:var(--f-display);font-size:clamp(3rem,2rem + 4vw,6.5rem);color:#7D2638;line-height:1;margin-right:12px;font-variant-numeric:lining-nums tabular-nums}
+.lv-count{margin:0 0 18px;font-size:clamp(1.1rem,.9rem + 1vw,2rem);color:#5B4944}.lv-count b{font-family:var(--f-num);font-size:clamp(3rem,2rem + 4vw,6.5rem);color:#7D2638;line-height:1;margin-right:12px;font-variant-numeric:lining-nums tabular-nums}
 .lv-names{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;max-height:46vh;overflow:hidden;align-content:flex-start}
 .lv-names li{padding:8px 18px;border-radius:999px;background:#FFFCFA;border:1px solid #E4D3C5;font-size:clamp(1rem,.85rem + .5vw,1.5rem);color:#39252A}
 .lv-names li.new{animation:lvPop .5s cubic-bezier(.2,1.4,.4,1) both}.lv-names li.more,.lv-names .lv-none{color:#8A716B;background:none;border-style:dashed}
 .lv-q,.lv-rv{width:100%;max-width:1500px}
 .lv-qhead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(10px,2vh,24px)}
-.lv-qn,.lv-ans{font-size:clamp(.95rem,min(1.6vw,3vh),2.2rem);color:#6E5852}.lv-ans{display:flex;align-items:baseline;gap:.35em}.lv-ans b{color:#7D2638;font-family:var(--f-display);font-weight:600;font-size:clamp(1.8rem,min(4vw,7vh),5.4rem);line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.lv-qn,.lv-ans{font-size:clamp(.95rem,min(1.6vw,3vh),2.2rem);color:#6E5852}.lv-ans{display:flex;align-items:baseline;gap:.35em}.lv-ans b{color:#7D2638;font-family:var(--f-num);font-weight:600;font-size:clamp(1.8rem,min(4vw,7vh),5.4rem);line-height:1;font-variant-numeric:lining-nums tabular-nums}
 .lv-clock{position:relative;flex:none;width:clamp(72px,15vh,190px);aspect-ratio:1;--p:1}.lv-clock svg{width:100%;height:100%;transform:rotate(-90deg)}
 .lv-clock circle{fill:none;stroke-width:9}.lv-clock .tr{stroke:#EBDDD3}.lv-clock .ar{stroke:#7D2638;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p) * 100);transition:stroke-dashoffset .2s linear}
-.lv-clock.low .ar{stroke:#A34D5B}.lv-clock b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:clamp(1.6rem,1rem + 2vh,3rem);color:#39252A;font-variant-numeric:lining-nums tabular-nums}
+.lv-clock.low .ar{stroke:#A34D5B}.lv-clock b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-num);font-size:clamp(1.6rem,1rem + 2vh,3rem);color:#39252A;font-variant-numeric:lining-nums tabular-nums}
 .lv-qt{margin:0 0 clamp(16px,3vh,36px);text-align:center;font-family:var(--f-display);font-weight:600;font-size:clamp(1.6rem,min(4.4vw,7.2vh),6rem);line-height:1.4;color:#39252A;text-wrap:balance;overflow-wrap:anywhere}
 .lv-ch{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
 .lv-ch li{position:relative;overflow:hidden;display:flex;align-items:center;gap:clamp(12px,1.4vw,22px);min-height:clamp(72px,17vh,260px);padding:clamp(12px,1.4vw,22px) clamp(16px,2vw,30px);border-radius:22px;background:var(--c);color:#fff;font-size:clamp(1.15rem,min(2.6vw,4.8vh),3.6rem);line-height:1.4;box-shadow:0 18px 36px -24px rgba(57,37,42,.6);animation:lvIn .45s cubic-bezier(.2,.8,.2,1) both}
 .lv-ch li:nth-child(2){animation-delay:.06s}.lv-ch li:nth-child(3){animation-delay:.12s}.lv-ch li:nth-child(4){animation-delay:.18s}
-.lv-ch .k{flex:none;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.55);font-family:var(--f-display);font-size:.85em;position:relative;z-index:1}
+.lv-ch .k{flex:none;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.55);font-family:var(--f-num);font-size:.85em;position:relative;z-index:1}
 .lv-ch .t{flex:1;min-width:0;overflow-wrap:anywhere;position:relative;z-index:1}
 .lv-rv{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,24vw,380px);gap:clamp(18px,2.4vw,40px);align-items:start}
 .lv-ch li.no{background:#FFFCFA;color:#5B4944;box-shadow:inset 0 0 0 2px #EBDDD3}.lv-ch li.no .k{background:var(--c);border-color:transparent;color:#fff}
@@ -844,7 +921,7 @@ body.live-on .tabbar,body.live-on .fab,body.live-on .topbar,body.live-on .side,b
 .lv-pod li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;animation:lvRise .8s cubic-bezier(.2,.8,.2,1) both}.lv-pod .p1{animation-delay:.6s;z-index:1}.lv-pod .p2{animation-delay:.3s}
 .lv-pod .nm{font-family:var(--f-display);font-size:clamp(1.2rem,.9rem + 1.4vw,2.4rem);color:#39252A;max-width:100%;overflow-wrap:anywhere;line-height:1.35}.lv-pod .pt{color:#8A716B;font-size:clamp(.9rem,.8rem + .4vw,1.2rem)}
 /* the winners' steps in wine velvet with gilded edges, like the scoreboard of the self-paced game */
-.lv-pod .blk{position:relative;width:100%;margin-top:14px;padding-top:8px;display:grid;place-items:center;font-family:var(--f-display);font-weight:500;font-size:clamp(2.2rem,8vh,5rem);line-height:1;color:#EBD3A0;font-variant-numeric:lining-nums;background:url(rsvp/img/env/grain.webp) 0 0/64px,url(rsvp/img/env/grain.webp) 31px 17px/92px,linear-gradient(180deg,#7E253B,#571529 52%,#36091A);background-blend-mode:soft-light,soft-light,normal;box-shadow:inset 0 14px 14px -10px rgba(20,2,7,.55)}
+.lv-pod .blk{position:relative;width:100%;margin-top:14px;padding-top:8px;display:grid;place-items:center;font-family:var(--f-num);font-weight:500;font-size:clamp(2.2rem,8vh,5rem);line-height:1;color:#EBD3A0;font-variant-numeric:lining-nums;background:url(rsvp/img/env/grain.webp) 0 0/64px,url(rsvp/img/env/grain.webp) 31px 17px/92px,linear-gradient(180deg,#7E253B,#571529 52%,#36091A);background-blend-mode:soft-light,soft-light,normal;box-shadow:inset 0 14px 14px -10px rgba(20,2,7,.55)}
 .lv-pod .blk::before{content:"";position:absolute;top:-9px;left:-7px;right:-7px;height:12px;border-radius:3px;background:linear-gradient(180deg,#F3E3BF,#CFAC70 45%,#94702F);box-shadow:0 6px 9px -2px rgba(20,2,7,.5)}
 .lv-pod .blk::after{content:"";position:absolute;inset:16px 12px 0;border:1px solid rgba(227,198,140,.5);border-bottom:0;border-radius:44px 44px 0 0}
 /* on a wide screen places four to ten stand beside the steps, so nothing is cut off on a low projector */
@@ -881,7 +958,7 @@ td.c-card .btn.sent{color:var(--ok)}
 .zone-use .zlink{font-weight:500;align-self:flex-start}
 .home-inv{gap:12px}
 .home-inv-h{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit}
-.home-inv-h b{display:block;font-family:var(--f-display);font-weight:500;font-size:1.15rem}
+.home-inv-h b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.15rem}
 .home-inv-h .s{display:block;font-size:.88rem}
 .home-inv-ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--champ-soft);color:var(--champ)}
 .home-inv-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -930,7 +1007,7 @@ p.wish-wall{justify-content:flex-start;gap:6px}
 .lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .lb li{display:flex;gap:10px;align-items:center;padding:7px 8px 7px 6px;border-radius:10px}
 .lb li.top{background:var(--champ-soft)}
-.lb-n{flex:none;width:26px;text-align:center;font-family:var(--f-display);color:var(--ink-2)}
+.lb-n{flex:none;width:26px;text-align:center;font-family:var(--f-num);color:var(--ink-2)}
 .lb li.top .lb-n{color:var(--champ);font-weight:600}
 .lb-s{font-weight:500}
 .lb-t{width:44px;text-align:right;font-size:.82rem}
@@ -950,14 +1027,14 @@ p.wish-wall{justify-content:flex-start;gap:6px}
 .mc::before{content:'';position:absolute;inset:3cqw;border:1px solid rgba(199,164,106,.5);border-radius:1cqw}
 .mc>*{position:relative}.mc .mc-a,.mc .mc-b{position:absolute;height:auto}.mc-a{left:-1.5cqw;top:-1cqw;width:34.5cqw}.mc-b{right:-2cqw;bottom:-1cqw;width:36cqw}
 .mc-seal{width:21cqw;height:auto;filter:drop-shadow(0 1.2cqw 1.6cqw rgba(91,23,37,.28))}
-.mc-inv{margin-top:6cqw;font:italic 400 5.1cqw/1.4 var(--f-display);color:#6E5852}.mc-n{font:400 14.5cqw/1.25 var(--f-script);white-space:nowrap}.mc-n i{font:italic 400 .36em/1 var(--f-display);color:#8A6A35;position:relative;top:-.18em}
-.mc-div{width:64cqw;height:auto;margin:4cqw 0 5cqw}.mc-wd{font:400 3.3cqw/1.6 var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:#7D2638}.mc-d{font:500 6.7cqw/1.35 var(--f-display);font-variant-numeric:lining-nums}
-.mc-s{margin-top:1cqw;font:400 3.8cqw/1.5 var(--f-body);color:#6E5852}.mc-m{margin-top:5cqw;font:400 4.3cqw/1.7 var(--f-body);color:#6E5852;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mc-inv{margin-top:6cqw;font:italic 400 5.4cqw/1.4 var(--f-num);color:#6E5852}.mc-n{font:400 14.5cqw/1.25 var(--f-script);white-space:nowrap}.mc-n i{font:italic 400 .36em/1 var(--f-num);color:#8A6A35;position:relative;top:-.18em}
+.mc-div{width:64cqw;height:auto;margin:4cqw 0 5cqw}.mc-wd{font:400 3.3cqw/1.6 "Lato","Sarabun",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#7D2638}.mc-d{font:500 7cqw/1.35 var(--f-num);font-variant-numeric:lining-nums}
+.mc-s{margin-top:1cqw;font:400 3.8cqw/1.5 var(--f-body);color:#6E5852}.mc-m{margin-top:4.6cqw;font:400 5cqw/1.5 var(--f-num);color:#6E5852;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .peek{position:relative}.peek iframe{position:absolute;inset:0;opacity:0;transition:opacity .5s}.peek.on iframe{opacity:1}
 .phone-frame{width:min(100%,380px);height:min(70vh,680px);margin:0 auto;border-radius:28px;overflow:hidden;border:6px solid var(--ink);background:var(--bg)}
 .phone-frame iframe{width:100%;height:100%;border:0;display:block}
 @media (max-width:760px){
-  .inv-share{grid-template-columns:auto minmax(0,1fr)}.inv-share .mini{width:132px}.inv-share .inv-figs{grid-column:1/-1}
+  .inv-share{grid-template-columns:auto minmax(0,1fr)}.inv-share .mini{width:132px}.inv-share .inv-figs{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr)}.inv-share .inv-share-main{grid-column:1/-1}.inv-share .lkc{width:100%}
   .home-inv-row{grid-template-columns:1fr}
   .ready code{display:none}
   .game-hero h2{font-size:1.4rem}
@@ -981,10 +1058,10 @@ b,strong,th{font-weight:600}
 html{accent-color:var(--sage);scrollbar-color:color-mix(in srgb,var(--rose) 35%,var(--line)) transparent}
 input,textarea{caret-color:var(--sage)}
 ::selection{background:color-mix(in srgb,var(--rose) 24%,var(--surface));color:var(--ink)}
-h1,h2,h3{font-weight:500}
+h1,h2,h3{font-weight:400}p{text-wrap:pretty}
 .help,.legend,.sc-date,.fig .lbl,.s{font-size:13px}
-.ph h1{font-weight:500;font-size:clamp(1.65rem,1.05rem + 1.7vw,2rem);letter-spacing:-.005em}
-.card-h h2,.card>h2{font-weight:500;font-size:clamp(1.2rem,.95rem + .8vw,1.5rem)}
+.ph h1{font-weight:300;font-size:clamp(1.7rem,1.1rem + 1.7vw,2.125rem);line-height:1.4}
+.card-h h2,.card>h2{font-weight:400;font-size:clamp(1.2rem,.95rem + .8vw,1.5rem);line-height:1.4}
 .card-h h2::before,.card>h2::before{background:var(--champ)}
 .btn{font-size:15px;font-weight:400;border-radius:999px}
 .btn.sm{font-size:13px}
@@ -1008,8 +1085,8 @@ html .bcard select:not([multiple]){background-position:right 7px center;backgrou
 .tabbar a[aria-current="page"]::before{background:var(--sage)}
 .datebox::before{background:var(--rose)}
 .countdown .big{color:var(--sage-ink)}
-.brand b{font-family:var(--f-display);letter-spacing:.2em;font-weight:500}
-.brand small{font-family:var(--f-display);font-style:italic}
+.brand b{font-family:var(--f-num);letter-spacing:.2em;font-weight:500}
+.brand small{font-family:var(--f-num);font-style:italic}
 .side-couple{background:linear-gradient(180deg,var(--wash),transparent);position:relative;overflow:hidden}
 .sc-seal{width:58px;height:auto;margin-bottom:2px;filter:drop-shadow(0 5px 8px rgba(91,23,37,.25))}
 .sc-names{font-family:var(--f-script);font-size:1.75rem;line-height:1.5;color:var(--ink)}
@@ -1019,13 +1096,13 @@ html .bcard select:not([multiple]){background-position:right 7px center;backgrou
 .invite::after{content:"";position:absolute;top:-10px;right:-10px;width:167px;height:153px;background:url("rsvp/img/deco/roses-red-tl-s.webp") no-repeat 0 0/contain;transform:scaleX(-1);pointer-events:none;z-index:2}
 .couple{font-weight:400;gap:0 .25em}
 .couple span{font-family:var(--f-script);font-weight:400;font-size:clamp(2.9rem,1.9rem + 3vw,3.375rem);line-height:1.55;color:var(--ink)}
-.couple i{font-family:var(--f-display);font-style:italic;color:var(--champ);font-size:.62em}
+.couple i{font-family:var(--f-num);font-style:italic;color:var(--champ);font-size:.62em}
 .inv-quote{font-family:var(--f-display);font-style:italic;font-weight:400;color:var(--ink-2)}
 .arch{background:var(--velvet);color:#FFF8F4;border:1px solid rgba(199,164,106,.6);box-shadow:inset 0 0 0 5px rgba(60,10,22,.2),0 22px 40px -26px rgba(74,17,32,.85)}
 .arch::before{border-color:rgba(214,186,130,.7)}
 .arch::after{content:"";position:absolute;inset:0;background:url("rsvp/img/env/grain.webp") 0 0/96px;opacity:.4;mix-blend-mode:overlay;pointer-events:none;z-index:-1}
 .arch .sprigs{display:none}
-.arch-num{font-family:var(--f-display);font-weight:400;color:#FFF8F4;text-shadow:0 2px 18px rgba(30,4,10,.35)}
+.arch-num{font-family:var(--f-num);font-weight:400;color:#FFF8F4;text-shadow:0 2px 18px rgba(30,4,10,.35)}
 .arch-lbl{color:#F1D9D4;opacity:1}
 .arch-date{border-top-color:rgba(199,164,106,.5);color:#E3C68C;opacity:1}
 .arch-set{color:#FFF8F4}
@@ -1059,7 +1136,7 @@ body.gate main{min-height:calc(100svh - 32px);padding:max(86px,calc(50svh - 364p
 .login-card::after{right:-62px;bottom:-88px;width:158px;aspect-ratio:1;background:url("rsvp/img/deco/roses-red-br-s.webp") no-repeat 100% 100%/contain}
 .gate-seal{position:absolute;z-index:2;top:-48px;left:50%;margin-left:-52px;width:104px;height:auto;filter:drop-shadow(0 9px 10px rgba(40,4,14,.45))}
 .login-head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.login-head b{font:500 1.05rem/1.2 var(--f-display);letter-spacing:.24em;margin-right:-.24em;color:var(--sage-ink)}
+.login-head b{font:500 1.05rem/1.2 var(--f-num);letter-spacing:.24em;margin-right:-.24em;color:var(--sage-ink)}
 .login-orn{width:128px;height:auto}
 .login-head h1{margin-top:4px;font-size:1.65rem;line-height:1.45;text-wrap:balance}
 .login-head p{color:var(--ink-2)}.login-head p span,.gate-more p span{display:inline-block}
@@ -1117,7 +1194,7 @@ body.gate main{min-height:calc(100svh - 32px);padding:max(86px,calc(50svh - 364p
 .sched::before{background:linear-gradient(var(--rose),var(--champ))}
 .sched time::after{border-color:var(--rose)}
 /* home hero: names, the invitation's gold divider, then the date (no kicker above the names) */
-.inv-date{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:-8px;font-family:var(--f-display);font-size:1.14rem;font-weight:500;color:var(--ink-2)}
+.inv-date{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:-8px;font-family:var(--f-display);font-size:1.14rem;font-weight:400;color:var(--ink-2)}
 .inv-date .orn{width:min(190px,72%);height:auto;margin-left:-4px}
 .inv-date span{text-wrap:balance}
 .gh-state{margin:6px 0 8px}
@@ -1127,12 +1204,12 @@ body.gate main{min-height:calc(100svh - 32px);padding:max(86px,calc(50svh - 364p
 .calbox{border:1px solid rgba(199,164,106,.55);border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--lift)}
 .cal-h{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 12px 15px;background:var(--velvet);color:#FFF8F4;text-align:center;border-bottom:2px solid #C7A46A}
 .cal-h::before{content:"";position:absolute;inset:0;z-index:-1;background:url("rsvp/img/env/grain.webp") 0 0/220px;opacity:.3;mix-blend-mode:soft-light}
-.cal-h h2{margin:0;font:500 clamp(1.5rem,1.3rem + .8vw,1.875rem)/1.4 var(--f-display);color:#FFF8F4;font-variant-numeric:lining-nums}.cal-h h2 span{color:#E3C68C}
+.cal-h h2{margin:0;font:400 clamp(1.5rem,1.3rem + .8vw,1.875rem)/1.4 var(--f-display);color:#FFF8F4;font-variant-numeric:lining-nums}.cal-h h2 span{color:#E3C68C}
 .cal-h p{margin:0;font-size:13px;color:#F1D9D4;font-variant-numeric:lining-nums}
 .cal-h .icon-btn{color:#FFF8F4;background:rgba(255,248,244,.1);border-color:rgba(227,198,140,.4)}
 .calbox .cal{border:0;border-radius:0}
 .cal .dow{font-size:13px;color:var(--ink-2);padding:8px 0}
-.cal .day .n{font-size:14px;color:var(--ink-3)}.cal .day.has .n{font:600 17px/1.3 var(--f-display);font-variant-numeric:lining-nums;color:var(--sage)}
+.cal .day .n{font-size:14px;color:var(--ink-3)}.cal .day.has .n{font:600 17px/1.3 var(--f-num);font-variant-numeric:lining-nums;color:var(--sage)}
 .cal .day.today .n{font:600 14px/1.6 var(--f-body);font-variant-numeric:lining-nums tabular-nums;color:var(--on-accent,#fff);background:var(--sage)}
 .cal .day.wed{position:relative;background:radial-gradient(90% 80% at 50% 40%,var(--rose-soft),var(--surface));box-shadow:inset 0 0 0 2px #C7A46A}
 .wseal{align-self:center;width:46px;height:auto;margin:-10px 0 -2px;filter:drop-shadow(0 3px 4px rgba(91,23,37,.35))}
@@ -1146,8 +1223,8 @@ body.gate main{min-height:calc(100svh - 32px);padding:max(86px,calc(50svh - 364p
 .dh-exit:hover{color:#FFF8F4}
 .dh-names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .28em;margin:0;font-weight:400;line-height:1.5}
 .dh-names span{font-family:var(--f-script);font-size:clamp(2.6rem,2rem + 2.4vw,3.4rem);color:#FFF8F4}
-.dh-names i{font-family:var(--f-display);font-style:italic;color:#E3C68C;font-size:1.7rem}
-.dh-date{font-family:var(--f-display);font-size:1.15rem;font-weight:500;color:#F1D9D4}
+.dh-names i{font-family:var(--f-num);font-style:italic;color:#E3C68C;font-size:1.7rem}
+.dh-date{font-family:var(--f-display);font-size:1.15rem;font-weight:400;color:#F1D9D4;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .9em}.dh-date span{white-space:nowrap}.dh-date span+span{color:#E3C68C}
 .day-hero .day-tools{margin-top:14px}
 .day-hero .btn.ghost{background:rgba(255,248,244,.08);color:#FFF8F4;border-color:rgba(227,198,140,.55)}
 .day-hero .btn.ghost:hover{background:rgba(255,248,244,.16);border-color:#E3C68C}
@@ -1187,7 +1264,7 @@ body.gate main{min-height:calc(100svh - 32px);padding:max(86px,calc(50svh - 364p
 .st-l::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sd);flex:none}
 [data-side="All"] .st-l::before{background:conic-gradient(var(--sage) 0 33%,var(--leaf) 0 66%,var(--champ) 0)}
 .st[aria-pressed="true"] .st-l{color:var(--sd-ink)}
-.st-n{font-family:var(--f-display);font-size:1.55rem;line-height:1.25;font-variant-numeric:lining-nums tabular-nums}
+.st-n{font-family:var(--f-num);font-size:1.55rem;line-height:1.25;font-variant-numeric:lining-nums tabular-nums}
 .st-n small{font-family:var(--f-body);font-size:.78rem;color:var(--ink-3)}
 .st-s{font-size:.76rem;color:var(--ink-3);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar.sidesplit{position:relative;height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin:8px 2px 0}
@@ -1221,7 +1298,7 @@ table.rt.gl tr.grp:first-child td{padding-top:6px}
 
 /* ================= agree to many at once (#pool) ================= */
 .pool-ask{flex-direction:row;align-items:center;gap:12px 18px;flex-wrap:wrap;background:linear-gradient(120deg,var(--surface),var(--rose-soft))}
-.pool-ask .grow{flex:1 1 240px;min-width:0}.pool-ask b{font-family:var(--f-display);font-size:1.2rem;font-weight:500}.pool-ask p{margin:2px 0 0}
+.pool-ask .grow{flex:1 1 240px;min-width:0}.pool-ask b{font-family:var(--f-display);font-size:1.2rem;font-weight:400}.pool-ask p{margin:2px 0 0}
 .psel{padding:0}.psel label{display:flex;align-items:center;gap:14px;flex:1;min-width:0;min-height:56px;padding:8px 10px;margin:0 -10px;border-radius:12px;cursor:pointer;transition:background .18s}
 .psel label:has(input:checked){background:var(--sage-soft)}
 .psel label:has(input:focus-visible){outline:2px solid var(--sage);outline-offset:-2px}
@@ -1232,7 +1309,7 @@ table.rt.gl tr.grp:first-child td{padding-top:6px}
 .psel input:checked+.tick .ic{clip-path:inset(0)}
 .psel .t{display:block}.psel .s{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:var(--ink-2)}
 .selbar{position:sticky;bottom:16px;z-index:15;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:12px 14px 12px 20px;border-radius:22px;background:var(--surface);border:1px solid color-mix(in srgb,var(--champ) 55%,var(--line));box-shadow:0 18px 40px -18px rgba(91,23,37,.45)}
-.selbar .n{flex:1 1 auto;margin:0}.selbar .n b{font-family:var(--f-display);font-size:1.45rem;font-weight:500;color:var(--sage-ink)}
+.selbar .n{flex:1 1 auto;margin:0}.selbar .n b{font-family:var(--f-num);font-size:1.45rem;font-weight:500;color:var(--sage-ink)}
 main.enter .selbar,.selbar.in{animation:rise .3s cubic-bezier(.16,1,.3,1) both}
 @media (max-width:880px){.selbar{bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:12px 14px}.selbar .n{flex:1 1 50%}.selbar .btn.primary{flex:1 1 60%;justify-content:center}}
 
@@ -1359,7 +1436,7 @@ body:has(.selbar) #toasts{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .stb .s.on{fill:var(--sd);stroke:color-mix(in srgb,var(--sd) 72%,var(--ink))}
 .stb .s.wait{fill:var(--surface);stroke:color-mix(in srgb,var(--sd) 82%,var(--ink));stroke-width:2}
 .stb>.n,.stb>.c{position:relative;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.stb .n{font-family:var(--f-display);font-weight:500;font-size:clamp(18px,calc(var(--u)*.3),34px);line-height:1.1;font-variant-numeric:lining-nums}
+.stb .n{font-family:var(--f-num);font-weight:500;font-size:clamp(18px,calc(var(--u)*.3),34px);line-height:1.1;font-variant-numeric:lining-nums}
 .stb .n[data-l="l"]{font-size:clamp(13px,calc(var(--u)*.19),22px);line-height:1.5}
 .stb .n[data-l="xl"]{font-size:clamp(11px,calc(var(--u)*.15),17px);line-height:1.5}
 .stb .c{font-size:clamp(11.5px,calc(var(--u)*.145),15px);line-height:1.25;color:var(--ink-2);font-variant-numeric:lining-nums tabular-nums}
@@ -1435,6 +1512,7 @@ body:has(.stray) #toasts{top:calc(12px + env(safe-area-inset-top,0px));bottom:au
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="rsvp/config.js"></script>
+<script src="thai-lines.js" data-only defer></script>
 </head>
 <body class="solo">
 <div id="app">
@@ -1656,7 +1734,7 @@ function undoNote(col,id){if(!UNDO)return;if(col==='settings')Object.keys(id).fo
 function undoLater(f){if(UNDO)UNDO.later.push(f);else f()}
 function undoable(fn){if(UNDO)return fn();const data={};COLS.forEach(c=>{data[c]=new Map();(S.data[c]||new Map()).forEach((v,k)=>data[c].set(k,clone(v)))});const u=UNDO={keys:new Set(),setKeys:new Set(),later:[],toast:null,data,set:clone(S.settings)};let r;try{r=fn()}finally{UNDO=null}if(u.keys.size||u.setKeys.size)offerUndo(u);else u.later.forEach(f=>f());return r}
 function offerUndo(u){if(undoOpen)undoOpen();const el=u.toast&&u.toast.isConnected?u.toast:toast('ลบแล้ว');el.classList.add('undo');const b=document.createElement('button');b.type='button';b.textContent='เลิกทำ';el.appendChild(b);let done=false;const fin=run=>{if(done)return;done=true;clearTimeout(el._t);toastBye(el);if(undoOpen===fin)undoOpen=null;if(run===true)undoRun(u);else u.later.forEach(f=>{try{f()}catch(e){}})};clearTimeout(el._t);el._t=setTimeout(fin,8000);b.onclick=()=>fin(true);undoOpen=fin}
-function undoRun(u){let wd=false;u.keys.forEach(key=>{const i=key.indexOf('/'),col=key.slice(0,i),id=key.slice(i+1),b=u.data[col]&&u.data[col].get(id);if(col==='wday')wd=true;if(b)Store.put(col,clone(b));else if(S.data[col]&&S.data[col].has(id))Store.del(col,id)});if(u.setKeys.size){const p={};u.setKeys.forEach(k=>{p[k]=Object.prototype.hasOwnProperty.call(u.set,k)?u.set[k]:null});Store.settings(p)}if(wd)invCachePut();toast('เอากลับมาแล้ว')}
+function undoRun(u){let wd=false;u.keys.forEach(key=>{const i=key.indexOf('/'),col=key.slice(0,i),id=key.slice(i+1),b=u.data[col]&&u.data[col].get(id);if(col==='wday')wd=true;if(b)Store.put(col,clone(b));else if(S.data[col]&&S.data[col].has(id))Store.del(col,id)});if(u.setKeys.size){const p={};u.setKeys.forEach(k=>{p[k]=Object.prototype.hasOwnProperty.call(u.set,k)?u.set[k]:null});Store.settings(p)}if(wd||u.setKeys.has('invite'))invCachePut();toast('เอากลับมาแล้ว')}
 document.addEventListener('keydown',e=>{if(!undoOpen||e.code!=='KeyZ'||!(e.ctrlKey||e.metaKey)||e.shiftKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();undoOpen(true)});
 function logAct(text,ref){if(!S.canWrite)return;const o={id:uid(),at:new Date().toISOString(),by:S.me||'',text,ref:ref||''};Store.put('activity',o);const acts=arr('activity');if(acts.length>300){acts.sort((a,b)=>(a.at||'').localeCompare(b.at||'')).slice(0,acts.length-300).forEach(a=>Store.del('activity',a.id))}}
 
@@ -1740,7 +1818,7 @@ function renderChrome(){const r=navKey(route());const on=(S.mode==='live'||S.mod
  $('#sidefoot').innerHTML=(ready?`<div class="who-chip"><span class="dot ${S.me}"></span><span>คุณคือ <b>${esc(nameOf(S.me))}</b></span></div>`:'')+modeP;
  $('#fab').hidden=!ready||['day','options','help','checkin','game','seating'].includes(route())||INVITE_ROUTES.includes(route())||!!PSEL;{const sc=$('#sidecouple');if(sc){const wd=S.settings&&S.settings.weddingDate;const dd=isISO(wd)?dayDiff(todayISO(),wd):null;sc.innerHTML=ready?`<a class="side-couple" href="#home"><img class="sc-seal" src="rsvp/img/deco/seal-wm.webp" alt="" width="58" height="59"><span class="sc-names">${esc(nameOf('A'))} &amp; ${esc(nameOf('B'))}</span><span class="sc-date">${isISO(wd)?fmtD(wd):''}${dd!==null&&dd>0?` · อีก ${dd} วัน`:''}</span></a>`:''}}$('#topwho').innerHTML=ready?`<span class="chip"><span class="dot ${S.me}"></span>${esc(nameOf(S.me))}</span><a class="icon-btn top-gear" href="#help" aria-label="คู่มือใช้งาน" ${route()==='help'?'aria-current="page"':''}>${icon('help')}</a><a class="icon-btn top-gear" href="#options" aria-label="ตั้งค่า" ${route()==='options'?'aria-current="page"':''}>${icon('options')}</a>`:''}
 function render(){if(DRAG&&DRAG.on)return;const main=$('#main');const snap=motionSnap(main);seatSnap();if(main.classList.contains('enter'))main.style.setProperty('--el',Math.min(0,enterAt-performance.now()).toFixed(0)+'ms');if(route()==='live'&&LV.poll&&document.getElementById('live')&&(S.mode==='live'||S.mode==='demo')){renderChrome();return}if(route()==='mosaic'&&MZ.on&&document.getElementById('mosaic')){renderChrome();mosaicSync();return}const ae=document.activeElement;const fid=ae&&ae.id&&main.contains(ae)?ae.id:null;let sel=null;try{if(ae&&'selectionStart' in ae&&ae.selectionStart!=null)sel=[ae.selectionStart,ae.selectionEnd]}catch(e){}
- const bye=leaving?pageBye(main):null;renderChrome();main.innerHTML=view();if(bye){bye.classList.toggle('sub',!!main.querySelector('.subnav'));document.body.appendChild(bye);setTimeout(()=>bye.remove(),260)}mountVenue();if(route()==='game')mountGameQR();if(route()==='film')mountFilmQR();if(route()==='wall'&&(S.mode==='live'||S.mode==='demo'))mountWall();else if(WALL.timer||document.body.classList.contains('wall-on'))stopWall();if(route()==='live'&&(S.mode==='live'||S.mode==='demo'))mountLive();else if(LV.poll||document.body.classList.contains('live-on'))stopLive();if(route()==='mosaic'&&(S.mode==='live'||S.mode==='demo'))mountMosaic();else if(MZ.on)stopMosaic();
+ const bye=leaving?pageBye(main):null;renderChrome();main.innerHTML=view();if(bye){bye.classList.toggle('sub',!!main.querySelector('.subnav'));document.body.appendChild(bye);setTimeout(()=>bye.remove(),260)}mountVenue();if(route()==='game')mountGameQR();if(route()==='film')mountFilmQR();if(route()==='invite')mountLinkCards();if(route()==='wall'&&(S.mode==='live'||S.mode==='demo'))mountWall();else if(WALL.timer||document.body.classList.contains('wall-on'))stopWall();if(route()==='live'&&(S.mode==='live'||S.mode==='demo'))mountLive();else if(LV.poll||document.body.classList.contains('live-on'))stopLive();if(route()==='mosaic'&&(S.mode==='live'||S.mode==='demo'))mountMosaic();else if(MZ.on)stopMosaic();
  if(fid){const el=document.getElementById(fid);if(el){el.focus({preventScroll:true});try{if(sel)el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
  pselSync();seatMount(main);motionPlay(main,snap);checkMilestones();fabSoon(700)}
 function view(){if(S.mode==='loading')return vLoading();if(S.mode==='login')return vLogin();if(S.mode==='error')return vError();if(S.mode==='choose'||!S.settings)return vSetup();resolveMe();if(!S.me)return vWho();const r=route();const banner=topBanner();const map={home:vHome,tasks:vTasks,budget:vBudget,guests:vGuests,ideas:vIdeas,vendors:vVendors,us:vUs,calendar:vCalendar,options:vOptions,day:vDay,gifts:vGifts,invite:vInvite,wishes:vWishes,game:vGame,seating:vSeating,gsum:vGSum,checkin:vCheckin,pool:vPool,wall:vWall,live:vLive,mosaic:vMosaic,film:vFilm,help:vHelp};return banner+map[r]()}
@@ -2131,7 +2209,7 @@ function evLine(i){return `<button class="trow-main" data-act="${i.act}" data-id
 /* ================= DAY MODE ================= */
 function vDay(){const s=S.settings,t=todayISO();const w=arr('wday');const by=k=>w.filter(x=>x.type===k);const sched=by('schedule').sort((a,b)=>(a.time||'').localeCompare(b.time||''));const bring=by('bring');const contacts=by('contact');const places=by('place');const vend=arr('vendors').filter(v=>['booked','completed'].includes(v.status));const pays=payItems().filter(o=>isISO(o.p.due)&&o.p.due>=addDays(s.weddingDate||t,-7)&&o.p.due<=addDays(s.weddingDate||t,1)||(!o.p.paid&&o.p.kind==='final'));const days=isISO(s.weddingDate)?dayDiff(t,s.weddingDate):null;
  const sec=(title,type,inner,ic)=>`<section class="card"><div class="card-h"><h2 style="display:flex;gap:8px;align-items:center">${icon(ic)} ${title}</h2>${type?`<button class="btn sm ghost" data-act="newWday" data-id="${type}">${icon('plus','sm')} เพิ่ม</button>`:''}</div>${inner}</section>`;
- return `<section class="day-hero"><a class="dh-exit" href="#home">← ออกจากโหมดวันงาน</a><h1 class="dh-names"><span>${esc(s.nameA)}</span><i>&amp;</i><span>${esc(s.nameB)}</span></h1><p class="dh-date">${esc(longThai(s.weddingDate))}${days!==null&&days>0?` · อีก ${days} วัน`:days===0?' · วันนี้':''}</p><div class="day-tools"><button type="button" class="btn sm ghost" data-act="printRun">${icon('print','sm')} พิมพ์ตารางงาน</button><button type="button" class="btn sm ghost" data-act="printReg">${icon('print','sm')} พิมพ์รายชื่อลงทะเบียน</button><a class="btn sm ghost" href="#wall">${icon('tv','sm')} จอคำอวยพร</a><a class="btn sm ghost" href="#mosaic">${icon('image','sm')} จอโมเสก</a></div></section>
+ return `<section class="day-hero"><a class="dh-exit" href="#home">← ออกจากโหมดวันงาน</a><h1 class="dh-names"><span>${esc(s.nameA)}</span><i>&amp;</i><span>${esc(s.nameB)}</span></h1><p class="dh-date"><span>${esc(longThai(s.weddingDate))}</span>${days!==null&&days>0?` <span>อีก ${days} วัน</span>`:days===0?' <span>วันนี้</span>':''}</p><div class="day-tools"><button type="button" class="btn sm ghost" data-act="printRun">${icon('print','sm')} พิมพ์ตารางงาน</button><button type="button" class="btn sm ghost" data-act="printReg">${icon('print','sm')} พิมพ์รายชื่อลงทะเบียน</button><a class="btn sm ghost" href="#wall">${icon('tv','sm')} จอคำอวยพร</a><a class="btn sm ghost" href="#mosaic">${icon('image','sm')} จอโมเสก</a></div></section>
  ${sec('กำหนดการวันงาน','schedule',sched.length?`<ul class="sched">${sched.map(x=>`<li><span class="time">${esc(x.time||'—')}</span><div><p class="big-text"><b style="font-weight:500">${esc(x.title)}</b>${x.onCard?' <span class="chip sage">บนการ์ด</span>':''}</p><p class="muted">${esc([x.owner&&('ดูแลโดย '+x.owner),x.location].filter(Boolean).join(' · '))}</p>${x.note?`<p class="help">${esc(x.note)}</p>`:''}</div><button class="icon-btn sm" data-act="editWday" data-id="${x.id}" aria-label="แก้ไข ${esc(x.title)}">${icon('note','sm')}</button></li>`).join('')}</ul>`:'<p class="muted">ใส่ลำดับพิธีตามเวลา เช่น 07:09 พิธีสงฆ์ 18:30 งานเลี้ยง</p>','calendar').replace(/<\/section>$/,`<p class="help">${sched.some(x=>x.onCard)?'รายการที่มีป้าย “บนการ์ด” คือกำหนดการที่แขกเห็นในการ์ดเชิญ แก้ที่นี่แล้วการ์ดเปลี่ยนตาม':'ติ๊ก “แสดงบนการ์ดเชิญ” ในรายการที่อยากให้แขกเห็น ระหว่างนี้การ์ดยังใช้กำหนดการตั้งต้นจากไฟล์ config'}</p></section>`)}
  ${days===null||days>=0?dayPrepHtml():''}${teamLinkHtml()}${deskLinkHtml()}
  ${checkinHtml()}
@@ -2236,18 +2314,40 @@ function simHtml(b){const u=S.ui;if(u.simOpen!=='1')return '';const r=simulate()
  ${changed.length||r.extra?`<div class="table-wrap"><table><thead><tr><th>หมวดที่เปลี่ยน</th><th class="r">ตอนนี้</th><th class="r">ถ้าเป็นแบบนี้</th><th class="r">ต่าง</th></tr></thead><tbody>${changed.map(c=>{const a=b.byCat[c[0]].proj,z=r.cats[c[0]];return `<tr><td>${esc(c[1])}${r.swap&&r.swap.k===c[0]?` <span class="muted">(${esc(r.swap.name)})</span>`:''}</td><td class="r num">${fmtB(a)}</td><td class="r num">${fmtB(z)}</td><td class="r num">${sgn(round2(z-a))}</td></tr>`}).join('')}${r.extra?`<tr><td>รายการใหม่</td><td class="r num">—</td><td class="r num">${fmtB(r.extra)}</td><td class="r num">${sgn(r.extra)}</td></tr>`:''}</tbody></table></div>`:''}
  <p class="help">ค่าอาหาร การเปลี่ยนผู้ให้บริการ และการปรับหมวด จะไม่ทำให้ยอดต่ำกว่าเงินที่จ่ายไปแล้ว</p></section>`}
 
+/* ---- the links guests get ----
+   Short: moth-mon/?<code> with a Thai preview in the chat, moth-mon/en/?<code> with an English one. The code is the guest's own key, or
+   settings.linkCode for the card anyone may open. Those two small pages pass straight on to rsvp/?i=<code>, which asks the database
+   (invite_open) for the rest. The app hands out short links only once that function has answered with this couple's own card (shortCheck),
+   and the long ?k= links until then; long links keep working for good. */
+const SHORT={known:store('ourday-short'),busy:false},DEMO_CODE='m8t4k2wz';
+const isShort=()=>S.mode==='demo'||S.mode==='live'&&!!(S.settings&&S.settings.linkCode)&&SHORT.known===S.settings.linkCode;
+const cardPage=lang=>siteUrl('moth-mon/'+(lang==='en'?'en/':''));
+function cardLink(lang){if(S.mode==='demo')return cardPage(lang)+'?'+DEMO_CODE;const l=rsvpLink();return !l?'':isShort()?cardPage(lang)+'?'+S.settings.linkCode:l+'&lang='+lang}
+async function shortCheck(){if(S.mode!=='live'||!SB||!S.settings||SHORT.busy)return;SHORT.busy=true;const ask=c=>SB.rpc('invite_open',{p_code:c});
+ try{let c=S.settings.linkCode;
+  if(!c){const r=await ask('-');if(r.error||!r.data||!S.canWrite)return;c=gkey(8);if(!Store.settings({linkCode:c}))return}
+  for(const ms of [900,3000,9000,0]){const r=await ask(c);if(r.error)return;const ok=!!(r.data&&r.data.ok&&S.wsMeta&&r.data.k===S.wsMeta.token);
+   if(ok){if(SHORT.known!==c){SHORT.known=c;store('ourday-short',c);schedule()}return}if(!ms){SHORT.known=null;try{localStorage.removeItem('ourday-short')}catch(e){}schedule();return}await new Promise(f=>setTimeout(f,ms))}
+ }catch(e){}finally{SHORT.busy=false}}
+/* a link the way the chat shows it. The words and the picture are read from the small page itself, so this is what a guest sees */
+const LKM={};
+async function linkMeta(l){if(LKM[l])return LKM[l];const r=await fetch(cardPage(l));if(!r.ok)throw new Error('link page');const d=new DOMParser().parseFromString(await r.text(),'text/html'),m=p=>(d.querySelector(`meta[property="og:${p}"]`)||{}).content||'';
+ return LKM[l]={t:m('title'),d:m('description'),i:siteUrl(m('image').replace(/^https?:\/\/[^/]+\/Wedding-Plan\//,''))}}
+function linkCard(lang,link,id){const l=isShort()?lang:'en',m=LKM[l];return `<div class="lkc" data-lkc="${l}" lang="${l}"><span class="lkc-p">${m?`<img src="${esc(m.i)}" alt="">`:''}</span><span class="lkc-t"><b>${m?esc(m.t):''}</b><span class="lkc-d">${m?esc(m.d):''}</span><span class="lkc-u"${id?` id="${id}"`:''}>${esc(link.replace(/^https?:\/\//,''))}</span></span></div>`}
+function mountLinkCards(root){(root||document).querySelectorAll('[data-lkc]').forEach(el=>{const l=el.dataset.lkc;if(el.querySelector('img'))return;linkMeta(l).then(m=>{if(!el.isConnected||el.querySelector('img'))return;el.querySelector('.lkc-p').innerHTML=`<img src="${esc(m.i)}" alt="">`;el.querySelector('b').textContent=m.t;el.querySelector('.lkc-d').textContent=m.d}).catch(()=>{})})}
 function rsvpLink(){const C=window.OURDAY_CONFIG||{};const base=C.rsvpUrl||new URL('rsvp/',location.href.split('#')[0]).href;return S.wsMeta&&S.wsMeta.token?base+'?k='+S.wsMeta.token:''}
 /* personal card links: rsvp link + &to=<name the guest is greeted by> + &lang= */
 function cardBase(){const l=rsvpLink();if(l)return l;const C=window.OURDAY_CONFIG||{};return S.mode==='demo'?(C.rsvpUrl||new URL('rsvp/',location.href.split('#')[0]).href):''}
 function cardLang(x){return x&&(x.lang==='th'||x.lang==='en')?x.lang:(RC().lang==='th'?'th':'en')}
-function gkey(){const a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a,x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('')}
-// live links carry the guest's private key (?g=…) so the card knows who they are; the name then comes from the guest list, which keeps the link short
-function guestCardLink(x,to,lang){const b=cardBase();if(!b)return '';const u=new URL(b);const g=(x&&S.data.guests.get(x.id))||x||{};const t=String(to??(g.callName||g.name)??'').trim().slice(0,40);if(t&&!(g.key&&S.mode==='live'))u.searchParams.set('to',t);if(g.key)u.searchParams.set('g',g.key);u.searchParams.set('lang',lang||cardLang(g));return u.toString()}
-const HONOR=/^(คุณ|พี่|น้อง|ป้า|ลุง|น้า|อา|ปู่|ย่า|ตา|ยาย|พ่อ|แม่|ครู|อาจารย์|ดร\.|หมอ|ท่าน)/;
+function gkey(n=12){const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('')}
+// a guest's link carries their own private key, so the card knows who they are; the name comes from the guest list
+function guestCardLink(x,to,lang){const b=cardBase();if(!b)return '';const u=new URL(b);const g=(x&&S.data.guests.get(x.id))||x||{};if(isShort()&&/^[a-z0-9]{8,40}$/.test(g.key||''))return cardPage(lang||cardLang(g))+'?'+g.key;const t=String(to??(g.callName||g.name)??'').trim().slice(0,40);if(t&&!(g.key&&S.mode==='live'))u.searchParams.set('to',t);if(g.key)u.searchParams.set('g',g.key);u.searchParams.set('lang',lang||cardLang(g));return u.toString()}
+const HONOR=/^(คุณ|พี่|น้อง|ป้า|ลุง|น้า|อา|ปู่|ย่า|ตา|ยาย|พ่อ|แม่|ครู|อาจารย์|ดร\.|หมอ|ท่าน)|^(mr|mrs|ms|miss|mx|dr|prof|khun|k\.|aunt|aunty|auntie|uncle|grandma|grandpa|granny|mom|mum|dad|father|mother)\b/i;
+const thHonor=n=>HONOR.test(n)?n:/^[A-Za-z]/.test(n)?'คุณ '+n:'คุณ'+n;   // same rule as thName() in rsvp/
 function cardMsg(to,lang,link,kind='invite',g={}){const R=RC(),en=lang==='en',E=R.en||{};const nm=k=>{const v=en?(E['name'+k]||''):(R['name'+k]||'');return v&&!/^(Your |ชื่อ)/.test(v)?v:nameOf(k)};
  const d=S.settings&&S.settings.weddingDate;const ds=isISO(d)?new Date(d+'T12:00:00').toLocaleDateString(en?'en-GB':'th-TH',{day:'numeric',month:'long',year:'numeric'}):'';
  const by=isISO(R.rsvpBy)?new Date(R.rsvpBy+'T12:00:00').toLocaleDateString(en?'en-GB':'th-TH',{day:'numeric',month:'long'}):'';
- const th=to?(HONOR.test(to)?to:'คุณ'+to):'แขกคนสำคัญของเรา';const album=String((S.settings&&S.settings.albumUrl)||'').trim();
+ const th=to?thHonor(to):'แขกคนสำคัญของเรา';const album=String((S.settings&&S.settings.albumUrl)||'').trim();
  if(kind==='remind')return en?`Hi ${to||'there'},\nA gentle reminder from ${nm('A')} & ${nm('B')}: we’d love to know if you can join us${ds?' on '+ds:''}.${by?` Could you let us know by ${by}?`:''}\nIt takes less than a minute:\n${link}`
   :`ถึง ${th}\n${nm('A')} และ ${nm('B')} ขอทักมาเตือนเบาๆ ว่าอยากรู้ว่าจะมาร่วมงาน${ds?'วันที่ '+ds:''}ได้ไหม${by?` รบกวนตอบภายใน ${by}`:''}\nกดตอบได้ที่ลิงก์นี้ ใช้เวลาไม่ถึงนาที\n${link}`;
  if(kind==='thanks'){const came=!!g.checkedIn||g.rsvp==='yes';return en?`Dear ${to||'friend'},\n${came?'Thank you so much for celebrating with us. Having you there made our day complete.':'Thank you for your warm wishes. We felt your love on our day.'}${album?`\nOur photos from the day are here:\n${album}`:''}\nWith love, ${nm('A')} & ${nm('B')}`
@@ -2256,7 +2356,7 @@ function cardMsg(to,lang,link,kind='invite',g={}){const R=RC(),en=lang==='en',E=
   :`ถึง ${th}\n${nm('A')} และ ${nm('B')} ขอเรียนเชิญมาร่วมงานมงคลสมรสของเรา${ds?' วันที่ '+ds:''}\nเปิดการ์ดและตอบรับได้ที่ลิงก์นี้เลย\n${link}`}
 const GC_KIND={invite:['การ์ดเชิญ','sentAt','ส่งการ์ดแล้ว','ยังไม่ได้ส่งการ์ดให้แขกคนนี้','ส่งการ์ดเชิญให้'],remind:['เตือนให้ตอบ','remindedAt','ส่งข้อความเตือนแล้ว','ยังไม่ได้ส่งข้อความเตือน','ส่งข้อความเตือนให้'],thanks:['ขอบคุณหลังงาน','thankedAt','ส่งคำขอบคุณแล้ว','ยังไม่ได้ส่งคำขอบคุณ','ส่งคำขอบคุณถึง']};
 function guestCardModal(id,kind0){let x=S.data.guests.get(id);if(!x)return;if(!cardBase()){toast('ยังไม่มีลิงก์การ์ด ลองรีเฟรชหน้าอีกครั้ง','bad');return}
- if(!x.key&&S.canWrite){const n=clone(x);n.key=gkey();if(Store.put('guests',n))x=S.data.guests.get(id)||n}
+ if(!x.key&&S.canWrite){const n=clone(x);n.key=gkey(10);if(Store.put('guests',n))x=S.data.guests.get(id)||n}
  let lang=cardLang(x),kind=kind0||guestKindDefault(x),dirty=false;
  const q0=guestList().map(g=>g.id);const nextId=q0[q0.indexOf(id)+1]||null;
  const body=`<div class="gcard"><p class="muted gc-who">${esc(x.name)}${x.phone?' · '+esc(x.phone):''}${x.rsvp&&x.rsvp!=='pending'?' · '+esc(RSVP[x.rsvp]):''}${x.openedAt?` · เปิดการ์ดแล้ว${num(x.opens)>1?' '+Math.floor(num(x.opens))+' ครั้ง':''} ล่าสุด ${esc(bkkDay(x.lastOpenAt||x.openedAt))}`:x.sentAt&&x.key?' · ยังไม่เปิดการ์ด':''}</p>
@@ -2267,7 +2367,7 @@ function guestCardModal(id,kind0){let x=S.data.guests.get(id);if(!x)return;if(!c
  <div class="gc-acts"><a class="btn line" id="gc_line" target="_blank" rel="noopener">${icon('send','sm')} ส่งทาง LINE</a><button type="button" class="btn ghost" id="gc_share" hidden>แชร์</button><button type="button" class="btn ghost" id="gc_copy">${icon('copy','sm')} คัดลอกข้อความ</button><button type="button" class="btn ghost" id="gc_img">${icon('image','sm')} รูปการ์ดพร้อมชื่อ</button><button type="button" class="btn ghost" id="gc_vid">${icon('play','sm')} คลิปเชิญมีชื่อ</button><a class="btn ghost" id="gc_open" target="_blank" rel="noopener">${icon('ext','sm')} ดูการ์ด</a></div>
  <div id="gc_clip" hidden></div>
  <div class="field"><label for="gc_msg">ข้อความที่จะส่ง</label><textarea id="gc_msg" rows="6" maxlength="1200"></textarea><p class="help">แก้ข้อความได้ตามใจ ลิงก์ในข้อความเป็นของแขกคนนี้โดยเฉพาะ แขกเปิดแล้วจะเห็นชื่อตัวเองและคำตอบที่เคยส่ง และรายชื่อแขกจะขึ้นว่า “เปิดการ์ดแล้ว” (กด “ดูการ์ด” จากที่นี่ไม่นับ)</p></div>
- <details class="gc-linkbox"><summary>ดูลิงก์การ์ดของแขกคนนี้</summary><p class="linkval" id="gc_link"></p></details>
+ <div class="field" id="gc_lk_f"><span class="lbl">ลิงก์ที่แขกเห็นในแชต</span><div id="gc_lk"></div></div>
  <p class="help gc-sent" id="gc_sent" aria-live="polite"></p></div>`;
  const foot=`<div class="foot-left"><button type="button" class="btn ghost sm" id="gc_mark"></button></div><div class="foot-right">${nextId?`<button type="button" class="btn ghost" id="gc_next">คนถัดไป ›</button>`:''}<button type="button" class="btn ghost" data-close>ปิด</button></div>`;
  openModal({title:'ส่งการ์ดและข้อความ',body,foot,onMount(m){const root=m.parentNode,q=s=>root.querySelector(s);const to=q('#gc_to'),msg=q('#gc_msg');
@@ -2275,7 +2375,8 @@ function guestCardModal(id,kind0){let x=S.data.guests.get(id);if(!x)return;if(!c
   const cur=()=>({t:to.value.trim().slice(0,40),link:guestCardLink(g(),to.value,lang)});
   const draw=()=>{const {t,link}=cur();m.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));m.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));q('#gc_album_f').hidden=kind!=='thanks';
    if(!dirty)msg.value=cardMsg(t,lang,link,kind,g());
-   q('#gc_link').textContent=(()=>{try{return decodeURI(link)}catch(e){return link}})();q('#gc_open').href=link+(link.includes('?')?'&':'?')+'pv=1';q('#gc_line').href='https://line.me/R/share?text='+encodeURIComponent(msg.value);
+   const lk=q('#gc_lk'),lf=q('#gc_lk_f');lf.hidden=kind==='thanks';if(lk.dataset.k!==lang+link){lk.dataset.k=lang+link;lk.innerHTML=linkCard(lang,link,'gc_link');mountLinkCards(lk)}
+   q('#gc_open').href=S.mode==='demo'?siteUrl('rsvp/')+'?'+new URLSearchParams({to:t,lang,pv:'1'}):link+(link.includes('?')?'&':'?')+'pv=1';q('#gc_line').href='https://line.me/R/share?text='+encodeURIComponent(msg.value);
    const K=GC_KIND[kind],at=g()[K[1]];q('#gc_sent').textContent=at?K[2]+'เมื่อ '+fmtD(at.slice(0,10)):K[3];q('#gc_mark').textContent=at?'ทำเครื่องหมายว่ายังไม่ได้ส่ง':'ทำเครื่องหมายว่าส่งแล้ว'};
   const save=sent=>{const o=S.data.guests.get(id);if(!o)return;const n=clone(o);const {t}=cur();const K=GC_KIND[kind];n.callName=t&&t!==n.name?t:'';n.lang=lang;if(sent===true)n[K[1]]=new Date().toISOString();else if(sent===false)delete n[K[1]];if(Store.put('guests',n)&&sent===true&&!o[K[1]])logAct(`${K[4]} ${n.name}`);draw()};
   to.addEventListener('input',draw);msg.addEventListener('input',()=>{dirty=true;q('#gc_line').href='https://line.me/R/share?text='+encodeURIComponent(msg.value)});
@@ -2306,21 +2407,21 @@ function guestCardModal(id,kind0){let x=S.data.guests.get(id);if(!x)return;if(!c
 function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
 /* the lines of the clip, in the guest's language; the couple's names stay in English, as on the invitation */
 function clipWords(name,lang){const en=lang==='en',R=RC(),E=R.en||{},V=R.venue||{},VE=E.venue||{},wd=S.settings&&S.settings.weddingDate;const own=cardSchedPayload(),t=((own.length?own:inviteSched().list).find(x=>x.time)||{}).time;
- const who=name?(en?name:HONOR.test(name)?name:'คุณ'+name):(en?'Our dear guest':'แขกคนสำคัญ');const at=[V.name,en?(VE.sub||V.sub):V.sub].filter(Boolean).join(' ');
+ const who=name?(en?name:thHonor(name)):(en?'Our dear guest':'แขกคนสำคัญ');const at=[V.name,en?(VE.sub||V.sub):V.sub].filter(Boolean).join(' ');
  return {to:en?'To':'ถึง',name:who,lead:en?'You are invited to the wedding of':'ขอเชิญร่วมงานมงคลสมรส',nameA:E.nameA||R.nameA||nameOf('A'),nameB:E.nameB||R.nameB||nameOf('B'),
   date:isISO(wd)?new Date(wd+'T12:00:00').toLocaleDateString(en?'en-GB':'th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'',place:[t?(en?'From '+t:`เริ่ม ${t} น.`):'',at].filter(Boolean).join(' · '),
   cta:en?'Open your invitation from the link in our chat':'เปิดการ์ดได้จากลิงก์ในแชต',special:en?'A special invitation for you':'การ์ดเชิญพิเศษสำหรับคุณ'}}
 async function cardImage(name,lang){const en=lang==='en',R=RC(),E=R.en||{};const nmA=en?(E.nameA||R.nameA||nameOf('A')):(R.nameA||nameOf('A')),nmB=en?(E.nameB||R.nameB||nameOf('B')):(R.nameB||nameOf('B'));
  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  const SCRIPT='"Allura","Charm",cursive',DISP='"Cormorant Garamond","Trirong",serif',BODY='"Lato","Sarabun",sans-serif';
- try{await Promise.all(['400 60px "Trirong"','400 60px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','400 60px "Allura"','400 60px "Charm"','400 30px "Lato"','400 30px "Sarabun"'].map(f=>document.fonts.load(f,'กขA&0123456789')))}catch(e){}
+ try{await Promise.all(['400 60px "Trirong"','300 60px "Trirong"','400 60px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','400 60px "Allura"','400 60px "Charm"','400 30px "Lato"','400 30px "Sarabun"'].map(f=>document.fonts.load(f,'กขA&0123456789')))}catch(e){}
  const A=await import('./rsvp/letter-art.js'),art=await A.loadArt('rsvp/img/');
  const mark=[E.nameA||nmA,E.nameB||nmB].map(s=>String(s||'').trim().charAt(0)).join('');   // the envelope's seal: the English initials
  A.paint(x,{W,H,frame:36,letter:{x:100,y:190,w:880,h:880},rose:{tl:240,br:330},seal:{r:74,mark,font:SCRIPT},lights:{y:92,sag:38,inset:90},
   petals:[[150,1160,56,-26,0],[934,1136,48,36,1],[926,1290,40,-12,2]]},art);
  const cx=W/2,thN=/[\u0E00-\u0E7F]/.test(nmA+nmB);   // Thai names in Charm stand taller (marks above), so they sit a little lower
- if(name)A.line(x,en?`To ${name}`:`ถึง ${HONOR.test(name)?name:'คุณ'+name}`,`400 S ${BODY}`,36,A.INK2,cx,thN?450:468,640);
- A.line(x,en?'You are invited to the wedding of':'ขอเชิญร่วมงานมงคลสมรส',en?`italic 400 S ${DISP}`:`400 S ${BODY}`,en?40:34,A.INK2,cx,thN?508:530,660);
+ if(name)A.line(x,en?`To ${name}`:`ถึง ${thHonor(name)}`,`400 S ${BODY}`,36,A.INK2,cx,thN?450:468,640);
+ A.line(x,en?'You are invited to the wedding of':'ขอเชิญร่วมงานมงคลสมรส',`${en?'italic ':''}400 S ${DISP}`,en?40:38,A.INK2,cx,thN?508:530,660);
  A.names(x,nmA,nmB,cx,thN?700:676,140,720,SCRIPT,'"Cormorant Garamond",serif');
  A.rule(x,cx,736,280);
  const wd=S.settings&&S.settings.weddingDate;if(isISO(wd))A.line(x,new Date(wd+'T12:00:00').toLocaleDateString(en?'en-GB':'th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),`400 S ${DISP}`,44,A.INK,cx,816,700);
@@ -2423,39 +2524,59 @@ function printRunSheet(){const w=arr('wday');const by=k=>w.filter(x=>x.type===k)
 function printCaterer(){printSheet('สรุปจำนวนแขกสำหรับร้านอาหาร',`<p class="pr-pre">${esc(catererText())}</p>`)}
 
 /* ================= WISHES WALL (projector) ================= */
-const WALL={i:-1,seen:null,queue:[],timer:0,tick:0,demo:false};
+const WALL={i:-1,seen:null,queue:[],timer:0,tick:0,demo:false,open:false,bad:{}};
+/* the couple's own animated picture. Where the device asks for less movement (a venue's computer often does) it stands still until they turn it on with the button on the screen */
+const chibiMoves=()=>!calm()||store('ourday-chibi')==='1';
+const chibiImg=(cls,lazy)=>`<img${cls?` class="${cls}"`:''} src="assets/wall-chibi${chibiMoves()?'':'-still'}.webp" alt="" width="508" height="336" decoding="async"${lazy?' loading="lazy"':''}>`;
+const chibiBtn=()=>calm()?`<button type="button" class="btn sm ghost" data-act="chibiMove">${chibiMoves()?'หยุดภาพ':'ให้ภาพขยับ'}</button>`:'';
+/* a wish stays this long, then the picture has the screen to itself for a moment before the next one (on a phone the picture is never covered, so no pause) */
+const WALL_SHOW=9000,wallRest=()=>matchMedia('(max-width:760px),(max-aspect-ratio:1/1)').matches?0:2800;
 /* preview: made-up wishes (the couple's own journey photos stand in for guest photos), shown only on this screen and never saved */
-const WALL_SAMPLES=[
- {id:'wd1',name:'พี่แนน',side:'B',message:'ยินดีด้วยนะคะ ขอให้รักกันแบบนี้ไปนานๆ มีความสุขทุกวันเลย',photos:['url:rsvp/photos/01.jpg']},
+const wallSamples=()=>{const ph=cardPhotos(),u=(...n)=>ph.length?[...new Set(n.map(i=>'url:'+cpUrl(ph[i%ph.length])))]:[];return [
+ {id:'wd1',name:'พี่แนน',side:'B',message:'ยินดีด้วยนะคะ ขอให้รักกันแบบนี้ไปนานๆ มีความสุขทุกวันเลย',photos:u(0)},
  {id:'wd2',name:'ต้นกล้า',side:'A',message:'จากเพื่อนวิ่งด้วยกัน สู่วันวิวาห์ ขอให้ทั้งคู่วิ่งเคียงข้างกันไปจนถึงเส้นชัยของชีวิต ดีใจด้วยมากๆ ครับ'},
- {id:'wd3',name:'ครอบครัวสุขใจ',side:'both',message:'',photos:['url:rsvp/photos/02.jpg','url:rsvp/photos/03.jpg']},
+ {id:'wd3',name:'ครอบครัวสุขใจ',side:'both',message:'',photos:u(1,2)},
  {id:'wd4',name:'Jenny',side:'B',message:'Congratulations, you two! Wishing you a lifetime of love, laughter and long runs together.'},
- {id:'wd5',name:'ลุงชัย',side:'A',message:'ขอให้ชีวิตคู่ราบรื่น อดทน ให้อภัยกัน และดูแลกันทั้งในวันที่ดีและวันที่เหนื่อย ครอบครัวเราดีใจที่ได้เห็นหลานมีคนที่รักและเข้าใจ ขอให้บ้านอบอุ่นเต็มไปด้วยเสียงหัวเราะ และมีแมวส้มเป็นสมาชิกอีกสักตัวนะ',photos:['url:rsvp/photos/05.jpg']},
- {id:'wd6',name:'ปิ่น',side:'B',message:'ขอบคุณที่ชวนนะ ไปแน่นอน!'}];
-function wallList(){if(WALL.demo)return WALL_SAMPLES.slice();return arr('wishes').filter(x=>onWall(x)&&(x.message||(x.photos||[]).length)).sort((a,b)=>(b.at||b.createdAt||'').localeCompare(a.at||a.createdAt||''))}
+ {id:'wd5',name:'ลุงชัย',side:'A',message:'ขอให้ชีวิตคู่ราบรื่น อดทน ให้อภัยกัน และดูแลกันทั้งในวันที่ดีและวันที่เหนื่อย ครอบครัวเราดีใจที่ได้เห็นหลานมีคนที่รักและเข้าใจ ขอให้บ้านอบอุ่นเต็มไปด้วยเสียงหัวเราะ และมีแมวส้มเป็นสมาชิกอีกสักตัวนะ',photos:u(4)},
+ {id:'wd6',name:'ปิ่น',side:'B',message:'ขอบคุณที่ชวนนะ ไปแน่นอน!'}].filter(x=>x.message||x.photos.length)};
+function wallList(){if(WALL.demo)return wallSamples();return arr('wishes').filter(x=>onWall(x)&&(x.message||(x.photos||[]).length)).sort((a,b)=>(b.at||b.createdAt||'').localeCompare(a.at||a.createdAt||''))}
 function wallLink(){const b=cardBase()||new URL('rsvp/',location.href.split('#')[0]).href;return b+'#wishes'}
 function vWall(){const st=S.settings||{};const n=wallList().length,demo=WALL.demo;
- return `<div class="wall${demo?' is-demo':''}" id="wall"><picture class="wall-bg" aria-hidden="true"><source media="(prefers-reduced-motion: reduce)" srcset="assets/wall-chibi-still.webp"><img src="assets/wall-chibi.webp" alt="" width="508" height="336" decoding="async"></picture>
+ return `<div class="wall${demo?' is-demo':''}" id="wall"><div class="wall-bg" aria-hidden="true"><img class="wb-soft" src="assets/wall-chibi-soft.webp" alt="" width="254" height="168"><img class="wb-soft" src="assets/wall-chibi-soft.webp" alt="" width="254" height="168">${chibiImg('wb-pic')}</div>
  ${demo?'<p class="wall-demo">ตัวอย่างจอ · คำอวยพรและรูปสมมุติ ไม่ได้บันทึก</p>':''}
- <div class="wall-tools">${demo?'<button type="button" class="btn sm ghost" data-act="wallStep" data-id="-1" aria-label="คำอวยพรก่อนหน้า">‹ ก่อนหน้า</button><button type="button" class="btn sm ghost" data-act="wallStep" data-id="1" aria-label="คำอวยพรถัดไป">ถัดไป ›</button>':''}<button type="button" class="btn sm ghost" data-act="wallFull">เต็มจอ</button><a class="btn sm ghost" href="#wishes">${demo?'ปิดตัวอย่าง':'ออก'}</a></div>
+ <div class="wall-tools">${demo?'<button type="button" class="btn sm ghost" data-act="wallStep" data-id="-1" aria-label="คำอวยพรก่อนหน้า">‹ ก่อนหน้า</button><button type="button" class="btn sm ghost" data-act="wallStep" data-id="1" aria-label="คำอวยพรถัดไป">ถัดไป ›</button>':''}${chibiBtn()}<button type="button" class="btn sm ghost" data-act="wallFull">เต็มจอ</button><a class="btn sm ghost" href="#wishes">${demo?'ปิดตัวอย่าง':'ออก'}</a></div>
  <section class="wall-feat" id="wallFeat" aria-live="polite"></section>
  <aside class="wall-side"><p class="wall-names">${esc(st.nameA||'')} <span>&amp;</span> ${esc(st.nameB||'')}</p><div class="wall-qr" id="wallQR"></div><p class="wall-cta">สแกนเพื่อส่งคำอวยพร<br>และรูปความทรงจำ</p><p class="wall-count">${n} คำอวยพร</p></aside></div>`}
 function wallPhoto(p){if(String(p).startsWith('url:'))return `<div class="wf-ph"><img src="${esc(String(p).slice(4))}" alt=""></div>`;if(String(p).startsWith('demo:'))return `<div class="wf-ph demo d${esc(String(p).slice(5))}"></div>`;const u=guestUrl(p);return u?`<div class="wf-ph"><img src="${esc(u)}" alt=""></div>`:''}
 function wallShow(){const el=document.getElementById('wallFeat');if(!el)return;const l=wallList();
- if(!l.length){el.innerHTML=`<div class="wf wf-empty"><p class="wf-msg">ยังไม่มีคำอวยพร</p><p class="wf-by">สแกน QR ด้านข้างเพื่อเป็นคนแรก</p></div>`;return}
- if(WALL.i<0||WALL.i>=l.length)WALL.i=0;const x=l[WALL.i];const ph=(x.photos||[]);const pic=ph.length?wallPhoto(ph[WALL.tick%ph.length]):'';const m=String(x.message||'');
+ if(!l.length){el.innerHTML=`<div class="wf wf-empty"><p class="wf-msg">ยังไม่มีคำอวยพร</p><p class="wf-by">สแกน QR บนจอนี้ แล้วส่งเป็นคนแรก</p></div>`;return}
+ WALL.open=false;if(WALL.i<0||WALL.i>=l.length)WALL.i=0;const x=l[WALL.i],m=String(x.message||''),all=x.photos||[],good=p=>Date.now()-(WALL.bad[p]||0)>12e4,ph=m||all.some(good)?all.filter(good):all,pk=ph.length?ph[WALL.tick%ph.length]:'',pic=pk?wallPhoto(pk):'';
  const side=x.side==='A'?'ฝั่ง'+nameOf('A'):x.side==='B'?'ฝั่ง'+nameOf('B'):x.side==='both'?'เพื่อนของทั้งคู่':'';
- el.innerHTML=`<figure class="wf ${pic?'has-ph':''} ${m?'':'no-msg'} ${m.length>320?'long xlong':m.length>160?'long':m.length>70?'mid':''}">${pic}<div class="wf-txt">${m?`<blockquote class="wf-msg">${esc(m)}</blockquote>`:''}<figcaption class="wf-by">${esc(x.name||'แขก')}${side?`<span>${esc(side)}</span>`:''}</figcaption></div></figure>`;
- /* a photo that won't load: show the words alone, or move on if there are none */
- const im=el.querySelector('.wf-ph img');if(im)im.addEventListener('error',()=>{const f=el.querySelector('.wf');if(!f||!im.isConnected)return;if(m){im.closest('.wf-ph').remove();f.classList.remove('has-ph')}else setTimeout(()=>{if(im.isConnected)wallNext()},1500)},{once:true})}
-function wallNext(){const l=wallList();if(!l.length){wallShow();return}const ids=l.map(x=>x.id);WALL.tick++;
+ el.innerHTML=`<figure class="wf ${pic?'has-ph':''} ${m?'':'no-msg'} ${/[\u0E00-\u0E7F]/.test(m)?'':'lat'} ${m.length>320?'long xlong':m.length>160?'long':m.length>70?'mid':''}">${pic}${pic?`<div class="wf-chibi" aria-hidden="true">${chibiImg('')}</div>`:''}<div class="wf-txt">${m?`<blockquote class="wf-msg">${esc(window.thaiLines?thaiLines(m):m)}</blockquote>`:''}<figcaption class="wf-by">${esc(x.name||'แขก')}${side?`<span>${esc(side)}</span>`:''}</figcaption></div></figure>`;
+ /* on a big screen the words lie under the two faces, a little smaller when that keeps their card off them; words too many for that stand beside the picture
+    instead, the way a wish with a photo does */
+ const fg=el.querySelector('.wf'),q=fg.querySelector('.wf-msg'),px=()=>parseFloat(getComputedStyle(q).fontSize),high=()=>el.getBoundingClientRect().bottom-fg.querySelector('.wf-txt').offsetHeight<innerHeight*.53;
+ if(!pic&&wallRest()&&q)for(let i=0,z=px();i<4&&high();i++)q.style.fontSize=(z*=.94)+'px';
+ if(!pic&&wallRest()&&high()){if(q)q.style.fontSize='';fg.classList.add('apart');fg.insertAdjacentHTML('afterbegin',`<div class="wf-chibi" aria-hidden="true">${chibiImg('')}</div>`)}
+ /* no wish is ever cut: its words step down until the whole of it stands on the screen (a phone scrolls instead) */
+ if(q&&wallRest()){let z=px();const tall=()=>{const b=[...fg.children].map(e=>[e.offsetTop,e.offsetTop+e.offsetHeight]);return Math.max(...b.map(x=>x[1]))-Math.min(...b.map(x=>x[0]))>el.clientHeight};for(let i=0;i<16&&z>13&&tall();i++)q.style.fontSize=(z*=.94)+'px'}
+ /* a photo that won't load is left out for two minutes: the wish is laid out again without it, or the next wish comes if there is nothing else to show */
+ const im=el.querySelector('.wf-ph img');if(im)im.addEventListener('error',()=>{if(!im.isConnected||im.closest('.wf.bye'))return;WALL.bad[pk]=Date.now();if(m||all.some(good))wallShow();else setTimeout(()=>{if(im.isConnected)wallNext()},1500)},{once:true})}
+function wallRun(ms){clearTimeout(WALL.timer);WALL.timer=setTimeout(()=>{if(route()==='wall')wallNext();else stopWall()},ms)}
+function wallNext(){const l=wallList();if(!l.length){wallShow();wallRun(WALL_SHOW);return}
+ const w=document.querySelector('#wallFeat .wf:not(.bye):not(.wf-empty)'),rest=wallRest();if(w&&rest){w.classList.add('bye');wallRun(rest);return}
+ wallRun(WALL_SHOW);const ids=l.map(x=>x.id);WALL.tick++;
  if(WALL.queue.length){const id=WALL.queue.shift();const k=ids.indexOf(id);if(k>=0){WALL.i=k;wallShow();return}}WALL.i=(WALL.i+1)%l.length;wallShow()}
 function mountWall(){document.body.classList.add('wall-on');const l=wallList();const ids=l.map(x=>x.id);
  if(!WALL.seen)WALL.seen=new Set(ids);else{ids.filter(id=>!WALL.seen.has(id)).forEach(id=>{WALL.seen.add(id);WALL.queue.push(id)})}
- wallShow();if(!WALL.timer)WALL.timer=setInterval(()=>{if(route()==='wall')wallNext();else stopWall()},9000);
+ /* opening the screen: the picture first, alone, then the first wish */
+ if(!WALL.timer){const rest=ids.length?wallRest():0;WALL.open=!!rest;if(!rest)wallShow();wallRun(rest||WALL_SHOW)}else if(!WALL.open)wallShow();
  const q=document.getElementById('wallQR');if(q)loadQR().then(Q=>{if(q.isConnected)q.innerHTML=qrSvg(qrMods(Q,wallLink()))}).catch(()=>{if(q.isConnected)q.innerHTML='<span class="help">สร้าง QR ไม่ได้</span>'})}
-function wallStep(d){const l=wallList();if(!l.length)return;WALL.tick++;WALL.i=((WALL.i<0?0:WALL.i)+d+l.length)%l.length;wallShow();if(WALL.timer){clearInterval(WALL.timer);WALL.timer=setInterval(()=>{if(route()==='wall')wallNext();else stopWall()},9000)}}
-function stopWall(){WALL.demo=false;document.body.classList.remove('wall-on');if(WALL.timer){clearInterval(WALL.timer);WALL.timer=0}WALL.seen=null;WALL.queue=[];WALL.i=-1}
+function wallStep(d){const l=wallList();if(!l.length)return;WALL.tick++;WALL.i=WALL.i<0?(d>0?0:l.length-1):(WALL.i+d+l.length)%l.length;wallShow();wallRun(WALL_SHOW)}
+function stopWall(){WALL.demo=false;document.body.classList.remove('wall-on');clearTimeout(WALL.timer);WALL.timer=0;WALL.open=false;WALL.seen=null;WALL.queue=[];WALL.i=-1}
+/* the card at the top of the wishes page: the same picture, moving, with what the screen is for */
+function wallCard(n){return `<section class="card mz-card wl-card"><div class="wl-pic" aria-hidden="true">${chibiImg('')}</div><div class="grow"><h2>จอคำอวยพรในงาน</h2><p class="scr-for">ไว้ให้ทุกคนในงานอ่านคำอวยพรด้วยกัน</p><p class="muted">ข้อความ ชื่อ และรูปของแขกขึ้นบนภาพนี้ทีละใบ เปิดทิ้งไว้ได้ตลอดงาน บนจอมี QR ให้คนอื่นส่งเพิ่ม</p>
+ <div class="toolbar"><a class="btn sm primary" href="#wall">${icon('tv','sm')} เปิดจอโปรเจกเตอร์</a><button type="button" class="btn sm ghost" data-act="wallPreview">${icon('eye','sm')} ดูตัวอย่างจอ</button></div>${n?`<p class="help">ตอนนี้ขึ้นจอได้ ${n} คำอวยพร</p>`:''}</div></section>`}
 /* ================= FILM CAMERA (#film) =================
    cam/ is the guests' side. settings.film = {on, id (folder of the files), shots, openAt 'YYYY-MM-DDTHH:MM' Bangkok, tryUntil ISO}.
    Each shot is a `film` record {id, roll, name, at, w, h, hidden}; files film/<id>/<shot>-l.jpg and -s.jpg. Until the opening time the
@@ -2471,21 +2592,24 @@ const filmId=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return Ar
 function filmSave(p){const f=Object.assign({},(S.settings&&S.settings.film)||{},p);if(!/^[a-z0-9]{16}$/.test(f.id||''))f.id=filmId();return Store.settings({film:f})}
 function vFilm(){const c=filmCfg(),all=filmList(),open=filmOpen(),peek=open||S.ui.filmPeek===true,rolls=new Set(all.map(x=>x.roll||x.name)).size,hid=all.filter(x=>x.hidden).length,trying=Date.parse(c.tryUntil||'')>Date.now(),show=num(S.ui.filmN)||60,mb=Math.round(all.length*.45);
  return ph('การ์ดเชิญ','กล้องฟิล์มของงาน',`<a class="btn ghost" href="${esc(siteUrl('cam/?demo=1&lang=th'))}" target="_blank" rel="noopener">${icon('camera','sm')} ลองถ่ายแบบแขก</a><a class="btn ghost" href="${esc(siteUrl('cam/?demo=1&album=1&lang=th'))}" target="_blank" rel="noopener">${icon('eye','sm')} ดูตัวอย่างอัลบั้ม</a>`)+inviteNav()+
- `<section class="card film-top"><div class="film-say"><h2>แขกคนละม้วน ถ่ายได้ ${c.shots} รูป</h2><p class="muted">แขกเปิดจากการ์ดเชิญหรือสแกน QR บนโต๊ะ ถ่ายแล้วยังไม่เห็นรูป พอถึงเวลา รูปจากทุกคนเปิดพร้อมกันบนการ์ด</p>
+ `<section class="card film-top"><div class="film-say"><h2>แขกคนละม้วน ถ่ายได้ ${c.shots} รูป</h2><p class="scr-for">ไว้เก็บวันงานจากมุมของแขก</p><p class="muted">แขกเปิดจากการ์ดเชิญหรือสแกน QR บนโต๊ะ ถ่ายแล้วยังไม่เห็นรูป พอถึงเวลา รูปจากทุกคนเปิดพร้อมกันบนการ์ด ทุกรูปมีชื่อเราสองคนกับวันแต่งงานที่มุมขวาล่าง</p>
  <div class="toolbar"><button type="button" class="btn ${c.on?'ghost':'primary'}" data-act="filmOn" aria-pressed="${c.on}">${c.on?'ปิดกล้อง':'เปิดใช้กล้องฟิล์ม'}</button><button type="button" class="btn ghost" data-act="filmSet">${icon('edit','sm')} ตั้งค่า</button></div></div>
  <dl class="film-dl"><div><dt>สถานะ</dt><dd>${c.on?trying?'กำลังเปิดให้ลอง ถึง '+esc(new Date(c.tryUntil).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}))+' น.':'พร้อมใช้ แขกถ่ายได้ตั้งแต่เช้าวันงาน':'ยังไม่เปิดใช้'}</dd></div><div><dt>เปิดอัลบั้ม</dt><dd>${esc(filmWhen(c.openAt))}</dd></div><div><dt>รูปที่เข้ามา</dt><dd>${all.length} รูป${all.length?` จาก ${rolls} ม้วน`:''}</dd></div><div><dt>พื้นที่ที่ใช้</dt><dd>ประมาณ ${mb} จาก 1,000 MB</dd></div></dl></section>
  ${c.on?`<section class="card game-qr"><div class="qr-box" id="filmQR" role="img" aria-label="QR Code ลิงก์กล้องฟิล์ม"><span class="muted">กำลังสร้าง QR…</span></div><div class="grow"><h2>QR สำหรับวางบนโต๊ะ</h2><p class="muted">แขกที่เปิดจากการ์ดของตัวเองจะได้ปุ่มกล้องในวันงานอยู่แล้ว QR นี้สำหรับคนที่มากับแขก</p><div class="toolbar"><button type="button" class="btn sm" data-act="filmPng">${icon('download','sm')} ดาวน์โหลดสำหรับพิมพ์</button><button type="button" class="btn sm ghost" data-act="copy" data-id="${esc(filmLink())}">${icon('copy','sm')} คัดลอกลิงก์</button><button type="button" class="btn sm ghost" data-act="filmTry">${trying?'หยุดการลอง':'เปิดให้ลอง 2 ชั่วโมง'}</button></div><p class="help">${S.mode==='live'?'อยากซ้อมก่อนวันงาน กด “เปิดให้ลอง 2 ชั่วโมง” แล้วสแกนจากมือถือจริง รูปที่ลองจะเข้ามาด้านล่าง ลบทิ้งได้':'โหมดตัวอย่าง: QR นี้เปิดหน้าลองกล้อง ไม่มีรูปถูกส่ง'}</p></div></section>`:''}
  <section class="card"><div class="card-h"><h2>รูปจากแขก</h2>${all.length?`<span class="toolbar">${open?'':`<button type="button" class="btn sm ghost" data-act="filmPeek" aria-pressed="${peek}">${peek?'ปิดไว้ก่อน':'แอบดูเพื่อคัดรูป'}</button>`}<button type="button" class="btn sm ghost" data-act="filmZip">${icon('download','sm')} ดาวน์โหลดทั้งหมด</button></span>`:''}</div>
  ${all.length?`${peek?'<p class="help">รูปที่ซ่อน แขกจะไม่เห็นในอัลบั้ม</p>':`<p class="help">ยังไม่ถึงเวลาเปิด รูปจึงปิดไว้ให้เราสองคนได้ลุ้นด้วย</p>`}<div class="film-grid">${all.slice(0,show).map(x=>`<figure class="film-ph${x.hidden?' off':''}">${peek?`<button type="button" class="film-im" data-act="filmView" data-id="${esc(x.id)}" aria-label="ดูรูปจาก ${esc(x.name||'แขก')}"><img src="${esc(filmSrc(x,'s'))}" alt="" loading="lazy"></button>`:`<span class="film-im shut"><img src="rsvp/img/deco/seal-wm.webp" alt="" loading="lazy"></span>`}<figcaption><span>${esc(x.name||'แขก')}${x.hidden?'<small>ซ่อนอยู่</small>':''}</span></figcaption></figure>`).join('')}</div>${all.length>show?`<p style="text-align:center;margin-top:16px"><button type="button" class="btn ghost" data-act="setUi" data-id="filmN:${show+60}">แสดงเพิ่ม</button></p>`:''}${hid?`<p class="help">ซ่อนอยู่ ${hid} รูป</p>`:''}`:empty('camera','ยังไม่มีรูป','รูปจากกล้องของแขกจะเข้ามาที่นี่ในวันงาน')}</section>`}
-function mountFilmQR(){const el=document.getElementById('filmQR');if(!el)return;const link=filmLink();loadQR().then(q=>{if(el.isConnected)el.innerHTML=qrSvg(qrMods(q,link))}).catch(()=>{if(el.isConnected)el.innerHTML='<span class="help">สร้าง QR ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วเปิดหน้านี้ใหม่</span>'})}
+/* demo mode: the sample pictures go through the real darkroom, so they show the film look and the names with the date */
+let filmDev=false;async function filmSample(){if(filmDev||S.mode!=='demo')return;filmDev=true;try{const F=await import('./cam/film.js');const R=RC(),E=R.en||{};await F.caption(`${E.nameA||R.nameA||''} & ${E.nameB||R.nameB||''}`,R.weddingDate);let k=0;
+ for(const x of filmList()){if(!/^rsvp\//.test(x.demo||''))continue;const im=new Image();im.src=x.demo;await im.decode();const c=F.develop(im,{long:1000,seed:(k++*37%100)/100}),b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(b)x.demo=URL.createObjectURL(b)}if(route()==='film')schedule()}catch(e){console.warn(e)}}
+function mountFilmQR(){if(route()==='film')filmSample();const el=document.getElementById('filmQR');if(!el)return;const link=filmLink();loadQR().then(q=>{if(el.isConnected)el.innerHTML=qrSvg(qrMods(q,link))}).catch(()=>{if(el.isConnected)el.innerHTML='<span class="help">สร้าง QR ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วเปิดหน้านี้ใหม่</span>'})}
 /* a plain .zip (stored, the pictures are compressed already), 150 pictures a file so a phone can hold it */
 const CRC=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
 function zipBlob(list){const enc=new TextEncoder(),out=[],dir=[];let at=0;list.forEach(({name,data})=>{const n=enc.encode(name);let c=0xFFFFFFFF;for(let i=0;i<data.length;i++)c=CRC[(c^data[i])&255]^(c>>>8);c=(c^0xFFFFFFFF)>>>0;const base=[[2,20],[2,0x0800],[2,0],[2,0],[2,0x5B5B],[4,c],[4,data.length],[4,data.length],[2,n.length],[2,0]];const pack=(sig,f)=>{const b=new DataView(new ArrayBuffer(4+f.reduce((s,x)=>s+x[0],0)));b.setUint32(0,sig,true);let p=4;f.forEach(([w,v])=>{w===2?b.setUint16(p,v,true):b.setUint32(p,v,true);p+=w});return new Uint8Array(b.buffer)};const h=pack(0x04034B50,base);out.push(h,n,data);dir.push(pack(0x02014B50,[[2,20],...base,[2,0],[2,0],[2,0],[4,0],[4,at]]),n);at+=h.length+n.length+data.length});const size=dir.reduce((s,x)=>s+x.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054B50,true);e.setUint16(8,list.length,true);e.setUint16(10,list.length,true);e.setUint32(12,size,true);e.setUint32(16,at,true);return new Blob([...out,...dir,new Uint8Array(e.buffer)],{type:'application/zip'})}
 /* ================= PHOTO MOSAIC (#mosaic) =================
    mosaic.js draws it: guests' photos (wishes allowed on the big screen, and the film camera's once they are revealed) fly in and make
-   the couple's picture. settings.mosaic = {src, goal}; src = a photo of rsvp/config.js or 'file:<path>' in the couple's own bucket. */
+   the couple's picture. settings.mosaic = {src, goal}; src = a photo of the card (cpKey) or 'file:<path>' in the couple's own bucket. */
 const MZ={on:false,demo:false,m:null,seen:null,timer:0,n:0,run:0};
-const mosaicCfg=()=>{const m=(S.settings&&S.settings.mosaic)||{},ph=(RC().photos||[]).filter(p=>p&&p.src);const goal=Math.round(num(m.goal));return {src:m.src||(ph[3]||ph[0]||{}).src||'',goal:goal>=10&&goal<=600?goal:60}};
+const mosaicCfg=()=>{const m=(S.settings&&S.settings.mosaic)||{},ph=cardPhotos();const goal=Math.round(num(m.goal));return {src:m.src||cpKey(ph[3]||ph[0]),goal:goal>=10&&goal<=600?goal:60}};
 const mosaicDemo=()=>MZ.demo||S.mode==='demo';
 /* every guest photo that may be shown, oldest first: [{key, name, path}] */
 function mosaicPhotos(){const out=[];arr('wishes').filter(onWall).sort((a,b)=>(a.at||'').localeCompare(b.at||'')).forEach(x=>(x.photos||[]).forEach((p,i)=>out.push({key:x.id+'#'+i,name:x.name||'',path:p})));if(filmOpen()&&filmCfg().on)filmList().reverse().filter(x=>!x.hidden).forEach(x=>out.push({key:x.id,name:x.name||'',url:filmSrc(x,'s')}));return out}
@@ -2496,14 +2620,14 @@ function vMosaic(){const st=S.settings||{},demo=mosaicDemo();
  return `<div class="wall mz${demo?' is-demo':''}" id="mosaic"><h1 class="sr">ภาพโมเสกจากรูปแขก</h1>${demo?'<p class="wall-demo">ตัวอย่างจอ · ใช้รูปของเราสองคนแทนรูปแขก</p>':''}
  <div class="wall-tools">${demo?'<button type="button" class="btn sm ghost" data-act="mosaicAdd">ส่งรูปเข้ามา 1 รูป</button><button type="button" class="btn sm ghost" data-act="mosaicRush">เร่งให้ครบ</button>':'<button type="button" class="btn sm ghost" data-act="mosaicSet">เลือกภาพ</button>'}<button type="button" class="btn sm ghost" data-act="mosaicSave">บันทึกภาพ</button><button type="button" class="btn sm ghost" data-act="wallFull">เต็มจอ</button><a class="btn sm ghost" href="#wishes">${demo?'ปิดตัวอย่าง':'ออก'}</a></div>
  <section class="mz-stage"><p class="mz-load" id="mzLoad">กำลังเตรียมภาพ</p><div class="mz-pic"><canvas id="mzCv" role="img" aria-label="ภาพของคู่บ่าวสาวที่ต่อจากรูปของแขก"></canvas></div></section>
- <aside class="wall-side"><p class="wall-names">${esc(st.nameA||'')} <span>&amp;</span> ${esc(st.nameB||'')}</p><p class="mz-n" id="mzN">0</p><p class="mz-l" id="mzL" aria-live="polite">รูปจากแขก</p><div class="mz-bar"><i id="mzBar"></i></div><div class="wall-qr" id="mzQR"></div><p class="wall-cta">ส่งรูปของคุณเข้ามา<br>แล้วหาตัวเองในภาพนี้</p></aside></div>`}
-async function mosaicSrc(src){if(!/^file:/.test(src))return 'rsvp/'+src;const r=await SB.storage.from('files').createSignedUrl(src.slice(5),3600);if(r.error)throw r.error;return r.data.signedUrl}
+ <aside class="wall-side"><div class="mz-chibi" aria-hidden="true">${chibiImg('')}</div><p class="wall-names">${esc(st.nameA||'')} <span>&amp;</span> ${esc(st.nameB||'')}</p><p class="mz-n" id="mzN">0</p><p class="mz-l" id="mzL" aria-live="polite">รูปจากแขก</p><div class="mz-bar"><i id="mzBar"></i></div><div class="wall-qr" id="mzQR"></div><p class="wall-cta">ส่งรูปของคุณเข้ามา<br>แล้วหาตัวเองในภาพนี้</p></aside></div>`}
+async function mosaicSrc(src){if(/^data:/.test(src))return src;if(/^card:/.test(src))return cpUrl({f:src.slice(5)});if(!/^file:/.test(src))return 'rsvp/'+src;const r=await SB.storage.from('files').createSignedUrl(src.slice(5),3600);if(r.error)throw r.error;return r.data.signedUrl}
 async function mountMosaic(){if(MZ.on)stopMosaic(true);MZ.on=true;const run=++MZ.run,demo=mosaicDemo(),cfg=mosaicCfg();document.body.classList.add('wall-on');const ok=()=>MZ.on&&run===MZ.run&&document.getElementById('mzCv');
  const q=document.getElementById('mzQR');loadQR().then(Q=>{if(q.isConnected)q.innerHTML=qrSvg(qrMods(Q,wallLink()))}).catch(()=>{if(q.isConnected)q.innerHTML='<span class="help">สร้าง QR ไม่ได้</span>'});
- try{const A=await import('./mosaic.js');let target;try{target=await A.loadPic(await mosaicSrc(cfg.src))}catch(e){const f=(RC().photos||[]).find(p=>p&&p.src);if(!f)throw e;target=await A.loadPic('rsvp/'+f.src)}
+ try{const A=await import('./mosaic.js');let target;try{target=await A.loadPic(await mosaicSrc(cfg.src))}catch(e){const f=cardPhotos()[0]||(RC().photos||[]).find(p=>p&&p.src);if(!f)throw e;target=await A.loadPic(cpUrl(f))}
   try{await document.fonts.load('400 60px "Charm"','ก')}catch(e){}if(!ok())return;
   const goal=demo?36:cfg.goal;MZ.m=A.createMosaic({canvas:document.getElementById('mzCv'),target,goal,calm:calm(),onCount:(n,p)=>{const N=document.getElementById('mzN');if(!N)return;N.textContent=n;document.getElementById('mzL').textContent=p<1?`รูปจากแขก · อีก ${goal-n} รูปครบภาพ`:'รูปจากแขก · ครบเต็มภาพแล้ว';document.getElementById('mzBar').style.transform=`scaleX(${p})`},onFull:petalRain});MZ.load=A.loadPic;document.getElementById('mzLoad').hidden=true;
-  if(demo){const pics=[];for(const p of (RC().photos||[]).filter(p=>p&&p.src))try{pics.push(await A.loadPic('rsvp/'+(p.thumb||p.src)))}catch(e){}if(!ok()||!pics.length)return;MZ.pics=pics;MZ.n=22;MZ.m.fill(Array.from({length:MZ.n},(_,k)=>mosaicSample(pics,k)));MZ.timer=setInterval(()=>{if(MZ.m&&!document.hidden&&!MZ.m.waiting)ACT.mosaicAdd()},9000);return}
+  if(demo){const pics=[];for(const p of cardPhotos())try{pics.push(await A.loadPic(cpUrl(p,1)))}catch(e){}if(!ok()||!pics.length)return;MZ.pics=pics;MZ.n=22;MZ.m.fill(Array.from({length:MZ.n},(_,k)=>mosaicSample(pics,k)));MZ.timer=setInterval(()=>{if(MZ.m&&!document.hidden&&!MZ.m.waiting)ACT.mosaicAdd()},9000);return}
   MZ.seen=new Set();await mosaicSync(true)
  }catch(e){console.warn(e);const l=document.getElementById('mzLoad');if(l){l.hidden=false;l.textContent='เปิดภาพไม่ได้ ลองเลือกภาพใหม่หรือรีเฟรชหน้านี้'}}}
 /* photos that were not there before: at the start all at once, afterwards one by one */
@@ -2514,12 +2638,12 @@ async function mosaicSync(first){if(!MZ.m||!MZ.seen||mosaicDemo())return;const r
 function stopMosaic(keep){document.querySelectorAll('.mz-rain').forEach(e=>e.remove());MZ.on=false;MZ.run++;if(MZ.m){MZ.m.destroy();MZ.m=null}clearInterval(MZ.timer);MZ.timer=0;MZ.seen=null;MZ.pics=null;if(!keep)MZ.demo=false;if(route()!=='wall'&&route()!=='mosaic')document.body.classList.remove('wall-on')}
 function petalRain(){if(calm()||!Element.prototype.animate)return;const b=document.createElement('div');b.className='mz-rain';b.setAttribute('aria-hidden','true');document.body.appendChild(b);for(let i=0;i<46;i++){const im=new Image(),x=Math.random()*100,d=(Math.random()-.5)*24,r=Math.random()*360;im.alt='';im.src=`rsvp/img/env/petal-${'abcde'[i%5]}.webp`;im.style.width=2.4+Math.random()*3+'vmin';b.appendChild(im);im.animate([{transform:`translate(${x}vw,0) rotate(${r}deg)`},{transform:`translate(${x+d}vw,118vh) rotate(${r+420}deg) rotateY(300deg)`}],{duration:4200+Math.random()*3400,delay:Math.random()*2200,easing:'linear',fill:'both'})}setTimeout(()=>b.remove(),10500)}
 /* which picture the photos make, and how many it takes */
-function mosaicForm(){const c=mosaicCfg(),ph=(RC().photos||[]).filter(p=>p&&p.src),own=/^file:/.test(c.src);
- openModal({title:'ภาพโมเสก',body:`<form id="mzF"><div class="field"><span class="lbl" id="mzPl">ภาพที่อยากให้รูปแขกต่อเป็น</span><div class="mz-opts" role="radiogroup" aria-labelledby="mzPl">${ph.map(p=>`<label><input type="radio" name="src" value="${esc(p.src)}" ${p.src===c.src?'checked':''} aria-label="${esc(p.alt||'รูปของเรา')}"><img src="rsvp/${esc(p.thumb||p.src)}" alt="" loading="lazy"></label>`).join('')}</div>${own?'<p class="help">ตอนนี้ใช้รูปที่อัปโหลดเอง เลือกรูปด้านบนเพื่อเปลี่ยน</p>':''}${S.assets?`<label class="btn ghost sm file-btn">${icon('image','sm')} ใช้รูปอื่น<input type="file" hidden accept="image/*" id="mzUp"></label> <span class="help" id="mzSt" role="status"></span>`:''}<p class="help">ภาพที่หน้าใหญ่และพื้นหลังไม่รกจะเห็นชัดจากไกลที่สุด</p></div>
+function mosaicForm(){const c=mosaicCfg(),ph=cardPhotos(),own=/^file:/.test(c.src);
+ openModal({title:'ภาพโมเสก',body:`<form id="mzF"><div class="field"><span class="lbl" id="mzPl">ภาพที่อยากให้รูปแขกต่อเป็น</span><div class="mz-opts" role="radiogroup" aria-labelledby="mzPl">${ph.map((p,i)=>`<label><input type="radio" name="src" value="${esc(cpKey(p))}" ${cpKey(p)===c.src?'checked':''} aria-label="${esc(p.alt||'รูปที่ '+(i+1))}"><img src="${esc(cpUrl(p,1))}" alt="" loading="lazy"></label>`).join('')}</div>${own?'<p class="help">ตอนนี้ใช้รูปที่อัปโหลดเอง เลือกรูปด้านบนเพื่อเปลี่ยน</p>':''}${S.assets?`<label class="btn ghost sm file-btn">${icon('image','sm')} ใช้รูปอื่น<input type="file" hidden accept="image/*" id="mzUp"></label> <span class="help" id="mzSt" role="status"></span>`:''}<p class="help">ภาพที่หน้าใหญ่และพื้นหลังไม่รกจะเห็นชัดจากไกลที่สุด</p></div>
  <div class="field"><label for="mzG">ต้องมีรูปกี่รูปจึงครบภาพ</label><input id="mzG" type="number" inputmode="numeric" min="10" max="600" value="${c.goal}"><p class="help">แขกราว 100 คน แนะนำ 50 ถึง 80 รูป ถ้าใกล้จบงานแล้วยังไม่ครบ ลดเลขนี้ได้ทันที</p></div></form>`,foot:'<span></span><div class="foot-right"><button type="button" class="btn ghost" data-close>ยกเลิก</button><button type="submit" form="mzF" class="btn primary">บันทึก</button></div>',
  onMount(m){const f=m.querySelector('#mzF'),up=m.querySelector('#mzUp');let file='';if(up)up.onchange=async()=>{const x=up.files[0],st=m.querySelector('#mzSt');if(!x)return;st.textContent='กำลังอัปโหลด';try{const bm=await createImageBitmap(x),k=Math.min(1,1800/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));const r=await S.assets.upload(new File([b],'mosaic.jpg',{type:'image/jpeg'}));file='file:'+r.id;f.querySelectorAll('[name=src]').forEach(i=>{i.checked=false});st.textContent='อัปโหลดแล้ว กดบันทึกเพื่อใช้รูปนี้'}catch(e){st.textContent='อัปโหลดไม่สำเร็จ ลองรูปอื่น'}};
   f.onsubmit=e=>{e.preventDefault();const s=f.querySelector('[name=src]:checked'),g=Math.round(num(m.querySelector('#mzG').value));if(!(g>=10&&g<=600)){toast('ใส่จำนวน 10 ถึง 600 รูป','bad');return}if(Store.settings({mosaic:{src:s?s.value:file||c.src,goal:g}})){closeModal();toast('บันทึกแล้ว');if(route()==='mosaic'){stopMosaic(true);render()}}}}})}
-function mosaicCard(){const n=mosaicPhotos().length,c=mosaicCfg();return `<section class="card mz-card"><img src="assets/mosaic-screen.webp" alt="รูปแขกหลายสิบรูปต่อกันเป็นภาพของคู่บ่าวสาว" width="640" height="400" loading="lazy"><div class="grow"><h2>ภาพโมเสกจากรูปแขก</h2><p class="muted">เปิดบนจอช่วงมื้อกลางวัน รูปที่แขกส่งมากับคำอวยพรจะบินเข้าไปต่อเป็นภาพของเราสองคนทีละรูป จบงานแล้วบันทึกเป็นไฟล์ใหญ่ไว้อัดกรอบได้</p>
+function mosaicCard(){const n=mosaicPhotos().length,c=mosaicCfg();return `<section class="card mz-card"><img src="assets/mosaic-screen.webp" alt="รูปแขกหลายสิบรูปต่อกันเป็นภาพของคู่บ่าวสาว" width="640" height="400" loading="lazy"><div class="grow"><h2>ภาพโมเสกจากรูปแขก</h2><p class="scr-for">ไว้ทำภาพที่ระลึกหนึ่งภาพด้วยกัน</p><p class="muted">ใช้เฉพาะรูปที่แขกส่งมากับคำอวยพร รูปจะบินเข้าไปต่อเป็นภาพของเราสองคนทีละรูป เหมาะกับช่วงสั้น ๆ อย่างมื้อกลางวันให้ทุกคนลุ้นด้วยกัน จบงานบันทึกเป็นไฟล์ใหญ่ไว้อัดกรอบได้</p>
  <div class="toolbar"><a class="btn sm" href="#mosaic">${icon('tv','sm')} เปิดจอโมเสก</a><button type="button" class="btn sm ghost" data-act="mosaicPreview">${icon('eye','sm')} ดูตัวอย่าง</button><button type="button" class="btn sm ghost" data-act="mosaicSet">เลือกภาพ</button></div><p class="help">ตอนนี้มีรูปที่ขึ้นจอได้ ${n} รูป จากที่ตั้งไว้ ${c.goal} รูป</p></div></section>`}
 /* ================= LIVE QUIZ (#live): everyone answers the same question at the same time =================
    The room lives on the server (game_host / game_live, migration 20261206090000_game_live.sql). This big screen polls
@@ -2657,7 +2781,7 @@ async function backupToSheet(manual){const url=RC().calendarEndpoint;if(!url){if
   if(j&&j.ok){Store.settings({backupAt:new Date().toISOString()});if(manual)toast('สำรองไป Google Sheet แล้ว');return true}
   if(manual)toast(j&&j.error==='key'?'รหัสสำรองข้อมูลไม่ตรงกับในชีต':j&&(j.error==='name'||j.error==='rsvp')?'สคริปต์ใน Google Sheet ยังเป็นรุ่นเก่า อัปเดตโค้ดและ Deploy ใหม่ก่อน':'สำรองไม่สำเร็จ ลองใหม่อีกครั้ง','bad')}catch(e){if(manual)toast('ส่งไป Google Sheet ไม่ได้ ตรวจสอบอินเทอร์เน็ต','bad')}return false}
 function autoBackup(){const s=S.settings||{};if(S.mode!=='live'||!RC().calendarEndpoint||s.backupOff)return;const last=Date.parse(s.backupAt||'');if(last&&Date.now()-last<20*36e5)return;backupToSheet(false)}
-function partnerHtml(){const ms=S.members||[];const full=ms.length>=2;const link=rsvpLink();return `<p>คุณคือ <b>${esc(nameOf(S.me))}</b> · ${esc((S.session&&S.session.user.email)||'')}</p>
+function partnerHtml(){const ms=S.members||[];const full=ms.length>=2;const link=cardLink('th');return `<p>คุณคือ <b>${esc(nameOf(S.me))}</b> · ${esc((S.session&&S.session.user.email)||'')}</p>
  <ul class="list">${ms.map(m=>`<li class="li"><span class="dot ${esc(m.partner||'')}" style="margin-top:8px"></span><div class="grow"><span>${esc(m.partner?nameOf(m.partner):'ยังไม่ได้เลือกชื่อ')}</span><div class="s muted">${esc(m.email||'')}${m.user_id===S.uid?' · คุณ':''}</div></div></li>`).join('')}</ul>
  ${full?'<p class="help">พื้นที่นี้มีสมาชิกครบ 2 คนแล้ว</p>':`<div class="field"><label>รหัสเชิญสำหรับคู่ของคุณ</label><div class="copy-row"><span class="val" style="font-size:1.3rem;letter-spacing:.15em">${esc(S.wsMeta.invite)}</span><button class="btn sm ghost" data-act="copy" data-id="${esc(S.wsMeta.invite)}">${icon('copy','sm')} คัดลอก</button><button class="btn sm ghost" data-act="rotateCode">สร้างรหัสใหม่</button></div><p class="help">ให้คู่ของคุณเปิดเว็บนี้ ล็อกอินด้วยอีเมลของตัวเอง แล้วใส่รหัสนี้</p></div>`}
  <div class="field"><label>ลิงก์ฟอร์มตอบรับสำหรับแขก</label><div class="copy-row"><span class="val" style="font-size:.82rem;word-break:break-all">${esc(link)}</span></div><div class="toolbar"><button class="btn sm ghost" data-act="copy" data-id="${esc(link)}">${icon('copy','sm')} คัดลอกลิงก์</button><a class="btn sm ghost" href="${esc(link)}" target="_blank" rel="noopener">เปิดดู</a></div><p class="help">คำตอบของแขกจะเข้ามาในหน้าแขกของแอปนี้ทันที</p></div>`}
@@ -2882,7 +3006,7 @@ const ACT={
  newVendor(){vendorForm(null)},editVendor(id){vendorForm(id)},
  vendorToExpense(id){const v=S.data.vendors.get(id);if(!v)return;const cat=CAT[v.cat]?v.cat:'misc';const pays=num(v.deposit)?[{id:uid(),kind:'deposit',amount:num(v.deposit),due:'',paid:false,paidDate:''}]:[];expenseForm(null,{name:v.name,cat,vendorId:v.id,estimated:num(v.negotiated)||num(v.quoted)||0,agreed:['booked','completed'].includes(v.status)?(num(v.negotiated)||num(v.quoted)||null):null,payments:pays,who:'Both'})},
  compare(){if(CMP.size>=2)compareModal()},clearCmp(){CMP.clear();schedule()},
- printReg(){printRegistration()},wallPreview(){stopWall();WALL.demo=true;if(route()==='wall')render();else location.hash='#wall'},wallStep(id){wallStep(+id||1)},mosaicPreview(){MZ.demo=true;location.hash='#mosaic'},mosaicSet(){mosaicForm()},mosaicAdd(){if(MZ.m&&MZ.pics)MZ.m.add(mosaicSample(MZ.pics,MZ.n++))},mosaicRush(){if(!MZ.m||!MZ.pics)return;const l=[];while(MZ.m.count+MZ.m.queued+l.length<36)l.push(mosaicSample(MZ.pics,MZ.n++));if(l.length>1)MZ.m.fill(l.splice(0,l.length-1));if(l.length)MZ.m.add(l[0])},async mosaicSave(){if(!MZ.m)return;toast('กำลังทำไฟล์ภาพ');try{await saveFile('mosaic-'+todayISO()+'.jpg',await MZ.m.save())}catch(e){toast('ทำไฟล์ภาพไม่ได้ ลองอีกครั้ง','bad')}},liveDo(a){const d=LV.st||{};if(!LV.sim&&(a==='close'||(a==='open'&&d.on&&d.phase!=='lobby'))){openConfirm(a==='close'?'ปิดห้องเล่นพร้อมกัน? แขกที่เปิดเกมค้างไว้จะกลับไปหน้าเกมปกติ':'เริ่มรอบใหม่? ชื่อและคะแนนของรอบนี้จะถูกล้าง แขกต้องกดเข้าห้องใหม่',()=>liveAct(a),a==='close'?'ปิดห้อง':'เริ่มรอบใหม่');return}if(a==='open'&&!gameCfg().questions.length){toast(LIVE_ERR.questions,'bad');return}liveAct(a)},liveSecs(s){LV.secs=+s||20;store('ourday-live-secs',String(LV.secs));LV.barKey='';liveBar()},liveSim(){if(!gameCfg().questions.length){toast('เพิ่มคำถามก่อน แล้วค่อยซ้อม','bad');return}stopLive();LV.sim=simNew();if(route()==='live')render();else location.hash='#live'},printRun(){printRunSheet()},printCater(){printCaterer()},wallFull(){const d=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){toast('เบราว์เซอร์นี้เปิดเต็มจอไม่ได้ กด F11 แทน','bad')}},
+ printReg(){printRegistration()},chibiMove(){store('ourday-chibi',chibiMoves()?'0':'1');render()},wallPreview(){stopWall();WALL.demo=true;if(route()==='wall')render();else location.hash='#wall'},wallStep(id){wallStep(+id||1)},mosaicPreview(){MZ.demo=true;location.hash='#mosaic'},mosaicSet(){mosaicForm()},mosaicAdd(){if(MZ.m&&MZ.pics)MZ.m.add(mosaicSample(MZ.pics,MZ.n++))},mosaicRush(){if(!MZ.m||!MZ.pics)return;const l=[];while(MZ.m.count+MZ.m.queued+l.length<36)l.push(mosaicSample(MZ.pics,MZ.n++));if(l.length>1)MZ.m.fill(l.splice(0,l.length-1));if(l.length)MZ.m.add(l[0])},async mosaicSave(){if(!MZ.m)return;toast('กำลังทำไฟล์ภาพ');try{await saveFile('mosaic-'+todayISO()+'.jpg',await MZ.m.save())}catch(e){toast('ทำไฟล์ภาพไม่ได้ ลองอีกครั้ง','bad')}},liveDo(a){const d=LV.st||{};if(!LV.sim&&(a==='close'||(a==='open'&&d.on&&d.phase!=='lobby'))){openConfirm(a==='close'?'ปิดห้องเล่นพร้อมกัน? แขกที่เปิดเกมค้างไว้จะกลับไปหน้าเกมปกติ':'เริ่มรอบใหม่? ชื่อและคะแนนของรอบนี้จะถูกล้าง แขกต้องกดเข้าห้องใหม่',()=>liveAct(a),a==='close'?'ปิดห้อง':'เริ่มรอบใหม่');return}if(a==='open'&&!gameCfg().questions.length){toast(LIVE_ERR.questions,'bad');return}liveAct(a)},liveSecs(s){LV.secs=+s||20;store('ourday-live-secs',String(LV.secs));LV.barKey='';liveBar()},liveSim(){if(!gameCfg().questions.length){toast('เพิ่มคำถามก่อน แล้วค่อยซ้อม','bad');return}stopLive();LV.sim=simNew();if(route()==='live')render();else location.hash='#live'},printRun(){printRunSheet()},printCater(){printCaterer()},wallFull(){const d=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){toast('เบราว์เซอร์นี้เปิดเต็มจอไม่ได้ กด F11 แทน','bad')}},
  newProspect(){prospectForm(null)},editProspect(id){prospectForm(id)},
  okProspect(id){const x=S.data.prospects.get(id);if(!x)return;const n=clone(x);n.ok=Object.assign({},n.ok||{},{[S.me]:true});if(Store.put('prospects',n))toast(`${nameOf(S.me)}เห็นด้วยกับ ${x.name}`)},
  pselStart(){PSEL=new Set();enterPage();render();scrollTo(0,0)},pselEnd(){PSEL=null;schedule()},
@@ -2998,13 +3122,13 @@ function mountVenue(){const slot=document.getElementById('venue3d-slot');
  .catch(e=>{console.warn(e);venueState='failed';const s=document.getElementById('venue3d-slot');if(s)s.innerHTML='<p class="muted" style="padding:20px">เปิดภาพสามมิติไม่ได้ในอุปกรณ์นี้</p>'})}
 
 function inviteReady(){const R=RC(),V=R.venue||{};const st=S.settings||{};
- const ph=(R.photos||[]).filter(p=>p&&p.src).length;const scDay=cardSchedPayload().length,sc=scDay||(R.schedule||[]).filter(x=>x&&x.title).length;const zn=Object.values(V.zones||{}).filter(Boolean).length;
+ const ph=cardPhotos().length;const scDay=cardSchedPayload().length,sc=scDay||(R.schedule||[]).filter(x=>x&&x.title).length;const zn=Object.values(V.zones||{}).filter(Boolean).length;
  const named=R.nameA&&R.nameB&&R.nameA!=='ชื่อของคุณ'&&R.nameB!=='ชื่อคู่ของคุณ';
  const warn=[];if(named&&(R.nameA!==st.nameA||R.nameB!==st.nameB))warn.push(`ชื่อบนการ์ด (${R.nameA} & ${R.nameB}) ไม่ตรงกับชื่อในแอป`);if(isISO(R.weddingDate)&&isISO(st.weddingDate)&&R.weddingDate!==st.weddingDate)warn.push(`วันบนการ์ด ${fmtD(R.weddingDate)} ไม่ตรงกับวันในแอป ${fmtD(st.weddingDate)}`);
  return {warn,items:[
   {t:'ชื่อบ่าวสาวและวันงาน',ok:!!(named&&isISO(R.weddingDate)),s:named?`${R.nameA} & ${R.nameB} · ${fmtD(R.weddingDate)}${R.partyTime?' · '+R.partyTime+' น.':''}`:'ยังเป็นข้อความตัวอย่าง',f:'nameA, nameB, weddingDate'},
   {t:'สถานที่',ok:!!(V.name&&V.address),s:V.name?`${V.name} · ${zn?'ระบุการใช้ '+zn+' โซน':'ยังไม่ระบุว่าใช้โซนไหน'}`:'ยังไม่ได้ใส่',f:'venue'},
-  {t:'รูปพรีเวดดิ้ง',ok:ph>0,s:ph?`${ph} รูป · รูปแรกเป็นภาพหน้าปก`:'ยังไม่มีรูป วางไฟล์ในโฟลเดอร์ rsvp/photos',f:'photos'},
+  {t:'รูปพรีเวดดิ้ง',ok:ph>0,s:ph?`${ph} รูป`:'ยังไม่มีรูป การ์ดจะซ่อนส่วน “เส้นทางของเรา” ไว้',act:'cpAdd'},
   {t:'กำหนดการ',ok:sc>0,s:sc?`${sc} ช่วง${scDay?' จากแผนวันงาน':' จากไฟล์ config'}`:'ยังไม่ได้ใส่ หน้าเชิญจะซ่อนส่วนนี้ไว้',act:'invEdit',id:'sched'},
   {t:'คำอวยพรและเกมของแขก',ok:R.wishes!==false||R.game!==false,s:[R.wishes!==false?'เปิดรับคำอวยพรและรูป':'',R.game!==false?'แสดงลิงก์เกมทายใจ':''].filter(Boolean).join(' · ')||'ปิดอยู่',f:'wishes, game'},
   ...sendChecks()]}}
@@ -3025,7 +3149,7 @@ function sendChecks(){const c=invCur(),E=c.en,st=S.settings||{},out=[];
 /* ---- card wording edited in the app (settings.invite) ----
    The invitation asks invite_content(token) for these keys and lays them over rsvp/config.js, so the couple can answer
    FAQ, add emergency contacts, parking, dress code and the opening words without touching a file.
-   Names, date, venue, schedule and photos stay in config.js. A key present here (even empty) wins over the file. */
+   Names, date, venue and schedule stay in config.js. A key present here (even empty) wins over the file. */
 const INV_GT=[['car','ขับรถมา','Driving'],['parking','ที่จอดรถ','Parking'],['transit','รถไฟฟ้าและรถโดยสาร','Train and bus'],['boat','ทางเรือ','By boat'],['taxi','แท็กซี่และแอปเรียกรถ','Taxi and ride apps'],['stay','ที่พักใกล้งาน','Places to stay']];
 /* Drafts for what is still empty on the card, offered inside the two editors (getting there, questions). They fill empty boxes only, say what to
    check first, and no guest sees them until the couple saves. The ones about the place are for RARIN: roads and distances measured on OpenStreetMap,
@@ -3087,10 +3211,48 @@ function schedModal(){const sc=cardSchedPayload(),base=(RC().schedule||[]).filte
  const body=sc.length?`<p class="muted">แขกเห็นกำหนดการนี้ในการ์ดเชิญ มาจากรายการในแผนวันงานที่ติ๊ก “แสดงบนการ์ดเชิญ” แก้ที่แผนวันงานแล้วการ์ดเปลี่ยนตาม</p><ul class="sched">${sc.map(x=>li(x.time,x.title,[x.titleEn,x.note].filter(Boolean).join(' · '))).join('')}</ul>`
   :`<p class="muted">ตอนนี้การ์ดใช้กำหนดการตั้งต้นจากไฟล์ config ${base.length} รายการ กดนำเข้าแผนวันงานครั้งเดียว ต่อไปแก้ที่แผนวันงานที่เดียว การ์ดเชิญกับหน้าทีมงานจะตรงกันเสมอ</p>${base.length?`<ul class="sched">${base.map(x=>li(x.time||'—',x.title,x.note)).join('')}</ul>`:''}`;
  openModal({title:'กำหนดการบนการ์ด',body,foot:`<span></span><div class="foot-right"><a class="btn ghost" href="#day" data-close>${icon('sun','sm')} ไปที่แผนวันงาน</a>${!sc.length&&base.length?`<button type="button" class="btn primary" data-act="schedImport">นำเข้าแผนวันงาน</button>`:''}</div>`})}
+/* ---- the couple's photos on the card ("เส้นทางของเรา") ----
+   settings.invite.photos = [{src, thumb} a photo that came with the site (rsvp/photos/), or {f:'<workspace id>/<20 characters>', w, h, sw} one added here
+   (two JPEGs in the public bucket `card`: whoever has the address can open it, nobody can list the bucket); pos = the part a print keeps in view,
+   fp [x, y] = where the couple tapped, alt, altEn}. A list here, even an empty one, wins over rsvp/config.js. In demo mode an added photo is a
+   small picture inside the list itself (d) and goes no further than this device. */
+const CP={max:10,busy:null};
+function cardPhotos(){const R=RC(),I=(S.settings&&S.settings.invite)||{},en=(R.en&&R.en.photos)||[];
+ const l=Array.isArray(I.photos)?I.photos:(R.photos||[]).map((p,i)=>p&&p.src?Object.assign({altEn:(en[i]||{}).alt||''},p):null);return l.filter(p=>p&&(p.src||p.f||p.d)).slice(0,CP.max)}
+const cpUrl=(p,small)=>!p?'':p.d?p.d:p.f?`${filmHost()}/storage/v1/object/public/card/${p.f}${small?'-s':''}.jpg`:'rsvp/'+(small&&p.thumb||p.src);
+/* a photo's name elsewhere in the app (the mosaic keeps the picture it is made into) */
+const cpKey=p=>!p?'':p.d?p.d:p.f?'card:'+p.f:p.src;
+const cpPos=p=>/^(center|\d{1,3}%) \d{1,3}%$/.test(p.pos||'')?p.pos:'50% 50%';
+const cpGone=()=>{const l=cardPhotos(),en=((RC().en||{}).photos)||[];return (RC().photos||[]).map((p,i)=>p&&p.src?Object.assign({altEn:(en[i]||{}).alt||''},p):null).filter(p=>p&&!l.some(x=>x.src===p.src))};
+function cpSave(list,log,say){const old=clone((S.settings&&S.settings.invite)||{});if(!Store.settings({invite:Object.assign(old,{photos:list,updatedAt:new Date().toISOString()})}))return false;invCachePut();if(log)logAct(log);if(say)toast(say);return true}
+function cardPhotosHtml(){const l=cardPhotos(),can=S.canWrite,b=CP.busy,left=b?b.left:0,full=l.length+left>=CP.max,back=cpGone().length;
+ return `<section class="card cp" id="cardPhotos"><div class="card-h"><div><h2>รูปพรีเวดดิ้งบนการ์ด</h2><p class="s muted">${l.length?`${l.length} จาก ${CP.max} รูป แขกเห็นในส่วน “เส้นทางของเรา”`:'ยังไม่มีรูป การ์ดจะซ่อนส่วน “เส้นทางของเรา” ไว้'}</p></div><span class="toolbar">${l.length?`<a class="btn sm ghost" href="${esc(invPreviewLink()+'#story')}" target="_blank" rel="noopener">${icon('eye','sm')} ดูบนการ์ด</a>`:''}${can?`<button type="button" class="btn sm primary" data-act="cpAdd"${full||b?' disabled':''}>${icon('plus','sm')} เพิ่มรูป</button>`:''}</span></div>
+ ${l.length||left?`<ol class="cp-grid">${l.map((p,i)=>`<li class="cp-ph"><button type="button" class="cp-im" data-act="cpEdit" data-id="${i}"${can?'':' disabled'} aria-label="ปรับรูปที่ ${i+1}${p.alt?' '+esc(p.alt):''}"><img src="${esc(cpUrl(p,1))}" alt="" loading="lazy" style="object-position:${esc(cpPos(p))}"></button><span class="cp-n" aria-hidden="true">${i+1}</span>${can?`<button type="button" class="cp-x" data-act="cpDel" data-id="${i}" aria-label="ลบรูปที่ ${i+1}">${icon('x','sm')}</button>`:''}</li>`).join('')}${'<li class="cp-ph wait" aria-hidden="true"><span class="cp-im"><span class="spin"></span></span></li>'.repeat(left)}</ol>`:''}
+ <p class="help" role="status">${b?`กำลังเตรียมรูปที่ ${b.total-left+1} จาก ${b.total}`:can?full?`ครบ ${CP.max} รูปแล้ว ลบรูปเก่าก่อนจึงเพิ่มได้ แตะที่รูปเพื่อเลือกส่วนที่ให้เห็นและเปลี่ยนลำดับ`:'เลือกได้ทีละหลายรูป แอปย่อให้เองและลบพิกัดสถานที่ในไฟล์ออก แตะที่รูปเพื่อเลือกส่วนที่ให้เห็นและเปลี่ยนลำดับ':'แก้ได้เมื่อเชื่อมต่อแล้ว'}</p>${can&&back&&!full&&!b?`<div class="toolbar"><button type="button" class="btn sm ghost" data-act="cpBack">${icon('image','sm')} เอารูปชุดแรกกลับมา (${back})</button></div>`:''}</section>`}
+/* a photo from the phone, made ready for the card: 1600 px for the full view and a copy 800 px on its short side for the wall. Drawing it again turns it
+   the right way up and leaves behind the place and camera details a phone writes into its files. */
+const cpOpen=file=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{setTimeout(()=>URL.revokeObjectURL(u),9000);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('open'))};i.src=u});
+const cpId=()=>{const a=new Uint8Array(20);crypto.getRandomValues(a);return Array.from(a,x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('')};
+async function cpMake(file){const im=await cpOpen(file),w=im.naturalWidth,h=im.naturalHeight;if(!(w>1&&h>1))throw new Error('open');
+ const draw=k=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);return c};
+ const blob=(c,q)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('open')),'image/jpeg',q)),o={alt:'',altEn:'',pos:w>h?'50% 50%':'50% 35%'};
+ if(S.mode!=='live'){const c=draw(Math.min(1,640/Math.min(w,h),960/Math.max(w,h)));return Object.assign(o,{d:c.toDataURL('image/jpeg',.72),w:c.width,h:c.height})}
+ const k=Math.min(1,1600/Math.max(w,h)),L=draw(k),M=draw(Math.min(k,800/Math.min(w,h)));let q=.85,l=await blob(L,q);while(l.size>7e5&&q>.5){q-=.1;l=await blob(L,q)}const s=await blob(M,.8);
+ const p=`${S.ws}/${cpId()}`,up=async(n,b)=>{const r=await SB.storage.from('card').upload(n,b,{contentType:'image/jpeg',cacheControl:'31536000',upsert:false});if(r.error){console.warn(r.error);throw new Error('send')}};
+ await up(p+'-s.jpg',s);try{await up(p+'.jpg',l)}catch(e){SB.storage.from('card').remove([p+'-s.jpg']).catch(()=>{});throw e}return Object.assign(o,{f:p,w:L.width,h:L.height,sw:M.width})}
+async function cpUpload(files){const take=files.slice(0,CP.max-cardPhotos().length),over=files.length-take.length,bad=[];let ok=0,lost=0;if(!take.length)return;CP.busy={left:take.length,total:take.length};schedule();
+ for(const f of take){try{const p=await cpMake(f),l=cardPhotos();if(l.length<CP.max&&cpSave([...l,p]))ok++}catch(e){if(e&&e.message==='open')bad.push(f.name||'รูป');else{console.warn(e);lost++}}CP.busy.left--;schedule()}
+ CP.busy=null;schedule();if(ok){logAct(`เพิ่มรูปพรีเวดดิ้งบนการ์ด ${ok} รูป`);toast(`เพิ่มแล้ว ${ok} รูป การ์ดของแขกเปลี่ยนตามทันที${over?` อีก ${over} รูปไม่ได้เพิ่ม เพราะครบ ${CP.max} รูปแล้ว`:''}`)}
+ if(bad.length)toast(`เปิด ${bad.slice(0,2).join(', ')}${bad.length>2?` และอีก ${bad.length-2} รูป`:''} ไม่ได้ ถ้าถ่ายจาก iPhone ให้เพิ่มจากมือถือ หรือบันทึกเป็น JPG ก่อน`,'bad');if(lost)toast(`ส่งรูปไม่สำเร็จ ${lost} รูป ตรวจอินเทอร์เน็ตแล้วลองใหม่`,'bad')}
+/* taking a photo off the card. Its files go only after the chance to undo has passed; the photos that came with the site stay in rsvp/photos/ */
+function cpRemove(i){const l=cardPhotos(),p=l[i];if(!p||!cpSave(l.filter((_,j)=>j!==i),'เอารูปพรีเวดดิ้งออกจากการ์ด 1 รูป','ลบรูปแล้ว'))return;if(p.f&&SB&&S.mode==='live')undoLater(()=>{if(!cardPhotos().some(x=>x.f===p.f))SB.storage.from('card').remove([p.f+'.jpg',p.f+'-s.jpg']).catch(()=>{})})}
+/* the crop point (CSS object-position) that brings the tapped point as near to the middle of a print as the photo allows; the card has 4:5 and square prints,
+   and the one that cuts more of the photo away counts more */
+function cpCrop(w,h,fp){const r=w/h,at=(f,n)=>{let s=0,t=0;n.forEach(k=>{if(k>1.01){s+=Math.min(1,Math.max(0,(f/100*k-.5)/(k-1)))*(k-1);t+=k-1}});return t?Math.round(s/t*100):50};return `${at(fp[0],[r/.8,r])}% ${at(fp[1],[.8/r,1/r])}%`}
 function invWordsCard(){const c=invCur();const can=S.canWrite;
  return `<article class="card inv-words"><div class="card-h"><div><h2>ข้อความบนการ์ด</h2><p class="s muted">แก้ที่นี่แล้วการ์ดของแขกเปลี่ยนทันที${c.updatedAt?' · แก้ล่าสุด '+esc(fmtTime(c.updatedAt)):''}</p></div><a class="btn sm ghost" href="${esc(invPreviewLink())}" target="_blank" rel="noopener">${icon('eye','sm')} ดูบนการ์ด</a></div>
  <ul class="iw-list">${invParts().map(([k,t,ic,s,ok])=>`<li class="${ok?'ok':''}"><span class="iw-ic" aria-hidden="true">${icon(ic,'sm')}</span><div class="grow"><b>${esc(t)}</b><span class="s">${esc(s)}${k==='after'?` · <a href="${esc(invPreviewLink()+'&after=1')}" target="_blank" rel="noopener">ดูตัวอย่าง</a>`:''}</span></div>${can?`<button type="button" class="btn sm" data-act="invEdit" data-id="${k}" aria-label="แก้${esc(t)}">${icon('edit','sm')} แก้</button>`:''}</li>`).join('')}</ul>
- <p class="help">ชื่อ วันงาน สถานที่ และรูปพรีเวดดิ้ง ยังแก้ในไฟล์ <code>rsvp/config.js</code> เว้นภาษาอังกฤษว่างไว้ การ์ดภาษาอังกฤษจะใช้ข้อความภาษาไทยแทน</p></article>`}
+ <p class="help">ชื่อ วันงาน และสถานที่ ยังแก้ในไฟล์ <code>rsvp/config.js</code> เว้นภาษาอังกฤษว่างไว้ การ์ดภาษาอังกฤษจะใช้ข้อความภาษาไทยแทน</p></article>`}
 /* a list of rows (FAQ, contacts): add, remove, move up, then save the whole list */
 function listEditor({title,key,rows,cols,addLabel,blank,help,label,item,draft}){const list=clone(rows);if(!list.length)list.push(blank());
  const fld=(x,i,c)=>{const id=`le_${i}_${c.k}`;const at=`id="${id}" data-k="${c.k}" maxlength="${c.max||200}"${c.ph?` placeholder="${esc(c.ph)}"`:''}`;
@@ -3108,6 +3270,22 @@ function listEditor({title,key,rows,cols,addLabel,blank,help,label,item,draft}){
    m.querySelector('#leForm').addEventListener('submit',ev=>{ev.preventDefault();read();const out=list.filter(x=>cols.some(c=>String(x[c.k]||'').trim())).map(x=>{const o={};cols.forEach(c=>{if(String(x[c.k]||'').trim())o[c.k]=String(x[c.k]).trim()});return o});
     if(saveInvite({[key]:out},label))closeModal()})}})}
 Object.assign(ACT,{
+ cpAdd(){if(!S.canWrite||CP.busy)return;if(cardPhotos().length>=CP.max){toast(`ครบ ${CP.max} รูปแล้ว ลบรูปเก่าก่อนจึงเพิ่มได้`,'bad');return}
+  if(S.mode==='live'&&navigator.onLine===false){toast('ตอนนี้ออฟไลน์ ต่ออินเทอร์เน็ตก่อนจึงเพิ่มรูปได้','bad');return}
+  let i=document.getElementById('cpFile');if(i)i.remove();i=document.createElement('input');i.id='cpFile';i.type='file';i.accept='image/*';i.multiple=true;i.className='sr';i.tabIndex=-1;i.setAttribute('aria-hidden','true');document.body.appendChild(i);i.onchange=()=>{const l=[...i.files];i.remove();if(l.length)cpUpload(l)};i.click()},
+ cpDel(id){if(S.canWrite)undoable(()=>cpRemove(+id))},
+ cpBack(){if(!S.canWrite)return;const l=cardPhotos(),add=cpGone().slice(0,CP.max-l.length);if(add.length)cpSave([...l,...add],`เอารูปชุดแรกกลับมาบนการ์ด ${add.length} รูป`,`เอากลับมาแล้ว ${add.length} รูป`)},
+ cpEdit(id){const l=cardPhotos(),i=+id,p=l[i];if(!p||!S.canWrite)return;let fp=Array.isArray(p.fp)?p.fp.slice(0,2).map(num):null,pos=cpPos(p),moved=false;const u=esc(cpUrl(p,1));
+  openForm({title:`รูปที่ ${i+1}`,wide:true,values:{at:String(i),alt:p.alt||'',altEn:p.altEn||''},
+   fields:[{k:'at',label:'ลำดับบนการ์ด',type:'select',full:true,opts:l.map((_,j)=>[String(j),`รูปที่ ${j+1} จาก ${l.length}`])},{k:'alt',label:'คำอธิบายรูป (ภาษาไทย)',max:140,help:'ไม่แสดงบนการ์ด ใช้อ่านออกเสียงให้แขกที่มองไม่เห็นรูป'},{k:'altEn',label:'คำอธิบายรูป (ภาษาอังกฤษ)',max:140}],
+   mount(m){m.querySelector('#mform').insertAdjacentHTML('afterbegin',`<div class="cp-fx"><div class="cp-big"><button type="button" class="cp-tap" aria-label="เลือกจุดสำคัญของรูป เลื่อนด้วยปุ่มลูกศรได้"><img src="${u}" alt=""><i class="cp-dot" aria-hidden="true"></i></button></div><div class="cp-see" aria-hidden="true"><span class="lbl">บนการ์ดจะเห็นแบบนี้</span><span class="cp-pr"><img src="${u}" alt=""></span><span class="cp-pr sq"><img src="${u}" alt=""></span></div><p class="help">แตะตรงจุดสำคัญของรูป เช่น ใบหน้า การ์ดจะครอบรูปโดยให้จุดนั้นอยู่ในกรอบ</p></div>`);
+    const b=m.querySelector('.cp-tap'),im=b.querySelector('img'),dot=b.querySelector('.cp-dot'),pr=[...m.querySelectorAll('.cp-pr img')],lim=v=>Math.min(100,Math.max(0,Math.round(v)));
+    const draw=()=>{if(!im.naturalWidth)return;if(!fp){const r=im.naturalWidth/im.naturalHeight,[x,y]=pos.split(' ').map(s=>s==='center'?50:parseFloat(s)),un=(v,k)=>k>1.01?lim((v/100*(k-1)+.5)/k*100):50;fp=[un(x,r/.8),un(y,1/r)]}if(moved)pos=cpCrop(im.naturalWidth,im.naturalHeight,fp);dot.style.left=fp[0]+'%';dot.style.top=fp[1]+'%';b.classList.add('on');pr.forEach(q=>{q.style.objectPosition=pos})};
+    const set=(x,y)=>{fp=[lim(x),lim(y)];moved=true;draw()};if(im.complete)draw();im.addEventListener('load',draw);
+    b.addEventListener('click',e=>{if(!e.detail)return;const r=im.getBoundingClientRect();set((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)});
+    b.addEventListener('keydown',e=>{const d={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key];if(!d||!fp)return;e.preventDefault();set(fp[0]+d[0],fp[1]+d[1])})},
+   onSave(o){const now=cardPhotos(),k=now.findIndex(x=>cpKey(x)===cpKey(p));if(k<0)return true;const [x]=now.splice(k,1);now.splice(Math.min(now.length,Math.max(0,num(o.at))),0,Object.assign({},x,{alt:o.alt,altEn:o.altEn},moved?{pos,fp}:{}));return cpSave(now,'ปรับรูปพรีเวดดิ้งบนการ์ด','บันทึกแล้ว การ์ดของแขกเปลี่ยนตามทันที')},
+   onDelete:()=>cpRemove(cardPhotos().findIndex(x=>cpKey(x)===cpKey(p)))})},
  invEdit(k){if(!S.canWrite)return;if(k==='sched'){schedModal();return}const c=invCur();
   if(k==='words')openForm({title:'คำเปิดและจดหมายถึงแขก',wide:true,values:{hero:c.heroMessage,heroEn:c.en.heroMessage,welcome:c.welcome,welcomeEn:c.en.welcome},
    fields:[{k:'hero',label:'คำเปิดใต้วันงาน (ภาษาไทย)',type:'textarea',rows:2,max:240,help:'เว้นว่างไว้ การ์ดจะใช้คำเชิญมาตรฐาน'},{k:'heroEn',label:'คำเปิด (ภาษาอังกฤษ)',type:'textarea',rows:2,max:240},
@@ -3133,12 +3311,13 @@ Object.assign(ACT,{
    help:'คนที่แขกโทรหาได้ถ้าหลงทางหรือมาสาย แขกจะเห็นเฉพาะคนที่มีเบอร์โทร 9 หลักขึ้นไป',
    cols:[{k:'name',label:'ชื่อ',max:60},{k:'phone',label:'เบอร์โทร',type:'tel',im:'tel',max:20,ph:'08x-xxx-xxxx'},{k:'role',label:'หน้าที่ (ภาษาไทย)',max:80,ph:'เช่น ฝั่งเจ้าบ่าว'},{k:'roleEn',label:'Role (English)',max:80,ph:'e.g. Groom’s side'},{k:'line',label:'LINE ID (ไม่บังคับ)',max:40,full:true}]})}
 });
-function vInvite(){const R=RC(),V=R.venue||{};const rd=inviteReady();const done=rd.items.filter(i=>i.ok).length;const gs=guestStats();const link=rsvpLink();const sc=inviteSched();const live=S.mode==='live';
+function vInvite(){const R=RC(),V=R.venue||{};const rd=inviteReady();const done=rd.items.filter(i=>i.ok).length;const gs=guestStats();const link=rsvpLink();const sc=inviteSched();const live=S.mode==='live',ll=S.ui.linkLang==='en'?'en':'th',gl=cardLink(ll);
  const mapQ=encodeURIComponent([V.name,V.address].filter(Boolean).join(' '));const dir=V.mapUrl||(mapQ?'https://www.google.com/maps/dir/?api=1&destination='+mapQ:'');
  const zones=Object.entries(V.zones||{}).filter(([,v])=>v);
  return ph('การ์ดเชิญ','หน้าเชิญ สถานที่ และกิจกรรมของแขก',`<a class="btn ghost" href="${esc(link||siteUrl('rsvp/'))}" target="_blank" rel="noopener">${icon('ext','sm')} เปิดหน้าเชิญ</a>`)+inviteNav()+
- `<section class="inv-share card"><button type="button" class="mini" data-act="cardPeek" aria-label="เปิดดูการ์ดแบบที่แขกเห็น">${miniCard()}<span class="mini-go">${icon('eye','sm')} เปิดดู</span></button><div class="inv-share-main"><p class="eyebrow">ลิงก์สำหรับแขก</p>${live&&link?`<div class="copy-row"><span class="val linkval">${esc(link)}</span></div><div class="toolbar"><button class="btn primary sm" data-act="copy" data-id="${esc(link)}">${icon('copy','sm')} คัดลอกลิงก์การ์ด</button><a class="btn sm ghost" href="https://line.me/R/share?text=${encodeURIComponent('การ์ดเชิญงานแต่งของเรา '+link)}" target="_blank" rel="noopener">ส่งทาง LINE</a></div>`:`<p class="muted">${live?'ยังไม่มีลิงก์ของพื้นที่นี้ ลองรีเฟรชหน้า':'โหมดตัวอย่างยังไม่มีลิงก์จริง กด “เปิดหน้าเชิญ” เพื่อดูหน้าตาการ์ดพร้อมคำแนะนำ'}</p>`}</div>
+ `<section class="inv-share card"><button type="button" class="mini" data-act="cardPeek" aria-label="เปิดดูการ์ดแบบที่แขกเห็น">${miniCard()}<span class="mini-go">${icon('eye','sm')} เปิดดู</span></button><div class="inv-share-main"><p class="eyebrow">ลิงก์สำหรับแขก</p>${gl?`<span class="seg" role="group" aria-label="ภาษาของลิงก์">${[['th','ภาษาไทย'],['en','English']].map(([k,l])=>`<button type="button" data-act="setUi" data-id="linkLang:${k}" aria-pressed="${ll===k}">${l}</button>`).join('')}</span>${linkCard(ll,gl)}${live?`<div class="toolbar"><button class="btn primary sm" data-act="copy" data-id="${esc(gl)}">${icon('copy','sm')} คัดลอกลิงก์การ์ด</button><a class="btn sm ghost" href="https://line.me/R/share?text=${encodeURIComponent((ll==='en'?'Our wedding invitation\n':'การ์ดเชิญงานแต่งของเรา\n')+gl)}" target="_blank" rel="noopener">ส่งทาง LINE</a></div><p class="help">ลิงก์นี้เปิดได้ทุกคน ถ้าอยากให้ขึ้นชื่อแขก ให้ส่งจากหน้ารายชื่อแขก</p>`:'<p class="help">โหมดตัวอย่างยังไม่มีลิงก์จริง กด “เปิดหน้าเชิญ” เพื่อดูหน้าตาการ์ดพร้อมคำแนะนำ</p>'}`:`<p class="muted">ยังไม่มีลิงก์ของพื้นที่นี้ ลองรีเฟรชหน้า</p>`}</div>
  <div class="figs inv-figs"><div class="fig"><span class="lbl">ตอบรับมา</span><span class="val">${gs.yes} คน</span></div><div class="fig"><span class="lbl">รอคำตอบ</span><span class="val">${gs.pending+gs.maybe} คน</span></div><div class="fig"><span class="lbl">คำอวยพร</span><span class="val"><a href="#wishes">${arr('wishes').length}</a></span></div><div class="fig"><span class="lbl">เล่นเกมแล้ว</span><span class="val"><a href="#game">${arr('plays').length} คน</a></span></div></div></section>
+ ${cardPhotosHtml()}
  ${invWordsCard()}
  <section class="grid g2 inv-top"><article class="card"><div class="card-h"><div><h2>พร้อมส่งการ์ดไหม</h2><p class="s muted">${done===rd.items.length?'ครบทุกข้อแล้ว ส่งลิงก์ให้แขกได้เลย':'ข้อที่ยังไม่ครบอยู่ด้านบน กดแก้ได้ทันที'}</p></div><span class="chip ${done===rd.items.length?'ok':'champ'}">${done}/${rd.items.length}</span></div>
  ${rd.warn.map(w=>`<div class="banner"><span>${icon('alert','sm')} ${esc(w)}</span></div>`).join('')}
@@ -3169,9 +3348,9 @@ function wallTag(x){if(x.wall!==true)return `<p class="wish-wall off">${icon('ey
 function wishCard(x){const p=Array.isArray(x.photos)?x.photos.slice(0,3):[];const side=x.side==='A'?'ฝั่ง'+nameOf('A'):x.side==='B'?'ฝั่ง'+nameOf('B'):x.side==='both'?'เพื่อนของทั้งคู่':'';
  return `<article class="wish${onWall(x)?'':' is-off'}"><header><span class="wish-av" aria-hidden="true">${esc((x.name||'?').trim().charAt(0))}</span><div class="grow"><b>${esc(x.name||'แขก')}</b><span class="s muted">${esc([side,x.at?fmtTime(x.at):''].filter(Boolean).join(' · '))}</span></div><button type="button" class="icon-btn" data-act="delWish" data-id="${esc(x.id)}" aria-label="ลบคำอวยพรของ ${esc(x.name||'แขก')}">${icon('x')}</button></header>${x.message?`<p class="wish-msg">${esc(x.message)}</p>`:''}${p.length?`<div class="wish-ph n${p.length}">${p.map(photoTile).join('')}</div>`:''}${wallTag(x)}</article>`}
 function vWishes(){const all=arr('wishes').sort((a,b)=>(b.at||b.createdAt||'').localeCompare(a.at||a.createdAt||''));const f=S.ui.wf||'all';const list=f==='photo'?all.filter(x=>(x.photos||[]).length):all;const nPh=all.reduce((s,x)=>s+((x.photos||[]).length),0);const nWall=all.filter(onWall).length;
- return ph('การ์ดเชิญ','คำอวยพรจากแขก',`<a class="btn ghost" href="#wall">${icon('tv','sm')} เปิดจอโปรเจกเตอร์</a><button type="button" class="btn ghost" data-act="wallPreview">${icon('eye','sm')} ดูตัวอย่างจอ</button>`+(all.length?`<button class="btn ghost" data-act="exportWishes">${icon('download','sm')} ส่งออก CSV</button>`:''))+inviteNav()+
+ return ph('การ์ดเชิญ','คำอวยพรจากแขก',(all.length?`<button class="btn ghost" data-act="exportWishes">${icon('download','sm')} ส่งออก CSV</button>`:''))+inviteNav()+wallCard(nWall)+
  (all.length?`<div class="toolbar wish-bar"><span class="muted">${all.length} คำอวยพร · ${nPh} รูปความทรงจำ · ขึ้นจอ ${nWall}</span><span class="seg" role="group" aria-label="กรองคำอวยพร"><button type="button" data-act="setUi" data-id="wf:all" aria-pressed="${f==='all'}">ทั้งหมด</button><button type="button" data-act="setUi" data-id="wf:photo" aria-pressed="${f==='photo'}">มีรูป</button></span></div>`+(list.length?`<section class="wishes">${list.map(wishCard).join('')}</section>`:`<div class="card">${empty('image','ยังไม่มีคำอวยพรที่แนบรูป','รูปที่แขกแนบมาจะแสดงที่นี่')}</div>`)
- :`<div class="card">${empty('heart','ยังไม่มีคำอวยพร','ส่งลิงก์การ์ดเชิญให้แขก ท้ายการ์ดมีช่องให้เขียนอวยพรและแนบรูปความทรงจำได้ 3 รูป',`<a class="btn primary" href="#invite">ไปที่ลิงก์การ์ดเชิญ</a>`)}<p class="help" style="text-align:center">อยากเห็นว่าจอในงานจะเป็นแบบไหน กด “ดูตัวอย่างจอ” ด้านบน</p></div>`)+mosaicCard()}
+ :`<div class="card">${empty('heart','ยังไม่มีคำอวยพร','ส่งลิงก์การ์ดเชิญให้แขก ท้ายการ์ดมีช่องให้เขียนอวยพรและแนบรูปความทรงจำได้ 3 รูป',`<a class="btn primary" href="#invite">ไปที่ลิงก์การ์ดเชิญ</a>`)}</div>`)+mosaicCard()}
 
 /* ---- game ---- */
 function gameCfg(){const g=(S.settings&&S.settings.game)||{};return {open:!!g.open,title:g.title||'รู้จักเราดีแค่ไหน',prize:g.prize||'',questions:Array.isArray(g.questions)?g.questions:[]}}
@@ -3268,7 +3447,7 @@ async function loadWorkspace(quiet){if(loadingWs)return;loadingWs=true;try{if(!q
  S.wsMeta={invite:w.data.invite_code,token:w.data.rsvp_token};S.settings=w.data.settings&&Object.keys(w.data.settings).length?clone(w.data.settings):null;
  await loadMembers();const data={};COLS.forEach(c=>data[c]=new Map());
  for(let from=0;;from+=1000){const r=await SB.from('records').select('col,id,data').eq('workspace_id',S.ws).order('col').order('id').range(from,from+999);if(r.error)throw r.error;r.data.forEach(x=>{if(data[x.col]){const d=Object.assign({},x.data);d.id=x.id;data[x.col].set(x.id,d)}});if(r.data.length<1000)break}
- S.data=data;pendLoad();applyPend();S.snapAt=0;S.mode='live';S.canWrite=true;S.assets=assetsApi();if(!chan)subscribe();setOnline(true);flushPend();schedule();setTimeout(autoBackup,8000)}catch(e){console.error(e);if(isNetErr(e)&&bootOffline())return;if(!quiet){S.mode='error';S.err=e.message||String(e)}schedule()}finally{loadingWs=false}}
+ S.data=data;pendLoad();applyPend();S.snapAt=0;S.mode='live';S.canWrite=true;S.assets=assetsApi();if(!chan)subscribe();setOnline(true);flushPend();schedule();setTimeout(shortCheck,1500);setTimeout(autoBackup,8000)}catch(e){console.error(e);if(isNetErr(e)&&bootOffline())return;if(!quiet){S.mode='error';S.err=e.message||String(e)}schedule()}finally{loadingWs=false}}
 function onRec(p){const r=p.new;if(!r||r.workspace_id!==S.ws||!S.data[r.col])return;const d=Object.assign({},r.data);d.id=r.id;S.data[r.col].set(r.id,d);schedule()}
 function subscribe(){teardown();const ws=S.ws;chan=SB.channel('ws-'+ws)
  .on('postgres_changes',{event:'INSERT',schema:'public',table:'records',filter:'workspace_id=eq.'+ws},onRec)

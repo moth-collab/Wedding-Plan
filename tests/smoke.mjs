@@ -1,14 +1,15 @@
 // Smoke test for OUR DAY. No dependencies: Node 22+ and a local Chrome or Edge.
 //
 //   node tests/smoke.mjs            all checks
-//   node tests/smoke.mjs app rsvp   only some groups (app, venue, rsvp, game, team, desk, screens)
+//   node tests/smoke.mjs app rsvp   only some groups (app, wall, venue, rsvp, links, game, team, desk, screens)
 //   node tests/smoke.mjs app --w=360 only one width (360, 390, 1280), so parts can run side by side
 //
 // What it checks:
-//   1. every inline <script> of index.html, rsvp/, game/, team/, checkin/, welcome/, cam/ parses
+//   1. every inline <script> of index.html, rsvp/, moth-mon/, game/, team/, checkin/, welcome/, cam/ parses,
+//      and what the chats show of a link (date, place, picture) matches rsvp/config.js
 //   2. each page loads in a headless browser at phone (360, 390) and desktop (1280) width
-//      - the app: login screen, then demo mode, then every route
-//      - the invitation, the quiz game (intro, countdown, projector board), the team sheet
+//      - the app: login screen, then demo mode, then every route; the wishes screen, where nothing may cover the couple's faces
+//      - the invitation, the short links that lead to it, the quiz game (intro, countdown, projector board), the team sheet
 //      and reports JS exceptions, console errors, failed same-site files and sideways scroll.
 //
 // Safety: requests to Supabase and Apps Script are blocked, so nothing can reach the real
@@ -47,7 +48,7 @@ const pass = where => results.push({ ok: true, where });
 
 // ---------- 1. syntax ----------
 function syntax() {
-  for (const f of ['index.html', 'rsvp/index.html', 'game/index.html', 'team/index.html', 'checkin/index.html', 'welcome/index.html', 'cam/index.html']) {
+  for (const f of ['index.html', 'rsvp/index.html', 'game/index.html', 'team/index.html', 'checkin/index.html', 'welcome/index.html', 'cam/index.html', 'moth-mon/index.html', 'moth-mon/en/index.html']) {
     const p = path.join(ROOT, f);
     if (!fs.existsSync(p)) continue;
     const html = fs.readFileSync(p, 'utf8');
@@ -62,6 +63,27 @@ function syntax() {
     }
     if (!bad) pass(`syntax ${f} (${i} scripts)`);
   }
+}
+
+// Chat apps don't run scripts, so the date and place a link shows are written out in moth-mon/. Every page's preview picture has to exist.
+function linkPreviews() {
+  const win = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'rsvp/config.js'), 'utf8'))(win);
+  const c = win.RSVP_CONFIG, d = new Date(c.weddingDate + 'T00:00:00Z'), day = (loc, o) => new Intl.DateTimeFormat(loc, { timeZone: 'UTC', ...o }).format(d);
+  const long = { day: 'numeric', month: 'long', year: 'numeric' }, year = o => +c.weddingDate.slice(0, 4) + o;
+  const words = {
+    'moth-mon/index.html': [day('th-TH', { weekday: 'long' }), day('th-TH', { day: 'numeric' }) + ' ' + day('th-TH', { month: 'long' }) + ' ' + year(543), c.venue.name, c.venue.sub, c.en.nameA, c.en.nameB],
+    'moth-mon/en/index.html': [day('en-GB', { weekday: 'long' }), day('en-GB', long), c.venue.name, c.en.nameA, c.en.nameB],
+    'rsvp/index.html': [day('en-GB', { weekday: 'long' }), day('en-GB', long), c.venue.name, c.en.nameA, c.en.nameB],
+  };
+  let bad = 0; const no = (f, w) => { bad++; fail('link preview ' + f, w); };
+  for (const f of ['index.html', 'rsvp/index.html', 'game/index.html', 'team/index.html', 'checkin/index.html', 'welcome/index.html', 'cam/index.html', 'moth-mon/index.html', 'moth-mon/en/index.html']) {
+    const html = fs.readFileSync(path.join(ROOT, f), 'utf8'), tag = p => ((html.match(new RegExp('<meta property="og:' + p + '" content="([^"]*)"')) || [])[1] || '').replace(/&amp;/g, '&').replace(/\u00a0/g, ' ');
+    const text = tag('title') + ' ' + tag('description'), img = tag('image').split('/Wedding-Plan/')[1];
+    if (!tag('title') || !tag('description')) no(f, 'no title or description for the chat');
+    if (!img || !fs.existsSync(path.join(ROOT, img))) no(f, 'the preview picture is missing: ' + (img || 'none'));
+    const gone = (words[f] || []).filter(w => !text.includes(w)); if (gone.length) no(f, 'does not say what config.js says: ' + gone.join(', '));
+  }
+  if (!bad) pass('link previews match config.js');
 }
 
 // rsvp/wedding.ics is what "add to calendar" opens on an iPhone. It is a plain file, so it must be kept in step with rsvp/config.js.
@@ -105,15 +127,18 @@ function findBrowser() {
 async function launch() {
   const exe = findBrowser();
   if (!exe) throw new Error('No Chrome or Edge found. Set BROWSER=/path/to/chrome');
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ourday-smoke-'));
-  const proc = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run',
-    '--no-default-browser-check', '--disable-extensions', '--mute-audio', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
-  const portFile = path.join(dir, 'DevToolsActivePort');
-  for (let i = 0; i < 100 && !fs.existsSync(portFile); i++) await sleep(100);
-  if (!fs.existsSync(portFile)) throw new Error('Browser did not start: ' + exe);
-  const port = fs.readFileSync(portFile, 'utf8').split('\n')[0].trim();
-  const close = async () => { try { proc.kill(); } catch {} await sleep(500); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } catch {} };
-  return { port, close, exe };
+  // now and then a new browser hangs while it starts (seen on Windows when several start together): give it 12 s, then try a fresh one
+  for (let go = 1; go <= 3; go++) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ourday-smoke-'));
+    const proc = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run',
+      '--no-default-browser-check', '--disable-extensions', '--mute-audio', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+    const close = async () => { try { proc.kill(); } catch {} await sleep(500); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } catch {} };
+    const portFile = path.join(dir, 'DevToolsActivePort');
+    let port = ''; for (let i = 0; i < 120 && !port; i++) { await sleep(100); try { port = fs.readFileSync(portFile, 'utf8').split('\n')[0].trim(); } catch {} }
+    if (port) return { port, close, exe };
+    await close();
+  }
+  throw new Error('Browser did not start: ' + exe);
 }
 async function openPage(port) {
   const t = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
@@ -224,10 +249,17 @@ async function app(s, base) {
   await s.check('app budget starter');
   await s.evaluate(`document.getElementById('bsSave')?.click()`); await sleep(500);
   await s.check('app budget starter saved');
+  // the link as the chat shows it, in both languages, and the couple's own photos on the card
+  await s.evaluate(`location.hash = '#invite'`); await sleep(700);
+  const lk = () => s.evaluate(`(e => e && [e.querySelector('img')?.naturalWidth > 0, e.querySelector('b').textContent.trim().length > 5, /moth-mon\\/(en\\/)?\\?[a-z0-9]{8,}$/.test(e.querySelector('.lkc-u').textContent), e.lang].join())(document.querySelector('.lkc'))`);
+  const th = await lk(); await s.evaluate(`document.querySelector('[data-id="linkLang:en"]')?.click()`); await sleep(600); const en = await lk();
+  if (th !== 'true,true,true,th' || en !== 'true,true,true,en') fail('app link preview', `the link does not look like it does in a chat (${th} / ${en})`);
+  if (!(await s.evaluate(`document.querySelectorAll('#cardPhotos img').length > 0 && !!document.querySelector('#cardPhotos [data-act="cpAdd"]')`))) fail('app card photos', 'the photos of the card are not listed');
+  await s.check('app link preview and card photos');
   // the small invitation card opens the real one in a phone, from its envelope, and leaves nothing behind
-  await s.evaluate(`location.hash = '#invite'`); await sleep(500);
   await s.evaluate(`document.querySelector('.mini')?.click()`);
-  for (let i = 0; i < 40 && !(await s.evaluate(`!!document.querySelector('.peek.on iframe')?.contentDocument?.querySelector('#env.in')`)); i++) await sleep(150);
+  // the card's own loader may take up to 6 s before it shows the envelope, so a busy computer gets longer than that
+  for (let i = 0; i < 90 && !(await s.evaluate(`!!document.querySelector('.peek.on iframe')?.contentDocument?.querySelector('#env.in')`)); i++) await sleep(150);
   if (!(await s.evaluate(`!!document.querySelector('.peek.on iframe')?.contentDocument?.querySelector('#env.in')`))) fail('app card preview', 'the invitation did not open in the phone');
   await s.check('app card preview');
   await s.evaluate(`document.querySelector('#modal-root [data-close]')?.click()`); await sleep(500);
@@ -254,6 +286,34 @@ async function app(s, base) {
   if (!(await s.evaluate(`!!document.querySelector('.modal [data-del]')`))) fail('app edit guest', 'no delete button on an existing guest');
   await s.check('app edit guest');
   await s.evaluate(`document.querySelector('#modal-root [data-close]')?.click()`);
+}
+
+// The wishes screen with its made-up wishes: the couple's moving picture always shows both faces with nothing over them, and no wish is cut.
+// The faces are boxes in the picture's own 508 × 336 pixels. On a computer it is tried in three shapes of screen.
+async function wall(s, base) {
+  await s.goto(base + '/index.html');
+  await s.evaluate(`document.querySelector('[data-act="startDemo"]')?.click()`); await sleep(800);
+  await s.evaluate(`location.hash = '#wishes'`); await sleep(500);
+  await s.evaluate(`document.querySelector('[data-act="wallPreview"]')?.click()`); await sleep(900);
+  const [w0, h0] = await s.evaluate('[innerWidth, innerHeight]'), wide = w0 > 760, n = 6;
+  for (const [w, h] of wide ? [[1024, 768], [1280, 800], [1440, 810]] : [[0, 0]]) {
+    if (w) await s.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+    for (let i = 0; i < n; i++) {
+      await s.evaluate(`document.querySelector('[data-act="wallStep"][data-id="1"]')?.click()`); await sleep(1050);   // the picture fades in 0.8 s
+      const bad = await s.evaluate(`(() => {
+        const f = document.querySelector('#wallFeat .wf:not(.bye)'), big = document.querySelector('.wb-pic'); if (!f || !big) return 'no wish on the screen';
+        const seen = [big, f.querySelector('.wf-chibi img')].filter(e => e && e.offsetWidth && +getComputedStyle(e).opacity > .5 && e.naturalWidth); if (seen.length !== 1) return seen.length + ' pictures of the couple instead of one';
+        const b = seen[0].getBoundingClientRect(), k = Math.max(b.width / 508, b.height / 336), x = b.left + (b.width - 508 * k) / 2, y = b.top + (b.height - 336 * k) * (seen[0] === big ? .3 : .5), box = e => e.getBoundingClientRect(), out = [];
+        for (const [who, l, t, r, u] of [['bride', 100, 87, 205, 175], ['groom', 321, 74, 425, 141]]) {
+          if (x + l * k < 0 || y + t * k < 0 || x + r * k > innerWidth) out.push(who + ' is off the screen');
+          for (const e of document.querySelectorAll('.wall-side, .wf-txt, .wf-ph, .wall-tools .btn, .wall-demo')) { const c = box(e); if (Math.min(x + r * k, c.right) - Math.max(x + l * k, c.left) > 3 && Math.min(y + u * k, c.bottom) - Math.max(y + t * k, c.top) > 3) out.push(e.className.split(' ')[0] + ' covers the ' + who); } }
+        if (${wide}) for (const e of f.children) { const c = box(e); if (e.offsetHeight && (c.top < 0 || c.bottom > innerHeight)) out.push(e.className + ' sticks out'); }
+        return out.join(', ') })()`);
+      if (bad) fail(`app wishes screen ${w ? w + '×' + h : 'phone'} wish ${i + 1}`, bad);
+    }
+  }
+  await s.check('app wishes screen');
+  if (wide) await s.send('Emulation.setDeviceMetricsOverride', { width: w0, height: h0, deviceScaleFactor: 1, mobile: false });
 }
 
 // The seating chart in demo mode (table 5 starts empty, table 1 starts full): tap, drag, too many, undo, move a table.
@@ -350,6 +410,22 @@ async function rsvp(s, base) {
   }
 }
 
+// moth-mon/?<code> and moth-mon/en/?<code>: on to the invitation in that language, with whatever else the address carried. The database
+// is blocked here, so this is also what a guest gets on a broken line: the card still opens.
+async function links(s, base) {
+  for (const [label, from, to] of [['TH', '/moth-mon/?smoketest1&pv=1#rsvp', '/rsvp/?i=smoketest1&lang=th&pv=1#rsvp'], ['EN', '/moth-mon/en/?smoketest1&fbclid=x&pv=1', '/rsvp/?i=smoketest1&lang=en&fbclid=x&pv=1']]) {
+    await s.goto(base + from);
+    for (let i = 0; i < 30 && !(await s.evaluate(`location.pathname === '/rsvp/' && document.readyState === 'complete'`).catch(() => false)); i++) await sleep(150);
+    await sleep(1200);
+    const at = await s.evaluate('location.pathname + location.search + location.hash');
+    if (at !== to) fail('link ' + label, `${from} led to ${at}, not ${to}`);
+    if (!(await s.evaluate(`document.documentElement.lang === '${label.toLowerCase()}' && document.querySelectorAll('#names span').length === 2`))) fail('link ' + label, 'the card was not drawn in that language');
+    const share = await s.evaluate(`(async () => { let u = ''; Object.defineProperty(navigator, 'share', { configurable: true, value: async d => { u = d.url; } }); document.getElementById('shareBtn').click(); await new Promise(r => setTimeout(r, 100)); return u; })()`);
+    if (!share || /smoketest1/.test(share)) fail('link ' + label, 'the share button gives away the guest’s own link: ' + share);
+    await s.check('link ' + label);
+  }
+}
+
 async function game(s, base) {
   for (const [label, q] of [['intro', ''], ['intro TH', '?lang=th'], ['countdown', '?wait=1'], ['board', '?board=1']]) {
     await s.goto(base + '/game/' + q);
@@ -407,7 +483,7 @@ async function screens(s, base) {
   await s.evaluate(`(() => { document.getElementById('nm').value = 'Smoke'; document.getElementById('hi').requestSubmit(); })()`);
   for (let i = 0; i < 40 && await s.evaluate(`!document.getElementById('shoot') || document.getElementById('shoot').disabled`); i++) await sleep(250);
   await s.evaluate(`document.getElementById('shoot').click()`);
-  for (let i = 0; i < 20 && await s.evaluate(`document.getElementById('toast').hidden`); i++) await sleep(250);
+  for (let i = 0; i < 48 && await s.evaluate(`document.getElementById('toast').hidden`); i++) await sleep(250);   // developing a shot takes a while on a busy computer
   const one = await s.evaluate(`document.getElementById('n').textContent`);
   await s.evaluate(`document.querySelector('#toast button')?.click()`);
   await sleep(300);
@@ -430,13 +506,14 @@ async function screens(s, base) {
 const t0 = Date.now();
 syntax();
 calendarFile();
+linkPreviews();
 const srv = await serve();
 const base = `http://127.0.0.1:${srv.address().port}`;
 let br;
 try {
   br = await launch();
   console.log(`Browser: ${path.basename(br.exe)} · site: ${base} · Supabase and Apps Script blocked`);
-  const groups = [['app', app], ['venue', venue], ['rsvp', rsvp], ['game', game], ['team', team], ['desk', desk], ['screens', screens]].filter(([g]) => want(g));
+  const groups = [['app', app], ['wall', wall], ['venue', venue], ['rsvp', rsvp], ['links', links], ['game', game], ['team', team], ['desk', desk], ['screens', screens]].filter(([g]) => want(g));
   for (const vp of VIEWPORTS) {
     for (const [g, fn] of groups) {
       const s = await session(br.port, base, vp);

@@ -20,7 +20,7 @@ const rnd = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15,
 /* words = {to, name, lead, nameA, nameB, date, place, cta, special} : every line as it should be read */
 export async function clipScene(base, words) {
   const [art, sealIm, grain, s1, s2, rings] = await Promise.all([loadArt(base), img(base + 'env/seal.webp'), img(base + 'env/grain.webp'), img(base + 'env/sprig-1.webp'), img(base + 'env/sprig-2.webp'), img(base + 'deco/rings-gold.webp'),
-    ...['400 60px "Trirong"', '400 60px "Cormorant Garamond"', 'italic 400 40px "Cormorant Garamond"', '400 60px "Allura"', '400 60px "Charm"', '400 30px "Lato"', '400 30px "Sarabun"'].map(f => document.fonts.load(f, 'กขA&0123456789').catch(() => 0))]);
+    ...['400 60px "Trirong"', '300 60px "Trirong"', '400 60px "Cormorant Garamond"', 'italic 400 40px "Cormorant Garamond"', '400 60px "Allura"', '400 60px "Charm"', '400 30px "Lato"', '400 30px "Sarabun"'].map(f => document.fonts.load(f, 'กขA&0123456789').catch(() => 0))]);
   const L = { x: 90, y: 300, w: 900, h: 1200 }, E = { w: 880, h: 620, x: 100, y: 660 }, SC = { x: W / 2, y: E.y + E.h * .6, w: E.w * .29 };
 
   /* ---- still layers, drawn once ---- */
@@ -81,7 +81,7 @@ export async function clipScene(base, words) {
   const DY = 45, NY = 640 + DY, TOY = NY - (thai(NAME) ? 184 : 142), tName = lay(x => { const { z, w } = nameSize; x.font = `400 ${z}px ${SCRIPT}`; x.textAlign = 'center'; const g = lin(x, cx - w / 2, NY - z, cx + w / 2, NY, [0, '#8A6428'], [.3, '#B98C42'], [.5, '#8F6A2C'], [.72, '#C09449'], [1, '#855F25']);
     x.shadowColor = 'rgba(90,58,14,.35)'; x.shadowBlur = 2; x.shadowOffsetY = 2; x.fillStyle = g; x.fillText(NAME, cx, NY) });
   const tTo = lay(x => line(x, words.to, `400 S ${BODY}`, 34, INK2, cx, TOY, 600));
-  const tLead = lay(x => line(x, words.lead, thai(words.lead) ? `400 S ${BODY}` : `italic 400 S ${DISP}`, thai(words.lead) ? 36 : 44, INK2, cx, 772 + DY, 720));
+  const tLead = lay(x => line(x, words.lead, `${thai(words.lead) ? '' : 'italic '}400 S ${DISP}`, thai(words.lead) ? 40 : 44, INK2, cx, 772 + DY, 720));
   const tNames = lay(x => names(x, words.nameA, words.nameB, cx, (thai(words.nameA) ? 946 : 936) + DY, 168, 740, SCRIPT, '"Cormorant Garamond",serif'));
   const tRule = lay(x => rule(x, cx, 1018 + DY, 330));
   const tDate = lay(x => line(x, words.date, `400 S ${DISP}`, 50, INK, cx, 1122 + DY, 740));

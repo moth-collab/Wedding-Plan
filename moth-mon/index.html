@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--
+  The address guests get in their chat: moth-mon/?<code>. This page only holds the Thai preview a chat shows
+  (title, line, picture) and passes straight on to the invitation, rsvp/?i=<code>&lang=th.
+  Date and place are written out here because chat apps don't run scripts: change them together with rsvp/config.js, and paint the
+  picture again with tools/share-picture.html under a new file name (chats keep the old one). tests/smoke.mjs compares them.
+-->
+<title>การ์ดเชิญงานแต่งงาน Moth &amp; Mon</title>
+<meta name="description" content="วันพุธที่ 27 ตุลาคม 2570 · RARIN ริมแม่น้ำเจ้าพระยา แตะเพื่อเปิดการ์ดและตอบรับคำเชิญ">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="การ์ดเชิญงานแต่งงาน Moth &amp; Mon">
+<meta property="og:description" content="วันพุธที่ 27 ตุลาคม 2570 · RARIN ริมแม่น้ำเจ้าพระยา แตะเพื่อเปิดการ์ดและตอบรับคำเชิญ">
+<meta property="og:image" content="https://moth-collab.github.io/Wedding-Plan/rsvp/img/og-v6-th.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:locale" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF1EE">
+<link rel="icon" type="image/png" sizes="96x96" href="../icons/favicon-96.png">
+<style>html{background:#FAF1EE;color:#39252A;font:400 17px/1.7 Sarabun,Lato,system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center}
+a{color:#7D2638;text-underline-offset:.28em;animation:late .4s 2s backwards}@keyframes late{from{opacity:0}}</style>
+<script>
+/* the code is the part of the address without a "="; everything else (a hash, &pv=1, what a chat adds) travels on untouched */
+(function(){var code='',rest=[];location.search.slice(1).split('&').forEach(function(p){var i=p.indexOf('='),k=i<0?p:p.slice(0,i),v=i<0?'':p.slice(i+1);
+ if(!k||k==='lang')return;if(!code&&!v&&/^[a-z0-9]{8,40}$/i.test(k))code=k.toLowerCase();else rest.push(p)});
+ location.replace('../rsvp/?'+(code?'i='+code+'&':'')+'lang=th'+(rest.length?'&'+rest.join('&'):'')+location.hash)})();
+</script>
+</head>
+<body><a href="../rsvp/?lang=th">เปิดการ์ดเชิญ</a></body>
+</html>

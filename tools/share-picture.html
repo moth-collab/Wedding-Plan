@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Share pictures</title>
+<!--
+  Paints the picture a chat shows for the invitation's link, once in Thai and once in English (1200x630), from the names, date and
+  place in rsvp/config.js. Needed again only when one of those changes: serve the repo (python3 -m http.server 8000), open
+  http://localhost:8000/tools/share-picture.html, save both, put them in rsvp/img/ under a new version number (chats keep the old
+  file for weeks) and write that name and the new words in moth-mon/index.html, moth-mon/en/index.html and the other pages' og: tags.
+  The letter stands in the middle 630 px, because some chats cut the picture to a square.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@400&family=Sarabun:wght@400&family=Trirong:wght@300;400&display=block">
+<style>body{margin:24px;background:#FAF1EE;color:#39252A;font:400 16px/1.6 Lato,system-ui,sans-serif}canvas{display:block;width:min(100%,900px);height:auto;margin:0 0 8px}a{color:#7D2638;display:inline-block;margin:0 0 28px}</style>
+<script src="../rsvp/config.js"></script>
+</head>
+<body>
+<p id="say">Painting…</p>
+<div id="out"></div>
+<script type="module">
+import {paint, loadArt, line, names, INK, INK2} from '../rsvp/letter-art.js';
+const C = window.RSVP_CONFIG, E = C.en || {}, V = C.venue || {}, W = 1200, H = 630, SERIF = "'Cormorant Garamond','Trirong',serif";
+const pic = f => new Promise(res => {const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = '../rsvp/img/' + f});
+const day = l => new Intl.DateTimeFormat(l === 'th' ? 'th-TH-u-ca-buddhist' : 'en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'})
+  .format(new Date(C.weddingDate + 'T00:00:00Z')).replace(/\s*พ\.ศ\.\s*/, ' ').replace(/^(\S+?)ที่/, '$1ที่ ').replace(/\s+/g, ' ');
+const WORDS = {
+  th: {lead: 'ขอเรียนเชิญร่วมงานมงคลสมรส', leadFont: "300 S 'Trirong'", leadSize: 35, date: day('th'), dateFont: "400 S 'Trirong'", dateSize: 37, place: [V.name, V.sub].filter(Boolean).join(' '), placeFont: "400 S 'Sarabun'"},
+  en: {lead: 'You are invited to the wedding of', leadFont: 'italic 400 S ' + SERIF, leadSize: 37, date: day('en').replace(/^(\w+) /, '$1, '), dateFont: '500 S ' + SERIF, dateSize: 41, place: V.name + ' · Bangkok', placeFont: "400 S 'Lato'"}
+};
+const letters = Object.values(WORDS).map(w => w.lead + w.date + w.place).join('') + (E.nameA || C.nameA) + '&' + (E.nameB || C.nameB);
+await Promise.all(['400 80px Allura', '400 40px "Cormorant Garamond"', '500 40px "Cormorant Garamond"', 'italic 400 40px "Cormorant Garamond"', '300 40px Trirong', '400 40px Trirong', '400 30px Sarabun', '400 30px Lato'].map(f => document.fonts.load(f, letters)));
+const [art, ribbon, s1, s2, rule] = await Promise.all([loadArt('../rsvp/img/'), pic('env/ribbon.webp'), pic('env/sprig-1.webp'), pic('env/sprig-2.webp'), pic('deco/divider-gold.webp')]);
+for (const l of ['th', 'en']) {
+  const w = WORDS[l], c = document.createElement('canvas'), x = c.getContext('2d'), b = {x: 304, y: 46, w: 592, h: 498}, cx = b.x + b.w / 2;
+  c.width = W; c.height = H;
+  paint(x, {W, H, frame: 20, letter: b, rose: {tl: 128, br: 150}, seal: null, petals: []}, art);
+  // the wine table around the letter: satin ribbon, gold sprigs and petals, with the letter's shadow over them
+  x.save(); x.beginPath(); x.rect(0, 0, W, H); x.rect(b.x, b.y, b.w, b.h); x.clip('evenodd');
+  const put = (i, px, py, iw, deg, flip, blur = 10) => {if (!i) return; const ih = iw * i.height / i.width; x.save(); x.translate(px, py); x.rotate(deg * Math.PI / 180); if (flip) x.scale(-1, 1);
+    x.shadowColor = 'rgba(20,0,6,.5)'; x.shadowBlur = blur; x.shadowOffsetY = 8; x.drawImage(i, -iw / 2, -ih / 2, iw, ih); x.restore()};
+  put(ribbon, 600, 402, 1240, 0, 0, 22); put(s1, 152, 150, 232, 0); put(s2, 1052, 150, 214, 0, 1);
+  [[232, 520, 58, -18], [96, 430, 38, 40], [980, 538, 46, 24], [1106, 470, 36, -60], [250, 60, 30, 10], [952, 74, 30, -30]].forEach(([px, py, pw, deg], k) => put(art.petals[k % 3], px, py, pw, deg));
+  x.shadowColor = 'rgba(18,2,7,.62)'; x.shadowBlur = 56; x.shadowOffsetY = 24; x.fillStyle = '#000'; x.fillRect(b.x, b.y, b.w, b.h); x.restore();
+  line(x, w.lead, w.leadFont, w.leadSize, INK2, cx, b.y + 176, b.w - 110);
+  names(x, E.nameA || C.nameA, E.nameB || C.nameB, cx, b.y + 282, 114, b.w - 100, 'Allura', SERIF);
+  if (rule) {const rw = 250, rh = rw * rule.height / rule.width; x.drawImage(rule, cx - rw / 2, b.y + 318 - rh / 2, rw, rh)}
+  line(x, w.date, w.dateFont, w.dateSize, INK, cx, b.y + 386, b.w - 110);
+  line(x, w.place, w.placeFont, 25, INK2, cx, b.y + 427, b.w - 150);
+  if (art.seal) {const sw = 104, sh = sw * art.seal.height / art.seal.width; x.save(); x.shadowColor = 'rgba(20,2,8,.5)'; x.shadowBlur = 20; x.shadowOffsetY = 7; x.drawImage(art.seal, cx - sw / 2, b.y + b.h - sh / 2 + 6, sw, sh); x.restore()}
+  const a = document.createElement('a'); a.href = c.toDataURL('image/jpeg', .88); a.download = `og-${l}.jpg`; a.textContent = `Save the ${l === 'th' ? 'Thai' : 'English'} picture`;
+  document.getElementById('out').append(c, a);
+}
+document.getElementById('say').textContent = 'Ready.';
+</script>
+</body>
+</html>

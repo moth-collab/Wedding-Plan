@@ -6,22 +6,24 @@
 <title>การ์ดเชิญงานแต่งงาน</title>
 <meta name="description" content="ร่วมเป็นส่วนหนึ่งในวันสำคัญของเรา ดูกำหนดการ สถานที่ และตอบรับคำเชิญได้ที่นี่">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Moth &amp; Mon · You’re invited to our wedding">
-<meta property="og:description" content="27 October 2027 · RARIN, Bangkok · Please RSVP so we can save you a seat">
-<meta property="og:image" content="https://moth-collab.github.io/Wedding-Plan/rsvp/img/og-v5.jpg">
+<meta property="og:title" content="Moth &amp; Mon · You’re invited to our wedding">
+<meta property="og:description" content="Wednesday, 27 October 2027 · RARIN, Bangkok. Tap to open your invitation and RSVP.">
+<meta property="og:image" content="https://moth-collab.github.io/Wedding-Plan/rsvp/img/og-v6-en.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF1EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Lato:wght@300;400;700&family=Sarabun:wght@300;400;500;600&family=Trirong:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Charm&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Lato:wght@300;400;700&family=Sarabun:wght@300;400;500;600&family=Trirong:wght@300;400;500&display=swap">
 <style>
 /* ===== Everlasting Love: the guest invitation =====
    Ivory paper, blush surfaces, burgundy wine for actions, champagne-gold hairlines; the opening envelope sits in a wine room.
-   Cormorant Garamond (English names, headings, the invitation's phrases, dates) with Trirong for Thai headings and
-   phrases; Lato (English body, buttons, navigation) with Sarabun for Thai body, dates and UI; Allura (--f-script) for the couple's
-   names and the signed lines, Charm for Thai there. Thai is never slanted (font-synthesis-style:none). */
+   Two languages, one voice: headings, the invitation's phrases, dates and card titles are in a serif in both languages
+   (Cormorant Garamond / Trirong, light and thin for Thai), running text and buttons in a sans (Lato / Sarabun), the couple's names
+   and signed lines in a script (Allura / Charm). On the Thai page the Thai face leads, so figures inside a Thai line match it;
+   --f-num keeps Cormorant for figures that stand alone, "&" and Latin names. Thai is never slanted (font-synthesis-style:none);
+   where a Thai line may wrap is decided by ../thai-lines.js. */
 :root{
   /* Everlasting Love · Burgundy Wine — brand palette */
   --wine:#5B1725;--burgundy:#7D2638;--rose-red:#A34D5B;--gold:#C7A46A;--nude:#D8B6A5;--blush:#E9D9D0;
@@ -33,6 +35,7 @@
   --sage:var(--gold);--sage-ink:#6E5852;
   /* type */
   --f-display:'Cormorant Garamond','Trirong',Georgia,serif;--f-body:'Lato','Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif;--f-script:'Allura','Charm',cursive;
+  --f-num:'Cormorant Garamond','Trirong',Georgia,serif;   /* figures that stand alone, the "&" and Latin names, the same in both languages */
   /* spacing, radius, depth, motion, sizes */
   --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
   --r-sm:12px;--r:18px;--r-lg:28px;--r-pill:999px;
@@ -48,10 +51,12 @@
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
+/* on the Thai page the Thai face leads, so figures and English words inside a Thai line are drawn by the same hand */
+html[lang=th]{--f-display:'Trirong','Cormorant Garamond',Georgia,serif;--f-body:'Sarabun','Lato',system-ui,-apple-system,'Segoe UI',sans-serif}
 html{font-synthesis-style:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 16px);interpolate-size:allow-keywords;scrollbar-color:var(--blush) var(--ivory);scrollbar-width:thin;overflow-x:clip}
 html.big{font-size:112.5%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--ivory);color:var(--ink);font:400 1rem/1.75 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip;caret-color:var(--rose-deep)}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 1rem/1.75 var(--f-body);overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip;caret-color:var(--rose-deep)}
 html.loading,html.loading body,html.env-lock,html.env-lock body{overflow:hidden}
 ::selection{background:var(--blush);color:var(--cocoa)}
 ::-webkit-scrollbar{width:10px;height:8px}::-webkit-scrollbar-track{background:var(--ivory)}::-webkit-scrollbar-thumb{background:var(--blush);border-radius:10px;border:2px solid var(--ivory)}
@@ -87,7 +92,7 @@ html[lang=en] .cta,html[lang=en] .btn2{letter-spacing:.02em}
 .loader{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:var(--ink);background:var(--ivory);transition:opacity .6s var(--ease),transform .9s var(--ease)}
 .loader.out{opacity:0;transform:scale(1.04);pointer-events:none}
 .ld-names{font:400 clamp(2rem,9vw,2.8rem)/1.5 var(--f-script);margin:0 0 4px;opacity:0;animation:ldUp .9s var(--ease) .1s forwards paused}.ld-names.ok{animation-play-state:running}
-.ld-names i{font:italic 400 .5em var(--f-display);color:var(--gold-ink);margin:0 .4em}
+.ld-names i{font:italic 400 .5em var(--f-num);color:var(--gold-ink);margin:0 .4em}
 .ld-ring{position:relative;width:min(200px,54vw);aspect-ratio:1}
 .ld-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 .ld-track{fill:none;stroke:rgba(199,164,106,.25);stroke-width:2}
@@ -96,7 +101,7 @@ html[lang=en] .cta,html[lang=en] .btn2{letter-spacing:.02em}
 .ld-tip svg{position:absolute;left:50%;top:0;width:16px;height:16px;margin:-7px 0 0 -8px;fill:var(--gold)}
 .ld-rose{position:absolute;inset:15%;width:70%;height:70%;object-fit:contain;opacity:0;transform:scale(.9);transition:opacity .8s ease,transform 1.2s var(--ease)}
 .ld-rose.ok{opacity:1;transform:none}
-.ld-pct{font-family:var(--f-display);font-variant-numeric:lining-nums tabular-nums;margin:8px 0 0;line-height:1}
+.ld-pct{font-family:var(--f-num);font-variant-numeric:lining-nums tabular-nums;margin:8px 0 0;line-height:1}
 .ld-pct b{font-weight:400;font-size:2rem}.ld-pct small{font-size:.9rem;color:var(--ink-2);margin-left:2px}
 .ld-cap{font-size:.9rem;color:var(--ink-2);margin:0}
 @keyframes ldUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -105,7 +110,7 @@ html[lang=en] .cta,html[lang=en] .btn2{letter-spacing:.02em}
 .topbar{position:fixed;inset:0 0 auto;z-index:160;height:var(--nav-h);display:flex;align-items:center;gap:14px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));border-bottom:1px solid transparent;transition:background-color .35s,border-color .35s}
 .topbar.solid{background:rgba(251,247,241,.95);border-bottom-color:rgba(199,164,106,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .tb-mono{font:400 1.7rem/1.4 var(--f-script);color:var(--cocoa);text-decoration:none;white-space:nowrap;margin-right:auto;border-radius:6px}
-.tb-mono i{font:italic 400 .55em var(--f-display);color:var(--gold-ink);margin:0 .3em}
+.tb-mono i{font:italic 400 .55em var(--f-num);color:var(--gold-ink);margin:0 .3em}
 html.th-names .tb-mono{font-size:1.25rem;line-height:1.6}
 .tb-mono .ini{display:none}
 .navlinks{display:none;position:relative;align-items:center;gap:clamp(14px,2vw,28px);height:100%}
@@ -132,7 +137,7 @@ html.env-lock .music .eq i{background:var(--gold)}
 html.env-lock :focus-visible{outline-color:var(--gold)}
 .menu{position:fixed;top:var(--nav-h);left:0;right:0;z-index:158;background:var(--ivory);border-bottom:1px solid rgba(199,164,106,.4);box-shadow:0 24px 40px -30px rgba(57,37,42,.5);padding:4px max(20px,env(safe-area-inset-left)) 22px;max-height:calc(100dvh - var(--nav-h));overflow:auto;animation:menuIn .3s var(--ease)}
 .menu a{display:flex;align-items:center;justify-content:space-between;min-height:58px;border-bottom:1px solid rgba(199,164,106,.25);color:var(--cocoa);text-decoration:none;font-size:1.0625rem}
-html[lang=en] .menu a{font:400 1.25rem var(--f-display)}
+html[lang=en] .menu a{font:400 1.25rem var(--f-display)}html[lang=th] .menu a{font:400 1.1875rem/1.6 var(--f-display)}
 .menu a::after{content:'';width:8px;height:8px;border-right:1.5px solid var(--gold);border-top:1.5px solid var(--gold);rotate:45deg}
 .menu a[aria-current]{color:var(--rose-deep)}
 .menu a.menu-rsvp,html[lang] .menu a.menu-rsvp{border:0;margin-top:18px;justify-content:center;background:var(--rose-deep);color:#fff;border-radius:999px;min-height:54px;font:500 1rem var(--f-body)}
@@ -163,11 +168,11 @@ html[lang=th] .env-to{font:400 1.125rem/1.6 var(--f-display)}
 .envl-letter{container-type:inline-size;position:absolute;left:5%;right:5%;top:5%;height:90%;z-index:2;border-radius:3px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:7% 8% 0;text-align:center;box-shadow:0 2px 7px -2px rgba(40,6,12,.35),inset 0 0 0 1px rgba(199,164,106,.55),inset 0 0 0 7px var(--paper),inset 0 0 0 8px rgba(199,164,106,.3)}
 /* letter text follows the letter's width (cqw); the vw size before it is for browsers without container units */
 .envl-letter i.ek,.pu-out i.ek{font:italic 500 clamp(.74rem,2.5vw,.95rem)/1.4 var(--f-display);font-size:clamp(.74rem,3.6cqw,.95rem);color:#5E4A45}
-html[lang=th] .envl-letter i.ek,html[lang=th] .pu-out i.ek{font:400 clamp(.72rem,2.4vw,.9rem)/1.5 var(--f-body);font-size:clamp(.72rem,3.4cqw,.9rem);font-style:normal}
+html[lang=th] .envl-letter i.ek,html[lang=th] .pu-out i.ek{font:400 clamp(.74rem,2.5vw,.95rem)/1.5 var(--f-display);font-size:clamp(.74rem,3.6cqw,.95rem)}
 .envl-letter b,.pu-out b{display:flex;flex-direction:column;align-items:center;font:400 clamp(1.7rem,7.4vw,2.8rem)/1.2 var(--f-script);font-size:clamp(1.1rem,9.7cqw,2.8rem);color:var(--cocoa);margin-top:.3em}
-.envl-letter b i,.pu-out b i{font:italic 400 .45em/1.3 var(--f-display);color:var(--gold-ink)}
+.envl-letter b i,.pu-out b i{font:italic 400 .45em/1.3 var(--f-num);color:var(--gold-ink)}
 html[lang=th] .envl-letter b,html[lang=th] .pu-out b{font-size:clamp(1.25rem,5.4vw,2rem);font-size:clamp(.95rem,7cqw,2rem);line-height:1.55}
-.envl-letter small,.pu-out small{margin-top:.6em;font:500 clamp(.78rem,2.4vw,.95rem) var(--f-display);font-size:clamp(.78rem,3.5cqw,.95rem);color:#7A5C2C;letter-spacing:.12em}
+.envl-letter small,.pu-out small{margin-top:.6em;font:500 clamp(.78rem,2.4vw,.95rem) var(--f-num);font-size:clamp(.78rem,3.5cqw,.95rem);font-variant-numeric:lining-nums;color:#7A5C2C;letter-spacing:.12em}
 .envl-pocket{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;filter:drop-shadow(0 -1px 1.5px rgba(10,1,4,.35))}
 .envl-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d}
 .envl-flap svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:visible}
@@ -315,9 +320,9 @@ html[lang=en] .env-go{letter-spacing:.02em}
 .pu-f img{position:absolute;display:block;height:auto;pointer-events:none;-webkit-user-drag:none}
 .pu-f svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pu-nm{position:absolute;left:4%;right:4%;top:38%;margin:0;text-align:center;white-space:nowrap;font:400 calc(var(--w) * .068)/1.25 var(--f-script);color:var(--cocoa)}
-.pu-nm i{font:italic 400 .5em var(--f-display);color:var(--gold-ink);vertical-align:.2em}
+.pu-nm i{font:italic 400 .5em var(--f-num);color:var(--gold-ink);vertical-align:.2em}
 html.th-names .pu-nm{top:33%;font-size:calc(var(--w) * .05);line-height:1.55}
-.pu-dt{position:absolute;left:0;right:0;top:74%;margin:0;text-align:center;font:500 calc(var(--w) * .031)/1 var(--f-display);letter-spacing:.14em;color:#7A5C2C}
+.pu-dt{position:absolute;left:0;right:0;top:74%;margin:0;text-align:center;font:500 calc(var(--w) * .031)/1 var(--f-num);font-variant-numeric:lining-nums;letter-spacing:.14em;color:#7A5C2C}
 /* the guest's place card standing at the front; only once their name is known */
 .pu:not(.named) .pu-pcx{display:none}
 .pu-pc{position:absolute;left:8%;right:8%;top:50%;translate:0 -50%;margin:0;text-align:center;white-space:nowrap;font:400 calc(var(--w) * .052)/1.3 var(--f-script);color:var(--cocoa)}
@@ -401,28 +406,29 @@ body.preview .hero-frame{top:4px}
 /* the monogram is the couple's WM wax seal (img/deco/seal-wm.webp), so the ring and letters give way to it */
 .hero-mono:has(img){border:0;width:84px;height:84px}.hero-mono:has(img)::after{content:none}
 .hero-mono img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 7px rgba(91,23,37,.28))}
-.hero-mono i{font:italic 400 .52em var(--f-display);color:var(--gold-ink);margin:0 .14em}
+.hero-mono i{font:italic 400 .52em var(--f-num);color:var(--gold-ink);margin:0 .14em}
 .p-to{margin:0 0 6px;font:400 clamp(2rem,1.6rem + 1.6vw,2.6rem)/1.4 var(--f-script);color:var(--burgundy)}
-html[lang=th] .p-to{margin-bottom:8px;font:500 1.3rem/1.6 var(--f-display)}
+html[lang=th] .p-to{margin-bottom:8px;font:400 1.375rem/1.6 var(--f-display)}
 @media (prefers-reduced-motion:no-preference){.p-to.in,.hero-invite.in{animation:greetIn .9s var(--ease) both}.hero-invite.in{animation-delay:.12s}}
 @keyframes greetIn{from{opacity:0;transform:translateY(10px)}}
 .hero-invite{margin:0;font:italic 400 clamp(1.25rem,1.1rem + .6vw,1.5rem)/1.5 var(--f-display);color:var(--ink-2)}
-html[lang=th] .hero-invite{font:400 clamp(1.125rem,1.05rem + .4vw,1.3rem)/1.7 var(--f-display)}
+html[lang=th] .hero-invite{font:400 clamp(1.1875rem,1.1rem + .4vw,1.375rem)/1.7 var(--f-display)}
 .names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.22em;margin:.1em 0 0;font:400 clamp(3.7rem,2.3rem + 6.4vw,7.6rem)/1.15 var(--f-script);color:var(--cocoa);outline:none;cursor:default}
-.names i{font:italic 400 .36em/1 var(--f-display);color:var(--gold-ink);translate:0 -.18em}
+.names i{font:italic 400 .36em/1 var(--f-num);color:var(--gold-ink);translate:0 -.18em}
 html.th-names .names{font-size:clamp(2.4rem,1.5rem + 5.6vw,5.2rem);line-height:1.62;margin-top:.3em}
 .divider.hero-div{width:min(250px,70vw);margin:clamp(12px,2.4vw,18px) auto clamp(16px,3vw,22px)}
 .date-th{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--cocoa)}
 .date-th .wd{font:500 .8125rem/1.6 var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy)}
-.date-th .wd:lang(th){letter-spacing:0;text-transform:none;font-size:.9375rem}
+.date-th .wd:lang(th){letter-spacing:0;text-transform:none;font:400 clamp(1.0625rem,1rem + .3vw,1.1875rem)/1.6 var(--f-display)}
 .date-th .dm{font:500 clamp(1.6rem,1.35rem + 1.1vw,2.2rem)/1.3 var(--f-display);font-variant-numeric:lining-nums}
-.date-th .dm:lang(th){font:500 clamp(1.3rem,1.15rem + .7vw,1.7rem)/1.5 var(--f-body)}
+.date-th .dm:lang(th){font:400 clamp(1.625rem,1.4rem + 1vw,2.125rem)/1.45 var(--f-display)}
 .date-num{margin:6px 0 0;color:var(--ink-2);font-size:.9375rem}
-.hero-msg{max-width:34em;margin:clamp(16px,3vw,22px) 0 0;font:400 1.0625rem/1.75 var(--f-body);color:var(--ink-2);text-wrap:pretty}
+.hero-msg{max-width:30em;margin:clamp(16px,3vw,22px) 0 0;font:400 clamp(1.25rem,1.18rem + .3vw,1.4375rem)/1.55 var(--f-display);color:var(--ink-2);text-wrap:balance}
+html[lang=th] .hero-msg{max-width:34em;font:400 clamp(1.0625rem,1rem + .3vw,1.1875rem)/1.95 var(--f-display)}
 .hero-msg:empty{display:none}
 .count{display:flex;align-items:baseline;justify-content:center;gap:clamp(10px,3vw,22px);margin:clamp(22px,4vw,30px) 0 0;padding:14px clamp(18px,5vw,30px);border-top:1px solid rgba(199,164,106,.55);border-bottom:1px solid rgba(199,164,106,.55);color:var(--ink-2);font-size:.95rem;min-height:3.2em}
 .count .cd{display:flex;flex-direction:column;align-items:center;line-height:1.1}
-.count .cd b{font:400 clamp(1.7rem,1.4rem + 1.2vw,2.3rem)/1.1 var(--f-display);color:var(--cocoa);font-variant-numeric:lining-nums tabular-nums;display:flex}
+.count .cd b{font:400 clamp(1.7rem,1.4rem + 1.2vw,2.3rem)/1.1 var(--f-num);color:var(--cocoa);font-variant-numeric:lining-nums tabular-nums;display:flex}
 .count .cd small{font-size:.75rem;margin-top:4px;color:var(--ink-2)}
 .count>i{font-style:normal;color:var(--gold);align-self:center}
 .count .t{position:relative}
@@ -476,7 +482,7 @@ body.after #heroCta .pvnote{flex-basis:100%}
 @keyframes livePulse{50%{opacity:.35}}
 .today-tb{display:flex;flex-direction:column;align-items:center;gap:6px;margin:16px 0 0;padding-top:16px;border-top:1px solid rgba(199,164,106,.45)}
 .tt-k{font-size:.9375rem;color:var(--ink-2)}
-.tt-n{display:grid;place-items:center;min-width:92px;max-width:100%;min-height:92px;padding:0 20px;border-radius:999px;background:var(--ivory);border:1px solid var(--gold);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px rgba(199,164,106,.5);font-family:var(--f-display);font-weight:500;font-size:3rem;line-height:1.1;color:var(--burgundy);font-variant-numeric:lining-nums}
+.tt-n{display:grid;place-items:center;min-width:92px;max-width:100%;min-height:92px;padding:0 20px;border-radius:999px;background:var(--ivory);border:1px solid var(--gold);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px rgba(199,164,106,.5);font-family:var(--f-num);font-weight:500;font-size:3rem;line-height:1.1;color:var(--burgundy);font-variant-numeric:lining-nums}
 .tt-n[data-long]{min-height:64px;padding:10px 26px;font-size:1.5rem;line-height:1.4;text-align:center}
 .tt-w{font-size:1rem}
 .today-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
@@ -497,7 +503,7 @@ body.after #heroCta .pvnote{flex-basis:100%}
 }
 .sec-head{text-align:center;max-width:660px;margin:0 auto clamp(36px,6vw,60px)}
 .sec-title{margin:0;font:500 clamp(1.875rem,1.6rem + 1.2vw,2.25rem)/1.25 var(--f-display);color:var(--cocoa)}
-html[lang=th] .sec-title{font:500 clamp(1.75rem,1.5rem + 1vw,2.125rem)/1.5 var(--f-display)}
+html[lang=th] .sec-title{font:300 clamp(1.8125rem,1.55rem + 1.1vw,2.3125rem)/1.45 var(--f-display)}
 .orn{display:block;width:min(210px,60vw);height:auto;margin:14px auto 0}
 .lead{margin:18px auto 0;max-width:56ch;color:var(--ink-2);font-size:1.0625rem;line-height:1.8}
 
@@ -505,14 +511,14 @@ html[lang=th] .sec-title{font:500 clamp(1.75rem,1.5rem + 1vw,2.125rem)/1.5 var(-
 .letter{display:grid;gap:clamp(40px,6vw,72px);align-items:start}
 .letter .sec-head{text-align:left;margin:0 0 28px}
 .letter .orn{margin-left:0}
-.welcome-text{margin:0;max-width:60ch;white-space:pre-line;font:300 clamp(1.1rem,1rem + .45vw,1.3rem)/1.95 var(--f-body);color:var(--cocoa)}
+.welcome-text{margin:0;max-width:60ch;white-space:pre-line;font:400 clamp(1.125rem,1.05rem + .4vw,1.3125rem)/2 var(--f-display);color:var(--cocoa)}
 html[lang=en] .welcome-text{font:400 clamp(1.15rem,1.05rem + .45vw,1.375rem)/1.8 var(--f-display)}
 .sign{margin:36px 0 0;display:flex;flex-direction:column;align-items:flex-start}
 .sg-k{font:italic 500 1.125rem var(--f-display);color:var(--ink-2)}
-html[lang=th] .sg-k{font:300 1rem var(--f-body)}
+html[lang=th] .sg-k{font:400 1.0625rem/1.6 var(--f-display)}
 .sg-n{font:400 clamp(1.9rem,1.5rem + 1.5vw,2.5rem)/1.35 var(--f-script);color:var(--cocoa)}
-html[lang=th] .sg-n{font-size:clamp(1.3rem,1.15rem + .8vw,1.65rem);line-height:1.65}
-.sign>i{font:italic 500 1.0625rem var(--f-display);color:var(--gold-ink);margin:-2px 0 -2px 1.2em}
+html.th-names .sg-n{font-size:clamp(1.3rem,1.15rem + .8vw,1.65rem);line-height:1.65}
+.sign>i{font:italic 500 1.0625rem var(--f-num);color:var(--gold-ink);margin:-2px 0 -2px 1.2em}
 .sg-line{width:150px;height:12px;color:var(--gold);margin-top:4px}
 .song{max-width:400px;justify-self:center;width:100%}
 .song-pola{background:var(--paper);padding:14px 14px 10px;border-radius:4px;box-shadow:var(--shadow);rotate:-1.6deg;transition:rotate .6s var(--ease),box-shadow .3s}
@@ -571,10 +577,10 @@ html[lang=th] .song-k{font-size:1.3rem;line-height:1.6}
 .tl.draw li.now .dot::before{content:none}
 .tl li{position:relative;display:grid;grid-template-columns:var(--tc) 44px minmax(0,1fr);column-gap:16px;padding-bottom:34px}
 .tl li:last-child{padding-bottom:0}
-.tl time{font:500 1.25rem/44px var(--f-display);color:var(--gold-ink);text-align:right;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.tl time{font:500 1.25rem/44px var(--f-num);color:var(--gold-ink);text-align:right;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .tl .dot{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--gold);color:var(--gold-ink);transition:background-color .3s,box-shadow .3s}
 .tl .dot svg{width:22px;height:22px}
-.tl h3{margin:8px 0 2px;font:500 1.125rem/1.5 var(--f-body);color:var(--cocoa)}
+.tl h3{margin:8px 0 2px;font:400 1.1875rem/1.5 var(--f-display);color:var(--cocoa)}
 html[lang=en] .tl h3{font:400 1.35rem/1.35 var(--f-display);margin-top:9px}
 .tl p{margin:2px 0 0;color:var(--ink-2)}
 .tl li.main .dot{background:var(--blush);border-color:var(--rose);color:var(--rose-deeper)}
@@ -595,7 +601,7 @@ html[lang=en] .tl h3{font:400 1.35rem/1.35 var(--f-display);margin-top:9px}
   .tl li{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);column-gap:40px;padding-bottom:44px}
   .tl time{font-size:2.75rem;font-weight:400}
   .tl li:nth-child(even) time{order:3;text-align:left}.tl li:nth-child(even) .dot{order:2}.tl li:nth-child(even)>div{order:1;text-align:right}
-  html[lang=en] .tl h3{font-size:1.625rem;margin-top:4px}html[lang=th] .tl h3{font-size:1.25rem;margin-top:6px}
+  html[lang=en] .tl h3{font-size:1.625rem;margin-top:4px}html[lang=th] .tl h3{font-size:1.375rem;margin-top:4px}
   .tl li.main time{color:var(--burgundy);font-weight:500}
   .sch-acts{max-width:1000px}
 }
@@ -604,9 +610,9 @@ html[lang=en] .tl h3{font:400 1.35rem/1.35 var(--f-display);margin-top:9px}
 /* venue */
 .venue-card{display:grid;background:var(--paper);border:1px solid rgba(199,164,106,.4);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
 .venue-info{padding:clamp(26px,5vw,48px)}
-.venue-name{margin:0;font:500 clamp(1.75rem,1.5rem + 1.1vw,2.125rem)/1.2 var(--f-display);color:var(--cocoa)}
+.venue-name{margin:0;font:500 clamp(1.75rem,1.5rem + 1.1vw,2.125rem)/1.2 var(--f-num);color:var(--cocoa)}
 .venue-sub{margin:8px 0 0;color:var(--sage-ink);font-size:1rem}
-.addr p{margin:22px 0 0;line-height:1.85;padding-top:20px;border-top:1px solid var(--line)}
+.addr p{margin:22px 0 0;line-height:1.85;text-wrap:balance;padding-top:20px;border-top:1px solid var(--line)}
 .addr-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .addr-acts .btn2,.addr-acts .cta{min-height:48px;padding:0 18px;font-size:.875rem}
 .travel{margin:20px 0 0;padding-left:1.2em;color:var(--ink-2)}
@@ -623,7 +629,7 @@ html[lang=en] .tl h3{font:400 1.35rem/1.35 var(--f-display);margin-top:9px}
 .map .ml{font:600 19px var(--f-display);fill:#5E4A45;paint-order:stroke;stroke:#FBF3EC;stroke-width:4.5px;stroke-linejoin:round;font-variant-numeric:lining-nums}
 .map .ml.m2{font-size:15.5px}.map .ml.mw{font-style:italic;font-size:22px;fill:#8C4A50;stroke:#EFD6D0;letter-spacing:.05em}
 html[lang=th] .map .ml{font:500 16px var(--f-display)}html[lang=th] .map .ml.m2{font-size:14px}html[lang=th] .map .ml.mw{font-size:18.5px;letter-spacing:0}
-.map .mt{font:600 25px var(--f-display);letter-spacing:.08em;fill:var(--burgundy)}.map .mu{font:400 16.5px var(--f-body);fill:#5E4A45;font-variant-numeric:lining-nums}
+.map .mt{font:600 25px var(--f-num);letter-spacing:.08em;fill:var(--burgundy)}.map .mu{font:400 16.5px var(--f-body);fill:#5E4A45;font-variant-numeric:lining-nums}
 html[lang=th] .map .mu{font-size:15.5px}
 .map-sw{position:absolute;top:12px;right:12px;z-index:2;min-height:44px;padding:0 16px;border-radius:var(--r-pill);border:1px solid rgba(199,164,106,.6);background:rgba(255,253,250,.94);color:var(--cocoa);font:500 .8125rem/1.2 var(--f-body);box-shadow:0 8px 16px -10px rgba(91,23,37,.5);transition:background-color var(--dur-1),border-color var(--dur-1)}
 @media (hover:hover){.map-sw:hover{background:#fff;border-color:var(--gold)}}
@@ -648,13 +654,13 @@ html[lang=th] .map.nar .ml{font-size:18.5px}html[lang=th] .map.nar .ml.m2{font-s
 @keyframes mapPin{0%{opacity:0;transform:scale(1.7) rotate(-9deg)}55%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:none}}
 .v-sub{margin:clamp(56px,8vw,80px) 0 0}
 .v-h{margin:0 0 8px;text-align:center;font:500 clamp(1.5rem,1.35rem + .7vw,1.75rem)/1.3 var(--f-display);font-variant-numeric:lining-nums;color:var(--cocoa)}
-html[lang=th] .v-h{font:500 clamp(1.3rem,1.2rem + .5vw,1.5rem)/1.5 var(--f-display);font-variant-numeric:lining-nums}
+html[lang=th] .v-h{font:400 clamp(1.375rem,1.25rem + .5vw,1.5625rem)/1.5 var(--f-display);font-variant-numeric:lining-nums}
 .v-sub>.lead{margin-top:6px;text-align:center}
 .getthere{display:grid;gap:0 40px;margin-top:26px}
 .gt{display:flex;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
 .gt-ic{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--gold-ink)}
 .gt-ic svg{width:22px;height:22px}
-.gt h3{margin:0;font:500 1.0625rem/1.5 var(--f-body);color:var(--cocoa)}
+.gt h3{margin:0;font:400 1.3125rem/1.4 var(--f-display);color:var(--cocoa)}html[lang=th] .gt h3{font:400 1.125rem/1.6 var(--f-display)}
 .gt p{margin:4px 0 0;color:var(--ink-2);font-size:.9375rem;white-space:pre-line}
 .gt-a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:.9375rem}
 @media (min-width:700px){.getthere{grid-template-columns:1fr 1fr}}
@@ -664,14 +670,14 @@ html[lang=th] .v-h{font:500 clamp(1.3rem,1.2rem + .5vw,1.5rem)/1.5 var(--f-displ
 .theme-name{margin:0 0 6px;text-align:center;font:500 clamp(1.5rem,1.35rem + .7vw,1.75rem)/1.35 var(--f-display);color:var(--cocoa)}
 /* the palette: brush strokes of paint, each its own shape and angle, set down by hand rather than lined up */
 .pal-h{margin:clamp(4px,1vw,10px) 0 clamp(10px,2vw,16px);text-align:center;font:400 clamp(2rem,1.75rem + 1vw,2.5rem)/1.5 var(--f-script);color:var(--rose-deep)}
-html[lang=th] .pal-h{font:400 1.0625rem/1.6 var(--f-body);color:var(--ink-2)}
+html[lang=th] .pal-h{font:400 1.1875rem/1.6 var(--f-display);color:var(--ink-2)}
 .swatches{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:8px clamp(6px,2vw,20px);margin:0 auto;max-width:840px}
 .sw{width:clamp(96px,28vw,148px);display:flex;flex-direction:column;align-items:center;text-align:center}
 .sw:nth-child(odd){translate:0 -4px}.sw:nth-child(3n){translate:0 6px}
 .sw svg{display:block;width:100%;height:auto;overflow:visible;rotate:var(--r);mix-blend-mode:multiply}
 .sw .pd{fill:var(--c);stroke:color-mix(in srgb,var(--c) 72%,#39252A);stroke-width:1.4;stroke-opacity:.55;paint-order:stroke}
-.sw small{margin-top:-2px;font:400 1.55rem/1.15 var(--f-script);color:var(--cocoa)}
-html[lang=th] .sw small{margin-top:2px;font:400 .875rem/1.5 var(--f-body);color:var(--ink-2)}
+.sw small{margin-top:-2px;font:400 1.5rem/1.15 var(--f-script);color:var(--cocoa);white-space:nowrap}.sw small.lg{font-size:1.25rem;line-height:1.4}
+html[lang=th] .sw small{margin-top:2px;font:400 .9375rem/1.5 var(--f-display);color:var(--ink-2)}
 .pal-defs{position:absolute;width:0;height:0;overflow:hidden}
 .sw-names{display:none}
 .dress{display:grid;gap:16px;margin:clamp(40px,6vw,56px) auto 0;max-width:820px}
@@ -682,7 +688,7 @@ html[lang=th] .sw small{margin-top:2px;font:400 .875rem/1.5 var(--f-body);color:
 .dress-art figcaption{padding:clamp(22px,3.4vw,32px) clamp(14px,4vw,48px) clamp(16px,2.6vw,24px);text-align:center}
 .dress-art .dc-rule{display:block;width:160px;height:auto;margin:0 auto 14px;opacity:.9}
 .dress-art .dc-line{margin:0 auto;max-width:34em;text-wrap:balance;font:italic 400 clamp(1.15rem,1.05rem + .5vw,1.4rem)/1.55 var(--f-display);color:var(--cocoa)}
-html[lang=th] .dress-art .dc-line{font:400 clamp(1.0625rem,1rem + .3vw,1.2rem)/1.75 var(--f-body)}
+html[lang=th] .dress-art .dc-line{font:400 clamp(1.0625rem,1rem + .3vw,1.2rem)/1.85 var(--f-display)}
 .dress-art .dc-ask{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;padding-top:16px;max-width:30em;border-top:1px solid var(--line);color:var(--ink-2);font-size:.9375rem;line-height:1.6;text-align:left}
 .dress-art .dc-ask svg{flex:none;width:22px;height:22px;color:var(--rose-deep)}
 .dress-art+.dress{margin-top:16px}
@@ -695,7 +701,7 @@ html[lang=th] .dress-art .dc-line{font:400 clamp(1.0625rem,1rem + .3vw,1.2rem)/1
 .dc .no{position:absolute;left:50%;top:50%;translate:-50% -50%;width:54px;height:54px;color:var(--rose-deep)}
 .dc .no svg{width:100%;height:100%}
 .dc h3{margin:18px 0 6px;font:400 1.45rem/1.35 var(--f-display);color:var(--cocoa)}
-html[lang=th] .dc h3{font:500 1.2rem/1.5 var(--f-display)}
+html[lang=th] .dc h3{font:400 1.25rem/1.5 var(--f-display)}
 .dc p{margin:0;color:var(--ink-2)}
 .dc.do h3::before,.dc.dont h3::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px;vertical-align:middle;background:var(--sage)}
 .dc.dont h3::before{background:var(--rose)}
@@ -703,7 +709,7 @@ html[lang=th] .dc h3{font:500 1.2rem/1.5 var(--f-display)}
 /* FAQ */
 .faq{border-top:1px solid var(--line)}
 .qa{border-bottom:1px solid var(--line)}
-.qa summary{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:66px;padding:14px 4px;list-style:none;cursor:pointer;font:500 1.0625rem/1.55 var(--f-body);color:var(--cocoa);border-radius:6px}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:66px;padding:14px 4px;list-style:none;cursor:pointer;font:400 1.125rem/1.6 var(--f-display);color:var(--cocoa);border-radius:6px}
 html[lang=en] .qa summary{font:400 1.25rem/1.4 var(--f-display)}
 .qa summary::-webkit-details-marker{display:none}
 .qa summary::after{content:'';flex:none;width:11px;height:11px;border-right:1.5px solid var(--gold-ink);border-bottom:1.5px solid var(--gold-ink);rotate:45deg;translate:0 -3px;transition:rotate .35s var(--ease),translate .35s var(--ease)}
@@ -714,7 +720,7 @@ html[lang=en] .qa summary{font:400 1.25rem/1.4 var(--f-display)}
 .qa[open]::details-content{block-size:auto}
 /* emergency contacts: a quiet card under the questions, one row per person with a big call button */
 .sos{margin-top:40px;padding:24px clamp(18px,4vw,28px) 10px;border-radius:var(--r);background:var(--paper);border:1px solid rgba(199,164,106,.45);box-shadow:var(--shadow-sm)}
-.sos-h{margin:0;font:500 1.25rem/1.4 var(--f-body);color:var(--wine)}
+.sos-h{margin:0;font:400 1.375rem/1.5 var(--f-display);color:var(--wine)}
 html[lang=en] .sos-h{font:400 1.5rem/1.3 var(--f-display)}
 .sos-sub{margin:4px 0 8px;color:var(--ink-2);font-size:.9375rem}
 .sos-list{list-style:none;margin:0;padding:0}
@@ -731,7 +737,7 @@ html[lang=en] .sos-h{font:400 1.5rem/1.3 var(--f-display)}
 /* ---- the essentials: date, time, venue, map and calendar in one card ---- */
 .ess{position:relative;padding:clamp(56px,9vw,96px) 0 0;text-align:center}
 .ess-t{margin:0;font:500 clamp(1.75rem,1.5rem + 1vw,2.125rem)/1.3 var(--f-display);color:var(--cocoa)}
-html[lang=th] .ess-t{font:500 clamp(1.5rem,1.35rem + .6vw,1.75rem)/1.5 var(--f-display)}
+html[lang=th] .ess-t{font:300 clamp(1.75rem,1.55rem + .8vw,2.0625rem)/1.45 var(--f-display)}
 .divider{display:block;width:min(240px,70vw);height:auto;margin:10px auto 26px}
 /* set in type like the details card of a printed invitation: the day in the middle, the hour and the place either side */
 .ess-card{position:relative;background:var(--paper);border:1px solid rgba(199,164,106,.6);border-radius:6px;box-shadow:var(--shadow);padding:clamp(30px,5vw,48px) clamp(24px,4.500vw,48px) clamp(28px,4vw,38px);text-align:center}
@@ -739,13 +745,13 @@ html[lang=th] .ess-t{font:500 clamp(1.5rem,1.35rem + .6vw,1.75rem)/1.5 var(--f-d
 .ess-rows{position:relative;display:grid;margin:0}
 .ess-r p{margin:0}
 .ess-r+.ess-r{margin-top:22px;padding-top:24px;background:linear-gradient(90deg,rgba(199,164,106,0),var(--gold) 50%,rgba(199,164,106,0)) 50% 0/min(190px,60%) 1px no-repeat}
-.ess-n{font:500 clamp(6.5rem,5.200rem + 5.5vw,9.5rem)/.8 var(--f-display);color:var(--burgundy);letter-spacing:-.02em}
-.ess-b{font:500 clamp(2.5rem,2.1rem + 1.6vw,3.25rem)/1.1 var(--f-display);color:var(--cocoa);overflow-wrap:anywhere}
+.ess-n{font:500 clamp(6.5rem,5.200rem + 5.5vw,9.5rem)/.8 var(--f-num);color:var(--burgundy);letter-spacing:-.02em}
+.ess-b{font:500 clamp(2.5rem,2.1rem + 1.6vw,3.25rem)/1.1 var(--f-num);color:var(--cocoa);overflow-wrap:anywhere}
 .ess-b.lt{letter-spacing:.06em;margin-right:-.06em}
 .ess-b.long{font-size:clamp(1.5rem,1.3rem + .9vw,2rem);letter-spacing:0;line-height:1.3}
 .ess-m{font:500 clamp(1.3rem,1.2rem + .5vw,1.55rem)/1.4 var(--f-display);color:var(--cocoa)}
 .ess-r .ess-n{margin-top:12px}.ess-r .ess-n+.ess-m{margin-top:10px}
-html[lang=th] .ess-m{font:500 clamp(1.15rem,1.05rem + .45vw,1.35rem)/1.6 var(--f-display);font-variant-numeric:lining-nums}
+html[lang=th] .ess-m{font:400 clamp(1.1875rem,1.1rem + .45vw,1.4rem)/1.6 var(--f-display);font-variant-numeric:lining-nums}
 .ess-s{margin-top:6px!important;font-size:.9375rem;line-height:1.7;color:var(--ink-2);text-wrap:balance}
 .ess-b+.ess-m{margin-top:6px;font-size:1.125rem}
 .ess-r p{font-variant-numeric:lining-nums}.ess-b small{font-size:.5em;font-weight:400;margin-left:.1em}
@@ -777,7 +783,7 @@ html[lang=th] .ess-m{font:500 clamp(1.15rem,1.05rem + .45vw,1.35rem)/1.6 var(--f
 .steps::before{right:16.66%}
 .steps::after{width:calc(66.66% * var(--p));height:1.5px;background:var(--gold);transition:width .6s var(--ease)}
 .steps li{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.8125rem;line-height:1.35;color:var(--muted);text-align:center;transition:color .3s}
-.st-n{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(199,164,106,.65);color:var(--muted);font:400 .9375rem/1 var(--f-display);font-variant-numeric:lining-nums;transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s,transform .45s var(--spring)}
+.st-n{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(199,164,106,.65);color:var(--muted);font:400 .9375rem/1 var(--f-num);font-variant-numeric:lining-nums;transition:background-color .35s,border-color .35s,color .35s,box-shadow .35s,transform .45s var(--spring)}
 .st-n svg{width:15px;height:15px}
 .steps li[aria-current]{color:var(--burgundy);font-weight:500}
 .steps li[aria-current] .st-n{background:var(--burgundy);border-color:var(--burgundy);color:#fff;transform:scale(1.08);box-shadow:0 0 0 5px rgba(125,38,56,.09)}
@@ -785,7 +791,7 @@ html[lang=th] .ess-m{font:500 clamp(1.15rem,1.05rem + .45vw,1.35rem)/1.6 var(--f
 .steps li.done .st-n{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-ink)}
 .step{border:0;margin:0;padding:0;min-width:0}
 .step-h{display:block;width:100%;float:none;margin:0;padding:0;text-align:center;font:500 clamp(1.5rem,1.35rem + .7vw,1.875rem)/1.3 var(--f-display);color:var(--cocoa);outline:none}
-html[lang=th] .step-h{font:500 clamp(1.3rem,1.15rem + .6vw,1.55rem)/1.5 var(--f-display)}
+html[lang=th] .step-h{font:400 clamp(1.375rem,1.2rem + .7vw,1.6875rem)/1.5 var(--f-display)}
 .step-sub{margin:6px 0 26px;text-align:center;color:var(--ink-2);font-size:.9375rem;line-height:1.6}
 @media (prefers-reduced-motion:no-preference){.step.in-f{animation:stepF .5s var(--ease)}.step.in-b{animation:stepB .5s var(--ease)}}
 @keyframes stepF{from{opacity:0;transform:translateX(18px)}}
@@ -801,10 +807,10 @@ html[lang=th] .step-h{font:500 clamp(1.3rem,1.15rem + .6vw,1.55rem)/1.5 var(--f-
 .att-ic svg{width:26px;height:26px}
 .att:has(input:checked) .att-ic{background:var(--burgundy);border-color:var(--burgundy);color:#fff;transform:scale(1.07)}
 .att-t{display:block}
-.att b{display:block;font:500 1.0625rem/1.45 var(--f-body);color:var(--cocoa)}
-.att b:lang(en){font:400 1.25rem/1.3 var(--f-display)}
+.att b{display:block;font:400 1.0625rem/1.5 var(--f-display);color:var(--cocoa)}
+.att b:lang(en){font:400 1.25rem/1.3 var(--f-num)}
 .att small{display:block;margin-top:4px;font-size:.875rem;line-height:1.5;color:var(--ink-2)}
-.att small:lang(en){font:italic 500 1rem/1.45 var(--f-display)}
+.att small:lang(en){font:italic 500 1rem/1.45 var(--f-num)}
 .att::after{content:'';position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--burgundy) var(--i-check) no-repeat center/14px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .4s var(--spring)}
 .att:has(input:checked)::after{opacity:1;transform:none}
 .att.maybe{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:14px;min-height:64px;padding:10px 50px 10px 14px;text-align:left;background:transparent;border-style:dashed}
@@ -892,7 +898,7 @@ fieldset.diet[aria-invalid="true"] .choice:not(:has(input:checked)){border-color
 @keyframes fadeIn{from{opacity:0}}
 .answered{text-align:center}
 .ans-k{margin:0;font:400 clamp(1.5rem,1.3rem + .8vw,1.9rem)/1.35 var(--f-display);color:var(--cocoa)}
-html[lang=th] .ans-k{font:500 1.35rem/1.5 var(--f-display)}
+html[lang=th] .ans-k{font:400 1.4375rem/1.5 var(--f-display)}
 .ans-v{margin:12px 0 0;font-size:1.125rem}
 .ans-v b{color:var(--rose-deeper);font-weight:500}
 .ans-s{margin:4px 0 0;color:var(--ink-2)}
@@ -903,7 +909,7 @@ html[lang=th] .ans-k{font:500 1.35rem/1.5 var(--f-display)}
 .ty-div{margin:6px auto 4px;width:min(220px,66vw)}
 .ty-th{margin:6px 0 0;font:400 1.0625rem/1.7 var(--f-body);color:var(--burgundy)}
 .ty-sign{margin:28px 0 6px;font:italic 500 1.0625rem/1.5 var(--f-display);color:var(--ink-2)}
-html[lang=th] .ty-sign{font:400 .9375rem/1.6 var(--f-body)}
+html[lang=th] .ty-sign{font:400 1.0625rem/1.6 var(--f-display)}
 .ty-sign b{display:block;font:400 2.1rem/1.5 var(--f-script);font-style:normal;color:var(--cocoa)}
 .ty-seal{position:relative;display:block;width:112px;height:112px;margin:0 auto 6px}
 .ty-ring{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);fill:none;stroke:var(--gold);stroke-width:.6;opacity:.85;rotate:-90deg}
@@ -927,8 +933,8 @@ html[lang=th] .thanks h2{font-size:clamp(1.7rem,1.5rem + 1vw,2.2rem);line-height
 .thanks .lead{margin-top:10px}
 .ty-sum{margin:14px 0 0;color:var(--ink-2)}
 .ty-sum b{color:var(--rose-deeper);font-weight:500}
-.ty-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:24px 0;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
-.ty-card>div{background:var(--ivory);padding:14px 16px}
+.ty-card{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:1px;margin:24px 0;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
+.ty-card>div{background:var(--ivory);padding:14px}
 .ty-card small{display:block;color:var(--ink-2);font-size:.8125rem}
 .ty-card b{font-weight:500;color:var(--cocoa)}
 .cal-btns,.story-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px 0}
@@ -940,16 +946,16 @@ html[lang=th] .thanks h2{font-size:clamp(1.7rem,1.5rem + 1vw,2.2rem);line-height
 .pc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 0 26px;padding-bottom:22px;border-bottom:1px dashed rgba(199,164,106,.7)}
 .pc-to{flex:1;min-width:0}
 .pc-k{font:italic 500 1.0625rem var(--f-display);color:var(--ink-2)}
-html[lang=th] .pc-k{font:300 .95rem var(--f-body)}
+html[lang=th] .pc-k{font:400 1rem/1.6 var(--f-display)}
 .pc-names{margin:0;font:400 clamp(2rem,1.7rem + 1.4vw,2.6rem)/1.35 var(--f-script);color:var(--cocoa)}
 html.th-names .pc-names{font-size:clamp(1.35rem,1.2rem + .8vw,1.7rem);line-height:1.65}
 .pc-lines{display:block;height:1px;width:86%;margin-top:4px;background:var(--line)}
 .pc-post{position:relative;display:flex;align-items:center;flex:none}
 .pc-stamp{width:62px;height:76px;rotate:4deg;filter:drop-shadow(0 2px 3px rgba(57,37,42,.18))}
 .pc-s-paper{fill:#fff}.pc-s-perf{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:2 4}.pc-s-face{fill:var(--rose-soft)}
-.pc-s-t{font:400 8px var(--f-display);font-variant-numeric:lining-nums;fill:var(--cocoa);text-anchor:middle}
+.pc-s-t{font:400 8px var(--f-num);font-variant-numeric:lining-nums;fill:var(--cocoa);text-anchor:middle}
 .pc-mark{width:96px;height:52px;margin-left:-30px;fill:none;stroke:rgba(125,38,56,.5);stroke-width:1.2}
-.pc-mark text{fill:rgba(125,38,56,.75);stroke:none;font:500 7px var(--f-display);font-variant-numeric:lining-nums;text-anchor:middle;letter-spacing:.12em}
+.pc-mark text{fill:rgba(125,38,56,.75);stroke:none;font:500 7px var(--f-num);font-variant-numeric:lining-nums;text-anchor:middle;letter-spacing:.12em}
 .pc-mark .pc-m-d{letter-spacing:.04em}
 @media (max-width:420px){.pc-mark{display:none}}
 .picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -1037,7 +1043,7 @@ html[lang=th] .close-thanks{max-width:none;font:400 clamp(1.15rem,1.05rem + .5vw
 .closing .linkbtn:hover{color:#FFF8F4}
 .closing :focus-visible{outline-color:#E3C68C}
 .close-foot{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;margin:clamp(40px,7vw,64px) auto 0;padding-top:20px;border-top:1px solid rgba(199,164,106,.4);max-width:1120px}
-.foot-date{margin:0 0 4px;font:500 1.25rem var(--f-display);font-variant-numeric:lining-nums;color:#E3C68C;letter-spacing:.14em}
+.foot-date{margin:0 0 4px;font:500 1.25rem var(--f-num);font-variant-numeric:lining-nums;color:#E3C68C;letter-spacing:.14em}
 @media (min-width:900px){.close-thanks{margin-inline:0;max-width:none}.close-acts{justify-content:flex-start}.close-foot{flex-direction:row;gap:12px;margin-top:clamp(84px,9vw,128px);padding:0 0 4px;border-top:0}.foot-date{margin:0 auto 0 0}}
 @media print{.closing,.closing *{color:#39252A!important}}
 
@@ -1046,7 +1052,7 @@ dialog{border:0;padding:0;color:var(--ink)}
 dialog::backdrop{background:rgba(40,18,24,.74);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .qrdlg{width:min(92vw,380px);padding:28px 24px;border-radius:22px;background:var(--paper);text-align:center}
 .qr-t{margin:0;font:400 1.5rem var(--f-display)}
-html[lang=th] .qr-t{font:500 1.2rem var(--f-display)}
+html[lang=th] .qr-t{font:400 1.3125rem/1.5 var(--f-display)}
 .qrbox{width:min(240px,70vw);aspect-ratio:1;margin:16px auto;display:grid;place-items:center}
 .qrbox svg{width:100%;height:100%}
 .qr-s{margin:0 0 16px;color:var(--ink-2);font-size:.9375rem}
@@ -1057,7 +1063,7 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-display)}
 #lbImg{max-width:min(92vw,1100px);max-height:calc(100dvh - 170px);object-fit:contain;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.35);touch-action:pan-y;user-select:none;-webkit-user-drag:none;transition:opacity .28s var(--ease),transform .28s var(--ease)}
 #lbImg.sw{opacity:0;transform:translateX(calc(var(--dir,1) * 18px))}
 .lb-cap{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;max-width:min(92vw,640px)}
-#lbCap{font:400 .875rem var(--f-display);color:rgba(247,239,233,.7);font-variant-numeric:lining-nums tabular-nums}
+#lbCap{font:400 .875rem var(--f-num);color:rgba(247,239,233,.7);font-variant-numeric:lining-nums tabular-nums}
 .lb-x,.lb-nav{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;transition:background-color var(--dur-1)}
 .lb-x svg,.lb-nav svg{width:22px;height:22px}
 @media (hover:hover){.lb-x:hover,.lb-nav:hover{background:rgba(255,255,255,.2)}}
@@ -1097,6 +1103,7 @@ html[lang=th] .qr-t{font:500 1.2rem var(--f-display)}
 @media print{.topbar,.rsvp-bar,.env,.loader,.petals{display:none!important}body{padding:0}}
 </style>
 <script src="config.js"></script>
+<script src="../thai-lines.js"></script>
 <script>
 /* page to page: the seal only travels when it is on screen, and it does not play its own entrance as well */
 addEventListener('pageswap',function(e){if(!e.viewTransition)return;document.querySelectorAll('.ld-rose,.hero-mono img').forEach(function(s){var r=s.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)s.style.viewTransitionName='none'})});
@@ -1412,14 +1419,25 @@ addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll
 <script>
 (async function(){
 "use strict";
-/* Wording the couple edits in the app (settings.invite: opening line, letter, FAQ, emergency contacts, getting there,
-   dress code) is laid over config.js. It comes from invite_content(token); the last copy is kept per link so a slow
+/* Wording and photos the couple edit in the app (settings.invite: opening line, letter, FAQ, emergency contacts, getting there,
+   dress code, "Our Journey" photos) are laid over config.js. It comes from invite_content(token); the last copy is kept per link so a slow
    network waits at most 1.2 s. A preview without a link (this computer, &pv=1) uses what the app's demo mode saved. */
+/* A short link (moth-mon/?<code>) arrives as ?i=<code>. invite_open(code) answers with what a long link carries itself: the invitation's
+   token (k) and this guest's key (g); also the couple's general code (l, for "share this card") and the wording, all in one request. The
+   answer is kept on this phone per code. When it takes too long the card is drawn from what is known, and settle() asks again as soon as
+   something has to be sent. */
+const LK={code:'',k:'',g:'',l:'',bad:false,late:null,ask:null};
 const RAW=await (async()=>{const base=window.RSVP_CONFIG||{};
  const applyInvite=(raw,I)=>{if(!I||typeof I!=='object')return raw;const has=(o,k)=>!!o&&Object.prototype.hasOwnProperty.call(o,k),obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
   const o=Object.assign({},raw),IE=obj(I.en)?I.en:{},en=Object.assign({},raw.en||{});
   ['heroMessage','welcome','thanks'].forEach(k=>{if(has(I,k))o[k]=String(I[k]||'');if(has(IE,k))en[k]=String(IE[k]||'')});
   ['faq','contacts'].forEach(k=>{if(Array.isArray(I[k]))o[k]=I[k]});
+  /* the couple's photos, chosen in the app: one that came with the site (photos/…) or one they added (two files in the public bucket `card`) */
+  if(Array.isArray(I.photos)){const host=String(raw.supabaseUrl||'').replace(/\/$/,'')+'/storage/v1/object/public/card/',own=s=>/^photos\/[\w./-]+$/.test(s||'')&&!/\.\./.test(s);
+   const one=p=>{if(!obj(p))return null;const b={alt:String(p.alt||''),pos:/^(center|\d{1,3}%) \d{1,3}%$/.test(p.pos||'')?p.pos:'',w:+p.w||0,h:+p.h||0,sw:+p.sw||0,altEn:String(p.altEn||p.alt||'')};
+    if(/^[0-9a-f-]{36}\/[a-z0-9]{20}$/.test(p.f||''))return Object.assign(b,{src:host+p.f+'.jpg',thumb:host+p.f+'-s.jpg'});if(own(p.src))return Object.assign(b,{src:p.src,thumb:own(p.thumb)?p.thumb:''});
+    if(/^data:image\/(jpeg|png|webp);base64,/.test(p.d||''))return Object.assign(b,{src:p.d,thumb:''});return null};
+   o.photos=I.photos.map(one).filter(Boolean).slice(0,10);en.photos=o.photos.map(p=>({alt:p.altEn}))}
   if(has(I,'albumUrl'))o.albumUrl=String(I.albumUrl||'');
   if(obj(I.getThere))o.venue=Object.assign({},raw.venue||{},{getThere:Object.assign({},(raw.venue||{}).getThere||{},I.getThere)});
   if(obj(I.theme))o.theme=Object.assign({},raw.theme||{},I.theme);
@@ -1429,14 +1447,21 @@ const RAW=await (async()=>{const base=window.RSVP_CONFIG||{};
   if(Array.isArray(I.schedule)&&I.schedule.length){const sc=I.schedule.filter(x=>obj(x)&&x.title&&/^\d{1,2}:\d{2}$/.test(x.time||'')).slice(0,20),one=(x,l)=>({time:String(x.time),title:String(l?x.titleEn||x.title:x.title),note:String((l?x.noteEn||x.note:x.note)||''),zone:String(x.zone||''),main:!!x.main});
    if(sc.length){o.schedule=sc.map(x=>one(x,0));en.schedule=sc.map(x=>one(x,1))}}
   o.en=en;return o};
- const qs=new URLSearchParams(location.search),tok=(qs.get('k')||base.rsvpToken||'').trim();
+ const qs=new URLSearchParams(location.search),tok=(qs.get('k')||base.rsvpToken||'').trim(),put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+ const ask=(fn,body,signal)=>fetch(base.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',signal,headers:{'Content-Type':'application/json',apikey:base.supabaseKey,Authorization:'Bearer '+base.supabaseKey},body:JSON.stringify(body)}).then(r=>r.ok?r.json():null);
+ LK.code=tok?'':(qs.get('i')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,40);
+ if(LK.code&&base.supabaseUrl&&base.supabaseKey){const ck='inv-code:'+LK.code,had=get(ck);if(had&&had.k)Object.assign(LK,{k:String(had.k),g:String(had.g||''),l:String(had.l||'')});
+  const inv=LK.k?get('inv-content:'+LK.k):null;
+  LK.ask=()=>ask('invite_open',{p_code:LK.code}).then(j=>{if(j&&j.ok&&j.k){Object.assign(LK,{k:String(j.k).toLowerCase(),g:String(j.g||''),l:String(j.l||''),bad:false});put(ck,{k:LK.k,g:LK.g,l:LK.l});const I=j.invite&&typeof j.invite==='object'?j.invite:{};put('inv-content:'+LK.k,I);return I}
+   if(j&&j.error==='link'&&!LK.k)LK.bad=true;return null});
+  const first=LK.ask().catch(()=>null),r=await Promise.race([first,new Promise(ok=>setTimeout(()=>ok('late'),inv?1200:3000))]);
+  if(r==='late')LK.late=first;if(r&&r!=='late')return applyInvite(base,r);if(!LK.bad||!(qs.has('pv')||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))return applyInvite(base,inv)}
  if(!tok||!base.supabaseUrl||!base.supabaseKey){
   if(!(qs.has('pv')||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)))return base;
   try{const p=JSON.parse(localStorage.getItem('inv-content:preview')||'null');if(p&&p.at>Date.now()-6*36e5)return applyInvite(base,p.invite)}catch(e){}return base}
- const ck='inv-content:'+tok.toLowerCase();let inv=null;try{inv=JSON.parse(localStorage.getItem(ck)||'null')}catch(e){}
- try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),inv?1200:3000);
-  const r=await fetch(base.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/invite_content',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:base.supabaseKey,Authorization:'Bearer '+base.supabaseKey},body:JSON.stringify({p_token:tok})});
-  clearTimeout(t);const j=r.ok?await r.json():null;if(j&&j.ok&&j.invite&&typeof j.invite==='object'){inv=j.invite;try{localStorage.setItem(ck,JSON.stringify(inv))}catch(e){}}}catch(e){}
+ const ck='inv-content:'+tok.toLowerCase();let inv=get(ck);
+ try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),inv?1200:3000),j=await ask('invite_content',{p_token:tok},ac.signal);
+  clearTimeout(t);if(j&&j.ok&&j.invite&&typeof j.invite==='object'){inv=j.invite;put(ck,inv)}}catch(e){}
  return applyInvite(base,inv)})();
 // The card is English by default; guests can switch to Thai. Order: ?lang= › the guest's last choice › config.lang › English.
 const LANG=(()=>{let l=new URLSearchParams(location.search).get('lang');if(!l){try{l=localStorage.getItem('inv-lang')}catch(e){}}l=l||RAW.lang||'en';return l==='th'?'th':'en'})();
@@ -1451,9 +1476,9 @@ if(/[฀-๿]/.test(C.nameA+C.nameB))document.documentElement.classList.add('th-
 // older config files kept the venue as flat keys
 const V=Object.assign({name:C.venueName||'',sub:'',address:C.venueAddress||'',mapUrl:C.mapUrl||'',tour3dUrl:'',model3d:true,travel:[],zones:{}},C.venue||{});
 const TH=Object.assign({name:'',mood:'',palette:[],dressCode:C.dressCode||'',avoid:''},C.theme||{});
-const TOKEN=(new URLSearchParams(location.search).get('k')||C.rsvpToken||'').trim();
-const LIVE=!!(TOKEN&&C.supabaseUrl&&C.supabaseKey);
-/* without the couple's code (?k=) nothing can be sent. A preview (&pv=1, or this computer) still walks through the flow with a
+let TOKEN=(new URLSearchParams(location.search).get('k')||C.rsvpToken||LK.k||'').trim();
+const LIVE=!!((TOKEN||LK.code&&!LK.bad)&&C.supabaseUrl&&C.supabaseKey);
+/* without the couple's code (?k= or a known ?i=) nothing can be sent. A preview (&pv=1, or this computer) still walks through the flow with a
    "nothing was sent" note; a guest who lost the code is told to open the couple's link instead of seeing a pretend thank-you */
 const PREVIEW=!LIVE&&(new URLSearchParams(location.search).has('pv')||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname));
 const NOLINK=!LIVE&&!PREVIEW;
@@ -1509,8 +1534,10 @@ if(AFTER){$('story').classList.remove('tone');   // the letter and the photos sh
 /* personal touch: a link ending in &to=Ploy greets that guest by name and pre-fills the forms */
 const TO=(new URLSearchParams(location.search).get('to')||'').replace(/[<>]/g,'').trim().slice(0,40);
 /* Thai names get คุณ unless they already carry a title; English adds "Khun" unless there is an English title */
-const thName=n=>/^(คุณ|พี่|น้อง|ป้า|ลุง|น้า|อา|ปู่|ย่า|ตา|ยาย|พ่อ|แม่|ครู|อาจารย์|ดร\.|หมอ|ท่าน)/.test(n)?n:'คุณ'+n;
-const enName=n=>/^(mr|mrs|ms|miss|mx|dr|prof|khun|k\.)\b/i.test(n)?n:'Khun '+n;
+// a name in the other alphabet keeps its own form: "Dear คุณนิดา", "เรียน คุณ Anna"; "Aunt May" and "พี่ปอย" already say who they are
+const TITLED=/^(mr|mrs|ms|miss|mx|dr|prof|khun|k\.|aunt|aunty|auntie|uncle|grandma|grandpa|granny|mom|mum|dad|father|mother)\b/i;
+const thName=n=>/^(คุณ|พี่|น้อง|ป้า|ลุง|น้า|อา|ปู่|ย่า|ตา|ยาย|พ่อ|แม่|ครู|อาจารย์|ดร\.|หมอ|ท่าน)/.test(n)||TITLED.test(n)?n:/^[A-Za-z]/.test(n)?'คุณ '+n:'คุณ'+n;
+const enName=n=>TITLED.test(n)?n:/^[฀-๿]/.test(n)?thName(n):'Khun '+n;
 let GNAME='',onName=null;   // the guest's name once known (&to= or their own link); onName also writes it on the pop-up card's place card
 const envFor=()=>GNAME?AFTER?T(`การ์ดขอบคุณสำหรับ${thName(GNAME)}`,`A thank-you card for ${enName(GNAME)}`):T(`การ์ดเชิญพิเศษสำหรับ${thName(GNAME)}`,`A special invitation for ${enName(GNAME)}`):'';
 function greet(n){GNAME=n;const th=thName(n),en=enName(n);
@@ -1520,7 +1547,10 @@ function greet(n){GNAME=n;const th=thName(n),en=enName(n);
  $('name').value=n;$('w_name').value=n}
 if(TO)greet(TO);
 // the couple's own link for this guest (?g=…): ties replies to the right person on their list
-const GKEY=(new URLSearchParams(location.search).get('g')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,40);
+let GKEY=(new URLSearchParams(location.search).get('g')||LK.g||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,40);
+// a short link whose answer is still on its way: wait for it (or ask again), then fill in what depends on it. False when the code is unknown
+const settle=async()=>{if(TOKEN)return true;if(!LK.ask)return false;await (LK.late||LK.ask());LK.late=null;if(!LK.k){if(LK.bad)return false;throw new Error('link')}
+ TOKEN=LK.k;GKEY=GKEY||LK.g;document.querySelectorAll('a[href*="/game/"],a[href*="/cam/"]').forEach(a=>{const u=new URL(a.href);if(u.origin!==location.origin||u.searchParams.get('k'))return;u.searchParams.set('k',TOKEN);if(GKEY&&/\/cam\/$/.test(u.pathname))u.searchParams.set('g',GKEY);a.href=u.toString()});return true};
 /* larger text for anyone who wants it, remembered on this phone */
 {const h=document.documentElement,b=document.getElementById('tszBtn');try{if(localStorage.getItem('inv-big')==='1')h.classList.add('big')}catch(e){}
  b.innerHTML=`<span aria-hidden="true">${EN?'A':'ก'}<b>${EN?'A':'ก'}</b></span>`;b.setAttribute('aria-label',EN?'Larger text':'ตัวอักษรใหญ่');
@@ -1535,7 +1565,7 @@ const ZONE_NAMES={garden:'Ring Garden',hall:'Rarin Hall',ballad:'Ballad Riversid
 if(PREVIEW)document.body.classList.add('preview');
 
 /* ---- cover ---- */
-$('demo').hidden=LIVE;if(NOLINK)$('demo').textContent=T('หน้านี้เปิดโดยไม่มีรหัสการ์ดเชิญ จึงยังส่งคำตอบไม่ได้ กรุณาเปิดจากลิงก์ที่ได้รับจากบ่าวสาว','This page was opened without your invitation code, so replies can’t be sent yet. Please open the link the couple sent you.');else if(!LIVE&&TOKEN)$('demo').textContent=T('ลิงก์นี้ยังไม่ครบ กรุณาเปิดจากลิงก์ที่ได้รับจากเจ้าของงาน (หน้านี้แสดงเป็นตัวอย่าง)','This link is incomplete. Please open the one the couple sent you (showing a preview).');
+$('demo').hidden=LIVE;if(NOLINK&&LK.bad)$('demo').textContent=T('ไม่พบการ์ดเชิญของลิงก์นี้ จึงยังส่งคำตอบไม่ได้ กรุณาขอลิงก์ใหม่จากบ่าวสาว','We couldn’t find the invitation for this link, so replies can’t be sent yet. Please ask the couple for a new one.');else if(NOLINK)$('demo').textContent=T('หน้านี้เปิดโดยไม่มีรหัสการ์ดเชิญ จึงยังส่งคำตอบไม่ได้ กรุณาเปิดจากลิงก์ที่ได้รับจากบ่าวสาว','This page was opened without your invitation code, so replies can’t be sent yet. Please open the link the couple sent you.');else if(!LIVE&&TOKEN)$('demo').textContent=T('ลิงก์นี้ยังไม่ครบ กรุณาเปิดจากลิงก์ที่ได้รับจากเจ้าของงาน (หน้านี้แสดงเป็นตัวอย่าง)','This link is incomplete. Please open the one the couple sent you (showing a preview).');
 if(!LIVE){const dh=()=>document.body.style.setProperty('--demo-h',$('demo').offsetHeight+'px');dh();addEventListener('resize',dh)}
 $('names').innerHTML=`<span>${esc(C.nameA)}</span><i>&amp;</i><span>${esc(C.nameB)}</span>`;
 // a short line under the date; the couple can write their own as config.heroMessage (and en.heroMessage)
@@ -1553,7 +1583,8 @@ $('welcome').textContent=C.welcome||'';$('welcomeSec').hidden=!C.welcome;
 if(C.fullA&&C.fullB){const s=$('sign');s.hidden=false;s.innerHTML=`<span class="sg-k">${T('ด้วยรัก','With love,')}</span><span class="sg-n">${esc(C.fullA)}</span><i>&amp;</i><span class="sg-n">${esc(C.fullB)}</span><svg class="sg-line" viewBox="0 0 160 12" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M4 8c22-6 44 2 68-2s50-5 84 0"/></svg>`}
 
 /* ---- photos: "Our Journey" ---- */
-// config.photos: [{src, alt, pos}], up to 10; config.en.photos only needs alt, matched by position.
+// config.photos: [{src, alt, pos}], up to 10; config.en.photos only needs alt, matched by position. A list kept in the app
+// (settings.invite.photos, laid over this one in applyInvite) wins, even an empty one.
 // No photos = no section. Nothing up in the hero: the invitation opens with type, not a picture.
 const photos=(()=>{const en=(RAW.en&&RAW.en.photos)||[];return (RAW.photos||[]).map((p,i)=>p&&p.src?(EN&&en[i]?Object.assign({},p,en[i],{src:p.src,thumb:p.thumb}):p):null).filter(Boolean).slice(0,10)})();
 // an image fades in once it has loaded; a photo that fails to load is dropped and the wall laid out again
@@ -1575,7 +1606,7 @@ const whenLoaded=(im,ok,bad)=>{if(im.complete&&im.naturalWidth)ok();else{im.addE
  function build(){const n=photos.length;$('story').hidden=!n;if(!n){g.innerHTML='';return}
   const L=mq.matches?WIDE:NARROW,{out,H}=plan(n,L),pc=v=>(v/H*100).toFixed(3)+'%';
   /* a print shows an 800px copy (p.thumb; enough for a 3x phone screen) unless the screen needs more; the 1200px original is kept for the lightbox */
-  const gw=g.clientWidth||document.documentElement.clientWidth,img=(p,o)=>p.thumb?`src="${esc(p.thumb)}" srcset="${esc(p.thumb)} 800w, ${esc(p.src)} 1200w" sizes="${Math.ceil(o.w/100*gw)}px"`:`src="${esc(p.src)}"`;
+  const gw=g.clientWidth||document.documentElement.clientWidth,wide=(p,o)=>p.w&&p.h?Math.max(1,p.w/p.h/o.ar):1/* a sideways photo in an upright print is cut at the sides: it needs more pixels */,img=(p,o)=>p.thumb?`src="${esc(p.thumb)}" srcset="${esc(p.thumb)} ${p.sw||800}w, ${esc(p.src)} ${p.w||1200}w" sizes="${Math.ceil(o.w/100*gw*wide(p,o))}px"`:`src="${esc(p.src)}"`;
   g.innerHTML=`<div class="j-wall" style="aspect-ratio:100/${H.toFixed(2)}">`+out.map((o,i)=>{const p=photos[i];
     return `<figure class="jp${o.t?' tape'+(o.t===2?' tr':''):''}" style="left:${o.x}%;top:${pc(o.y)};width:${o.w}%;--ar:${o.ar};--rot:${o.r}deg;--rin:${(o.r>0?7:-7)}deg;--trot:${(i%3-1)*3}deg;--z:${i+1};--d:${(i%3)*.12}s"><button type="button" class="j-ph" data-i="${i}" aria-label="${esc((p.alt||T('รูปที่ '+(i+1),'Photo '+(i+1)))+' · '+T('ดูรูปใหญ่','view larger'))}"><span class="j-im"><img ${img(p,o)} alt="" loading="lazy" decoding="async"${p.pos?` style="object-position:${esc(p.pos)}"`:''}></span></button></figure>`}).join('')+'</div>';
   g.querySelectorAll('.j-ph img').forEach(im=>whenLoaded(im,()=>im.classList.add('ok'),()=>{const i=+im.closest('.j-ph').dataset.i;photos.splice(i,1);build()}));
@@ -1666,7 +1697,7 @@ const DAYQ=new URLSearchParams(location.search).get('day');
 const bkk=()=>{const d=new Date(Date.now()+7*36e5);return {iso:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes()}};
 const tmin=t=>{if(!isTime(t))return null;const [h,m]=t.split(':').map(Number);return h*60+m};
 const isDay=()=>DAYQ!==null||bkk().iso===C.weddingDate;
-const gameLink=(()=>{const u=new URL('../game/',location.href);if(TOKEN)u.searchParams.set('k',TOKEN);return u.toString()})();
+const gameLink=()=>{const u=new URL('../game/',location.href);if(TOKEN)u.searchParams.set('k',TOKEN);return u.toString()};
 /* the guest's own table: guest_card() sends it on the wedding day only; the preview shows a made-up one */
 /* the film camera (cam/): its button is on the card on the wedding day; the prints come after the opening time */
 let FILM=null;const camLink=al=>{const u=new URL('../cam/',location.href);if(LIVE){u.searchParams.set('k',TOKEN);if(GKEY)u.searchParams.set('g',GKEY)}else u.searchParams.set('demo','1');if(al)u.searchParams.set('album','1');u.searchParams.set('lang',LANG);return u.toString()};
@@ -1681,7 +1712,7 @@ function dayRender(){const el=$('today');if(!isDay()){if(!el.hidden){el.hidden=t
   :`${L(T('วันนี้คือวันงาน','Today is the day'))}${n?`<b>${T(`เริ่ม ${esc(n.time)} น.`,`From ${esc(n.time)}`)}</b><span class="next">${esc(n.title)}</span>`:''}`;
  const wishOn=$('wishes')&&!$('wishes').hidden;
  const tb=MYTB&&!over?`<p class="today-tb"><span class="tt-k">${T('โต๊ะของคุณ','Your table')}</span><b class="tt-n"${[...MYTB.n].length>3?' data-long':''}>${esc(MYTB.n)}</b>${MYTB.w?`<span class="tt-w">${esc(MYTB.w)}</span>`:''}</p>`:'';
- el.innerHTML=`<div class="today-h">${head}</div>${tb}<div class="today-acts">${dirLink&&!over?`<a class="btn2" href="${esc(dirLink)}" target="_blank" rel="noopener">${ic('pin')} ${T('นำทางไปงาน','Directions')}</a>`:''}${LIVE&&GKEY&&!over?`<button type="button" class="btn2" id="qrBtn">${ic('qr')} ${T('QR เช็กอินหน้างาน','Check-in QR')}</button>`:''}${FILM?`<a class="btn2" href="${esc(camLink(FILM.shown))}">${ic('camera')} ${FILM.shown?T('ดูรูปจากกล้องทุกคน','See everyone’s pictures'):T('กล้องฟิล์ม','Film camera')}</a>`:''}<a class="btn2" href="${esc(gameLink)}">${ic('spark')} ${T('เล่นเกมทายใจ','Play the quiz')}</a>${wishOn?`<a class="btn2" href="#wishes">${ic('heart')} ${T('ส่งคำอวยพรและรูป','Send a wish & photo')}</a>`:''}</div>`;
+ el.innerHTML=`<div class="today-h">${head}</div>${tb}<div class="today-acts">${dirLink&&!over?`<a class="btn2" href="${esc(dirLink)}" target="_blank" rel="noopener">${ic('pin')} ${T('นำทางไปงาน','Directions')}</a>`:''}${LIVE&&GKEY&&!over?`<button type="button" class="btn2" id="qrBtn">${ic('qr')} ${T('QR เช็กอินหน้างาน','Check-in QR')}</button>`:''}${FILM?`<a class="btn2" href="${esc(camLink(FILM.shown))}">${ic('camera')} ${FILM.shown?T('ดูรูปจากกล้องทุกคน','See everyone’s pictures'):T('กล้องฟิล์ม','Film camera')}</a>`:''}<a class="btn2" href="${esc(gameLink())}">${ic('spark')} ${T('เล่นเกมทายใจ','Play the quiz')}</a>${wishOn?`<a class="btn2" href="#wishes">${ic('heart')} ${T('ส่งคำอวยพรและรูป','Send a wish & photo')}</a>`:''}</div>`;
  $('tl').querySelectorAll('li').forEach((li,i)=>{li.classList.toggle('past',over||i<cur);li.classList.toggle('now',!over&&i===cur);const h=li.querySelector('h3');if(h)h.dataset.now=T('ตอนนี้','Now')})}
 async function filmLoad(){if(!isDay()&&!AFTER)return;
  if(LIVE){try{const j=await rpc('film_album',{p_token:TOKEN});FILM=j&&j.ok&&j.on?j:null}catch(e){return}}else FILM=PREVIEW?{shown:AFTER,sample:true,total:48,shots:[]}:null;
@@ -1706,7 +1737,7 @@ $('thName').textContent=TH.name||'';$('thName').hidden=!TH.name;$('thMood').text
 {/* five brush strokes (a loaded round start, a slow taper, a dry split end; drawn once with a small generator); the filter roughens the edge,
     drags darker and lighter bristle streaks through the paint and lets a few dry gaps show the paper */
  const DAB=["M8 29.4C10 26.9 15.9 17.5 19.8 14.8C23.8 12 27.7 13.4 31.7 12.8C35.6 12.2 39.6 11.4 43.5 11C47.4 10.7 51.4 10.6 55.3 10.6C59.3 10.6 63.2 10.7 67.2 11.1C71.1 11.4 75.1 12.3 79 12.6C82.9 12.9 86.9 12.6 90.8 12.9C94.8 13.1 98.7 13.5 102.7 14.1C106.6 14.6 110.6 15.5 114.5 16.3C118.4 17.1 122.4 17.7 126.3 18.8C130.3 19.8 133.2 21.4 138.2 22.5C143.1 23.6 155 24.4 156 25.6C157 26.8 144.5 28.6 144 29.8C143.5 31.1 153.5 32.1 153 33.2C152.5 34.3 140.8 34.9 141 36.5C141.2 38.1 154.5 41.4 154 42.7C153.5 44 142.8 44.3 138.2 44.3C133.6 44.2 130.3 42.8 126.3 42.6C122.4 42.4 118.4 43 114.5 43.1C110.6 43.1 106.6 42.7 102.7 43C98.7 43.3 94.8 44.6 90.8 44.9C86.9 45.1 82.9 44.2 79 44.5C75.1 44.8 71.1 45.9 67.2 46.6C63.2 47.2 59.3 48.2 55.3 48.4C51.4 48.6 47.4 47.5 43.5 47.9C39.6 48.3 35.6 50.5 31.7 50.8C27.7 51.1 23.8 52.1 19.8 49.8C15.9 47.5 10 40.6 8 37.2C6 33.8 8 30.7 8 29.4Z","M150 29.7C148 28 142.1 20.7 138.2 19C134.2 17.4 130.3 19.7 126.3 19.9C122.4 20.1 118.4 20 114.5 20.3C110.6 20.5 106.6 21.1 102.7 21.3C98.7 21.6 94.8 21.5 90.8 21.7C86.9 21.9 82.9 22 79 22.4C75.1 22.9 71.1 23.9 67.2 24.2C63.2 24.5 59.3 24.3 55.3 24.3C51.4 24.3 47.4 24 43.5 24.2C39.6 24.4 35.6 25.2 31.7 25.4C27.7 25.5 24.8 25.2 19.8 25.3C14.9 25.4 3 25.2 2 26C1 26.8 13.5 28.8 14 30C14.5 31.2 4.5 32.2 5 33.2C5.5 34.3 17.2 34.9 17 36.4C16.8 37.9 3.5 40.9 4 42.2C4.5 43.5 15.2 43.3 19.8 44.1C24.4 44.9 27.7 46.1 31.7 47C35.6 47.8 39.6 48.9 43.5 49.3C47.4 49.7 51.4 48.9 55.3 49.4C59.3 49.9 63.2 52 67.2 52.5C71.1 53 75.1 52.2 79 52.4C82.9 52.6 86.9 53.7 90.8 53.8C94.8 53.9 98.7 53.1 102.7 53C106.6 53 110.6 53.4 114.5 53.4C118.4 53.3 122.4 53.4 126.3 52.7C130.3 52.1 134.2 52.1 138.2 49.5C142.1 46.9 148 40.2 150 36.9C152 33.6 150 30.9 150 29.7Z","M8 29.2C9.9 26.8 15.7 17.5 19.5 14.6C23.3 11.8 27.2 12.5 31 12C34.8 11.4 38.7 11.2 42.5 11.3C46.3 11.5 50.2 12.4 54 12.8C57.8 13.2 61.7 13.7 65.5 13.7C69.3 13.7 73.2 12.7 77 12.8C80.8 12.9 84.7 13.6 88.5 14.2C92.3 14.7 96.2 15.3 100 16C103.8 16.8 107.7 18 111.5 18.6C115.3 19.3 119.2 19.4 123 20C126.8 20.5 129.7 21.1 134.5 21.9C139.3 22.7 151.1 23.7 152 24.9C152.9 26.1 140.5 27.9 140 29.2C139.5 30.5 149.5 31.4 149 32.5C148.5 33.7 136.8 34.3 137 35.9C137.2 37.5 150.4 40.7 150 42.1C149.6 43.5 139 43.8 134.5 44.4C130 45 126.8 45.7 123 46C119.2 46.2 115.3 46 111.5 46C107.7 46 103.8 45.7 100 45.8C96.2 45.9 92.3 46.1 88.5 46.6C84.7 47.2 80.8 48.4 77 49C73.2 49.6 69.3 50.1 65.5 50.3C61.7 50.6 57.8 50.1 54 50.3C50.2 50.6 46.3 51.5 42.5 51.7C38.7 51.9 34.8 51.3 31 51.3C27.2 51.3 23.3 54.1 19.5 51.6C15.7 49.2 9.9 40.2 8 36.5C6.1 32.7 8 30.4 8 29.2Z","M8 29.7C10 28.1 15.9 22.1 19.8 20.4C23.8 18.8 27.7 19.7 31.7 19.9C35.6 20 39.6 21 43.5 21.5C47.4 21.9 51.4 22.3 55.3 22.6C59.3 22.9 63.2 23.4 67.2 23.5C71.1 23.5 75.1 22.8 79 22.8C82.9 22.9 86.9 23.5 90.8 23.8C94.8 24.2 98.7 24.7 102.7 25.1C106.6 25.4 110.6 25.9 114.5 25.8C118.4 25.7 122.4 24.6 126.3 24.4C130.3 24.2 133.2 24.1 138.2 24.5C143.1 24.8 155 25.7 156 26.7C157 27.7 144.5 29.3 144 30.5C143.5 31.6 153.5 32.5 153 33.5C152.5 34.5 140.8 35.1 141 36.5C141.2 37.9 154.5 40.7 154 42C153.5 43.3 142.8 43.6 138.2 44.4C133.6 45.2 130.3 45.9 126.3 46.8C122.4 47.8 118.4 49.7 114.5 50.4C110.6 51.1 106.6 50.7 102.7 51.2C98.7 51.7 94.8 53.2 90.8 53.6C86.9 54.1 82.9 53.8 79 53.9C75.1 54 71.1 54.2 67.2 54.2C63.2 54.3 59.3 54.3 55.3 54.5C51.4 54.7 47.4 55.3 43.5 55.4C39.6 55.5 35.6 55.7 31.7 55.1C27.7 54.5 23.8 55.1 19.8 52C15.9 49 10 40.6 8 36.9C6 33.2 8 30.9 8 29.7Z","M148 29.5C146.1 27.1 140.2 17.7 136.3 15C132.4 12.3 128.6 13.5 124.7 13.2C120.8 13 116.9 13.5 113 13.5C109.1 13.6 105.2 13.4 101.3 13.5C97.4 13.7 93.6 14.2 89.7 14.2C85.8 14.2 81.9 13.7 78 13.7C74.1 13.6 70.2 13.6 66.3 14C62.4 14.3 58.6 15 54.7 15.9C50.8 16.7 46.9 18.2 43 19C39.1 19.9 35.2 20.3 31.3 20.9C27.4 21.5 24.6 21.9 19.7 22.6C14.8 23.3 2.9 24 2 25.1C1.1 26.2 13.5 27.9 14 29.1C14.5 30.2 4.5 31.2 5 32.2C5.5 33.3 17.2 33.9 17 35.4C16.8 36.9 3.6 40 4 41.1C4.4 42.3 15.1 42.1 19.7 42.4C24.2 42.7 27.4 42.5 31.3 43C35.2 43.4 39.1 44.6 43 44.9C46.9 45.1 50.8 44.5 54.7 44.5C58.6 44.4 62.4 44 66.3 44.5C70.2 44.9 74.1 46.7 78 47.1C81.9 47.6 85.8 47.1 89.7 47.2C93.6 47.3 97.4 47.1 101.3 47.5C105.2 47.9 109.1 49.2 113 49.7C116.9 50.2 120.8 50.5 124.7 50.4C128.6 50.3 132.4 51.2 136.3 49C140.2 46.8 146.1 40.6 148 37.3C149.9 34.1 148 30.8 148 29.5Z"],ROT=[-5,4,-2,6,-7];
- $('swatches').innerHTML='<svg class="pal-defs" aria-hidden="true" focusable="false"><filter id="dabF" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.006 0.26" numOctaves="3" seed="9" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 0 0 0 -2.55" result="gap"/><feComposite in="d" in2="gap" operator="out" result="dry"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.95" result="hi"/><feComposite in="hi" in2="dry" operator="in" result="hi2"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 .22 0 0 0 0 .14 0 0 0 0 .16 0 0 0 -1.8 .62" result="lo"/><feComposite in="lo" in2="dry" operator="in" result="lo2"/><feMerge><feMergeNode in="dry"/><feMergeNode in="lo2"/><feMergeNode in="hi2"/></feMerge></filter></svg>'+pal.map((p,i)=>`<div class="sw"><svg viewBox="0 6 162 54" aria-hidden="true" style="--c:${p.hex};--r:${ROT[i%5]}deg"><path class="pd" filter="url(#dabF)" d="${DAB[i%5]}"/></svg>${p.name?`<small>${esc(p.name)}</small>`:''}</div>`).join('')}$('swatches').hidden=!pal.length;$('palH').hidden=!pal.length;$('swNames').hidden=true;
+ $('swatches').innerHTML='<svg class="pal-defs" aria-hidden="true" focusable="false"><filter id="dabF" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.006 0.26" numOctaves="3" seed="9" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 0 0 0 -2.55" result="gap"/><feComposite in="d" in2="gap" operator="out" result="dry"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.95" result="hi"/><feComposite in="hi" in2="dry" operator="in" result="hi2"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 .22 0 0 0 0 .14 0 0 0 0 .16 0 0 0 -1.8 .62" result="lo"/><feComposite in="lo" in2="dry" operator="in" result="lo2"/><feMerge><feMergeNode in="dry"/><feMergeNode in="lo2"/><feMergeNode in="hi2"/></feMerge></filter></svg>'+pal.map((p,i)=>`<div class="sw"><svg viewBox="0 6 162 54" aria-hidden="true" style="--c:${p.hex};--r:${ROT[i%5]}deg"><path class="pd" filter="url(#dabF)" d="${DAB[i%5]}"/></svg>${p.name?`<small${EN&&p.name.length>11?' class="lg"':''}>${esc(p.name)}</small>`:''}</div>`).join('')}$('swatches').hidden=!pal.length;$('palH').hidden=!pal.length;$('swNames').hidden=true;
 {const SIL={dress:'<path d="M15.5 3h9l-.8 7.5 3.8 5-1.8 6.5L36 61H4l10.3-39-1.8-6.5 3.8-5z"/>',suit:'<path d="M13 3.5h14l9.5 6.5-2.5 51H6L3.5 10z"/><path d="M15.5 3.5 20 19l4.5-15.5M20 19v20" fill="none" stroke="rgba(57,37,42,.3)" stroke-width="1.1"/>'};
  const fig=(k,c)=>`<svg class="fig ${k}" viewBox="0 0 40 64" aria-hidden="true"><g fill="${c}" stroke="rgba(57,37,42,.28)" stroke-width="1" stroke-linejoin="round">${SIL[k]}</g></svg>`;
  const pc=i=>(pal[i%Math.max(pal.length,1)]||{hex:'#E9D9D0'}).hex;
@@ -2015,15 +2046,17 @@ function showAnswered(){const a=$('answered');if(!ME||!ME.rsvp){a.hidden=true;re
  const st=$('ansStory');if(st)st.firstElementChild.onclick=()=>storyCard({name:ME.name||ME.callName||'',plus:+ME.plus||0,rsvp:'yes'},st);
  document.querySelectorAll('a.cta[href="#rsvp"],a.menu-rsvp').forEach(x=>{x.textContent=T('ดูคำตอบของคุณ','See your reply')})}
 /* tell the couple this guest has opened the card; skipped on the couple's own devices (they are signed in to the app on this site) and with &pv=1 */
-if(LIVE&&GKEY&&!new URLSearchParams(location.search).has('pv')){let mine=false;try{mine=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){}if(!mine)setTimeout(()=>rpc('card_open',{p_token:TOKEN,p_key:GKEY}).catch(()=>{}),1200)}
-if(LIVE&&GKEY)rpc('guest_card',{p_token:TOKEN,p_key:GKEY}).then(j=>{if(!j||!j.ok)return;ME=j;
+const hello=()=>{if(!GKEY)return;
+if(!new URLSearchParams(location.search).has('pv')){let mine=false;try{mine=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){}if(!mine)setTimeout(()=>rpc('card_open',{p_token:TOKEN,p_key:GKEY}).catch(()=>{}),1200)}
+rpc('guest_card',{p_token:TOKEN,p_key:GKEY}).then(j=>{if(!j||!j.ok)return;ME=j;
  if(!TO&&(j.callName||j.name))greet(j.callName||j.name);
  if(j.name)$('name').value=j.name;
  if(j.table){const w=j.callName||j.name||'';MYTB={n:String(j.table),w:w?T(thName(w),enName(w))+(j.plus>0?` +${j.plus}`:''):''};dayRender()}
  if(j.plusMax!=null)plusOpts(j.plusMax);
  if(j.side){const r=form.querySelector(`[name=side][value="${j.side}"]`);if(r)r.checked=true}
  if(j.rsvp){const r=form.querySelector(`[name=rsvp][value="${j.rsvp}"]`);if(r){r.checked=true;setAttend(j.rsvp)}$('plus').value=String(Math.min(j.plus||0,$('plus').options.length-1));if(j.diet)setDiet(j.diet);showAnswered()}
-}).catch(()=>{});
+}).catch(()=>{})};
+if(LIVE)(TOKEN?Promise.resolve(true):settle()).then(ok=>{if(ok)hello()}).catch(()=>{addEventListener('online',()=>settle().then(ok=>{if(ok)hello()}).catch(()=>{}),{once:true})});
 
 /* ---- lightbox ---- */
 const lb=$('lb');let cur=0;
@@ -2092,7 +2125,8 @@ form.addEventListener('input',e=>{if(e.target.id==='dietMore')setErr('diet','');
 form.addEventListener('change',e=>{if(e.target.id==='consent'&&e.target.checked)setErr('consent','');if(e.target.name==='rsvp'){setErr('rsvp','');setAttend(e.target.value)}});
 function setErr(id,msg){const e=$(id+'_err');if(!e)return;const el=$(id)||document.querySelector(`[name="${id}"]`);if(msg){e.textContent=msg;e.hidden=false;el&&el.setAttribute('aria-invalid','true')}else{e.hidden=true;el&&el.removeAttribute('aria-invalid')}}
 function validate(d,keys){const errs={};if(d.name.length<2)errs.name=ERRS.name;if(!d.rsvp)errs.rsvp=T('กรุณาเลือกว่าจะมาร่วมงานหรือไม่','Please let us know if you can come');if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))errs.email=ERRS.email;if(d.phone&&d.rsvp!=='no'&&d.phone.replace(/\D/g,'').length<9)errs.phone=T('เบอร์โทรควรมีอย่างน้อย 9 หลัก','A phone number needs at least 9 digits');if(C.askInviteCode&&!d.code)errs.code=T('กรุณากรอกรหัสจากการ์ด','Please enter the code from your card');if(d.rsvp&&d.rsvp!=='no'){if(!dietOn().length)errs.diet=T('กรุณาเลือกเรื่องอาหาร ถ้าไม่มีข้อจำกัด เลือก “ไม่มีข้อจำกัด”','Please choose one. If you can eat anything, pick “No restrictions”');else if(dietNeedsMore()&&!$('dietMore').value.trim())errs.diet=T('บอกเราอีกนิดว่าแพ้อะไร หรือมีข้อจำกัดอะไร','Please tell us a little more, e.g. what you’re allergic to')}if(!$('consent').checked)errs.consent=T('กรุณายินยอมการใช้ข้อมูลก่อนส่ง','Please tick the consent box before sending');const ks=keys||['name','rsvp','diet','email','phone','code','consent'];ks.forEach(k=>setErr(k,errs[k]));const out={};ks.forEach(k=>{if(errs[k])out[k]=errs[k]});return out}
-async function rpc(fn,body){const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}if(r.status===404)return {ok:false,error:'notready'};if(!r.ok||!j)return {ok:false,error:'server'};return j}
+async function rpc(fn,body){if('p_token' in body&&!body.p_token){if(!await settle())return {ok:false,error:'link'};body.p_token=TOKEN;if('p_key' in body&&!body.p_key)body.p_key=GKEY}
+ const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}if(r.status===404)return {ok:false,error:'notready'};if(!r.ok||!j)return {ok:false,error:'server'};return j}
 async function submitAll(d){const j=await rpc('submit_rsvp',{p_token:TOKEN,p:d});if(!j.ok)return j;let invited=false;const cal=C.calendarEndpoint||C.endpoint;if(cal){try{const k=await Promise.race([send(d,cal),new Promise(r=>setTimeout(()=>r(null),9000))]);invited=!!(k&&k.invited)}catch(e){}}return {ok:true,invited}}   // every reply also goes to the couple's Google Sheet
 async function send(payload,url){const body=JSON.stringify(payload);try{const r=await fetch(url,{method:'POST',body,headers:{'Content-Type':'text/plain;charset=utf-8'},redirect:'follow'});return await r.json()}catch(e){await fetch(url,{method:'POST',body,mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'}});return {ok:true,unknown:true}}}
 const ERRS=EN?{link:'This form link isn’t valid. Please open the link the couple sent you.',busy:'Lots of replies are arriving at once. Please try again in a moment.',server:'Couldn’t send. Please try again in a moment.',code:'That code doesn’t match. Please check your card.',name:'Please enter your name',email:'That email doesn’t look right',rsvp:'Please choose a reply',network:'Couldn’t send. Check your connection and try again.',notready:'This isn’t switched on yet. Please try later or message the couple directly.',empty:'Write a wish or add at least one photo.',upload:'A photo couldn’t upload. Try a smaller one, or send just the message.'}:{link:'ลิงก์ฟอร์มไม่ถูกต้อง กรุณาเปิดจากลิงก์ที่ได้รับจากเจ้าของงาน',busy:'ตอนนี้มีคนส่งพร้อมกันเยอะ ลองใหม่ในอีกสักครู่',server:'ส่งไม่สำเร็จ ลองอีกครั้งในอีกสักครู่',code:'รหัสจากการ์ดไม่ถูกต้อง ลองตรวจสอบอีกครั้ง',name:'กรุณากรอกชื่อ',email:'รูปแบบอีเมลไม่ถูกต้อง',rsvp:'กรุณาเลือกการตอบรับ',network:'ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง',notready:'ระบบส่วนนี้ยังไม่เปิดใช้ ลองใหม่ภายหลัง หรือส่งข้อความถึงบ่าวสาวโดยตรง',empty:'เขียนคำอวยพรหรือเลือกรูปอย่างน้อยหนึ่งอย่าง',upload:'อัปโหลดรูปไม่สำเร็จ ลองใช้รูปที่เล็กลงหรือส่งเฉพาะข้อความ'};
@@ -2126,23 +2160,23 @@ const SPARKS='<span class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></
 const sealArt=()=>'<span class="ty-seal" aria-hidden="true"><svg class="ty-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="1"/></svg><img src="img/deco/seal-wm.webp" width="196" height="200" alt="" decoding="async"></span>';   // the couple's WM wax seal in a drawn gold ring
 /* ---- a 1080×1920 card with the guest's name, for their photos or a story: the letter on the wine table, as the envelope opened.
    The scene is painted by letter-art.js (shared with the picture the app sends with each guest's link); the words are written here ---- */
-async function drawStory(d){const W=1080,H=1920;const cs=getComputedStyle(document.documentElement);const F=k=>cs.getPropertyValue(k).trim()||'serif';const fd=F('--f-display'),fb=F('--f-body'),fs=F('--f-script');
+async function drawStory(d){const W=1080,H=1920;const cs=getComputedStyle(document.documentElement);const F=k=>cs.getPropertyValue(k).trim()||'serif';const fd=F('--f-display'),fn=F('--f-num'),fb=F('--f-body'),fs=F('--f-script');
  const A=await import('./letter-art.js'),art=await A.loadArt('img/');
- const names=`${C.nameA} & ${C.nameB}`;try{await Promise.all([`100px ${fs}`,`44px ${fd}`,'44px Trirong',`italic 40px ${fd}`,`34px ${fb}`].map(f=>document.fonts.load(f,names+' 0123456789 กขคงวันที่')))}catch(e){}
+ const names=`${C.nameA} & ${C.nameB}`;try{await Promise.all([`100px ${fs}`,`44px ${fd}`,'44px Trirong','300 44px Trirong',`italic 40px ${fn}`,`34px ${fb}`].map(f=>document.fonts.load(f,names+' 0123456789 กขคงวันที่')))}catch(e){}
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),mark=`${(C.nameA||'').trim().charAt(0)}${(C.nameB||'').trim().charAt(0)}`;
  // a story's own bars cover about the top and bottom 200px, so the words stay between them
  A.paint(x,{W,H,frame:40,letter:{x:110,y:290,w:860,h:1020},rose:{tl:300,br:318},seal:{r:86,mark,font:fs},lights:{y:146,sag:58},
   petals:[[170,1500,66,-28,0],[910,1466,56,38,1],[236,1768,50,72,2],[852,1712,62,-14,0]]},art);
  const cx=W/2,t0=(sched.find(v=>isTime(v.time))||{}).time;
  A.line(x,d.name?T(`เรียน คุณ${d.name}`,`Dear ${d.name}`):'',`400 S ${fb}`,34,A.INK2,cx,648,640);
- A.line(x,T('ขอเชิญร่วมงานมงคลสมรส','You are invited to the wedding of'),EN?`italic 400 S ${fd}`:`400 S ${fb}`,EN?40:36,A.INK2,cx,716,660);
- A.names(x,C.nameA,C.nameB,cx,884,150,700,fs,fd);
+ A.line(x,T('ขอเชิญร่วมงานมงคลสมรส','You are invited to the wedding of'),`${EN?'italic ':''}400 S ${fd}`,40,A.INK2,cx,716,660);
+ A.names(x,C.nameA,C.nameB,cx,884,150,700,fs,fn);
  A.rule(x,cx,950,300);
  A.line(x,isISO(C.weddingDate)?thaiDate(C.weddingDate):'',`400 S ${fd}`,48,A.INK,cx,1046,680);
  A.line(x,[t0?T(`เริ่ม ${t0} น.`,`From ${t0}`):'',V.name||''].filter(Boolean).join('  ·  '),`400 S ${fb}`,32,A.INK2,cx,1108,640);
  A.line(x,T('แล้วพบกันในวันงาน','See you on the day'),`400 S ${fs}`,104,A.IVORY,cx,1566,860);
  const p=cdParts();A.line(x,[d.plus?T(`มาด้วยกัน ${1+d.plus} คน`,`Party of ${1+d.plus}`):'',p?T(`อีก ${p.d} วัน`,`${p.d} days to go`):''].filter(Boolean).join('  ·  '),`400 S ${fb}`,34,A.IVORY2,cx,1648,860);
- if(isISO(C.weddingDate)){const [yy,mm,dd]=C.weddingDate.split('-');A.line(x,`${dd} · ${mm} · ${yy}`,`400 S ${fd}`,40,A.GOLD_LIGHT,cx,1726,600,'6px')}
+ if(isISO(C.weddingDate)){const [yy,mm,dd]=C.weddingDate.split('-');A.line(x,`${dd} · ${mm} · ${yy}`,`400 S ${fn}`,40,A.GOLD_LIGHT,cx,1726,600,'6px')}
  return cv}
 async function storyCard(d,box){const btn=box.querySelector('button');btn.disabled=true;btn.textContent=T('กำลังทำการ์ด…','Making your card…');
  try{const cv=await drawStory(d);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)throw new Error('no image');const url=URL.createObjectURL(blob);const file=new File([blob],'our-day-card.png',{type:'image/png'});const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
@@ -2154,7 +2188,7 @@ function thanks(d,res){form.hidden=true;celebrate();const t=$('thanks');const ye
  const wishBox=$('wishes')&&!$('wishes').hidden?`<div class="ty-wish"><img src="img/deco/envelope-ivory.webp" width="400" height="240" alt="" aria-hidden="true" loading="lazy"><p>${d.rsvp==='no'?T('ไม่ได้มาร่วมงานก็ฝากความรักถึงเราได้ เขียนคำอวยพรหรือส่งรูปที่เคยถ่ายด้วยกันไว้ตรงนี้','Even from afar, you can still send your love: leave us a wish or a photo we took together.'):T('มีรูปที่เคยถ่ายด้วยกัน หรืออยากฝากอะไรถึงเรา เขียนคำอวยพรไว้ได้เลย เราจะเปิดอ่านและฉายขึ้นจอในวันงาน','Have a photo of us together, or something you’d like to say? Leave us a wish. We’ll read every one and show them on the big screen on the day.')}</p><a class="cta" href="#wishes" id="tyWish">${ic('heart')}${T('เขียนคำอวยพรและแนบรูป','Write a wish & add photos')}</a></div>`:'';
  const ticket=yes&&isISO(C.weddingDate)?`<div class="ty-card"><div><small>${T('วันงาน','Date')}</small><b>${esc(thaiShort(C.weddingDate))}</b></div>${t0?`<div><small>${T('เริ่ม','From')}</small><b>${esc(t0)}${T(' น.','')}</b></div>`:''}${V.name?`<div><small>${T('สถานที่','Venue')}</small><b>${esc(V.name)}</b></div>`:''}<div><small>${T('มาด้วยกัน','Party of')}</small><b>${EN?`${1+(d.plus||0)}`:`${1+(d.plus||0)} คน`}</b></div></div>`:'';
  const calNote=yes&&isISO(C.weddingDate)?(res.invited?(EN?`<p>We’ve sent a calendar invite to <b>${esc(d.email)}</b>. Tap “Yes” in that email to put the day in your calendar.</p>`:`<p>เราส่งคำเชิญในปฏิทินไปที่ <b>${esc(d.email)}</b> แล้ว กด “ตอบรับ” ในอีเมลเพื่อให้วันงานขึ้นในปฏิทินของคุณ</p>`):`<p>${T('บันทึกวันงานไว้ในปฏิทินของคุณได้เลย','Save the date in your calendar.')}</p><div class="cal-btns"><a class="btn2" href="${esc(gcalLink())}" target="_blank" rel="noopener">${T('เพิ่มใน Google Calendar','Add to Google Calendar')}</a><a class="btn2" href="${icsUrl()}" download="our-day.ics">${T('ปฏิทินอื่น (.ics)','Other calendars (.ics)')}</a></div>`):'';
- t.className='thanks ty';t.innerHTML=`<div class="ty-mark">${sealArt()}${SPARKS}</div><h2 class="ty-h">${T(`ขอบคุณ ${esc(thName(who))}`,`Thank you, ${esc(who)}`)}</h2><img class="divider ty-div" src="img/deco/divider-gold.webp" width="454" height="46" alt="" aria-hidden="true"><p class="ty-th" lang="th">ขอบคุณที่เป็นส่วนหนึ่งในวันสำคัญของเรา</p><p class="lead">${yes?T(`เราตั้งตารอที่จะได้ฉลองวันพิเศษนี้ร่วมกับคุณ${d.plus?` และผู้ติดตามอีก ${d.plus} คน`:''}`,`We look forward to celebrating this special day with you${d.plus?` and your ${d.plus===1?'guest':`${d.plus} guests`}`:''}.`):d.rsvp==='maybe'?T('ถ้าตัดสินใจได้แล้ว กลับมาที่หน้านี้แล้วส่งคำตอบใหม่ได้เลย ระบบจะอัปเดตให้','Once you know, come back to this page and send a new reply. We’ll update it.'):T('เสียดายที่ไม่ได้เจอกัน ขอบคุณที่ส่งความรักและคำอวยพรมาให้เรา','We’ll miss you, and we’re so grateful for your love and kind wishes.')}</p><p class="ty-sum">${T('คำตอบของคุณ','Your reply')}: <b>${rsvpWord(d.rsvp)}</b>${d.rsvp!=='no'&&d.diet?` · ${esc(d.diet)}`:''}</p>${ticket}${yes?`<div class="story" id="tyStory"><button type="button" class="btn2" id="storyBtn">${T('ทำการ์ดของฉันไว้เก็บหรือลงสตอรี่','Make my card for photos & stories')}</button></div>`:''}${calNote}${res.demo?`<p class="hint">${T('(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)','(Preview: nothing was actually sent)')}</p>`:''}${wishBox}<p class="ty-sign">${T('ด้วยรัก','With love,')}<b>${esc(C.nameA)} &amp; ${esc(C.nameB)}</b></p><button type="button" class="linkbtn" id="again">${T('แก้ไขคำตอบ','Change my reply')}</button>`;
+ t.className='thanks ty';t.innerHTML=`<div class="ty-mark">${sealArt()}${SPARKS}</div><h2 class="ty-h">${T(`ขอบคุณ ${esc(thName(who))}`,`Thank you, ${esc(who)}`)}</h2><img class="divider ty-div" src="img/deco/divider-gold.webp" width="454" height="46" alt="" aria-hidden="true"><p class="ty-th" lang="th">ขอบคุณที่เป็นส่วนหนึ่งในวันสำคัญของเรา</p><p class="lead">${yes?T(`เราตั้งตารอที่จะได้ฉลองวันพิเศษนี้ร่วมกับคุณ${d.plus?` และผู้ติดตามอีก ${d.plus} คน`:''}`,`We look forward to celebrating this special day with you${d.plus?` and your ${d.plus===1?'guest':`${d.plus} guests`}`:''}.`):d.rsvp==='maybe'?T('ถ้าตัดสินใจได้แล้ว กลับมาที่หน้านี้แล้วส่งคำตอบใหม่ได้เลย ระบบจะอัปเดตให้','Once you know, come back to this page and send a new reply. We’ll update it.'):T('เสียดายที่ไม่ได้เจอกัน ขอบคุณที่ส่งความรักและคำอวยพรมาให้เรา','We’ll miss you, and we’re so grateful for your love and kind wishes.')}</p><p class="ty-sum">${T('คำตอบของคุณ','Your reply')}: <b>${rsvpWord(d.rsvp)}</b>${d.rsvp!=='no'&&d.diet&&d.diet!=='ไม่มี'?` · ${esc(dietText(true)||d.diet)}`:''}</p>${ticket}${yes?`<div class="story" id="tyStory"><button type="button" class="btn2" id="storyBtn">${T('ทำการ์ดของฉันไว้เก็บหรือลงสตอรี่','Make my card for photos & stories')}</button></div>`:''}${calNote}${res.demo?`<p class="hint">${T('(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)','(Preview: nothing was actually sent)')}</p>`:''}${wishBox}<p class="ty-sign">${T('ด้วยรัก','With love,')}<b>${esc(C.nameA)} &amp; ${esc(C.nameB)}</b></p><button type="button" class="linkbtn" id="again">${T('แก้ไขคำตอบ','Change my reply')}</button>`;
  t.hidden=false;if($('storyBtn'))$('storyBtn').onclick=()=>storyCard(d,$('tyStory'));if($('tyWish'))$('tyWish').onclick=e=>{e.preventDefault();$('wishes').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});setTimeout(()=>$('w_msg').focus({preventScroll:true}),REDUCE?0:700)};t.focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'start'});$('again').onclick=()=>{t.hidden=true;form.hidden=false;goStep(1,true)};
  // "yes": the same gold foil and hearts as the opening, from the wax seal as it lands (the peak and the end match)
  if(yes)setTimeout(()=>{const s=t.querySelector('.ty-seal');if(s&&!t.hidden)pageFX.burst(s)},700);
@@ -2180,7 +2214,8 @@ if(isISO(C.weddingDate))$('schActs').innerHTML=`<p class="sch-k">${T('บัน�
  acts.push(`<button type="button" class="btn2" id="shareBtn">${ic('share')} ${T('แชร์การ์ดนี้','Share this card')}</button>`);$('closeActs').innerHTML=acts.join('');
  // the opening again, for anyone who liked it (or skipped it); with reduced motion it would only open straight in, so it is left out
  if(REDUCE)$('envAgain').hidden=true;else $('envAgain').onclick=envAgain;
- $('shareBtn').onclick=async()=>{const u=new URL(location.href);u.searchParams.delete('to');u.searchParams.delete('lang');u.hash='';const b=$('shareBtn');const data={title:document.title,text:AFTER?T(`ขอบคุณจาก ${C.nameA} & ${C.nameB}`,`Thank you from ${C.nameA} & ${C.nameB}`):T(`ขอเชิญร่วมงานมงคลสมรสของ ${C.nameA} & ${C.nameB}`,`${C.nameA} & ${C.nameB} are getting married`),url:u.toString()};
+ /* the card for anyone: the short general link when the couple have one, else the invitation without this guest's own key */
+ $('shareBtn').onclick=async()=>{const u=LK.l?new URL('../moth-mon/'+(EN?'en/':'')+'?'+LK.l,location.href):new URL('./',location.href);if(!LK.l&&TOKEN)u.searchParams.set('k',TOKEN);const b=$('shareBtn');const data={title:document.title,text:AFTER?T(`ขอบคุณจาก ${C.nameA} & ${C.nameB}`,`Thank you from ${C.nameA} & ${C.nameB}`):T(`ขอเชิญร่วมงานมงคลสมรสของ ${C.nameA} & ${C.nameB}`,`${C.nameA} & ${C.nameB} are getting married`),url:u.toString()};
   try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.url);b.lastChild.textContent=' '+T('คัดลอกลิงก์แล้ว','Link copied')}}catch(e){}}}
 
 /* ---- wishes + memory photos ---- */
@@ -2193,7 +2228,7 @@ $('picker').addEventListener('change',async e=>{if(e.target.id!=='w_file')return
 // resize on the phone before upload: max 1600px, JPEG ~80%, keeps uploads small on mobile data
 async function shrink(file){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.82));if(!b)throw new Error('encode');return b}finally{URL.revokeObjectURL(url)}}
 const rid=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a,x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('')};
-async function upload(blob){const path=`${TOKEN.toLowerCase()}/${Date.now().toString(36)}${rid()}.jpg`;const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+'/storage/v1/object/guest/'+path,{method:'POST',headers:{apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey,'Content-Type':'image/jpeg','x-upsert':'false'},body:blob});if(!r.ok)throw new Error('upload '+r.status);return path}
+async function upload(blob){await settle();const path=`${TOKEN.toLowerCase()}/${Date.now().toString(36)}${rid()}.jpg`;const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+'/storage/v1/object/guest/'+path,{method:'POST',headers:{apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey,'Content-Type':'image/jpeg','x-upsert':'false'},body:blob});if(!r.ok)throw new Error('upload '+r.status);return path}
 wform.addEventListener('input',e=>{const er=$(e.target.id+'_err');if(er){er.hidden=true;e.target.removeAttribute('aria-invalid')}});
 let wSending=false;
 wform.addEventListener('submit',async e=>{e.preventDefault();if(wSending)return;$('wErr').hidden=true;
@@ -2212,20 +2247,6 @@ wform.addEventListener('submit',async e=>{e.preventDefault();if(wSending)return;
  if(!res||!res.ok){const x=$('wErr');x.textContent=ERRS[res&&res.error]||ERRS.server;x.hidden=false;return}
  wform.hidden=true;celebrate();const t=$('wthanks');t.className='thanks ty';t.innerHTML=`<div class="ty-mark"><img class="ty-env" src="img/deco/envelope-ivory.webp" width="400" height="240" alt="" aria-hidden="true">${SPARKS}</div><h2>${T('ได้รับแล้ว ขอบคุณมาก','Received, thank you so much')}</h2><p class="lead">${EN?`${esc(name)}, your wishes${picks.length?` and ${picks.length} ${picks.length===1?'photo':'photos'}`:''} reached us.`:`คำอวยพร${picks.length?`และรูป ${picks.length} รูป`:''}ของ ${esc(name)} ส่งถึงเราแล้ว`}</p>${res.demo?`<p class="hint">${T('(ตัวอย่าง: ยังไม่ได้ส่งข้อมูลจริง)','(Preview: nothing was actually sent)')}</p>`:''}<button type="button" class="linkbtn" id="wAgain">${T('ฝากเพิ่มอีก','Leave another')}</button>`;t.hidden=false;t.focus({preventScroll:true});
  $('wAgain').onclick=()=>{picks.splice(0).forEach(p=>URL.revokeObjectURL(p.url));drawPicker();$('w_msg').value='';t.hidden=true;wform.hidden=false;$('w_msg').focus()}});
-
-/* ---- Thai line breaks: the browser may break Thai between any two dictionary words, which splits phrases
-   (ที่ / นั่ง, ร่วม / มือ). Runs of short words are joined with an invisible WORD JOINER (U+2060) so they wrap
-   as one piece; a run stops at about 12 letters, and long words still break freely, so nothing overflows.
-   New text (thank-you notes, the answered box, day-of mode) is handled as it is added. ---- */
-{const SEG=('Segmenter' in Intl)?new Intl.Segmenter('th',{granularity:'word'}):null;
- const THR=/[ก-๎]/,ONLY=/^[ก-๎]+$/,MARK=/[ัิ-ฺ็-๎]/g,NO='script,style,svg,textarea,input,select,option,noscript';
- const glueText=t=>{const src=t.replace(/⁠/g,'');let out='',run=0,prev=false;
-  for(const s of SEG.segment(src)){const w=s.segment,short=ONLY.test(w)&&w.replace(MARK,'').length<=5,g=short?w.replace(MARK,'').length:0;
-   if(short&&prev&&run+g<=12){out+='⁠'+w;run+=g}else{out+=w;run=g}prev=short}
-  return out};
- const fix=n=>{const p=n.parentElement;if(!p||p.closest(NO)||!THR.test(n.nodeValue))return;const v=glueText(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v};
- const glue=r=>{if(r.nodeType===3)return fix(r);if(r.nodeType!==1||r.closest(NO))return;const tw=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);const l=[];while(tw.nextNode())l.push(tw.currentNode);l.forEach(fix)};
- if(SEG){glue(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(glue))).observe(document.body,{childList:true,subtree:true})}}
 })();
 </script>
 </body>
