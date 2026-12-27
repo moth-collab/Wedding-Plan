@@ -61,7 +61,6 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.2;text-wrap:
 html[lang=th] h1{font-weight:300;line-height:1.45}html[lang=th] h2,html[lang=th] h3{font-weight:400;line-height:1.5}p{text-wrap:pretty}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .th{font-family:var(--f-body)}
-.th-sub{font:400 1.0625rem/1.6 var(--f-display);color:var(--ink-2)}
 .en-sub{font:italic 400 1.125rem/1.5 var(--f-num);color:var(--ink-2)}
 
 /* ---- buttons ---- */
@@ -664,7 +663,7 @@ function paint(cls,html){view.className=cls;view.innerHTML=html;document.body.cl
 function intro(){const n=GAME.questions.length,min=Math.max(1,Math.round(n*SEC_PER_Q/60));const custom=!isDefTitle(GAME.title);
  let saved='';try{saved=localStorage.getItem('ourday-player')||''}catch(e){}
  paint('screen center in intro',`${seal()}
- <div><h1>${esc(title())}</h1>${custom?'':EN?`<p class="th-sub" lang="th">${DEF_TITLE}</p>`:`<p class="en-sub" lang="en">${EN_TITLE}</p>`}</div>
+ <div><h1>${esc(title())}</h1>${custom?'':EN?'':`<p class="en-sub" lang="en">${EN_TITLE}</p>`}</div>
  <div><p class="names">${esc(names.A)} &amp; ${esc(names.B)}</p>${SWASH}</div>
  <p class="lead">${T('เรารวบรวมคำถามเล็กๆ เกี่ยวกับเราสองคนไว้ให้ ตอบตามที่ใจคิด แล้วดูว่าคุณรู้จักเราดีแค่ไหน ตอบแล้วเปลี่ยนไม่ได้นะ','A few little questions about the two of us. Go with your heart, see the answer after each one, and find out how well you really know us. Answers can’t be changed once you’ve checked them.')}</p>
  <ul class="meta"><li>${IC.q}${T(`${n} คำถาม`,`${n} ${n===1?'question':'questions'}`)}</li><li>${IC.time}${T(`ประมาณ ${min} นาที`,`About ${min} min`)}</li><li>${IC.one}${T('เล่นได้เครื่องละครั้ง','One play per phone')}</li></ul>

@@ -395,7 +395,22 @@ async function venue(s, base) {
   await s.check('3D tour and leaving');
 }
 
+// An English page with Thai left in it: every text, label and placeholder on the page, hidden steps included. Only the button that switches to Thai may keep it.
+const THAI_LEFT = `(() => {
+  const th = /[\\u0E01-\\u0E4E]/, out = [], tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (tw.nextNode()) { const e = tw.currentNode.parentElement; if (!e.closest('script,style,noscript,template,#langBtn') && th.test(tw.currentNode.nodeValue)) out.push(tw.currentNode.nodeValue.trim().slice(0, 40)); }
+  document.querySelectorAll('body *:not(#langBtn)').forEach(e => { for (const a of ['aria-label', 'placeholder', 'title', 'alt']) if (th.test(e.getAttribute(a) || '')) out.push(a + ': ' + e.getAttribute(a).slice(0, 40)); });
+  return out;
+})()`;
+const noThai = async (s, where) => { const l = await s.evaluate(THAI_LEFT); if (l.length) fail(where, l.length + ' Thai texts on the English page: ' + l.slice(0, 4).join(' | ')); };
+
 async function rsvp(s, base) {
+  // a guest's real link asks the database first, so the page is drawn a moment after thai-lines.js has been over it: made-up answer, 0.7 s late
+  const { identifier } = await s.send('Page.addScriptToEvaluateOnNewDocument', { source: `{ const f = window.fetch; window.fetch = (u, o) => String(u).includes('/rest/v1/rpc/') ? new Promise(r => setTimeout(() => r(new Response('{"ok":true,"invite":{}}', { status: 200 })), 700)) : f(u, o); }` });
+  await s.goto(base + '/rsvp/?k=smoketest&lang=en'); await sleep(1500); await noThai(s, 'rsvp card on a guest’s link'); await s.check('rsvp card on a guest’s link');
+  await s.goto(base + '/game/?k=smoketest&lang=en'); await sleep(1200); await noThai(s, 'game on a guest’s link'); await s.check('game on a guest’s link');
+  await s.goto(base + '/cam/?k=smoketest&lang=en'); await sleep(1200); await noThai(s, 'film camera on a guest’s link'); await s.check('film camera on a guest’s link');
+  await s.send('Page.removeScriptToEvaluateOnNewDocument', { identifier }); await s.goto(base + '/rsvp/?pv=1'); await s.evaluate('sessionStorage.clear(), localStorage.clear()');
   for (const [label, q] of [['card EN', '?pv=1'], ['card TH', '?pv=1&lang=th'], ['card day-of', '?pv=1&day=09:30'], ['card after the wedding', '?pv=1&after=1']]) {
     await s.goto(base + '/rsvp/' + q);
     await sleep(1200); // rose loader
@@ -407,6 +422,7 @@ async function rsvp(s, base) {
       await s.evaluate(`document.querySelector('#puUi.on') ? document.getElementById('puGo').click() : console.error('the pop-up card never opened')`);
       await sleep(1100);
     } else await sleep(400);
+    if (label !== 'card TH') await noThai(s, 'rsvp ' + label);
     if (label === 'card day-of' && !(await s.evaluate(`!!document.querySelector('#today .tt-n')?.textContent.trim()`))) fail(label, 'the guest’s table is missing from the day-of box');
     // walk every page so lazy parts (map, 3D, gallery) get a chance to run
     const n = await s.evaluate(`document.querySelectorAll('main section, section.page').length`);
