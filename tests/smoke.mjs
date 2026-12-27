@@ -407,6 +407,9 @@ const noThai = async (s, where) => { const l = await s.evaluate(THAI_LEFT); if (
 async function rsvp(s, base) {
   // a guest's real link asks the database first, so the page is drawn a moment after thai-lines.js has been over it: made-up answer, 0.7 s late
   const { identifier } = await s.send('Page.addScriptToEvaluateOnNewDocument', { source: `{ const f = window.fetch; window.fetch = (u, o) => String(u).includes('/rest/v1/rpc/') ? new Promise(r => setTimeout(() => r(new Response('{"ok":true,"invite":{}}', { status: 200 })), 700)) : f(u, o); }` });
+  // a section link has no loader over the page: not one word of Thai may be seen while the answer is still on its way
+  await s.send('Page.navigate', { url: base + '/rsvp/?k=smoketest&lang=en&late=1#schedule' }); for (let i = 0; i < 100 && !(await s.evaluate(`location.search.includes('late=1') && document.readyState !== 'loading' && !document.documentElement.classList.contains('en-wait')`).catch(() => false)); i++) await sleep(30);
+  if (!(await s.evaluate(`!document.getElementById('names').textContent`))) console.log('  (the answer came before the early look at the English page)'); await noThai(s, 'rsvp card before the answer comes'); await sleep(1500); await s.check('rsvp card before the answer comes');
   await s.goto(base + '/rsvp/?k=smoketest&lang=en'); await sleep(1500); await noThai(s, 'rsvp card on a guest’s link'); await s.check('rsvp card on a guest’s link');
   await s.goto(base + '/game/?k=smoketest&lang=en'); await sleep(1200); await noThai(s, 'game on a guest’s link'); await s.check('game on a guest’s link');
   await s.goto(base + '/cam/?k=smoketest&lang=en'); await sleep(1200); await noThai(s, 'film camera on a guest’s link'); await s.check('film camera on a guest’s link');
