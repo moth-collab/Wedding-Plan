@@ -168,6 +168,7 @@ async function session(port, base, vp) {
   const origin = new URL(base).origin;
   pg.on((m, p) => {
     if (m === 'Runtime.exceptionThrown') errs.push('JS error: ' + (p.exceptionDetails.exception?.description || p.exceptionDetails.text).split('\n')[0]);
+    else if (m === 'Runtime.consoleAPICalled' && p.type === 'warning' && /^venue3d (people|shaders):/.test(p.args[0]?.value)) errs.push('3D venue: ' + p.args.map(a => a.value ?? a.description ?? '').join(' ').split('\n')[0]);   // it copes (simple dolls stand in), but it should not have to
     else if (m === 'Runtime.consoleAPICalled' && p.type === 'error') errs.push('console.error: ' + p.args.map(a => a.value ?? a.description ?? '').join(' ').slice(0, 200));
     else if (m === 'Log.entryAdded' && p.entry.level === 'error' && !(p.entry.url || '').startsWith(origin)) errs.push('log: ' + p.entry.text.slice(0, 200));
     else if (m === 'Network.responseReceived' && p.response.url.startsWith(origin) && p.response.status >= 400) errs.push(`missing file ${p.response.status}: ${p.response.url.slice(origin.length)}`);
@@ -362,12 +363,20 @@ async function venue(s, base) {
   await tap('[data-v="sound"]');
   if (!(await until(`${q('[data-v="sound"]')}.classList.contains('on')`, 1500))) fail('3D sound', 'the sound button did not turn on');
   await click('3D outside', '[data-v="magic"]'); await sleep(1500);
+  if (!(await until(`performance.getEntriesByType('resource').filter(r => r.name.includes('/assets/people/')).length >= 15`, 12000))) fail('3D people', 'the files of the couple and the guests were not fetched');
   await s.check('3D outside');
   for (const z of ['garden', 'hall', 'ballad', 'rooftop', 'moonlight']) {
     const where = '3D ' + z;
     await click(where, `.v3d-chip[data-z="${z}"]`); await sleep(150);
     if (z === 'garden') await click(where, '[data-v="enter"]');
     if (!(await until(`document.querySelector('.v3d').dataset.inside === '1' && ${q(`.v3d-chip[data-z="${z}"]`)}.getAttribute('aria-pressed') === 'true'`, 6000))) fail(where, 'could not walk in');
+    if (z === 'hall') {   // the couple's finished picture comes first, a tap ends it, its button brings it back
+      const on = `${q('.v3d-still')}.classList.contains('on')`;
+      if (!(await until(on + ` && ${q('.v3d-still img')}.naturalWidth > 0`, 5000))) fail(where, 'the picture of the hall did not come first');
+      await click(where, '.v3d-still'); await sleep(300); if (await s.evaluate(on)) fail(where, 'a tap did not end the picture');
+      await click(where, '[data-v="still"]'); if (!(await until(on, 5000))) fail(where, 'the picture button did not bring it back');
+      await s.check(where + ' picture'); await click(where, '[data-v="still"]');
+    }
     await sleep(1600); await drawn(where);
     await click(where, '[data-v="magic"]'); await sleep(900);
     await s.check(where);

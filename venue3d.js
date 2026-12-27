@@ -15,6 +15,12 @@
  */
 import {createKit, lerp, prng} from './venue3d-kit.js';
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+// The couple's own finished pictures of the hall. Each one says where its camera stood, so the 3D view can line up with it and take over without a jump:
+// at = [x, eye height, z], pitch, fov = the picture's upright angle, ar = its shape.
+const STILL = {
+  hall: {src: new URL('./assets/venue-hall.webp', import.meta.url).href, ar: 1344 / 756, at: [0, 1.67, 6.78], pitch: -.026, fov: 45.8, ms: 3800},
+  stage: {src: new URL('./assets/venue-stage.webp', import.meta.url).href, ar: 1152 / 863, at: [0, 1.63, -2.41], pitch: .039, fov: 65.1, ms: 5200}
+}, PUSH = .06, PUSH_MS = 9000;   // the picture comes closer by this much while it is on
 const ART = n => new URL('./rsvp/img/deco/' + n, import.meta.url).href;
 const D = Math.PI / 180, TAU = Math.PI * 2;
 
@@ -36,7 +42,7 @@ const ZONES_EN = {
 const MODES = ['day', 'dusk', 'night'];
 const STR = {
   th: {wait:'กำลังจัดสถานที่ให้คุณ…', time:'ช่วงเวลา', day:'กลางวัน', dusk:'เย็น', night:'ค่ำ', zin:'ซูมเข้า', zout:'ซูมออก', reset:'กลับมุมมองเริ่มต้น',
-    note:'ลากเพื่อหมุน · แตะชื่อโซนเพื่อดูใกล้ๆ', noteSel:'กด “เข้าไปเดินชม” เพื่อดูข้างใน', noteIn:'แตะพื้นเพื่อเดิน · ลากเพื่อมองรอบ',
+    still:'ดูภาพบรรยากาศ', stillOff:'ปิดภาพบรรยากาศ', stillNote:'ภาพจำลองบรรยากาศงาน · แตะเพื่อเดินชม', note:'ลากเพื่อหมุน · แตะชื่อโซนเพื่อดูใกล้ๆ', noteSel:'กด “เข้าไปเดินชม” เพื่อดูข้างใน', noteIn:'แตะพื้นเพื่อเดิน · ลากเพื่อมองรอบ',
     zones:'โซนในสถานที่', used:'ใช้ในงาน', sub:'ริมแม่น้ำเจ้าพระยา', facts:['ตึกโค้ง 3 ชั้น','เปิดรับวิวแม่น้ำ'], sim:'ภาพจำลอง ไม่ใช่ผังหรือการตกแต่งจริง',
     usedIntro: u => `งานของเราใช้ ${u} เลือกโซนแล้วกด “เข้าไปเดินชม” เพื่อดูในมุมสายตาจริง`, noUse:'เลือกโซนบนภาพหรือด้านล่าง แล้วกด “เข้าไปเดินชม” เพื่อเดินดูในห้อง',
     ourDay:'ในงานของเรา', fail:'อุปกรณ์นี้แสดงภาพสามมิติไม่ได้', fail2:'ดูรายละเอียดแต่ละโซนได้จากปุ่มด้านล่าง',
@@ -47,7 +53,7 @@ const STR = {
     ariaOut:'ภาพจำลองสามมิติของสถานที่จัดงาน ตึกโค้งสีขาวสามชั้นโอบสวนวงกลมริมแม่น้ำ ใช้ลูกศรเพื่อหมุนและปุ่มบวกลบเพื่อซูม',
     ariaIn:'ภาพจำลองภายในห้อง แตะพื้นเพื่อเดิน ลากหรือใช้ลูกศรซ้ายขวาเพื่อหันมอง ลูกศรขึ้นลงเพื่อเดินหน้าถอยหลัง'},
   en: {wait:'Setting the scene for you…', time:'Time of day', day:'Day', dusk:'Dusk', night:'Night', zin:'Zoom in', zout:'Zoom out', reset:'Reset view',
-    note:'Drag to turn · tap a space to look closer', noteSel:'Tap “Walk inside” to step in', noteIn:'Tap the floor to walk · drag to look around',
+    still:'See the finished look', stillOff:'Close the picture', stillNote:'An artist’s impression · tap to walk around', note:'Drag to turn · tap a space to look closer', noteSel:'Tap “Walk inside” to step in', noteIn:'Tap the floor to walk · drag to look around',
     zones:'Venue spaces', used:'our day', sub:'On the Chao Phraya', facts:['Curved 3-storey building','River views'], sim:'An illustration, not the real floor plan or decoration',
     usedIntro: u => `Our day uses ${u}. Pick a space, then “Walk inside” to see it at eye level.`, noUse:'Pick a space on the model or below, then “Walk inside” to look around.',
     ourDay:'On our day', fail:'This device can’t show the 3D view', fail2:'Tap the spaces below for details.',
@@ -128,6 +134,14 @@ const CSS = `
 .v3d-note.say{background:#7D2638;color:#FFF8F4}
 .v3d-veil{position:absolute;inset:0;z-index:2;background:radial-gradient(circle at 50% 45%,#FFFDF9,#F2E0DA);opacity:0;pointer-events:none;transition:opacity .38s ease}
 .v3d-veil.on{opacity:1}
+.v3d-still{position:absolute;inset:0;z-index:2;overflow:hidden;opacity:0;pointer-events:none;cursor:pointer;touch-action:pan-y;transition:opacity 1.5s ease}
+.v3d-labels{transition:opacity .6s ease 1.1s}
+.v3d-labels.away{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.v3d-still.on{opacity:1;pointer-events:auto;transition-duration:.7s}
+.v3d-still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none;transition:filter .8s ease}
+.v3d[data-mode="dusk"] .v3d-still img{filter:brightness(.98) sepia(.1) saturate(1.1)}
+.v3d[data-mode="night"] .v3d-still img{filter:brightness(.94) sepia(.18) saturate(1.2)}
+.v3d-col button[aria-pressed="true"]{background:#7D2638;color:#FFF8F4}
 .v3d-flash{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none}
 .v3d-flash.on{animation:v3dFlash .6s ease-out}
 @keyframes v3dFlash{0%{opacity:1}100%{opacity:0}}
@@ -205,6 +219,7 @@ const ICO = {
   mute: '<path d="M4.500 9.500v5h3l4 3.500v-12l-4 3.500z"/><path d="M15.500 9.500l5 5M20.500 9.500l-5 5"/>', snd: '<path d="M4.500 9.500v5h3l4 3.500v-12l-4 3.500z"/><path d="M15 9.300a4 4 0 0 1 0 5.400M17.600 6.800a7.500 7.500 0 0 1 0 10.400"/>',
   play: '<path d="M8 5.500v13l10.500-6.500z"/>', stop: '<path d="M7 7h10v10H7z"/>',
   spark: '<path d="M11 4c.8 4.700 2.300 6.200 7 7-4.700.8-6.200 2.300-7 7-.8-4.700-2.300-6.200-7-7 4.700-.8 6.200-2.300 7-7zM18.500 15.500c.3 1.800.9 2.400 2.500 2.700-1.600.3-2.200.9-2.500 2.700-.3-1.800-.9-2.400-2.500-2.700 1.600-.3 2.200-.9 2.500-2.700z"/>',
+  pic: '<rect x="3.5" y="5" width="17" height="14" rx="1.8"/><circle cx="8.6" cy="9.800" r="1.500"/><path d="M4 17l4.800-4.300 3.200 2.800 3.700-3.900 4.500 4.600"/>',
   save: '<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/>',
   paw: '<g fill="currentColor" stroke="none"><ellipse cx="6" cy="11" rx="1.900" ry="2.500"/><ellipse cx="10" cy="7" rx="1.900" ry="2.600"/><ellipse cx="14.500" cy="7" rx="1.900" ry="2.600"/><ellipse cx="18.300" cy="11" rx="1.900" ry="2.500"/><path d="M12.200 11.500c2.600 0 5 2.700 5 5.100 0 1.900-1.500 2.600-2.900 2.500-.8 0-1.300-.3-2.100-.3s-1.300.3-2.100.3c-1.400.1-2.900-.6-2.900-2.500 0-2.400 2.400-5.100 5-5.100z"/></g>'
 };
@@ -233,10 +248,11 @@ export function createVenue(opts = {}) {
     <div class="v3d-wait" aria-hidden="true"><div><svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path pathLength="1" d="M8 62h104"/><path pathLength="1" d="M22 62V34a38 26 0 0 1 76 0v28"/><path pathLength="1" d="M34 62V38a26 18 0 0 1 52 0v24" opacity=".7"/><ellipse pathLength="1" cx="60" cy="57" rx="16" ry="3" opacity=".7"/></svg><span>${L.wait}</span></div></div>
     <div class="v3d-labels"></div>
     <div class="v3d-tools"><span class="v3d-seg" role="group" aria-label="${L.time}">${[['day','sun'],['dusk','dusk'],['night','moon']].map(([m, i]) => `<button type="button" data-v="${m}" aria-label="${L[m]}" aria-pressed="${mode===m}">${svg(i)}<span>${L[m]}</span></button>`).join('')}</span>
-      <span class="v3d-col"><button type="button" data-v="full" aria-label="${L.full}" title="${L.full}">${svg('full')}</button><button type="button" data-v="in" aria-label="${L.zin}" title="${L.zin}">${svg('plus')}</button><button type="button" data-v="out" aria-label="${L.zout}" title="${L.zout}">${svg('minus')}</button><button type="button" data-v="reset" aria-label="${L.reset}" title="${L.reset}">${svg('reset')}</button></span></div>
+      <span class="v3d-col"><button type="button" data-v="full" aria-label="${L.full}" title="${L.full}">${svg('full')}</button><button type="button" data-v="in" aria-label="${L.zin}" title="${L.zin}">${svg('plus')}</button><button type="button" data-v="out" aria-label="${L.zout}" title="${L.zout}">${svg('minus')}</button><button type="button" data-v="reset" aria-label="${L.reset}" title="${L.reset}">${svg('reset')}</button><button type="button" data-v="still" aria-label="${L.still}" title="${L.still}" aria-pressed="false" hidden>${svg('pic')}</button></span></div>
     <div class="v3d-acts" hidden><button type="button" class="v3d-act main" data-v="magic" ${reduce ? 'hidden' : ''}></button><button type="button" class="v3d-act" data-v="photo" aria-label="${L.photo}" title="${L.photo}">${svg('cam')}</button><button type="button" class="v3d-act" data-v="tour" aria-label="${L.tour}" title="${L.tour}" aria-pressed="false">${svg('play')}</button>${window.AudioContext || window.webkitAudioContext ? `<button type="button" class="v3d-act" data-v="sound" aria-label="${L.snd}" title="${L.snd}">${svg('mute')}</button>` : ''}</div>
     <p class="v3d-note" role="status"></p>
     <div class="v3d-veil" aria-hidden="true"></div>
+    <div class="v3d-still" aria-hidden="true"></div>
     <button type="button" class="v3d-enter" data-v="enter" hidden></button>
     <button type="button" class="v3d-cat" data-v="cat" hidden></button>
     <div class="v3d-flash" aria-hidden="true"></div>
@@ -244,7 +260,7 @@ export function createVenue(opts = {}) {
   <div class="v3d-zones" role="group" aria-label="${L.zones}">${ZONE_ORDER.map(k => `<button type="button" class="v3d-chip ${used(k)?'used':''}" data-z="${k}" aria-pressed="false"><i aria-hidden="true"></i>${esc(zones[k].name)}${used(k)?` <small>${L.used}</small>`:''}</button>`).join('')}</div>
   <div class="v3d-info" aria-live="polite"></div>`;
   const $ = s => el.querySelector(s);
-  const hold = $('.v3d-hold'), stage = $('.v3d-stage'), labelsEl = $('.v3d-labels'), infoEl = $('.v3d-info'), zonesEl = $('.v3d-zones'), acts = $('.v3d-acts'), noteEl = $('.v3d-note'), enterBtn = $('.v3d-enter'), catBtn = $('.v3d-cat'), magicBtn = $('[data-v="magic"]'), tourBtn = $('[data-v="tour"]'), segEl = $('.v3d-seg');
+  const hold = $('.v3d-hold'), stage = $('.v3d-stage'), labelsEl = $('.v3d-labels'), infoEl = $('.v3d-info'), zonesEl = $('.v3d-zones'), acts = $('.v3d-acts'), noteEl = $('.v3d-note'), enterBtn = $('.v3d-enter'), catBtn = $('.v3d-cat'), magicBtn = $('[data-v="magic"]'), tourBtn = $('[data-v="tour"]'), segEl = $('.v3d-seg'), stillEl = $('.v3d-still'), stillBtn = $('[data-v="still"]');
 
   function renderInfo() {
     if (!sel) {
@@ -290,18 +306,39 @@ export function createVenue(opts = {}) {
     if (inside) { enterBtn.dataset.v = 'exit'; enterBtn.innerHTML = `${svg('back')}<span>${L.exit}</span>`; }
     else { enterBtn.dataset.v = 'enter'; enterBtn.innerHTML = `${svg('door')}<span>${sel ? L.enter : L.walk}</span>`; }
     magicBtn.innerHTML = `${svg('spark')}<span>${L.magic[inside || 'out']}</span>`; magicBtn.classList.remove('go');
-    catChip(); if (!quiet) note(inside ? L.noteIn : sel ? L.noteSel : L.note);
+    stillBtn.hidden = inside !== 'hall'; catChip(); if (!quiet) note(inside ? L.noteIn : sel ? L.noteSel : L.note);
   }
   function seg() { const b = segEl.querySelector(`[data-v="${mode}"]`); if (b && b.offsetWidth) { segEl.style.setProperty('--w', b.offsetWidth + 'px'); segEl.style.setProperty('--x', b.offsetLeft + 'px'); } }
   const segRO = new ResizeObserver(seg); segRO.observe(segEl);
   function mark() {
+    if (sel === 'hall' && E) loadStill('hall');
     el.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.z === sel)));
     Object.entries(labelBtns).forEach(([z, b]) => b.classList.toggle('dim', !!sel && z !== sel));
     const c = zonesEl.querySelector(`[data-z="${sel}"]`); if (c) zonesEl.scrollTo({left: c.offsetLeft - (zonesEl.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth'});
     renderInfo();
   }
-  function goIn(k) { if (!E || !zones[k]) return; inside = k; dance(false); if (sel !== k) { sel = k; mark(); } E.enterRoom(k); syncUI(); if (opts.onSelect) opts.onSelect(sel); }
-  function goOut(k) { if (!E || !inside) return; inside = null; dance(false); E.exitRoom(k || sel || 'overview'); syncUI(); }
+
+  /* --- the finished look: the couple's own picture of the hall comes first (while the room gets ready behind it), then melts into the 3D room;
+         walking up to the stage does the same with the picture of the stage. A tap, a drag or any other button ends it --- */
+  let still = null, stillSeq = 0; const stillPic = {};
+  const loadStill = k => stillPic[k] || (stillPic[k] = new Promise(r => { const i = new Image(); i.alt = ''; i.decoding = 'async'; i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(() => r(i), () => r(i)); i.onerror = () => { stillPic[k] = null; r(null); }; i.src = STILL[k].src; }));
+  async function showStill(k, stay) {   // stay = the guest asked for it, so it waits for them
+    const id = ++stillSeq, live = () => id === stillSeq && !destroyed && E && inside === 'hall', img = await Promise.race([loadStill(k), wait(stay ? 8000 : 1200).then(() => null)]);
+    if (!img || !live() || (magicBtn.classList.contains('go') && !stay)) return;
+    const s = STILL[k], push = !reduce && img.animate ? img.animate([{transform: 'scale(1)'}, {transform: `scale(${1 + PUSH})`}], {duration: PUSH_MS, easing: 'linear', fill: 'both'}) : null;
+    stillEl.replaceChildren(img); void stillEl.offsetWidth; stillEl.classList.add('on'); still = {k, img}; stillMark();
+    E.lineUp(s, () => push ? 1 + PUSH * Math.min(1, (push.currentTime || 0) / PUSH_MS) : 1);
+    if (stay) { note(L.stillNote, 0, 6000); return; }
+    note(L.stillNote, 0, s.ms); await wait(s.ms);
+    for (let i = 0; i < 80 && live() && E.where() !== 'hall'; i++) await wait(100);   // the room is not ready yet: the picture waits for it
+    if (live()) hideStill();
+  }
+  function hideStill() { stillSeq++; if (!still) return; still = null; stillEl.classList.remove('on'); if (E) E.lineUp(null); stillMark(); if (inside) note(L.noteIn); }
+  function stillMark() { const b = stillBtn, on = !!still; labelsEl.classList.toggle('away', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? L.stillOff : L.still); b.title = on ? L.stillOff : L.still; }
+  { let x0 = null; stillEl.addEventListener('pointerdown', e => { x0 = e.clientX; }); stillEl.addEventListener('pointermove', e => { if (x0 != null && Math.abs(e.clientX - x0) > 10) { x0 = null; hideStill(); } }); for (const t of ['pointerup', 'pointercancel']) stillEl.addEventListener(t, () => { x0 = null; }); stillEl.addEventListener('click', () => { stopTour(); hideStill(); }); }
+
+  function goIn(k) { if (!E || !zones[k]) return; hideStill(); inside = k; dance(false); if (sel !== k) { sel = k; mark(); } E.enterRoom(k); syncUI(); if (k === 'hall') { showStill('hall'); setTimeout(() => { if (!destroyed) loadStill('stage'); }, 2500); } if (opts.onSelect) opts.onSelect(sel); }
+  function goOut(k) { if (!E || !inside) return; hideStill(); inside = null; dance(false); E.exitRoom(k || sel || 'overview'); syncUI(); }
   function select(k) {
     if (inside) {   // inside a room: another zone walks you there, the same one takes you back out
       if (k && zones[k] && k !== inside) goIn(k);
@@ -348,8 +385,8 @@ export function createVenue(opts = {}) {
     for (const z of [...ZONE_ORDER.slice(from), ...ZONE_ORDER.slice(0, from)]) {
       if (inside !== z) goIn(z);
       for (let i = 0; i < 60 && live() && E.where() !== z; i++) await wait(150);
-      await wait(1900);
-      for (let i = 0; live() && i < E.spots().length; i++) { note(`${zones[z].name} · ${E.visit(i)}`, 1, 3800); await wait(4300); }
+      await wait(1900); while (live() && still) await wait(150);
+      for (let i = 0; live() && i < E.spots().length; i++) { note(`${zones[z].name} · ${E.visit(i)}`, 1, 3800); await wait(4300); if (E.walkingUp()) { while (live() && E.walkingUp()) await wait(150); await wait(300); } while (live() && still) await wait(150); }
       if (!live()) return;
     }
     stopTour(); goOut('overview'); sel = null; mark(); syncUI(true); note(L.tourEnd, 1);
@@ -360,7 +397,7 @@ export function createVenue(opts = {}) {
   const pic = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
   async function photo() {
     if (!E || shotEl) return; stopTour();
-    const view = E.capture(), fl = $f('.v3d-flash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); sfx('shutter');
+    const view = still ? Object.assign(document.createElement('canvas'), {width: still.img.naturalWidth, height: still.img.naturalHeight}) : E.capture(), fl = $f('.v3d-flash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); sfx('shutter'); if (still) view.getContext('2d').drawImage(still.img, 0, 0);
     const W = 1080, H = 1350, m = 54, pw = W - m * 2, ph = 1010, c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d'), [seal, br] = await Promise.all([pic(ART('seal-wm.webp')), pic(ART('roses-red-br-s.webp'))]);
     try { await Promise.all(['64px Allura', '64px Charm', '30px "Cormorant Garamond"', '30px Trirong'].map(f => document.fonts.load(f, 'Aก'))); } catch (e) {}
@@ -406,7 +443,7 @@ export function createVenue(opts = {}) {
 
   el.addEventListener('click', e => {
     const spot = e.target.closest('[data-spot]');
-    if (spot) { stopTour(); if (E) E.visit(+spot.dataset.spot); return; }
+    if (spot) { stopTour(); hideStill(); if (E) E.visit(+spot.dataset.spot); return; }
     const lab = e.target.closest('.v3d-lab[data-z]');
     if (lab && !inside && E && lab.dataset.z === sel) { goIn(sel); return; }   // tap the chosen label again to walk in
     const z = e.target.closest('[data-z]');
@@ -417,6 +454,8 @@ export function createVenue(opts = {}) {
     if (a === 'keep') { if (shotEl) shotEl.keep(); return; }
     if (a === 'again') { shut(); photo(); return; }
     if (a === 'shut') { shut(); return; }
+    if (a === 'still') { if (still) hideStill(); else { stopTour(); showStill(E && E.near(STILL.stage.at) < 4 ? 'stage' : 'hall', 1); } return; }
+    if (['in', 'out', 'reset', 'magic'].includes(a)) hideStill();
     if (MODES.includes(a)) setMode(a);
     else if (a === 'enter') goIn(sel || 'garden');
     else if (a === 'exit') { stopTour(); goOut(); }
@@ -430,7 +469,7 @@ export function createVenue(opts = {}) {
     else if (E && a === 'out') E.zoom(1.25);
     else if (a === 'reset') { stopTour(); if (inside && E) E.resetLook(); else { sel = null; select(null); } }
   });
-  el.addEventListener('keydown', e => { if (e.key !== 'Escape' || dlg && !shotEl && !inside) return; if (shotEl) { e.preventDefault(); shut(); } else if (inside) { e.preventDefault(); stopTour(); goOut(); } });
+  el.addEventListener('keydown', e => { if (e.key !== 'Escape' || dlg && !shotEl && !inside) return; if (shotEl) { e.preventDefault(); shut(); } else if (still) { e.preventDefault(); hideStill(); } else if (inside) { e.preventDefault(); stopTour(); goOut(); } });
 
   function setMode(m) {
     mode = MODES.includes(m) ? m : 'day';
@@ -461,7 +500,7 @@ export function createVenue(opts = {}) {
       const T = await import(THREE_URL);
       await Promise.race([Promise.all(['62px Allura', '62px Charm', '30px "Cormorant Garamond"'].map(f => document.fonts.load(f, 'Aก'))).catch(() => {}), wait(1500)]);
       if (destroyed) return;
-      const eng = await buildEngine(T, stage, labelBtns, {mode, reduce, en, L, names, onCat: gotCat, onCouple: () => { note(L.coupleTap, 1); sfx('hearts'); }, onTouch: stopTour, onShowEnd: () => { magicBtn.classList.remove('go'); dance(false); }, sfx, breath});
+      const eng = await buildEngine(T, stage, labelBtns, {mode, reduce, en, L, names, onCat: gotCat, onCouple: () => { note(L.coupleTap, 1); sfx('hearts'); }, onTouch: () => { stopTour(); hideStill(); }, onStage: () => showStill('stage'), onShowEnd: () => { magicBtn.classList.remove('go'); dance(false); }, sfx, breath});
       if (destroyed) { eng.dispose(); return; }
       E = eng; E.setMode(mode, 1); E.start();
       const w = $f('.v3d-wait'); w.classList.add('bye'); setTimeout(() => w.remove(), 800);
@@ -471,7 +510,7 @@ export function createVenue(opts = {}) {
     } catch (err) {
       console.warn('venue3d:', err);
       const w = $f('.v3d-wait');
-      if (w) w.innerHTML = `<div><p>${L.fail}</p><p style="font-size:.8rem">${L.fail2}</p></div>`;
+      hideStill(); if (w) w.innerHTML = `<div><p>${L.fail}</p><p style="font-size:.8rem">${L.fail2}</p></div>`;
       stage.querySelectorAll('.v3d-tools,.v3d-acts,.v3d-note,.v3d-enter,.v3d-cat').forEach(n => n.remove());
     }
   }
@@ -486,12 +525,12 @@ export function createVenue(opts = {}) {
 
   return {
     el,
-    focus(k) { if (zones[k]) { stopTour(); if (inside) { inside = null; dance(false); if (E) E.exitRoom(k); syncUI(); } sel = null; select(k); } },
+    focus(k) { if (zones[k]) { stopTour(); hideStill(); if (inside) { inside = null; dance(false); if (E) E.exitRoom(k); syncUI(); } sel = null; select(k); } },
     enter(k) { if (zones[k]) goIn(k); },
     setMode,
     pose(yaw, x, z, pitch) { if (E) E.pose(yaw, x, z, pitch); },   // stand somewhere exactly (used by the screenshot tests)
     attached() { watch(); if (dlg && !dlg.matches(':modal')) { if (dlg.open) dlg.close(); dlg.showModal(); } },   // call after moving v.el to a new parent
-    paused() { visible = false; stopTour(); if (dlg) setFull(false); stop(); },   // call when the host has taken v.el off the page
+    paused() { visible = false; stopTour(); hideStill(); if (dlg) setFull(false); stop(); },   // call when the host has taken v.el off the page
     destroy() { destroyed = true; stopTour(); setSound(false); if (dlg) setFull(false); stop(); io.disconnect(); segRO.disconnect(); clearTimeout(noteT); document.removeEventListener('visibilitychange', onVis); if (E) E.dispose(); el.remove(); }
   };
 }
@@ -509,7 +548,7 @@ async function buildEngine(T, stage, labelBtns, o) {
   renderer.toneMapping = T.NeutralToneMapping;   // keeps the burgundy, blush and gold as they are
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
-  renderer.shadowMap.autoUpdate = false;   // nothing that casts a shadow moves, so shadows are drawn once per scene and light
+  renderer.shadowMap.autoUpdate = false;   // almost nothing that casts a shadow moves, so shadows are drawn once per scene and light (and while the couple walk or dance)
   const reshade = () => { renderer.shadowMap.needsUpdate = true; };
   await o.breath();
   const K = createKit(T), X = K.geo, at = K.at;
@@ -597,7 +636,7 @@ async function buildEngine(T, stage, labelBtns, o) {
     return envRoomT = pmrem.fromScene(s, .03, .1, 100).texture;
   }
 
-  const P = (r, a, y = 0) => V3(r * Math.cos(a), y, r * Math.sin(a));
+  const P = (r, a, y = 0) => V3(r * Math.cos(a), y, r * Math.sin(a)), P3 = P;
   const root = new T.Group(); scene.add(root);
   const add = (m, cast = true, recv = true) => { m.castShadow = cast; m.receiveShadow = recv; root.add(m); return m; };
   const flat = (g, mat, x, y, z) => { const m = new T.Mesh(g, mat); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; return m; };
@@ -637,7 +676,6 @@ async function buildEngine(T, stage, labelBtns, o) {
   function petals(k, x0, x1, z0, z1, n, rnd, y = .03) { for (let i = 0; i < n; i++) { const s = .05 + rnd() * .04; k.put(X.petal, IM.petal, lerp(x0, x1, rnd()), y, lerp(z0, z1, rnd()), s, s, s, rnd() * TAU, FLW[Math.floor(rnd() * 6)]); } }
   function candle(k, x, y, z, r = .028, h = .12) { k.put(X.candle, IM.candle, x, y, z, r, h, r); k.put(X.flame, IM.flame, x, y + h, z, r * 1.1, r * 2.6, r * 1.1); k.halo(x, y + h + r * 1.4, z, .55, 0xFFA850, 1); }
   function chair(k, x, z, face, y0 = 0) { k.put(X.chairFrame, IM.gold, x, y0, z, 1, 1, 1, face); k.put(X.cushion, IM.tint, x, y0, z, 1, 1, 1, face, 0xF8E8E3); if (y0 < .1) k.blob(x, z, .34); }
-  function guest(k, x, z, ry, rnd, y = 0) { const f = rnd() < .5, c = PASTEL[Math.floor(rnd() * PASTEL.length)], h = [0x3B2620, 0x4A2F26, 0x2B2020, 0x6B4230][Math.floor(rnd() * 4)], s = 1.02 + rnd() * .12; k.put(f ? X.dress : X.suit, IM.vc, x, y, z, s, s, s, ry, c); k.put(X.head, IM.vc, x, y, z, s, s, s, ry); k.put(f ? X.bun : X.short, IM.vc, x, y, z, s, s, s, ry, h); k.blob(x, z, .5, .5, y); }
   function strand(g, k, a, b, sag, n, s = .05) {
     const pts = [];
     for (let i = 0; i <= n; i++) { const t = i / n, x = lerp(a[0], b[0], t), y = lerp(a[1], b[1], t) - Math.sin(t * Math.PI) * sag, z = lerp(a[2], b[2], t); pts.push(x, y, z); if (i && i < n) { pts.push(x, y, z); k.put(GS, M.bulb, x, y - s, z, s, s * 1.2, s); } }
@@ -677,21 +715,19 @@ async function buildEngine(T, stage, labelBtns, o) {
     [0xD93B57, 0xF6C95C, 0xF9E9E5].forEach((c, i) => k.put(GR, M.flower, 4.05 - i * .16, 1.25 - i * .12, 0, .2, .2, .6, Math.PI / 2, c)); k.put(GS, M.bulb, 2.6, 1.3, 0, .12); k.done(false); return g;
   }
 
-  /* the couple and their cat: small, cheerful, and always ready to dance */
-  const people = [];
-  function couple(S, x, y, z, ry, s = 1.12, o2 = {}) {
-    const g = new T.Group(), gm = K.groom(), br = K.bride(), sh = new T.Mesh(GP, IM.blob); gm.position.x = -.37; br.position.x = .39; gm.rotation.y = .16; br.rotation.y = -.16; sh.position.set(0, .02, 0); sh.scale.set(2.3, 1, 1.5); sh.renderOrder = 1; g.add(gm, br, sh); g.position.set(x, y, z); g.rotation.y = ry; g.scale.setScalar(s); S.add(g);
-    return {g, gm, br, home: [x, y, z, ry], d: 0, hop: 0, ph: 0, floor: o2.floor || null};
+  /* the couple, their guests and their cat. The people are 3D figures from venue3d-people.js, fetched once the venue is on screen;
+     only when they cannot be had do the kit's little dolls stand in for them */
+  const people = [], easeIO = t => t * t * (3 - 2 * t);
+  function doll(k, [who, x, z, ry, c, y = 0], i) { const f = who[0] === 'f', s = 1.04 + (i % 4) * .03; k.put(f ? X.dress : X.suit, IM.vc, x, y, z, s, s, s, ry, c); k.put(X.head, IM.vc, x, y, z, s, s, s, ry); k.put(f ? X.bun : X.short, IM.vc, x, y, z, s, s, s, ry, [0x3B2620, 0x4A2F26, 0x2B2020, 0x6B4230][i % 4]); k.blob(x, z, .5, .5, y); }
+  function dolls(S, p, s = 1.12) {
+    const g = new T.Group(), gm = K.groom(), br = K.bride(), h = p.at, f = p.floor ? [p.floor[0], .03, p.floor[1]] : h; let d0 = 0, hop0 = 0, ph = 0, on = false; gm.position.x = -.37; br.position.x = .39; gm.rotation.y = .16; br.rotation.y = -.16; g.add(gm, br, shade()); g.position.set(h[0], h[1], h[2]); g.rotation.y = h[3]; g.scale.setScalar(s); S.add(g);
+    return {g, cheer() { hop0 = 1; }, show(v) { on = v; }, step(now, dt) {
+      d0 += ((on ? 1 : 0) - d0) * Math.min(1, dt * 1.6); if (Math.abs(d0) < .002) d0 = 0; const d = easeIO(Math.min(1, Math.max(0, d0))), t = now / 1000, hop = Math.abs(Math.sin(hop0 * TAU)) * .16 * Math.min(1, hop0 * 2), a = ph * .55, w = Math.sin(t * 2.1), step = Math.abs(Math.sin(t * 3.4)) * .035 * d; hop0 = Math.max(0, hop0 - dt * 1.5); ph += dt * d;
+      g.position.set(lerp(h[0], f[0] + Math.cos(a) * 1.15, d), lerp(h[1], f[1], d) + hop, lerp(h[2], f[2] + Math.sin(a) * .95, d)); g.rotation.y = h[3] - ph * 1.05; gm.rotation.y = lerp(.16, Math.PI / 2, d); br.rotation.y = lerp(-.16, -Math.PI / 2, d); gm.position.x = lerp(-.37, -.4, d); gm.rotation.z = br.rotation.z = w * (.012 + d * .05); gm.position.y = br.position.y = step;
+    }};
   }
+  const blob1 = IM.blob.clone(), shade = (x = 2.3, z = 1.5) => { const m = new T.Mesh(GP, blob1); m.position.y = .02; m.scale.set(x, 1, z); m.renderOrder = 1; return m; };
   function kitty(S, x, y, z, ry, s = 1.1) { const g = new T.Group(), c = K.cat(), sh = new T.Mesh(GP, IM.blob); sh.position.y = .015; sh.scale.set(.75, 1, .75); sh.renderOrder = 1; g.add(c, sh); g.position.set(x, y, z); g.rotation.y = ry; g.scale.setScalar(s); S.add(g); return {g, c, hop: 0, y: 0}; }
-  const easeIO = t => t * t * (3 - 2 * t);
-  function coupleStep(c, now, dt, dance) {
-    c.d += ((dance ? 1 : 0) - c.d) * Math.min(1, dt * 1.6); if (Math.abs(c.d) < .002) c.d = 0; const d = easeIO(Math.min(1, Math.max(0, c.d))), t = now / 1000; c.hop = Math.max(0, c.hop - dt * 1.5); c.ph += dt * d;
-    const hop = Math.abs(Math.sin(c.hop * Math.PI * 2)) * .16 * Math.min(1, c.hop * 2), h = c.home, f = c.floor || [h[0], h[1], h[2]], a = c.ph * .55;
-    c.g.position.set(lerp(h[0], f[0] + Math.cos(a) * 1.15, d), lerp(h[1], f[1], d) + hop, lerp(h[2], f[2] + Math.sin(a) * .95, d)); c.g.rotation.y = h[3] - c.ph * 1.05;
-    c.gm.rotation.y = lerp(.16, Math.PI / 2, d); c.br.rotation.y = lerp(-.16, -Math.PI / 2, d); c.gm.position.x = lerp(-.37, -.4, d); const w = Math.sin(t * 2.1), step = Math.abs(Math.sin(t * 3.4)) * .035 * d;
-    c.gm.rotation.z = w * (.012 + d * .05); c.br.rotation.z = w * (.012 + d * .05); c.gm.position.y = step; c.br.position.y = step; c.br.scale.y = 1 + Math.sin(t * 1.9) * .006; c.gm.scale.y = 1 + Math.sin(t * 1.9 + 1) * .006;
-  }
   function kittyStep(k, now, dt) { const t = now / 1000; k.hop = Math.max(0, k.hop - dt * .8); k.c.position.y = Math.abs(Math.sin(k.hop * Math.PI * 3)) * .4 * Math.min(1, k.hop * 1.6); k.c.rotation.y = k.hop > 0 ? (1 - easeIO(k.hop)) * TAU : Math.sin(t * .7) * .18; k.c.rotation.z = Math.sin(t * 1.6) * .03; k.c.scale.y = 1 + Math.sin(t * 2.4) * .012; }
 
   /* ---------------- outside ---------------- */
@@ -776,7 +812,7 @@ async function buildEngine(T, stage, labelBtns, o) {
     for (let i = 0; i < 70; i++) { const a = (-8 + rnd() * 196) * D, r = 46 + rnd() * 62; tree(O, r * Math.cos(a) * 1.25, r * Math.sin(a), .9 + rnd() * .8, rnd, i % 11 === 5); }
     for (let x = -100; x <= 100; x += 6 + rnd() * 6) if (Math.abs(x) > 26) tree(O, x, -10 + rnd() * 5, .8 + rnd() * .5, rnd, rnd() < .15);
     for (let i = 0; i < 26; i++) { const a = (-20 + i * 8.8) * D, p = P(18.6, a); O.put(X.bush, M.leafVC, p.x, .15, p.z, .75, .7, .75, a, GREENS[i % 4]); }
-    people.push(couple(root, 0, .06, -3.1, Math.PI, 1.3)); const kc = kitty(root, 1.45, .06, -3.2, Math.PI, 1.35); people.cat = kc;
+    people.cat = kitty(root, 1.75, .06, -3.3, Math.PI, 1.35);
   }
   await o.breath();
   O.done();
@@ -854,12 +890,12 @@ async function buildEngine(T, stage, labelBtns, o) {
   function tapFriends(e) {
     const c = room ? room.couple : people[0], k = room ? room.cat : people.cat;
     if (k && near(e, k.g, .35, .42)) { if (!o.reduce) k.hop = 1; hearts(k.g, 6, .6); if (room) o.onCat(); return true; }
-    if (c && near(e, c.g, .9, .9)) { if (!o.reduce) c.hop = 1; hearts(c.g, 12, 1.7); o.onCouple(); return true; }
+    if (c && near(e, c.g, .9, .9)) { if (!o.reduce) c.cheer(); hearts(c.g, 12, 1.7); o.onCouple(); return true; }
     return false;
   }
 
   /* day, dusk, night */
-  let modeT = MODES.indexOf(o.mode), modeGoal = modeT, envI = -1;
+  let modeT = MODES.indexOf(o.mode), modeGoal = modeT;
   const tmpD = V3(0, 1, 0);
   function shared(m) {   // materials used outside and in every room
     M.city.emissiveIntensity = nf('win', m); M.bulb.emissiveIntensity = nf('bulb', m); IM.bulb1.emissiveIntensity = Math.min(1.3, M.bulb.emissiveIntensity); M.inner.emissiveIntensity = lerp(0, .5, Math.min(1, m)) * (m > 1 ? lerp(1, .9, m - 1) : 1); M.glass.emissiveIntensity = lerp(0, .16, Math.min(1, m)); winMat.emissiveIntensity = nf('win', m) * .75;
@@ -869,7 +905,7 @@ async function buildEngine(T, stage, labelBtns, o) {
     shared(m); setSky(sky0.u, m); cf(scene.fog.color, 'hor', m);
     hemi.userData.b = nf('hemi', m); cf(hemi.color, 'hemiS', m); cf(hemi.groundColor, 'hemiG', m); cf(sun.color, 'light', m); sun.intensity = nf('sun', m); sd(tmpD, m); tmpD.y = Math.max(.34, tmpD.y); sun.position.copy(tmpD.normalize()).multiplyScalar(70);
     warm.forEach(l => { l.intensity = l.userData.i * Math.min(1, m * .8); });
-    const i = Math.round(m); if (i !== envI) { envI = i; scene.environment = envSky(i); } scene.environmentIntensity = nf('env', m); reshade();
+    scene.environment = envSky(Math.round(m)); scene.environmentIntensity = nf('env', m); reshade();
   }
 
   /* resize */
@@ -914,7 +950,7 @@ async function buildEngine(T, stage, labelBtns, o) {
     const taken = []; list.sort((a, b) => a.d - b.d);
     for (const l of list) {
       const w = l.el.w || (l.el.w = l.el.offsetWidth || 120), h = 40; let y = l.y, hid = false;
-      if (y < 100 && l.spot) y = 100; if (y < 148 && l.x - w / 2 < 100) y = 148; l.x = Math.max(w / 2 + 6, Math.min(W - w / 2 - (y < 282 ? 66 : 6), l.x)); if (y > H - 74) hid = true;
+      if (y < 100 && l.spot) y = 100; if (y < 148 && l.x - w / 2 < 100) y = 148; l.x = Math.max(w / 2 + 6, Math.min(W - w / 2 - (y < (room && room.zone === 'hall' ? 322 : 282) ? 66 : 6), l.x)); if (y > H - 74) hid = true;
       for (let g = 0; g < 4; g++) { const c = taken.find(r => Math.abs(r.x - l.x) < (r.w + w) / 2 + 4 && Math.abs(r.y - y) < h); if (!c) break; if (l.spot) { hid = true; break; } y = c.y - h - 1; }
       if (W < 560 && y < 98 && !hid) y = 98;
       l.el.classList.toggle('hid', hid); if (!hid) taken.push({x: l.x, y, w}); l.el.style.transform = `translate3d(${l.x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-100%)`;
@@ -939,7 +975,7 @@ async function buildEngine(T, stage, labelBtns, o) {
     camera.position.set(cur.t.x + rr * Math.sin(cur.ph) * Math.sin(cur.th), Math.max(1.5, cur.t.y + rr * Math.cos(cur.ph)), cur.t.z + rr * Math.sin(cur.ph) * Math.cos(cur.th));
     camera.lookAt(cur.t); if (camera.aspect < 1) { const lift = rr * .055; camera.position.y += lift; } camera.updateMatrixWorld();   // on a phone the building sits lower, clear of the buttons
     hemi.intensity = hemi.userData.b + flash * .9; sky0.u.t.value = now / 1000; boatStep(boats, now, dt);
-    if (!o.reduce) { coupleStep(people[0], now, dt, false); kittyStep(people.cat, now, dt); const day = modeT < 1.5; birds.forEach((b, i) => { b.g.visible = day; b.a += dt * .11; b.g.position.set(Math.cos(b.a) * b.r, b.h + Math.sin(now / 1500 + i) * .7, Math.sin(b.a) * b.r); b.g.rotation.y = -b.a + Math.PI; const f = Math.sin(now / 130 + i * 1.7) * .55 * (Math.sin(now / 2100 + i) > -.3 ? 1 : .15); b.w[0].rotation.z = -f; b.w[1].rotation.z = f; }); }
+    if (!o.reduce) { if (people[0]) people[0].step(now, dt, camera.position); if (people.crowd) people.crowd.step(now, dt, camera.position); kittyStep(people.cat, now, dt); const day = modeT < 1.5; birds.forEach((b, i) => { b.g.visible = day; b.a += dt * .11; b.g.position.set(Math.cos(b.a) * b.r, b.h + Math.sin(now / 1500 + i) * .7, Math.sin(b.a) * b.r); b.g.rotation.y = -b.a + Math.PI; const f = Math.sin(now / 130 + i * 1.7) * .55 * (Math.sin(now / 2100 + i) > -.3 ? 1 : .15); b.w[0].rotation.z = -f; b.w[1].rotation.z = f; }); }
     // highlight the selected zone
     const pulse = .16 + .1 * Math.sin(now / 520);
     for (const k in ZM) for (const z of ZM[k]) { if (k === selected && !queue.length) { z.m.emissive.copy(hl); z.m.emissiveIntensity = pulse * (z.glass ? 2 : 1); } else { z.m.emissive.setHex(z.hex); z.m.emissiveIntensity = z.glass ? M.glass.emissiveIntensity : z.ei; } }
@@ -984,6 +1020,10 @@ async function buildEngine(T, stage, labelBtns, o) {
   let sealT = null; const seal = () => { if (!sealT) { sealT = new T.TextureLoader().load(ART('seal-wm.webp')); sealT.colorSpace = T.SRGBColorSpace; } return new T.MeshStandardMaterial({map: sealT, transparent: true, roughness: .45, alphaTest: .05}); };
   const gobo = () => { const m = new T.MeshBasicMaterial({map: K.paint(512, 512, (g) => { g.strokeStyle = g.fillStyle = '#FFD9A0'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 5; for (const r of [236, 218]) { g.beginPath(); g.arc(256, 256, r, 0, TAU); g.stroke(); } for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; g.beginPath(); g.ellipse(256 + Math.cos(a) * 196, 256 + Math.sin(a) * 196, 15, 6, a + .8, 0, TAU); g.fill(); } g.font = '190px "Cormorant Garamond", Georgia, serif'; g.fillText('W', 190, 262); g.fillText('M', 334, 262); g.font = '70px Allura, cursive'; g.fillText('&', 262, 344); }), transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false}); return m; };
 
+  // where the guests stand: [who, x, z, facing, colour, height]. Who they are and how they move: venue3d-people.js (f women, m men)
+  const G = {blush: 0xE8BFBA, champ: 0xE6D0B4, sage: 0x9FB294, rose: 0xD99C98, cream: 0xF0E2CF, mauve: 0xCDB2C2, wood: 0xB8737A, grey: 0xC4BEB8, sand: 0xD3C2A8, taupe: 0xAA9A8A, steel: 0x93A0AE, moss: 0x95A08E, navy: 0x4A5468, coal: 0x4E4A4E, lilac: 0xC3ADD3, dusty: 0xD08F90};
+  const at2 = (cx, cz, l, r = .92) => l.map(([w, a, c]) => [w, cx + Math.cos(a * D) * r, cz + Math.sin(a * D) * r, Math.atan2(-Math.cos(a * D), -Math.sin(a * D)), c]);   // round a high table, angles in degrees
+
   function buildHall(S, k, rnd) {
     const W = 24, D = 18, H = 4.9, B = -D / 2;
     floor(S, W, D, 'marble', 3, 0, 0, .22); k.put(GB, IM.ceil, 0, H + .05, 0, W, .1, D);
@@ -1006,8 +1046,11 @@ async function buildEngine(T, stage, labelBtns, o) {
     // dance floor, aisle
     k.put(GB, IM.gold, 0, .006, -2.6, 7, .014, 6); mesh(S, new T.PlaneGeometry(6.8, 5.8).rotateX(-Math.PI / 2), IM.dance, 0, .02, -2.6); const gb = mesh(S, new T.PlaneGeometry(4.6, 4.6).rotateX(-Math.PI / 2), gobo(), 0, .035, -2.6);
     k.put(GB, IM.carpetEdge, 0, .006, 4.7, 2.1, .012, 7.8); k.put(GB, IM.carpet, 0, .01, 4.7, 1.8, .014, 7.8); petals(k, -1.3, 1.3, .9, 8.6, 110, rnd, .03); for (let z = 1.6; z < 8.6; z += 1.7) for (const s of [-1, 1]) { k.put(GC, IM.gold, s * 1.42, .2, z, .1, .4, .1); roses(k, s * 1.42, .46, z, 9, .19, rnd); k.blob(s * 1.42, z, .3); }
+    // friends round the high tables, and the ones who have come up to the dance floor to see: clapping, raising a glass, taking pictures
+    const HALL_AT = {'-8.4,0.3': [['m5', 215, G.coal], ['f3', 310, G.sage]], '-8.4,4.4': [['f6', 330, G.cream]], '-5.3,0.3': [['m1', 212, G.navy], ['f8', 302, G.dusty]], '-5.3,4.4': [['f7', 222, G.champ], ['m4', 138, G.coal]], '5.3,0.3': [['f8', 322, G.lilac], ['m1', 228, G.sand]], '5.3,4.4': [['f3', 285, G.navy], ['m5', 20, G.sand]], '8.4,0.3': [['m4', 330, G.navy], ['f7', 232, G.dusty]]};
+    const folk = [['f1', -1.95, 2.9, 2.98, G.lilac], ['m2', -3.0, 2.1, 2.5, G.coal], ['f2', -2.15, .35, 2.5, G.dusty], ['f5', 2.05, 2.9, -2.4, G.coal], ['f7', 3.2, 2.0, -2.5, G.champ], ['f4', 2.1, .3, -2.9, G.sage], ['m3', 3.4, .45, -2.8, G.sand], ['m6', -4.35, -2.2, 2.0, G.navy], ['f6', 4.15, -2.6, -2.0, G.blush]];
     // about 100 guests: 12 high-top tables (one per 8-10 people) and lounge corners seating ~24 elders
-    let ci = 0; for (const x of [-8.4, -5.3, 5.3, 8.4]) for (const z of [-3.9, .3, 4.4]) { const cx = x + (rnd() - .5) * .4, cz = z + (rnd() - .5) * .4; cocktail(k, cx, cz, rnd, ci % 3 === 0 ? 2 : 0); if (ci % 3 !== 0) for (let i = 0; i < 2; i++) { const a = rnd() * TAU + i * 2.4, gx = cx + Math.cos(a) * .95, gz = cz + Math.sin(a) * .95; guest(ci % 2 ? S.gA : S.gB, gx, gz, Math.atan2(cx - gx, cz - gz), rnd); } ci++; }
+    let ci = 0; for (const x of [-8.4, -5.3, 5.3, 8.4]) for (const z of [-3.9, .3, 4.4]) { const cx = x + (rnd() - .5) * .4, cz = z + (rnd() - .5) * .4; cocktail(k, cx, cz, rnd, ci % 3 === 0 ? 2 : 0); if (ci % 3 !== 0) { for (let i = 0; i < 10; i++) rnd(); folk.push(...at2(cx, cz, HALL_AT[x + ',' + z] || [])); } ci++; }
     for (const [x, z] of [[-4.6, 7.2], [4.6, 7.2], [9.4, 7.2], [-9.6, -6.8]]) lounge(k, x, z, rnd);
     // cake
     k.put(X.tableCloth, M.clothVC, 6.4, 0, -6.4, .68, .8, .68); k.blob(6.4, -6.4, 1.1); [[.4, .3], [.31, .28], [.22, .26], [.13, .2]].reduce((y, [r, h], i) => { k.put(GC, IM.tint, 6.4, y + h / 2, -6.4, r, h, r, 0, i % 2 ? 0xF8E3DF : 0xFFFCF7); k.put(GR, IM.gold, 6.4, y + .015, -6.4, r, r, r * .9, 0, null, Math.PI / 2); for (let j = 0; j < 4; j++) { const a = j * .5 + i * 1.9 + .3; roses(k, 6.4 + Math.cos(a) * r, y + h * .3, -6.4 + Math.sin(a) * r, 3, .07, rnd); } return y + h; }, .82); k.put(X.heart, IM.gold, 6.4, 2.0, -6.4, .085, .085, .085);
@@ -1017,10 +1060,10 @@ async function buildEngine(T, stage, labelBtns, o) {
     for (const z of [-6, -3, 0]) { k.put(GC, IM.gold, -W / 2 + .1, 2.7, z, .04, .4, .04); k.put(GS, M.bulb, -W / 2 + .16, 2.98, z, .07, .11, .07); k.halo(-W / 2 + .25, 2.98, z, 2.2); }
     for (const [x, z, y, r] of [[0, -2.6, H - 1.75, 1.15], [-6.8, -2.2, H - 1.5, .8], [6.8, -2.2, H - 1.5, .8], [-6.8, 4.2, H - 1.5, .8], [6.8, 4.2, H - 1.5, .8]]) chandelier(k, x, y, z, r);
     const beams = [[-2.6, 0xFFC9A0], [2.6, 0xFFC9A0], [0, 0xF7A9B4]].map(([x, c], i) => { const g = new T.Group(), m = IM.beam.clone(), b = mesh(g, new T.CylinderGeometry(.06, 1.25, 5, 28, 1, true).translate(0, -2.5, 0), m, 0, 0, 0); m.color.setHex(c); b.renderOrder = 4; g.position.set(x, H - .1, i === 2 ? -5.4 : .6); g.userData.i = i; S.add(g); return g; });
-    const cp = couple(S, -.35, .4, B + 2.75, 0, 1.12, {floor: [0, .03, -2.6]}), ct = kitty(S, 7.25, 0, -5.55, -.5);
-    return {view: {pos: [0, 1.6, 6.2], from: [0, 2.2, 8.4], yaw: 0, pitch: .02}, box: [-10.4, 11, -5.4, 8.3], warm: [[0, 3.4, -4.6], [-6.7, 3.3, 1], [6.7, 3.3, 1], [0, 3.6, 3.5]], inside: true, sun: [30, 17, 5, 15], couple: cp, cat: ct, showMs: 30000,
+    const ct = kitty(S, 7.25, 0, -5.55, -.5), pair = {at: [-.35, .4, B + 2.75, 0], floor: [0, -2.6], walk: [[-.12, -5], [0, -2.6]], ground: (x, z) => z < -5.2 && Math.abs(x) < 5.2 ? .4 : z < -4.6 && Math.abs(x) < 1.7 ? .2 : Math.abs(x) < 3.4 && z < .3 ? .021 : 0};
+    return {view: {pos: [0, 1.6, 6.2], from: [0, 2.2, 8.4], yaw: 0, pitch: .02}, box: [-10.4, 11, -5.4, 8.3], warm: [[0, 2.75, -3.9], [-6.7, 3.3, 1], [6.7, 3.3, 1], [0, 3.6, 3.5]], inside: true, sun: [30, 17, 5, 15], pair, folk, cat: ct, showMs: 40000, key: [3, .4, 3, -.2],
       show(v, now) { gb.material.opacity = v * .7; gb.rotation.y = Math.sin(now / 5200) * .3; beams.forEach((g, i) => { g.children[0].material.opacity = v * .36; g.rotation.z = Math.sin(now / 1500 + i * 2) * .22 * v - (i === 0 ? -.3 : i === 1 ? .3 : 0); g.rotation.x = Math.cos(now / 1800 + i) * .14 * v + (i === 2 ? -.4 : .42); }); }, dim: .7, stand: [0, 1.35, 0],
-      spots: [{t: 'เวทีและซุ้มดอกไม้', e: 'Stage & floral ring', p: [0, 4.0, -7.6]}, {t: 'ตั่งหลั่งน้ำสังข์', e: 'Water blessing', p: [1.9, 1.25, -6]}, {t: 'ฟลอร์เต้นรำ', e: 'Dance floor', p: [2.7, .25, -1.2]}, {t: 'โต๊ะเค้ก', e: 'Cake table', p: [6.4, 2.2, -6.4]}, {t: 'โต๊ะค็อกเทล', e: 'Cocktail tables', p: [-5.3, 1.75, .3]}, {t: 'บาร์เครื่องดื่ม', e: 'Bar', p: [-10.9, 2.0, 4.8]}, {t: 'มุมนั่งผู้ใหญ่', e: 'Lounge seating', p: [4.6, 1.3, 7.2]}, {t: 'วิวสวน', e: 'Garden view', p: [11.6, 2.6, 1.5]}]};
+      spots: [{t: 'เวทีและซุ้มดอกไม้', e: 'Stage & floral ring', p: [0, 4.0, -7.6], s: [0, -2.3]}, {t: 'ตั่งหลั่งน้ำสังข์', e: 'Water blessing', p: [1.9, 1.25, -6]}, {t: 'ฟลอร์เต้นรำ', e: 'Dance floor', p: [2.7, .25, -1.2]}, {t: 'โต๊ะเค้ก', e: 'Cake table', p: [6.4, 2.2, -6.4]}, {t: 'โต๊ะค็อกเทล', e: 'Cocktail tables', p: [-5.3, 1.75, .3]}, {t: 'บาร์เครื่องดื่ม', e: 'Bar', p: [-10.9, 2.0, 4.8]}, {t: 'มุมนั่งผู้ใหญ่', e: 'Lounge seating', p: [4.6, 1.3, 7.2]}, {t: 'วิวสวน', e: 'Garden view', p: [11.6, 2.6, 1.5]}]};
   }
   function buildBallad(S, k, rnd) {
     const R = 7.5, H = 3.9, g0 = Math.PI - 1.95, gl = 3.9;
@@ -1033,9 +1076,9 @@ async function buildEngine(T, stage, labelBtns, o) {
     k.put(GB, IM.cocoa, 0, .18, 5.75, 3.7, .3, .95); for (const x of [-1.15, 0, 1.15]) k.put(X.cushion, IM.tint, x, -.75, 5.65, 2.75, 2.4, 2.1, 0, 0xEFCFC9); k.put(GB, IM.tint, 0, .75, 6.2, 3.7, .85, .22, 0, 0xE3B4AD); for (const x of [-1.4, 1.4]) k.put(GS, IM.tint, x, .72, 5.95, .22, .21, .1, 0, 0x8E2C3E, -.3); k.blob(0, 5.7, 2.4, .9);
     k.put(GC, IM.gold, 0, .22, 4.55, .42, .44, .42); roses(k, 0, .5, 4.55, 12, .2, rnd); k.blob(0, 4.55, .7);
     for (let i = 0; i < 13; i++) { const a = i / 13 * TAU, r = 1.6 + (i % 3) * 1.25, y = H - .75 - (i % 4) * .28; k.put(GC, IM.gold, Math.cos(a) * r, (y + H) / 2, Math.sin(a) * r, .006, H - y, .006); k.put(GS, M.bulb, Math.cos(a) * r, y, Math.sin(a) * r, .11); k.put(GR, IM.gold, Math.cos(a) * r, y, Math.sin(a) * r, .13, .13, .5, 0, null, Math.PI / 2); }
-    for (const [x, z, r] of [[-5.3, -.9, 1.1], [5.2, -.7, -1.2], [1.5, 2.9, 2.6]]) guest(k, x, z, r, rnd);
-    const cp = couple(S, -.2, 0, -1.1, 0, 1.1, {floor: [0, 0, -.4]}), ct = kitty(S, .55, .5, 5.62, Math.PI - .2, .95);
-    return {view: {pos: [0, 1.6, 3.6], from: [0, 1.9, 5.4], yaw: 0, pitch: .01}, ring: [0, 0, 6.3], warm: [[0, 3, -2.5], [0, 3, 3]], inside: true, sun: [-16, 14, -24, 11], couple: cp, cat: ct, boats: boats2, fw: {w: 84, y: [12, 28], z: -84, R: 14},
+    const folk = [['f3', -5.8, -.65, 1.2, G.sage], ['m5', -4.8, -.45, -1.2, G.coal], ['m1', 4.75, -.5, 1.15, G.navy], ['f8', 5.75, -.65, -1.15, G.lilac], ['f5', -1.95, -.8, .55, G.navy], ['m4', 1.65, -1, -.6, G.sand], ['f4', 1.4, 1.75, -2.6, G.champ], ['f6', -1.65, 2.1, .8, G.dusty]];
+    const ct = kitty(S, .55, .5, 5.62, Math.PI - .2, .95);
+    return {view: {pos: [0, 1.6, 3.6], from: [0, 1.9, 5.4], yaw: 0, pitch: .01}, ring: [0, 0, 6.3], warm: [[0, 3, -2.5], [0, 3, 3]], inside: true, sun: [-16, 14, -24, 11], pair: {at: [-.2, 0, -1.1, 0]}, folk, cat: ct, boats: boats2, fw: {w: 84, y: [12, 28], z: -84, R: 14},
       spots: [{t: 'วิวแม่น้ำ 180°', e: '180° river view', p: [0, 2.9, -7.2]}, {t: 'โต๊ะแขก', e: 'Guest tables', p: [3.4, 1.65, -2.6]}, {t: 'มุมโซฟา', e: 'Lounge corner', p: [0, 1.55, 5.9]}]};
   }
   function buildRooftop(S, k, rnd) {
@@ -1046,12 +1089,12 @@ async function buildEngine(T, stage, labelBtns, o) {
     for (let i = 0; i < 18; i++) { const c = [0x7E9C6A, 0xB4505E, 0xE8D3B0, 0x8F7038][i % 4], x = -2.3 + i * .27; k.put(GC, IM.set0, x, 1.94, D / 2 - .27, .045, .28, .045, 0, c); k.put(GC, IM.set0, x, 2.13, D / 2 - .27, .018, .12, .018, 0, c); } for (let i = 0; i < 8; i++) k.put(X.goblet, IM.goblet, -2 + i * .3, 1.145, D / 2 - 1.45, 1); k.halo(-1.5, 2.6, D / 2 - .6, 2.4); k.halo(1.5, 2.6, D / 2 - .6, 2.4); mesh(S, new T.PlaneGeometry(1.1, 1.1), seal(), 0, 2.62, D / 2 - .13, Math.PI);
     [[-8.2, -3.4], [-3, -4.9], [3.6, -4.9], [9, -4.2], [-9.4, 2.4], [8.8, 2.3]].forEach(([x, z], i) => { k.put(GC, M.white, x, 1.35, z, .04, 2.7, .04); k.put(GK, i % 2 ? M.wine : M.umbrella, x, 2.75, z, 1.75, .6, 1.75); k.put(GS, IM.gold, x, 3.06, z, .06); lounge(k, x, z, rnd); k.halo(x, 2.4, z, 1.6); });
     for (const [x, z] of [[-4.9, .8], [3.9, .4], [6, -1.4], [-6.3, -6.4], [.4, -6.6], [-3.4, 3.7]]) { k.put(GC, IM.gold, x, .55, z, .03, 1.1, .03); k.put(GC, IM.gold, x, .015, z, .22, .03, .22); k.put(GC, IM.dance0, x, 1.11, z, .36, .035, .36); candle(k, x + .1, 1.13, z, .026, .1); k.put(X.goblet, IM.goblet, x - .12, 1.13, z + .08, 1); roses(k, x - .04, 1.17, z - .14, 4, .08, rnd); k.blob(x, z, .42); }
-    for (const [x, z, a] of [[-5.7, .9, 1.4], [-4.5, 1.7, 3.4], [4.7, .9, -2], [6.7, -1.9, -.7], [-.4, -6, 2.9]]) guest(k, x, z, a, rnd);
+    const folk = [...at2(3.9, .4, [['f8', 325, G.blush], ['m1', 215, G.sand]]), ...at2(-4.9, .8, [['f3', 222, G.sage], ['m5', 325, G.navy]]), ['f2', -1.75, -2.35, 1.3, G.champ], ['m6', -2.4, -1.5, 1.65, G.coal], ['f5', 2.1, -2.45, -1.05, G.dusty], ['m4', 2.75, -1.75, -1.2, G.grey], ['f1', -2.3, 1.3, 2.48, G.lilac], ['m3', 6.9, -2.35, 2.9, G.navy], ['f6', 1.75, 4.95, -2.06, G.cream]];
     for (const x of [-W / 2 + .3, W / 2 - .3]) for (const z of [-D / 2 + .3, -1, D / 2 - 1.5]) k.put(GC, M.white, x, 1.9, z, .05, 3.8, .05);
     const l = W / 2 - .3, f = -D / 2 + .3, b = D / 2 - 1.5; [[[-l, 3.7, f], [l, 3.7, -1]], [[l, 3.7, -1], [-l, 3.7, b]], [[-l, 3.7, -1], [l, 3.7, f]], [[-l, 3.7, -1], [l, 3.7, b]]].forEach(([p, q]) => strand(S, k, p, q, .6, 26));
     for (let x = -11; x <= 11; x += 2.75) { k.put(GB, M.white, x, .28, f + .15, 1.7, .56, .5); for (let j = 0; j < 3; j++) k.put(X.bush, M.leafVC, x - .55 + j * .55, .62, f + .15, .42, .42, .36, j, GREENS[(j + Math.abs(x | 0)) & 3]); roses(k, x, .85, f + .2, 6, .2, rnd); }
-    const boats2 = river(S, k, -11, -D / 2 - 4, rnd), cp = couple(S, .3, 0, -1.9, .1, 1.12), ct = kitty(S, 1.9, 1.145, D / 2 - 1.3, Math.PI + .2, .95);
-    return {view: {pos: [0, 1.6, 4], from: [0, 2.6, 6.4], yaw: 0, pitch: .05}, box: [-12, 12, -6.6, 6.1], warm: [[0, 3, -3.4], [-7, 3, 2], [7, 3, 2]], inside: false, sun: [-22, 30, -16, 16], couple: cp, cat: ct, boats: boats2, fw: {w: 110, y: [24, 44], z: -96, R: 17},
+    const boats2 = river(S, k, -11, -D / 2 - 4, rnd), ct = kitty(S, 1.9, 1.145, D / 2 - 1.3, Math.PI + .2, .95);
+    return {view: {pos: [0, 1.6, 4], from: [0, 2.6, 6.4], yaw: 0, pitch: .05}, box: [-12, 12, -6.6, 6.1], warm: [[0, 3, -3.4], [-7, 3, 2], [7, 3, 2]], inside: false, sun: [-22, 30, -16, 16], pair: {at: [.3, 0, -1.9, .1]}, folk, cat: ct, boats: boats2, fw: {w: 110, y: [24, 44], z: -96, R: 17},
       spots: [{t: 'วิวแม่น้ำและสะพาน', e: 'River & bridges', p: [0, 2.9, -40]}, {t: 'โซนเลานจ์ใต้ร่ม', e: 'Umbrella lounges', p: [-3, 1.4, -4.9]}, {t: 'บาร์ดาดฟ้า', e: 'Rooftop bar', p: [0, 1.6, D / 2 - 1.3]}]};
   }
   function buildGarden(S, k, rnd) {
@@ -1081,10 +1124,10 @@ async function buildEngine(T, stage, labelBtns, o) {
     for (let i = 0; i < 12; i++) { const a = -2.75 + i * .5, r = 7.9; k.put(GB, IM.gold, Math.sin(a) * r, .02, Math.cos(a) * r, .24, .03, .24, a); k.put(GB, IM.gold, Math.sin(a) * r, .42, Math.cos(a) * r, .24, .03, .24, a); k.put(GB, IM.goblet, Math.sin(a) * r, .22, Math.cos(a) * r, .2, .38, .2, a); candle(k, Math.sin(a) * r, .035, Math.cos(a) * r, .05, .16); }
     for (const z of [-6.5, -3.2, 0, 3.2, 6.5]) { const x = Math.sqrt(10.6 * 10.6 - z * z); strand(S, k, [-x, 4.2, z], [x, 4.2, z], .9, 18); if (z < 0) for (const s of [-x, x]) k.put(GC, M.white, s, 2.1, z, .05, 4.2, .05); }
     for (const [x, b] of [[-21, 0], [-16, 1], [16, 0], [21, 1]]) tree(k, x, -9.4, 1.25, rnd, b);
-    for (const [x, z, a] of [[-6.9, 1.1, 2.7], [7.1, .7, 3.6], [6.5, 1.9, 3.8]]) guest(k, x, z, a, rnd);
+    const folk = [['m3', -1.15, -.5, 2.82, G.sand], ['f1', -1.95, -1.1, 2.53, G.lilac], ['f2', 3.05, -2.75, -1.75, G.champ], ['m2', 3.55, -1.9, -1.95, G.coal], ['f3', ...onW(-.42, .72), fa + .25, G.blush], ['f6', ...onW(.42, .72), fa - .1, G.sage], ['m4', ...onF(-.42, .85), ga + .12, G.grey], ['f5', ...onF(.36, .85), ga - .12, G.rose], ['m1', 6.2, 2.1, .75, G.navy], ['f8', 6.95, 1.35, -1.2, G.dusty]];
     const ff = K.halos(Array.from({length: 46}, () => [(rnd() - .5) * 17, .4 + rnd() * 2.6, (rnd() - .5) * 15, .22 + rnd() * .2, 0xFFE08A, 1])); S.add(ff.mesh); allHalos.push(Object.assign(ff.u, {fire: 1}));
-    const cp = couple(S, -.05, .03, hz + 1.6, 0, 1.12), ct = kitty(S, -4.05, 0, -2.75, .75);
-    return {view: {pos: [0, 1.6, 4.2], from: [0, 3, 7.6], yaw: 0, pitch: .05}, ring: [0, 0, 10.2], warm: [[0, 3.4, -2.6], [-5, 3, 1.5], [5, 3, 1.5]], inside: false, sun: [-20, 27, 12, 14], couple: cp, cat: ct, boats: boats2, step(now) { ff.mesh.position.set(Math.sin(now / 2600) * .35, Math.sin(now / 1900) * .22, Math.cos(now / 3100) * .35); },
+    const ct = kitty(S, -4.05, 0, -2.75, .75);
+    return {view: {pos: [0, 1.6, 4.2], from: [0, 3, 7.6], yaw: 0, pitch: .05}, ring: [0, 0, 10.2], warm: [[0, 3.4, -2.6], [-5, 3, 1.5], [5, 3, 1.5]], inside: false, sun: [-20, 27, 12, 14], pair: {at: [-.05, .03, hz + 1.6, 0]}, folk, cat: ct, boats: boats2, step(now) { ff.mesh.position.set(Math.sin(now / 2600) * .35, Math.sin(now / 1900) * .22, Math.cos(now / 3100) * .35); },
       spots: [{t: 'ซุ้มห่วงดอกไม้', e: 'Floral ring', p: [0, 4.25, -5.2], s: [-.3, .5]}, {t: 'กำแพงดอกไม้', e: 'Flower wall', p: [-5.4, 3.15, -1.6], s: [-2.7, 1.3]}, {t: 'กรอบรูปทอง', e: 'Golden frame', p: [5.4, 3.35, -1.6], s: [2.7, 1.3]}, {t: 'ริมแม่น้ำ', e: 'Riverside', p: [6, 1.7, -13], s: [3.4, -7]}]};
   }
   function buildMoon(S, k, rnd) {
@@ -1108,42 +1151,73 @@ async function buildEngine(T, stage, labelBtns, o) {
     for (const z of [-2.3, 0, 2.3]) { k.put(GC, IM.gold, W / 2 - .08, 2.5, z ? z : 9, .03, .3, .03); if (z) { k.put(GS, M.bulb, W / 2 - .14, 2.72, z, .06, .09, .06); k.halo(W / 2 - .2, 2.72, z, 1.7); } }
     const fa = K.halos(Array.from({length: 90}, (_, i) => i < 55 ? [(rnd() - .5) * 9, 1.3 + rnd() * 1.9, (rnd() - .5) * 6, .16 + rnd() * .16, 0xFFD58A, 1] : [cx + (rnd() - .5) * 7, .6 + rnd() * 4, (rnd() - .5) * 8, .2 + rnd() * .22, 0xFFD58A, 1])); fa.u.k.value = 0; fa.mesh.renderOrder = 6; S.add(fa.mesh);
     const fc = []; for (let i = 0; i < 22; i++) { const s = i < 11 ? -1 : 1, x = -4.4 + (i % 11) * .88; k.put(GC, IM.goblet, x, .11, s * 3.15, .07, .22, .07); candle(k, x, .01, s * 3.15, .035, .12 + (i % 3) * .04); fc.push(x); }
-    const cp = couple(S, cx + 3.05, 0, 1.7, 1.15, 1.08), ct = kitty(S, cx + Math.cos(1.35 + .4) * .95, .18 + 4 * .17 + .035, Math.sin(1.35 + .4) * .95, .9, .85);
-    return {view: {pos: [3.9, 1.55, 2.3], from: [4.4, 1.8, 2.6], yaw: 1.02, pitch: -.1}, box: [cx - 3, 4.5, -2.9, 2.9], solid: [-3.5, 3.5, -1.35, 1.35], warm: [[-1.8, 2.5, 0], [2, 2.5, 0], [cx, 2.8, 1]], inside: true, sun: [-22, 20, 9, 12], couple: cp, cat: ct, showMs: 60000, dim: .82, fairy: 1,
+    const folk = [['f8', -2.35, -2.2, 1.0, G.lilac], ['m1', -1.35, -2.25, -.55, G.navy], ['f2', cx + 1.85, 1.05, 1.1, G.champ], ['m2', cx + 1.7, 2.2, 1.85, G.sand], ['f7', cx + 3.2, -.65, -.05, G.dusty], ['m4', cx + 2.3, -.95, .3, G.grey]], ct = kitty(S, cx + Math.cos(1.35 + .4) * .95, .18 + 4 * .17 + .035, Math.sin(1.35 + .4) * .95, .9, .85);
+    return {view: {pos: [3.9, 1.55, 2.3], from: [4.4, 1.8, 2.6], yaw: 1.02, pitch: -.1}, box: [cx - 3, 4.5, -2.9, 2.9], solid: [-3.5, 3.5, -1.35, 1.35], warm: [[-1.8, 2.5, 0], [2, 2.5, 0], [cx, 2.8, 1]], inside: true, sun: [-22, 20, 9, 12], pair: {at: [cx + 3.05, 0, 1.7, 1.15]}, folk, cat: ct, showMs: 60000, dim: .82, fairy: 1,
       show(v, now) { fa.u.k.value = v; fa.mesh.position.set(Math.sin(now / 2300) * .1, Math.sin(now / 1700) * .1, 0); }, extra: fa.u,
       spots: [{t: 'โต๊ะยาวแบบดินเนอร์', e: 'Long dinner table', p: [-.6, 1.5, 0]}, {t: 'คอร์ทบันไดเวียน', e: 'Spiral-stair courtyard', p: [cx, 3.5, 0]}]};
   }
-  const EVE = C(0xC9B4C4);
+  const EVE = C(0xC9B4C4), LAMP = C(0xFFC08A), NOON = C(0xFFE6CE);   // lamps are whiter by day, so the gown is white and faces are clear; golden in the evening and during the show
   function roomLights(S, spec) {
     const inside = spec.inside, h = new T.HemisphereLight(0xFFFFFF, 0xD8C6B6, 1), s = new T.DirectionalLight(0xFFF2DE, 1.5), sk = K.sky(), q = spec.sun, d0 = V3(q[0], q[1], q[2]); s.position.copy(d0);
     s.castShadow = true; s.shadow.mapSize.set(1536, 1536); Object.assign(s.shadow.camera, {left: -q[3], right: q[3], top: q[3], bottom: -q[3], near: 1, far: 90}); s.shadow.bias = -.0006; s.shadow.normalBias = .03; s.shadow.radius = 3; S.add(h, s, sk.mesh);
-    const pts = spec.warm.map(p => { const l = new T.PointLight(0xFFC08A, 0, 18, 1.6); l.position.set(p[0], p[1], p[2]); S.add(l); return l; }); S.fog = new T.Fog(0xF3EBDD, 90, 420); let ei = -1;
+    const pts = spec.warm.map(p => { const l = new T.PointLight(0xFFC08A, 0, 18, 1.6); l.position.set(p[0], p[1], p[2]); S.add(l); return l; }); S.fog = new T.Fog(0xF3EBDD, 90, 420);
     return {hemi: h, sky: sk.u, apply(m) {
-      shared(m); setSky(sk.u, m); cf(S.fog.color, 'hor', m); const v = spec.v || 0, dm = 1 - v * (spec.dim || 0), i = Math.round(m); if (i !== ei) { ei = i; S.environment = inside ? envRoom() : envSky(i); }
+      shared(m); setSky(sk.u, m); cf(S.fog.color, 'hor', m); const v = spec.v || 0, dm = 1 - v * (spec.dim || 0); S.environment = inside ? envRoom() : envSky(Math.round(m));
       S.environmentIntensity = (inside ? lerp(.62, .26, m / 2) : nf('env', m)) * dm; h.userData.b = (inside ? lerp(.72, .3, m / 2) : nf('hemi', m) * .9) * dm;
       if (inside) { h.color.setHex(0xFFF8F1).lerp(EVE, Math.min(1, m / 2)); h.groundColor.setHex(0xE2CDBD); } else { cf(h.color, 'hemiS', m); cf(h.groundColor, 'hemiG', m); }
-      cf(s.color, 'light', m); s.intensity = nf('sun', m) * (inside ? .95 : 1) * dm; pts.forEach(l => { l.intensity = inside ? lerp(2.6, 7.5, Math.min(1, Math.max(m, v))) * (1 - v * .35) : lerp(0, 13, Math.min(1, m * .8)); }); reshade();
+      cf(s.color, 'light', m); s.intensity = nf('sun', m) * (inside ? .95 : 1) * dm; pts.forEach((l, i) => { l.color.copy(inside ? NOON : LAMP).lerp(LAMP, Math.min(1, Math.max(m, v))); const p = spec.warm[i], k = spec.key && i === spec.key[0] ? v : 0, q = spec.key || p; l.intensity = (inside ? lerp(2.6, 7.5, Math.min(1, Math.max(m, v))) * (1 - v * .35) : lerp(0, 13, Math.min(1, m * .8))) * (1 + k * 1.6); if (k || l.userData.k) l.position.set(lerp(p[0], q[1], k), lerp(p[1], q[2], k), lerp(p[2], q[3], k)); l.userData.k = k; }); reshade();
     }};
   }
   const walkMark = new T.Mesh(new T.RingGeometry(.2, .27, 40), new T.MeshBasicMaterial({color: 0xFFF3DC, transparent: true, opacity: 0, depthWrite: false, toneMapped: false})); walkMark.rotation.x = -Math.PI / 2; walkMark.renderOrder = 3;
   function buildRoom(zone) {
-    const S = new T.Scene(), k = kit(S), rnd = prng(zone.length * 13 + 5), GA = new T.Group(), G2 = new T.Group(); S.add(GA, G2); S.gA = kit(GA); S.gB = kit(G2);
-    const spec = ({hall: buildHall, ballad: buildBallad, rooftop: buildRooftop, moonlight: buildMoon}[zone] || buildGarden)(S, k, rnd); k.done(); S.gA.done(); S.gB.done();
-    spec.v = 0; const li = roomLights(S, spec); return Object.assign(spec, {scene: S, zone, li, crowd: [GA, G2], applyMode: li.apply});
+    const S = new T.Scene(), k = kit(S), rnd = prng(zone.length * 13 + 5);
+    const spec = ({hall: buildHall, ballad: buildBallad, rooftop: buildRooftop, moonlight: buildMoon}[zone] || buildGarden)(S, k, rnd); k.done();
+    spec.v = 0; const li = roomLights(S, spec); return Object.assign(spec, {scene: S, zone, li, applyMode: li.apply});
+  }
+
+  /* bringing the people in: fetched once for all rooms, made ready out of sight, and never waited for */
+  let company = null, star = null;   // star = the one bride and groom who are in whichever room the visitor is
+  const cast = () => company || (company = (navigator.connection && navigator.connection.saveData ? Promise.reject('data saver') : import('./venue3d-people.js').then(m => m.loadPeople(T, {aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()), breath: o.breath, init: t => renderer.initTexture(t)}))).catch(e => { console.warn('venue3d people:', e); return null; }));
+  canvas.addEventListener('webglcontextrestored', () => { ENV.length = 0; envRoomT = null; room ? room.applyMode(modeT) : applyMode(modeT); if (company) company.then(P => P && P.again()); });   // a phone may drop the graphics of a page left in the background: reflections, shadows and faces have to be made again
+  const troupe = (P, list, far, s) => { const c = P.crowd(list.map(([k, x, z, ry, color, y]) => ({k, x, z, ry, color, y, s})), {far}), b = kit(c.g); list.forEach(f => b.blob(f[1], f[2], .42, .42, f[5] || 0, s || 1)); b.done(); return c; };
+  const fill = r => r.fill || (r.fill = (async () => {
+    const P = await cast(); if (gone) return;
+    if (P) { if (!star) { star = P.couple(); star.blob = shade(2.1, 1.35); star.g.add(star.blob); } r.crowd = troupe(P, r.folk, false); r.applyMode(modeT); await ease(r.crowd.g, rcam, r.scene); await ease(star.g, rcam, r.scene); if (gone) return; r.scene.add(r.crowd.g); }
+    else { const k = kit(r.scene); r.folk.forEach((f, i) => doll(k, f, i)); k.done(); r.couple = dolls(r.scene, r.pair); }
+    r.full = true; if (room === r) greet(r);
+  })());
+  function greet(r) { if (!r.full) return; if (star) { r.scene.add(star.g); star.home(r.pair); r.couple = star; } reshade(); }
+  async function fillOutside() {   // the wedding seen from the river: the couple under the flower ring, friends on the lawn, by the doors and on the roof
+    const P = await cast(), pair = {at: [0, .06, -3.1, Math.PI]}, y = 3 * FL + .37, on = (r, a, ry, k, c, h) => { const p = P3(r, a * D); return [k, p.x, p.z, ry, c, h]; }; if (gone) return;
+    const list = [['m3', 1.35, -7.2, -.3, G.sand, .06], ['f4', -1.5, -7, .36, G.mauve, .06], ['f8', 4.4, 1.5, .5, G.blush, .06], ['m1', 5, 2.5, -2.5, G.navy, .06], ['f3', -4.6, 2.2, 1.1, G.sage, .06], ['m5', -3.5, 2.6, -1.4, G.sand, .06], ['f2', -4.1, 3.4, 3, G.champ, .06], ['f6', 3.1, 5.4, 2.6, G.cream, .06], ['m2', 2.1, 5.2, 1.9, G.taupe, .06], ['f5', -2.7, 6.2, 2.9, G.navy, .06], ['m4', -1.7, 6.3, -2.9, G.grey, .06],
+      on(9.9, 14, -1.7, 'f1', G.champ, .03), on(9.8, 21, -1.2, 'm1', G.navy, .03), on(9.9, 160, 1.4, 'f3', G.rose, .03), on(9.8, 167, 1.8, 'm5', G.grey, .03), ['f6', -6.4, -12.2, 2.9, G.blush, .16], ['m1', -5.3, -12.4, -2.8, G.sand, .16], ['f2', 7.2, -12.3, 3.3, G.mauve, .16],
+      on(12.2, 74, 3, 'f1', G.cream, y), on(12.3, 79, -2.9, 'm1', G.steel, y), on(12.2, 104, 3.1, 'f6', G.rose, y), on(12.4, 109, 2.9, 'm2', G.sand, y), on(12.2, 128, 2.6, 'f3', G.sage, y)];
+    if (!P) { const k = kit(root); list.forEach((f, i) => doll(k, f, i)); k.done(); people[0] = dolls(root, pair, 1.3); reshade(); return; }
+    const c = P.couple({far: true}), b = troupe(P, list, true, 1.12); c.home(pair, 1.15); c.g.add(shade(2.1, 1.35)); await ease(c.g, camera, scene); await ease(b.g, camera, scene);
+    for (const g of [c.g, ...b.g.children.slice()]) { if (gone) return; root.add(g); reshade(); await o.breath(); }   // one at a time, so no single picture has to carry them all
+    people[0] = c; people.crowd = b;
   }
 
   const rooms = {}, rcam = new T.PerspectiveCamera(62, 1.6, .08, 900);
-  const look = {yaw: 0, pitch: 0, cy: 0, cp: 0, fov: 62, t0: 0, idle: 0, x: 0, z: 0, gx: 0, gz: 0, vx: 0, vz: 0, bob: 0, aim: null};
+  const look = {yaw: 0, pitch: 0, cy: 0, cp: 0, fov: 62, t0: 0, idle: 0, x: 0, z: 0, gx: 0, gz: 0, vx: 0, vz: 0, bob: 0, aim: null, up: null, zoom: null, w: 0, want: 0, call: false, f: 62, hold: 0};   // up … = lined up with a picture (w: 0 the visitor's own view … 1 the picture's); call = tell the page when the stage is reached
   const clampP = v => Math.min(.75, Math.max(-.65, v)), clampF = v => Math.min(78, Math.max(28, v));
   const labelsEl = stage.querySelector('.v3d-labels'), veil = stage.querySelector('.v3d-veil');
   const floorPlane = new T.Plane(V3(0, 1, 0), 0), ray = new T.Raycaster(), hit = V3(), ndc = new T.Vector2();
-  let gone = false, room = null, swapT = 0, swapSeq = 0, spotEls = [];
+  let gone = false, room = null, swapT = 0, swapSeq = 0, spotEls = [], tick = 0;
   const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 1500}) : f => setTimeout(f, 400);
-  const compile = (S, c) => Promise.race([renderer.compileAsync(S, c).catch(() => {}), new Promise(r => setTimeout(r, 9000))]);   // the graphics card links the shaders on its own time; the page never waits for it
+  const introduce = async () => { for (const p of renderer.info.programs.slice()) { if (p.met) continue; p.met = 1; for (let i = 0; i < 40 && !p.isReady(); i++) await new Promise(r => setTimeout(r, 12)); if (gone) return; p.getUniforms(); await new Promise(r => setTimeout(r)); } };   // a shader's first use makes the page wait a moment: one at a time, not a dozen in one picture
+  // shadows are drawn with shaders of their own, which three.js would only link in the middle of a picture: dress everything that throws a shadow in them for a moment and link those ahead too
+  const inShade = {}, nook = new T.WebGLRenderTarget(1, 1), turned = {[T.FrontSide]: T.BackSide, [T.BackSide]: T.FrontSide, [T.DoubleSide]: T.DoubleSide};
+  function linkShadows(S, c, to) {
+    const was = [], sc = to || S, fog = sc.fog; S.traverse(m => { const a = m.material; if (!a) return; was.push([m, a]); m.material = !m.isMesh || !m.castShadow || Array.isArray(a) ? null : Object.assign(m.customDepthMaterial || (inShade[[a.side, !!a.map, a.alphaTest]] ??= new T.MeshDepthMaterial({depthPacking: T.RGBADepthPacking})), {map: a.map, alphaTest: a.alphaTest, side: a.shadowSide ?? turned[a.side]}); });
+    sc.fog = null; renderer.setRenderTarget(nook); try { return renderer.compileAsync(S, c, to); } finally { renderer.setRenderTarget(null); sc.fog = fog; was.forEach(([m, a]) => { m.material = a; }); }
+  }
+  const compile = (S, c, to = null) => { S.traverse(m => { if (m.material && m.material.transparent) m.material.forceSinglePass = true; }); return Promise.race([Promise.all([renderer.compileAsync(S, c, to), linkShadows(S, c, to)]).then(introduce).catch(e => { console.warn('venue3d shaders:', e); }), new Promise(r => setTimeout(r, 9000))]); };   // the graphics card links the shaders on its own time; the page never waits for it
+  const ease = async (g, c, to) => { const M = new Map(); g.traverse(m => { if (m.material) M.set(m.material, m); }); const L = [...M.values()]; for (let i = 0; i < L.length && !gone; i += 3) await Promise.all(L.slice(i, i + 3).map(m => compile(m, c, to))); };   // the same for people who join a scene that is already on show: three shaders at a time, so the picture keeps moving
   let prepT = 0;
   function prep(zone) {   // once the camera has landed, build that room and warm its shaders, so walking in is instant
     if (!ZONE_ORDER.includes(zone) || rooms[zone]) return; clearTimeout(prepT);
-    prepT = setTimeout(() => idle(async () => { if (gone || rooms[zone] || selected !== zone || room) return; const r = rooms[zone] = buildRoom(zone); await o.breath(); if (room || gone) return; r.applyMode(modeT); await compile(r.scene, rcam); r.ready = true; }), 1900);
+    prepT = setTimeout(() => idle(async () => { if (gone || rooms[zone] || selected !== zone || room) return; const r = rooms[zone] = buildRoom(zone); await o.breath(); if (room || gone) return; r.applyMode(modeT); await compile(r.scene, rcam); r.ready = true; fill(r); }), 1900);
   }
   function fence(x, z) {   // keep the walker inside the room, and out of the dinner table
     if (room.ring) { const [rx, rz, rr] = room.ring, dx = x - rx, dz = z - rz, d = Math.hypot(dx, dz); if (d > rr) { x = rx + dx / d * rr; z = rz + dz / d * rr; } }
@@ -1151,7 +1225,11 @@ async function buildEngine(T, stage, labelBtns, o) {
     if (room.solid) { const b = room.solid; if (x > b[0] && x < b[1] && z > b[2] && z < b[3]) z = look.z < 0 ? b[2] : b[3]; }
     return [x, z];
   }
-  function goal(x, z) { [look.gx, look.gz] = fence(x, z); walkMark.position.set(look.gx, .05, look.gz); walkMark.material.opacity = .95; walkMark.scale.setScalar(1.6); look.idle = performance.now(); }
+  function aside(x, z) {   // round people, never through them
+    if (!room.full) return [x, z]; const c = room.couple && room.couple.g.position, out = (px, pz, r) => { const dx = x - px, dz = z - pz, d = Math.hypot(dx, dz); if (d < r) { const k = d > .01 ? r / d : 0, s = dx * (look.gz - pz) - dz * (look.gx - px) < 0 ? -.03 : .03; x = px + dx * k - dz * s; z = k ? pz + dz * k + dx * s : pz + r; } };   // s: a step to the side, or walking straight at somebody would end there
+    for (const f of room.folk) out(f[1], f[2], .62); if (c) out(c.x, c.z, 1.15); return [x, z];
+  }
+  function goal(x, z) { look.call = false; [look.gx, look.gz] = fence(...aside(...fence(x, z))); walkMark.position.set(look.gx, .05, look.gz); walkMark.material.opacity = .95; walkMark.scale.setScalar(1.6); look.idle = performance.now(); }
   function walkTap(e) {
     const r = canvas.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -1165,7 +1243,7 @@ async function buildEngine(T, stage, labelBtns, o) {
   function step(n) { goal(look.gx - Math.sin(look.yaw) * n, look.gz - Math.cos(look.yaw) * n); }
   function side(n) { goal(look.gx + Math.cos(look.yaw) * n, look.gz - Math.sin(look.yaw) * n); }
   function visit(i) {   // walk up to a labelled spot and turn to face it
-    const s = room && room.spots[i]; if (!s) return ''; const [px, py, pz] = s.p, dx = look.x - px, dz = look.z - pz, d = Math.hypot(dx, dz) || 1, keep = Math.min(d, 3.7); s.s ? goal(s.s[0], s.s[1]) : goal(px + dx / d * keep, pz + dz / d * keep); look.aim = [px, Math.min(py, 2.4) - .35, pz]; if (o.reduce) { look.x = look.gx; look.z = look.gz; } return o.en ? s.e : s.t;
+    const s = room && room.spots[i]; if (!s) return ''; const [px, py, pz] = s.p, dx = look.x - px, dz = look.z - pz, d = Math.hypot(dx, dz) || 1, keep = Math.min(d, 3.7); s.s ? goal(s.s[0], s.s[1]) : goal(px + dx / d * keep, pz + dz / d * keep); look.aim = [px, Math.min(py, 2.4) - .35, pz]; look.call = room.zone === 'hall' && !i; if (o.reduce) { look.x = look.gx; look.z = look.gz; } return o.en ? s.e : s.t;
   }
   function setSpots(list) {
     spotEls.forEach(s => s.el.remove());
@@ -1181,17 +1259,18 @@ async function buildEngine(T, stage, labelBtns, o) {
       if (seq === swapSeq) requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.remove('on')));
     }, 380);
   }
-  function endShow() { if (room && room.v) { room.v = 0; if (room.show) room.show(0, performance.now()); } showUntil = 0; o.onShowEnd(); }
+  function endShow() { if (room) room.dancing = false; if (room && room.v) { room.v = 0; if (room.show) room.show(0, performance.now()); } showUntil = 0; o.onShowEnd(); }
   function enterRoom(zone) {
     veilSwap(async seq => {
       const r = rooms[zone] || (rooms[zone] = buildRoom(zone)); endShow(); clearFX();
       r.v = 0; r.applyMode(modeT); r.scene.add(walkMark, FXG);
       if (!r.ready) { await compile(r.scene, rcam); r.ready = true; }
+      await Promise.race([fill(r), new Promise(q => setTimeout(q, 2200))]);   // a slow line: the room opens anyway and they walk in later
       if (seq !== swapSeq) return;
-      room = r; walkMark.material.opacity = 0; reshade(); size();   // interiors are fill-heavy, so they draw at a slightly lower density
+      room = r; greet(r); walkMark.material.opacity = 0; reshade(); size();   // interiors are fill-heavy, so they draw at a slightly lower density
       const v = room.view;
       look.yaw = look.cy = v.yaw; look.pitch = look.cp = v.pitch; look.fov = 62; look.t0 = performance.now(); look.idle = look.t0; look.aim = null;
-      look.x = look.gx = v.pos[0]; look.z = look.gz = v.pos[2]; look.vx = look.vz = 0; look.bob = 0;
+      look.x = look.gx = v.pos[0]; look.z = look.gz = v.pos[2]; look.vx = look.vz = 0; look.bob = 0; look.call = false; look.f = 62; look.w = look.want; if (look.w) look.t0 = -1e5;   // a picture is on: the room starts from exactly there
       setSpots(room.spots);
       for (const z in labelBtns) labelBtns[z].classList.add('off');
       canvas.setAttribute('aria-label', o.L.ariaIn);
@@ -1199,7 +1278,7 @@ async function buildEngine(T, stage, labelBtns, o) {
   }
   function exitRoom(zone) {
     veilSwap(() => {
-      endShow(); clearFX(); room = null; setSpots([]); scene.add(FXG); envI = -1; applyMode(modeT); size();
+      endShow(); clearFX(); room = null; look.up = null; look.w = look.want = 0; setSpots([]); scene.add(FXG); applyMode(modeT); size();
       const v = VIEWS[zone] || VIEWS.overview;
       cur.t.set(v.t[0], v.t[1], v.t[2]); cur.th = v.th; cur.ph = v.ph; cur.r = Math.max(14, v.r * .5);   // start close, then pull back out
       flyTo(zone);
@@ -1218,7 +1297,7 @@ async function buildEngine(T, stage, labelBtns, o) {
     const vmax = Math.min(2.3, wd * 1.7), tvx = wd > .004 ? wx / wd * vmax : 0, tvz = wd > .004 ? wz / wd * vmax : 0;
     const acc = o.reduce ? 1 : 1 - Math.exp(-dt * 4.5);
     look.vx += (tvx - look.vx) * acc; look.vz += (tvz - look.vz) * acc;
-    look.x += look.vx * dt; look.z += look.vz * dt;
+    look.x += look.vx * dt; look.z += look.vz * dt; [look.x, look.z] = aside(look.x, look.z);
     const speed = Math.hypot(look.vx, look.vz);
     if (!o.reduce) look.bob += speed * dt * 6.2;
     const turn = d => { while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; return d; };
@@ -1233,12 +1312,17 @@ async function buildEngine(T, stage, labelBtns, o) {
     rcam.position.set(lerp(v.from[0], look.x, e), lerp(v.from[1], v.pos[1], e) + bob, lerp(v.from[2], look.z, e));
     rcam.rotation.set(look.cp, look.cy + (1 - e) * .3, 0, 'YXZ');
     const want = Math.min(88, look.fov * (W / H < 1 ? 1.24 : 1));
-    rcam.aspect = W / H; rcam.fov += (want - rcam.fov) * Math.min(1, dt * 8); rcam.updateProjectionMatrix(); rcam.updateMatrixWorld();
+    rcam.aspect = W / H; rcam.fov = look.f += (want - look.f) * Math.min(1, dt * 8);
+    if (look.call && wd < .12 && speed < .25) { look.call = false; if (showUntil < now) o.onStage(); }
+    if (look.up) {   // the picture fills the stage like background-size: cover, so a wide stage sees less of its height
+      const u = look.up, w = look.w = o.reduce ? look.want : Math.min(1, Math.max(0, look.w + (look.want ? dt / .6 : ptrs.size ? -dt / .6 : now < look.hold ? 0 : -dt / 2.2))), q = w * w * (3 - 2 * w), th = Math.tan(u.fov * D / 2) * Math.min(1, u.ar / rcam.aspect) / look.zoom();
+      rcam.position.lerp(v3.set(u.at[0], u.at[1], u.at[2]), q); rcam.rotation.set(lerp(look.cp, u.pitch, q), (() => { let a = rcam.rotation.y % TAU; if (a > Math.PI) a -= TAU; if (a < -Math.PI) a += TAU; return a * (1 - q); })(), 0, 'YXZ'); rcam.fov = lerp(rcam.fov, 2 * Math.atan(th) / D, q); if (!w && !look.want) look.up = null;
+    }
+    rcam.updateProjectionMatrix(); rcam.updateMatrixWorld();
     // the room's own life
     if (room.show) { const on = showUntil > now, was = room.v; if (!on && showUntil) { showUntil = 0; o.onShowEnd(); } room.v = o.reduce ? +on : was + ((on ? 1 : 0) - was) * Math.min(1, dt * 1.5); if (Math.abs(room.v - (on ? 1 : 0)) < .003) room.v = +on; if (room.v !== was) room.applyMode(modeT); if (room.v || was) room.show(room.v, now); }
     if (!o.reduce) {
-      const dance = !!room.show && !room.fairy && showUntil > now; coupleStep(room.couple, now, dt, dance); kittyStep(room.cat, now, dt); if (room.step) room.step(now); boatStep(room.boats, now, dt);
-      room.crowd.forEach((c, i) => { c.position.y = Math.abs(Math.sin(now / 1000 * 3.4 + i * 1.57)) * .05 * (dance ? room.v : 0); });
+      const dance = !!room.show && !room.fairy && showUntil > now, c = room.couple; kittyStep(room.cat, now, dt); if (c) { if (dance !== !!room.dancing) c.show(room.dancing = dance); c.step(now, dt, rcam.position); if (c.moving && !(tick = (tick + 1) % 3)) reshade(); } if (room.crowd) room.crowd.step(now, dt, rcam.position, dance); if (room.step) room.step(now); boatStep(room.boats, now, dt);
       if (dance && Math.random() < dt * 5) pet.spawn(() => ({x: (Math.random() - .5) * 6, z: -2.6 + (Math.random() - .5) * 5, y: 4.4, v: .6 + Math.random() * .4, s: .06 + Math.random() * .04}), 1, [FLW[Math.floor(Math.random() * 6)]]);
     }
     room.li.hemi.intensity = room.li.hemi.userData.b + flash * (room.inside ? .22 : .8); room.li.sky.t.value = now / 1000; if (room.extra) { room.extra.t.value = now / 1000; }
@@ -1264,13 +1348,15 @@ async function buildEngine(T, stage, labelBtns, o) {
     kids.forEach(c => { c.visible = true; }); reshade();
   }
   return {
-    start() { last = fly.t0 = idleSince = performance.now(); },   // the opening flight begins when there is something to see
+    start() { last = fly.t0 = idleSince = performance.now(); setTimeout(() => { if (!gone) fillOutside(); }, 250); },   // the opening flight begins when there is something to see
     frame, flyTo, fireworks, lanterns, show, visit, enterRoom, exitRoom, petals: shower,
-    where: () => room && room.zone, spots: () => room ? room.spots : [],
+    where: () => room && room.zone, walkingUp: () => !!room && look.call, near: p => Math.hypot(look.x - p[0], look.z - p[2]),
+    lineUp(s, zoom) { if (s) { look.up = s; look.zoom = zoom; look.want = 1; } else { if (look.zoom) { const z = look.zoom(); look.zoom = () => z; } look.want = 0; look.hold = performance.now() + 1000; if (!room) look.up = null; } },   // stand where a picture was taken from, and let go again
+ spots: () => room ? room.spots : [],
     zoom(f) { if (room) { look.fov = clampF(look.fov * f); look.idle = performance.now(); return; } fly.dur = 0; fly.to = null; cur.r = clampR(cur.r * f); idleSince = performance.now(); },
     setMode(m, now) { modeGoal = Math.max(0, MODES.indexOf(m)); envSky(modeGoal); if (o.reduce || now) { modeT = modeGoal; if (room) room.applyMode(modeT); else applyMode(modeT); } },
     resetLook() { if (!room) return; look.yaw = room.view.yaw; look.pitch = room.view.pitch; look.fov = 62; look.gx = room.view.pos[0]; look.gz = room.view.pos[2]; look.aim = null; look.idle = performance.now(); },
-    pose(yaw, x, z, pitch) { if (room) { look.yaw = look.cy = yaw; if (x != null) look.x = look.gx = x; if (z != null) look.z = look.gz = z; look.pitch = look.cp = pitch || 0; look.t0 = -9999; look.aim = null; look.idle = performance.now() + 1e5; } else { fly.dur = 0; fly.to = null; cur.th = yaw; if (x != null) cur.r = x; if (z != null) cur.ph = z; idleSince = performance.now() + 1e5; } },
+    pose(yaw, x, z, pitch) { if (room) { look.w = look.want = 0; look.up = null; look.yaw = look.cy = yaw; if (x != null) look.x = look.gx = x; if (z != null) look.z = look.gz = z; look.pitch = look.cp = pitch || 0; look.t0 = -9999; look.aim = null; look.idle = performance.now() + 1e5; } else { fly.dur = 0; fly.to = null; cur.th = yaw; if (x != null) cur.r = x; if (z != null) cur.ph = z; idleSince = performance.now() + 1e5; } },
     capture() {   // draw once more and copy it at once: the drawing buffer is cleared after the browser paints
       const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height; renderer.render(room ? room.scene : scene, room ? rcam : camera); c.getContext('2d').drawImage(canvas, 0, 0); return c;
     },
