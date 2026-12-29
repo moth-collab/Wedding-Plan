@@ -249,12 +249,14 @@ function enqueue(op){const keep=flushing?1:0;Q=Q.filter((o,i)=>i<keep||!(op.k===
 function setIn(x,on,h){x.in=on;x.at=on?(x.at||new Date().toISOString()):'';x.heads=on?Math.max(1,Math.min(30,h||heads(x))):0;
  enqueue({k:'in',id:x.id,on,heads:x.heads,at:x.at});draw()}
 
+/* both names in the card's order, whoever is person one in the couple's app */
+const duo=()=>(window.RSVP_COUPLE?RSVP_COUPLE.pair(D.nameA,D.nameB):[D.nameA,D.nameB]).filter(Boolean);
 const sideName=k=>k==='A'?'ฝั่ง'+(D.nameA||'เจ้าบ่าว'):k==='B'?'ฝั่ง'+(D.nameB||'เจ้าสาว'):'ทั้งสองฝ่าย';
 const sidePill=k=>`<span class="sd ${k==='A'||k==='B'?k:''}">${esc(sideName(k))}</span>`;
 const pendIds=()=>new Set(Q.map(o=>o.id));
 
 function draw(){if(!D)return;$('state').hidden=true;$('desk').hidden=false;$('demo').hidden=!DEMO;
- const nm=[D.nameA,D.nameB].filter(Boolean).join(' & ');$('names').textContent=nm;document.title='โต๊ะลงทะเบียน'+(nm?' · '+nm:'');
+ const nm=duo().join(' & ');$('names').textContent=nm;document.title='โต๊ะลงทะเบียน'+(nm?' · '+nm:'');
  $('date').textContent=isISO(D.weddingDate)?new Date(D.weddingDate+'T12:00:00').toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
  const exp=G.filter(x=>x.rsvp==='yes').reduce((s,x)=>s+heads(x),0),arr=G.filter(x=>x.in).reduce((s,x)=>s+came(x),0),nIn=G.filter(x=>x.in).length;
  $('nArr').textContent=arr.toLocaleString('th-TH');$('nOf').textContent=exp?`จากที่ตอบรับ ${exp.toLocaleString('th-TH')} คน`:'';$('bar').style.clipPath='inset(0 '+(100-(exp?Math.min(100,arr/exp*100):0))+'% 0 0 round 99px)';
@@ -343,7 +345,7 @@ $('walkF').addEventListener('submit',e=>{e.preventDefault();const name=$('wName'
 
 /* ---- a paper copy for when phones fail ---- */
 $('printBtn').addEventListener('click',()=>{const rows=G.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'th'));
- $('print').innerHTML=`<h1>รายชื่อลงทะเบียน · ${esc([D.nameA,D.nameB].filter(Boolean).join(' & '))}</h1><p>${esc($('date').textContent)} · ${rows.length} รายชื่อ · พิมพ์เมื่อ ${esc(hhmm(new Date().toISOString()))}</p><table><thead><tr><th></th><th>ชื่อ</th><th>ฝั่ง</th><th>โต๊ะ</th><th>จำนวน</th><th>มาแล้ว</th></tr></thead><tbody>${rows.map(x=>`<tr><td class="c"><span class="bx"></span></td><td>${esc(x.name)}</td><td>${esc(sideName(x.side))}</td><td>${esc(x.table||'')}</td><td>${heads(x)}</td><td>${x.in?esc(hhmm(x.at))+' · '+came(x)+' คน':''}</td></tr>`).join('')}</tbody></table>`;
+ $('print').innerHTML=`<h1>รายชื่อลงทะเบียน · ${esc(duo().join(' & '))}</h1><p>${esc($('date').textContent)} · ${rows.length} รายชื่อ · พิมพ์เมื่อ ${esc(hhmm(new Date().toISOString()))}</p><table><thead><tr><th></th><th>ชื่อ</th><th>ฝั่ง</th><th>โต๊ะ</th><th>จำนวน</th><th>มาแล้ว</th></tr></thead><tbody>${rows.map(x=>`<tr><td class="c"><span class="bx"></span></td><td>${esc(x.name)}</td><td>${esc(sideName(x.side))}</td><td>${esc(x.table||'')}</td><td>${heads(x)}</td><td>${x.in?esc(hhmm(x.at))+' · '+came(x)+' คน':''}</td></tr>`).join('')}</tbody></table>`;
  setTimeout(()=>window.print(),60)});
 
 /* ---- preview with made-up guests: ?demo=1 (add &ci=demokey01 to try a scanned QR) ---- */

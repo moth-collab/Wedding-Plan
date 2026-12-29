@@ -428,7 +428,14 @@ const RANKS=(Array.isArray(C.gameRanks)&&C.gameRanks.length?C.gameRanks:[
  {min:40,th:'เพื่อนที่แสนดี',en:'Good Friend',msgTh:'รู้จักเรามากกว่าที่คิด แวะมาคุยกันในงาน แล้วเราจะเล่าที่เหลือให้ฟัง',msgEn:'You know us better than you think. Come say hi and we’ll fill in the rest.'},
  {min:0,th:'เพิ่งรู้จักกัน',en:'Newly Acquainted',msgTh:'ทุกมิตรภาพดีๆ เริ่มจากตรงนี้ แวะมาทักเราในงานนะ แล้วเราจะเล่าเรื่องของเราให้ฟัง',msgEn:'Every lovely friendship starts somewhere. Come find us today and we’ll tell you our story.'}
 ]).slice().sort((a,b)=>b.min-a.min);
-const rankOf=pct=>RANKS.find(r=>pct>=r.min)||RANKS[RANKS.length-1];
+// the same steps for a quiz with no question about the couple in it: nobody "knows our story by heart" for naming the largest ocean
+const RANKS_GK=[
+ {min:90,th:'อัจฉริยะประจำงาน',en:'Genius of the Day',msgTh:'ตอบได้เกือบหมดเลย โต๊ะไหนก็อยากได้คุณไปอยู่ด้วย',msgEn:'Nearly a perfect score. Every table will want you on their team.'},
+ {min:70,th:'ผู้รอบรู้',en:'Quiz Whiz',msgTh:'รู้ลึกรู้จริง ขอบคุณที่มาเล่นกับเรา',msgEn:'Impressive! Thank you for playing with us.'},
+ {min:40,th:'นักเดาผู้โชคดี',en:'Lucky Guesser',msgTh:'ได้เรื่องสนุกๆ กลับไปเล่าต่อด้วย แวะมาคุยกันในงานนะ',msgEn:'You’re taking a few new stories home. Come and say hi today.'},
+ {min:0,th:'มาเพื่อความสนุก',en:'Here for the Fun',msgTh:'แค่มาร่วมเล่นเราก็ดีใจแล้ว แวะมาทักเราในงานนะ',msgEn:'We’re just happy you played. Come and find us today.'}];
+const ranks=()=>!C.gameRanks&&mixOf()==='gk'?RANKS_GK:RANKS;
+const rankOf=pct=>ranks().find(r=>pct>=r.min)||ranks()[ranks().length-1];
 
 // preview only (no link): sample questions so the couple can see the game; never used with a real ?k link
 const SAMPLE={open:true,title:'',prize:T('บัตรกำนัลร้านอาหารสำหรับสองท่าน สำหรับ 3 อันดับแรก','Dinner for two for the top 3'),questions:[
@@ -442,10 +449,22 @@ const SAMPLE={open:true,title:'',prize:T('บัตรกำนัลร้า�
 let GAME=null,raw={A:C.nameA,B:C.nameB},names={A:nameEn(C.nameA),B:nameEn(C.nameB)},demo=!LIVE,cdT=0,busy=false;
 const label=c=>c==='A'?names.A:c==='B'?names.B:c;
 const setNames=(a,b)=>{if(a){raw.A=a;names.A=nameEn(a)}if(b){raw.B=b;names.B=nameEn(b)}};
+/* the pair in the card's order (names.A / names.B stay the app's person one and two: answers to "who" questions count by them) */
+const duo=()=>(window.RSVP_COUPLE?RSVP_COUPLE.pair(names.A,names.B):[names.A,names.B]);
 const initial=s=>String(s||'').trim().charAt(0).toUpperCase();
-function normalize(g){const q=(g.questions||[]).filter(x=>x&&x.q&&Array.isArray(x.choices)&&x.choices.length>=2).map(x=>({id:x.id,q:String(x.q),who:!!x.who,choices:x.who?['A','B']:x.choices.map(String).slice(0,6),answer:x.answer,note:x.note||''}));return {open:g.open!==false,title:g.title||'',prize:g.prize||'',questions:q}}
+/* the database sends "who" as the words "true" and "false", so ask for the word, not for "anything at all" */
+function normalize(g){const q=(g.questions||[]).filter(x=>x&&x.q&&Array.isArray(x.choices)&&x.choices.length>=2).map(x=>{const who=x.who===true||x.who==='true';return {id:x.id,q:String(x.q),who,choices:who?['A','B']:x.choices.map(String).slice(0,6),answer:x.answer,note:x.note||'',qEn:x.qEn||'',choicesEn:Array.isArray(x.choicesEn)?x.choicesEn:[],noteEn:x.noteEn||'',about:x.about||''}});return {open:g.open!==false,title:g.title||'',titleEn:g.titleEn||'',prize:g.prize||'',prizeEn:g.prizeEn||'',questions:q}}
+/* The couple write a question in Thai and may add it in English. An English page takes the English words; where they are missing the question itself
+   stays in Thai (marked as such for screen readers), a note is left out, and the name and prize fall back to words of our own. */
+const THAI=/[\u0E01-\u0E4E]/,inThai=t=>EN&&THAI.test(t)?' lang="th"':'';
+const qText=q=>EN&&q.qEn||q.q||'';
+const qChoice=(q,k)=>EN&&(q.choicesEn||[])[k]||(q.choices||[])[k]||'';
+const noteText=(th,en)=>!EN?th||'':en||(THAI.test(th||'')?'':th||'');
+const prizeText=()=>{const g=GAME||{};return !g.prize?'':!EN?g.prize:g.prizeEn||(THAI.test(g.prize)?'A little something for our winners':g.prize)};
+/* what the questions are about: the couple ('us'), the wide world ('gk', "ความรู้รอบตัว" in the app) or some of both ('mix') */
+const mixOf=()=>{const q=GAME?GAME.questions:[],n=q.filter(x=>x.about==='gk'&&!x.who).length;return !n?'us':n===q.length?'gk':'mix'};
 const isDefTitle=t=>!t||t.trim()===DEF_TITLE||t.trim().toLowerCase()===EN_TITLE.toLowerCase();
-const title=()=>{const t=GAME&&GAME.title;return isDefTitle(t)?T(DEF_TITLE,EN_TITLE):t};
+const title=()=>{const g=GAME||{},t=g.title;return isDefTitle(t)?T(DEF_TITLE,EN_TITLE):!EN?t:g.titleEn||(THAI.test(t)?EN_TITLE:t)};
 
 async function rpc(fn,body){const r=await fetch(C.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey},body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}if(r.status===404)return {ok:false,error:'notready'};if(!r.ok)return {ok:false,error:'server'};return j}
 
@@ -466,7 +485,7 @@ const correctCount=()=>P?P.res.filter(r=>r&&r.ok).length:0;
 const streakNow=()=>{let s=0;if(!P)return 0;for(let i=P.res.length-1;i>=0;i--){const r=P.res[i];if(r&&r.ok)s++;else break}return s};
 async function checkAnswer(i,choice){
  const q=GAME.questions[i];
- if(demo){const a=q.answer!=null&&q.answer!==''?+q.answer:null;return {ok:true,choice,answer:a,correct:a!==null&&a===choice,note:q.note||''}}
+ if(demo){const a=q.answer!=null&&q.answer!==''?+q.answer:null;return {ok:true,choice,answer:a,correct:a!==null&&a===choice,note:q.note||'',noteEn:q.noteEn||''}}
  try{return await rpc('game_answer',{p_token:TOKEN,p_play:P.play,p_i:i,p_choice:choice})}catch(e){return {ok:false,error:'network'}}}
 async function submitPlay(){
  const n=GAME.questions.length,ms=Math.max(0,Date.now()-P.start),answers=Array.from({length:n},(_,i)=>P.res[i]?P.res[i].c:null);
@@ -505,8 +524,8 @@ const deco=(n,cls,w,h)=>`<img class="deco ${cls||''}" src="${DECO}${n}.webp" wid
 const seal=()=>`<div class="seal" aria-hidden="true"><img class="bow" src="${DECO}bow.webp" width="326" height="304" alt="" decoding="async"><img class="wax" src="${DECO}seal-wm.webp" width="196" height="200" alt="" decoding="async"></div>`;   // the couple's WM wax seal, as on the invitation
 
 function setTitle(){
- $('mono').innerHTML=names.A&&names.B?`${esc(initial(names.A))}<i>&amp;</i>${esc(initial(names.B))}`:'';
- document.title=`${title()} · ${names.A} & ${names.B}`;
+ $('mono').innerHTML=names.A&&names.B?duo().map(n=>esc(initial(n))).join('<i>&amp;</i>'):'';
+ document.title=`${title()} · ${duo().join(' & ')}`;
  const d=$('demoTag');d.textContent=T('ตัวอย่าง · คะแนนไม่ถูกบันทึก','Preview · scores are not saved');d.hidden=!demo||BOARD}
 {const b=$('langBtn');b.textContent=EN?'ไทย':'EN';b.lang=EN?'th':'en';b.setAttribute('aria-label',EN?'อ่านเป็นภาษาไทย':'Switch to English');b.hidden=EMBED;
  b.onclick=()=>{const l=EN?'th':'en';try{localStorage.setItem('game-lang',l)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',l);location.replace(u)}}
@@ -562,15 +581,15 @@ function demoLive(){const g=GAME,n=g.questions.length,now=Date.now();if(!LD)LD={
  let ph='lobby',i=-1,t0=null,t1=null;
  if(LD.joinAt){const el=now-LD.joinAt-4000;if(el>=0){const k=Math.floor(el/18000);if(k>=n){ph='end';i=n-1}else{i=k;t0=LD.joinAt+4000+k*18000;t1=t0+12000;ph=now<t1?'q':'reveal'}}}
  const joined=17+Math.min(7,Math.floor((now-LD.at)/1500))+(LD.name?1:0);
- const r={ok:true,on:true,session:'demo',phase:ph,i,n,secs:12,t0,t1,now,joined,title:g.title,prize:g.prize,nameA:raw.A,nameB:raw.B};
- if(ph==='q'||ph==='reveal'){const q=g.questions[i];r.q={q:q.q,who:q.who?'true':'false',choices:q.choices};r.answered=Math.min(joined,Math.floor((now-t0)/450));if(ph==='reveal'){r.answer=+q.answer;r.note=q.note||''}}
+ const r={ok:true,on:true,session:'demo',phase:ph,i,n,secs:12,t0,t1,now,joined,title:g.title,titleEn:g.titleEn,prize:g.prize,prizeEn:g.prizeEn,nameA:raw.A,nameB:raw.B};
+ if(ph==='q'||ph==='reveal'){const q=g.questions[i];r.q={q:q.q,qEn:q.qEn,who:q.who?'true':'false',choices:q.choices,choicesEn:q.choicesEn};r.answered=Math.min(joined,Math.floor((now-t0)/450));if(ph==='reveal'){r.answer=+q.answer;r.note=q.note||'';r.noteEn=q.noteEn||''}}
  const done=ph==='end'?n:ph==='reveal'?i+1:Math.max(0,i);const fake=LD_NAMES.map((nm,k)=>({name:nm,points:Math.round(done*(820-k*95))}));
  const mine=LD.points-(ph==='q'?(LD.pts[i]||0):0);
  if(ph==='reveal'||ph==='end')r.top=fake.concat(LD.name?[{name:LD.name,points:LD.points,score:LD.score}]:[]).sort((a,b)=>b.points-a.points).slice(0,ph==='end'?10:5);
  if(LD.name)r.me={name:LD.name,points:mine,score:LD.score,rank:fake.filter(f=>f.points>mine).length+1,choice:ph==='end'?null:(LD.locked[i]??null),pts:ph==='reveal'?(LD.pts[i]||0):null};
  return r}
 async function liveFetch(){if(LIVE_DEMO)return demoLive();const me=lgMe(),t=Date.now();const j=await rpc('game_live',{p_token:TOKEN,p_play:me&&me.play||null});if(j&&j.now)LG.off=j.now-Math.round((t+Date.now())/2);return j}
-function liveGame(j){setNames(j.nameA,j.nameB);GAME={open:true,title:j.title||'',prize:j.prize||'',questions:GAME&&LIVE_DEMO?GAME.questions:[]};setTitle()}
+function liveGame(j){setNames(j.nameA,j.nameB);GAME={open:true,title:j.title||'',titleEn:j.titleEn||'',prize:j.prize||'',prizeEn:j.prizeEn||'',questions:GAME&&LIVE_DEMO?GAME.questions:[]};setTitle()}
 function liveStart(j){liveGame(j);LG.st=j;LG.key='';document.body.classList.add('lg-on');if(!LG.poll)lgSched(LIVE_DEMO?500:1500);if(!LG.tick)LG.tick=setInterval(lgClock,200);lgShow()}
 function liveStop(){clearInterval(LG.poll);clearInterval(LG.tick);LG.poll=LG.tick=0;LG.key='';LG.sent={};document.body.classList.remove('lg-on')}
 /* Polling paces itself so a full room stays light on the server: every 1.5 s in the lobby and on the reveal (the next
@@ -590,7 +609,7 @@ async function livePoll(){if(LG.busy)return;LG.busy=true;let j=null;try{j=await 
 function lgNet(){let n=document.querySelector('.lg-net');if(LG.bad<3){if(n)n.remove();return}if(!n){n=document.createElement('p');n.className='lg-net';n.setAttribute('role','status');n.textContent=T('สัญญาณหลุด กำลังต่อใหม่…','Connection lost, reconnecting…');document.body.appendChild(n)}}
 // watch for the room from the waiting room or the welcome screen, so a guest who scanned early is pulled in when it opens
 let WL=0;function watchLive(){if(!LIVE||EMBED||BOARD||WL)return;WL=setInterval(async()=>{if(LG.poll||(P&&!P.done)){clearInterval(WL);WL=0;return}let j=null;try{j=await liveFetch()}catch(e){}if(j&&j.ok&&j.on&&!LG.poll&&!(P&&!P.done)){clearInterval(WL);WL=0;liveStart(j)}},6000)}
-function lgLabel(d,k){const q=d.q||{};if(q.who==='true')return label(k===0?'A':'B');return (q.choices||[])[k]||''}
+function lgLabel(d,k){const q=d.q||{};if(q.who==='true')return label(k===0?'A':'B');return qChoice(q,k)}
 function lgShow(){const d=LG.st;if(!d)return;const joined=!!d.me;const locked=d.phase==='q'&&d.me&&d.me.choice!=null;
  const key=[joined?d.phase:'join',d.session,d.i,locked?'L':''].join('|');if(key!==LG.key){const prev=LG.key;LG.key=key;lgPaint(joined?d.phase:'join',d,prev)}
  const j=$('lgJ'),a=$('lgA');if(j)j.textContent=fmtN(d.joined);if(a)a.textContent=fmtN(d.answered);lgClock()}
@@ -606,18 +625,18 @@ function lgPaint(ph,d,prev){const me=d.me||{},n=d.n;
   <div class="stack" style="margin-top:8px"><button class="cta wide" type="submit" id="ljGo">${T('เข้าห้อง','Join the game')}</button></div></form>
   <p class="lg-now">${d.phase==='lobby'?T(`มี <b id="lgJ">${fmtN(d.joined)}</b> คนรออยู่ในห้อง`,`<b id="lgJ">${fmtN(d.joined)}</b> already in the room`):T('เกมเริ่มแล้ว เข้าห้องตอนนี้ได้ ตอบได้ตั้งแต่ข้อที่กำลังเล่น','The game has started. Join now and play from the current question.')}</p>
   <p class="lead">${T('คำถามขึ้นบนจอใหญ่และมือถือพร้อมกัน ตอบถูกและเร็วได้คะแนนมากกว่า','Questions show on the big screen and your phone at once. Right and fast scores more.')}</p>
-  ${GAME.prize?`<div class="prize">${deco('gift','gift',254,269)}<div><b>${T('รางวัล','Prize')}</b><span>${esc(GAME.prize)}</span></div></div>`:''}
-  <div><p class="names">${esc(names.A)} &amp; ${esc(names.B)}</p>${SWASH}</div>`);
+  ${GAME.prize?`<div class="prize">${deco('gift','gift',254,269)}<div><b>${T('รางวัล','Prize')}</b><span>${esc(prizeText())}</span></div></div>`:''}
+  <div><p class="names">${duo().map(esc).join(' &amp; ')}</p>${SWASH}</div>`);
   $('lj').onsubmit=e=>{e.preventDefault();lgJoin($('pn').value.trim())};return}
  if(ph==='lobby'){paint('screen center in lg',`${seal()}<p class="lg-eye">${T('เข้าห้องแล้ว','You’re in!')}</p><h1 class="lg-name">${esc(me.name)}</h1><p class="lead">${T('ดูที่จอใหญ่ได้เลย เกมจะเริ่มในอีกสักครู่ คำถามจะขึ้นที่มือถือนี้เอง','Eyes on the big screen. The game starts soon and the questions will pop up on this phone.')}</p><p class="lg-now"><b id="lgJ">${fmtN(d.joined)}</b> ${T('คนในห้อง','in the room')}</p><div class="lg-dots" aria-hidden="true"><i></i><i></i><i></i></div>`);return}
  if(ph==='q'){const mine=me.choice??null;
-  paint('screen quiz lg',`${lgHead(d)}<section class="qcard lg-card ${prev.split('|')[2]===String(d.i)?'':'in-r'}" aria-labelledby="qt"><h2 class="qtext" id="qt">${esc((d.q||{}).q||'')}</h2>${lgTiles(d,mine,false)}
+  paint('screen quiz lg',`${lgHead(d)}<section class="qcard lg-card ${prev.split('|')[2]===String(d.i)?'':'in-r'}" aria-labelledby="qt"><h2 class="qtext" id="qt"${inThai(qText(d.q||{}))}>${esc(qText(d.q||{}))}</h2>${lgTiles(d,mine,false)}
   <p class="lg-stat" id="lgStat" role="status">${mine!=null?`${T('ส่งคำตอบแล้ว รอเฉลยบนจอใหญ่','Answer locked in. Wait for the reveal on the big screen')}`:T('แตะคำตอบได้ครั้งเดียว','One tap, no take-backs')}</p></section>
   <p class="small lg-foot"><b id="lgA">${fmtN(d.answered)}</b> / <span id="lgJ">${fmtN(d.joined)}</span> ${T('คนตอบแล้ว','have answered')}</p>`);
   if(mine==null){const ch=$('lgCh');ch.onclick=e=>{const b=e.target.closest('[data-i]');if(b&&!b.disabled)lgAnswer(+b.dataset.i)}}return}
  if(ph==='reveal'){const a=d.answer,mine=me.choice,ok=mine!=null&&mine===a,none=mine==null;const fresh=prev.split('|').slice(0,3).join('|')!==['reveal',d.session,d.i].join('|');
   paint('screen quiz lg',`${lgHead(d)}<section class="lg-res ${ok?'ok':none?'none':'miss'} ${fresh?'in':''}" role="status">${ok?deco('heart','lg-heart',120,108):''}<p class="lg-big">${ok?T('ถูกต้อง!','Correct!'):none?T('หมดเวลา','Time’s up'):T('ยังไม่ใช่','Not this time')}</p>${ok?`<p class="lg-pts">+${fmtN(me.pts)}</p>`:''}
-  <p class="lg-ans">${T('คำตอบคือ','The answer is')} <span class="lg-key" style="--c:${LG_COL[a]||'#7D2638'}">${KEYS[a]||''}</span> <b>${esc(lgLabel(d,a))}</b></p>${!ok&&!none?`<p class="small">${T('คุณตอบ','You picked')} ${KEYS[mine]} · ${esc(lgLabel(d,mine))}</p>`:''}${d.note?`<p class="lg-note">${esc(d.note)}</p>`:''}</section>
+  <p class="lg-ans">${T('คำตอบคือ','The answer is')} <span class="lg-key" style="--c:${LG_COL[a]||'#7D2638'}">${KEYS[a]||''}</span> <b>${esc(lgLabel(d,a))}</b></p>${!ok&&!none?`<p class="small">${T('คุณตอบ','You picked')} ${KEYS[mine]} · ${esc(lgLabel(d,mine))}</p>`:''}${noteText(d.note,d.noteEn)?`<p class="lg-note">${esc(noteText(d.note,d.noteEn))}</p>`:''}</section>
   <div class="lg-rank"><div><small>${T('อันดับตอนนี้','Your rank')}</small><b>${me.rank?'#'+me.rank:'–'}</b></div><div><small>${T('คะแนนรวม','Total points')}</small><b>${fmtN(me.points)}</b></div></div>
   <p class="small lg-foot">${d.i+1>=n?T('ข้อสุดท้ายแล้ว รอดูผลรวมบนจอใหญ่','That was the last one. Final results are coming up on the big screen'):T('ข้อต่อไปจะขึ้นเมื่อพิธีกรกดบนจอใหญ่','The next question appears when the host moves on')}</p>`);
   if(fresh){if(ok){sfx.right();burst(view.querySelector('.lg-res'))}else sfx.miss()}return}
@@ -653,21 +672,27 @@ document.addEventListener('keydown',e=>{if(!view.classList.contains('lg')||e.alt
 
 /* ---- message / waiting room: counts down to the wedding and shows the scoreboard ---- */
 function msg(h,p,wait){paint('screen center in',`${wait?deco('hourglass','hourglass',140,232):seal()}<h1 style="margin-top:8px">${esc(h)}</h1><p class="lead">${esc(p)}</p>${wait?`<div class="cdwrap" id="cdw" hidden><p class="cd-k">${T('นับถอยหลังถึงวันงาน','Counting down to the big day')}</p><div class="cd" id="cd" role="timer"></div></div><div id="bd" style="width:100%"></div>`:''}${backLink()?`<a class="btn2" href="${esc(backLink())}">${IC.back} ${T('กลับไปที่การ์ดเชิญ','Back to the invitation')}</a>`:''}`);if(wait){countdown();fillBoard($('bd'))}}
-function countdown(){const w=$('cdw'),el=$('cd');const tm=/^\d\d:\d\d$/.test(C.ceremonyTime||'')?C.ceremonyTime:'09:00';const tgt=Date.parse(`${C.weddingDate}T${tm}:00+07:00`);if(!el||isNaN(tgt))return;
+/* the day starts with the first item on the invitation: this phone keeps the card's latest schedule, set in the app; else the one in config.js */
+function dayStart(){let l=[];try{l=(JSON.parse(localStorage.getItem('inv-content:'+TOKEN.toLowerCase())||'null')||{}).schedule||[]}catch(e){}if(!l.length)l=C.schedule||[];
+ return l.map(x=>x&&x.time).concat(l.length?[]:[C.ceremonyTime]).filter(t=>/^\d{1,2}:\d{2}$/.test(t||'')).map(t=>t.padStart(5,'0')).sort()[0]||'09:00'}
+function countdown(){const w=$('cdw'),el=$('cd');const tgt=Date.parse(`${C.weddingDate}T${dayStart()}:00+07:00`);if(!el||isNaN(tgt))return;
  const draw=()=>{const ms=tgt-Date.now();if(ms<=0||!el.isConnected){w.hidden=true;clearInterval(cdT);return}w.hidden=false;const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
   el.innerHTML=[[d,T('วัน',d===1?'day':'days')],[h,T('ชั่วโมง',h===1?'hour':'hours')],[m,T('นาที','min')]].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')};
  draw();clearInterval(cdT);cdT=setInterval(draw,20000)}
 function paint(cls,html){view.className=cls;view.innerHTML=html;document.body.classList.toggle('playing',cls.includes('quiz'))}
 
 /* ---- welcome ---- */
+const LEAD={us:T('เรารวบรวมคำถามเล็กๆ เกี่ยวกับเราสองคนไว้ให้ ตอบตามที่ใจคิด แล้วดูว่าคุณรู้จักเราดีแค่ไหน ตอบแล้วเปลี่ยนไม่ได้นะ','A few little questions about the two of us. Go with your heart, see the answer after each one, and find out how well you really know us. Answers can’t be changed once you’ve checked them.'),
+ mix:T('มีทั้งเรื่องของเราสองคนและเรื่องรอบตัวสนุกๆ ตอบตามที่ใจคิด แล้วดูเฉลยได้ทีละข้อ ตอบแล้วเปลี่ยนไม่ได้นะ','Some questions are about the two of us and some are just for fun. Go with your heart and see the answer after each one. Answers can’t be changed once you’ve checked them.'),
+ gk:T('คำถามสนุกๆ ที่เราเลือกมาให้ ตอบตามที่ใจคิด แล้วดูเฉลยได้ทีละข้อ ตอบแล้วเปลี่ยนไม่ได้นะ','A few fun questions we picked for you. Go with your gut and see the answer after each one. Answers can’t be changed once you’ve checked them.')};
 function intro(){const n=GAME.questions.length,min=Math.max(1,Math.round(n*SEC_PER_Q/60));const custom=!isDefTitle(GAME.title);
  let saved='';try{saved=localStorage.getItem('ourday-player')||''}catch(e){}
  paint('screen center in intro',`${seal()}
  <div><h1>${esc(title())}</h1>${custom?'':EN?'':`<p class="en-sub" lang="en">${EN_TITLE}</p>`}</div>
- <div><p class="names">${esc(names.A)} &amp; ${esc(names.B)}</p>${SWASH}</div>
- <p class="lead">${T('เรารวบรวมคำถามเล็กๆ เกี่ยวกับเราสองคนไว้ให้ ตอบตามที่ใจคิด แล้วดูว่าคุณรู้จักเราดีแค่ไหน ตอบแล้วเปลี่ยนไม่ได้นะ','A few little questions about the two of us. Go with your heart, see the answer after each one, and find out how well you really know us. Answers can’t be changed once you’ve checked them.')}</p>
+ <div><p class="names">${duo().map(esc).join(' &amp; ')}</p>${SWASH}</div>
+ <p class="lead">${LEAD[mixOf()]}</p>
  <ul class="meta"><li>${IC.q}${T(`${n} คำถาม`,`${n} ${n===1?'question':'questions'}`)}</li><li>${IC.time}${T(`ประมาณ ${min} นาที`,`About ${min} min`)}</li><li>${IC.one}${T('เล่นได้เครื่องละครั้ง','One play per phone')}</li></ul>
- ${GAME.prize?`<div class="prize">${deco('gift','gift',254,269)}<div><b>${T('รางวัล','Prize')}</b><span>${esc(GAME.prize)}</span></div></div>`:''}
+ ${GAME.prize?`<div class="prize">${deco('gift','gift',254,269)}<div><b>${T('รางวัล','Prize')}</b><span>${esc(prizeText())}</span></div></div>`:''}
  <form class="namebox" id="nf" novalidate><label for="pn">${T('ชื่อที่จะแสดงบนกระดานคะแนน','Your name for the scoreboard')}</label><input id="pn" maxlength="40" autocomplete="nickname" enterkeyhint="go" placeholder="${T('เช่น ต้นกล้า โต๊ะ 4','e.g. Alex, table 4')}" value="${esc(saved)}" aria-describedby="pnHint pnErr"><p class="hint" id="pnHint">${T('ถ้าคะแนนเท่ากัน คนที่ตอบเร็วกว่าได้อันดับดีกว่า','On a tie, the faster player ranks higher.')}</p><p class="err" id="pnErr" hidden></p>
  <div class="stack" style="margin-top:8px"><button class="cta wide" type="submit">${T('เริ่มเล่นเลย','Let’s play')}</button>${backLink()?`<a class="btn2 wide" href="${esc(backLink())}">${IC.back} ${T('กลับไปที่การ์ดเชิญ','Back to the invitation')}</a>`:''}</div></form>
  ${n?'':`<p class="err">${T('ยังไม่มีคำถาม','No questions yet')}</p>`}`);
@@ -683,8 +708,8 @@ function drawQ(){const i=P.idx,q=GAME.questions[i],n=GAME.questions.length,two=q
  paint('screen quiz',`<div class="qhead"><p class="qnum">${T(`ข้อ <b>${i+1}</b> จาก ${n}`,`Question <b>${i+1}</b> of ${n}`)}</p>
  <div class="stats"><span class="chip streak" id="streak" ${st>=2?'':'hidden'}><img src="../rsvp/img/deco/star.svg" width="15" height="15" alt=""><span id="stN">${T(`ถูก ${st} ข้อติด`,`${st} in a row`)}</span></span><span class="chip" id="scoreChip" aria-label="${T(`ถูกแล้ว ${correctCount()} ข้อ`,`${correctCount()} correct so far`)}"><i class="hrt" aria-hidden="true"></i><span id="scN">${correctCount()}</span></span></div></div>
  <div class="bar" role="progressbar" aria-label="${T('ความคืบหน้า','Progress')}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}"><i id="barI" style="--w:${i/n*100}%"></i></div>
- <section class="qcard in-r" aria-labelledby="qt"><h2 class="qtext" id="qt">${esc(q.q)}</h2>
-  <div class="opts ${two?'two':''}" role="group" aria-labelledby="qt">${q.choices.map((c,k)=>`<button type="button" class="opt" style="--i:${k}" data-i="${k}" aria-pressed="false"><span class="k" aria-hidden="true">${two?whoKey(c,k):KEYS[k]}</span><span class="ot">${esc(label(c))}<span class="tagline" hidden></span></span><span class="mk" aria-hidden="true"></span></button>`).join('')}</div>
+ <section class="qcard in-r" aria-labelledby="qt"><h2 class="qtext" id="qt"${inThai(qText(q))}>${esc(qText(q))}</h2>
+  <div class="opts ${two?'two':''}" role="group" aria-labelledby="qt">${q.choices.map((c,k)=>`<button type="button" class="opt" style="--i:${k}" data-i="${k}" aria-pressed="false"><span class="k" aria-hidden="true">${two?whoKey(c,k):KEYS[k]}</span><span class="ot"><span${two?'':inThai(qChoice(q,k))}>${esc(two?label(c):qChoice(q,k))}</span><span class="tagline" hidden></span></span><span class="mk" aria-hidden="true"></span></button>`).join('')}</div>
   <div class="fb" id="fb" role="status" aria-live="polite"></div></section>
  <div class="actions"><button type="button" class="cta" id="go" disabled>${T('ตรวจคำตอบ','Check my answer')}</button></div>`);
  requestAnimationFrame(()=>{const b=$('barI');if(b)b.style.setProperty('--w',((i+.5)/n*100)+'%')});
@@ -708,10 +733,10 @@ async function lockIn(){if(pick===null||busy)return;const i=P.idx,go=$('go');bus
   const m={closed:T('เกมปิดรับคำตอบแล้ว','The game is closed now.'),busy:T('มีคนเล่นพร้อมกันเยอะ ลองกดอีกครั้ง','Lots of people are playing at once. Please try again.'),notready:T('เกมยังไม่พร้อม','The game isn’t ready yet.')};
   const fb=$('fb');fb.className='fb oops';fb.innerHTML=`<p>${esc(m[r&&r.error]||T('ตรวจคำตอบไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง','Couldn’t check that. Check your internet and try again.'))}</p>`;
   view.querySelectorAll('.opt').forEach(o=>o.disabled=false);go.disabled=false;go.textContent=T('ลองอีกครั้ง','Try again');return}
- const res={c:+r.choice,a:r.answer==null?null:+r.answer,ok:!!r.correct,note:r.note||''};
+ const res={c:+r.choice,a:r.answer==null?null:+r.answer,ok:!!r.correct,note:r.note||'',noteEn:r.noteEn||''};
  P.res[i]=res;save();showResult(res,true)}
 const MISS=[T('ยังไม่ใช่ แต่ตอนนี้รู้แล้วนะ','Not quite, but now you know!'),T('เกือบแล้ว นี่คือคำตอบจริง','So close! Here’s the real answer.'),T('ความลับเล็กๆ ที่บอกให้รู้ตรงนี้','A little secret, just for you.')];
-function showResult(r,fresh){const i=P.idx,n=GAME.questions.length,last=i>=n-1;
+function showResult(r,fresh){const i=P.idx,n=GAME.questions.length,last=i>=n-1,q=GAME.questions[i],gk=q.about==='gk'&&!q.who,note=noteText(r.note,r.noteEn);
  view.querySelectorAll('.opt').forEach(o=>{const k=+o.dataset.i;o.disabled=true;o.setAttribute('aria-pressed',String(k===r.c));const tg=o.querySelector('.tagline'),mk=o.querySelector('.mk');
   if(k===r.c&&r.ok){o.classList.add('right');mk.innerHTML=IC.check;tg.textContent=T('คำตอบของคุณ · ถูกต้อง','Your answer · correct');tg.hidden=false}
   else if(k===r.c){o.classList.add('wrong');mk.innerHTML=IC.dot;tg.textContent=T('คำตอบของคุณ','Your answer');tg.style.color='var(--rose-deeper)';tg.hidden=false}
@@ -719,7 +744,7 @@ function showResult(r,fresh){const i=P.idx,n=GAME.questions.length,last=i>=n-1;
   else o.classList.add('dim');
   if(fresh&&k===r.c)o.classList.add('picked')});
  const fb=$('fb');fb.className='fb'+(r.ok?'':' miss');
- fb.innerHTML=`<p class="fh">${r.ok?deco('heart','bh-img',83,77):'<i class="bh" aria-hidden="true"></i>'}${r.ok?T('ถูกต้อง!','Correct answer!'):esc(MISS[i%MISS.length])}</p>${r.ok?`<p>${T('รู้ใจเราจริงๆ','You really do know us.')}</p>`:r.a!=null?`<p>${T('คำตอบที่ถูกคือ','The answer is')} <b>${esc(label(GAME.questions[i].choices[r.a]))}</b></p>`:''}${r.note?`<p class="note"><b>${T('เกร็ดเล็กๆ','A little story')}</b> · ${esc(r.note)}</p>`:''}`;
+ fb.innerHTML=`<p class="fh">${r.ok?deco('heart','bh-img',83,77):'<i class="bh" aria-hidden="true"></i>'}${r.ok?T('ถูกต้อง!','Correct answer!'):esc(MISS[i%(gk?2:MISS.length)])}</p>${r.ok?`<p>${gk?T('เก่งมาก','Nicely done.'):T('รู้ใจเราจริงๆ','You really do know us.')}</p>`:r.a!=null?`<p>${T('คำตอบที่ถูกคือ','The answer is')} <b>${esc(q.who?label(q.choices[r.a]):qChoice(q,r.a))}</b></p>`:''}${note?`<p class="note"><b>${gk?T('รู้ไว้สนุกดี','Good to know'):T('เกร็ดเล็กๆ','A little story')}</b> · ${esc(note)}</p>`:''}`;
  // score, streak and progress catch up
  const c=correctCount(),st=streakNow(),chip=$('scoreChip');$('scN').textContent=c;chip.setAttribute('aria-label',T(`ถูกแล้ว ${c} ข้อ`,`${c} correct so far`));
  const sk=$('streak');if(st>=2){$('stN').textContent=T(`ถูก ${st} ข้อติด`,`${st} in a row`);sk.hidden=false;if(fresh)sk.classList.add('pop')}else sk.hidden=true;
@@ -740,12 +765,12 @@ async function finish(){paint('screen center',`<p class="small" role="status">${
   paint('screen center in',`${seal()}<h2>${T('ส่งคะแนนไม่สำเร็จ','Your score wasn’t sent')}</h2><p class="lead">${esc(m[res&&res.error]||T('ลองอีกครั้งในอีกสักครู่','Please try again in a moment.'))}</p><button class="cta" id="retry">${T('ลองส่งอีกครั้ง','Try again')}</button>`);$('retry').onclick=finish;$('retry').focus();return}
  const done={score:res.score,total:res.total,rank:res.again?null:res.rank||null,again:!!res.again,demo:!!res.demo};P.done=done;save();result(done,true)}
 function result(res,fresh){const pct=res.total?Math.round(res.score/res.total*100):0,rk=rankOf(pct),top3=!res.again&&res.rank&&res.rank<=3,name=P?P.player:'';
- const rkName=T(rk.th,rk.en),rkSub=EN?rk.th:rk.en;
+ const rkName=T(rk.th,rk.en),rkSub=EN?'':rk.en;
  const art=pct>=70||top3?`<div class="art-wrap">${deco('trophy','res-art trophy',240,224)}<span class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>`:deco('bouquet','res-art bq',400,580);
  paint('screen center in result',`${art}${top3?`<div class="medal">${medalSVG(res.rank)}</div>`:''}
  ${name?`<p class="res-who">${esc(name)}</p>`:''}
  <div class="dial" id="dial" role="img" aria-label="${T(`ได้ ${pct}% ถูก ${res.score} จาก ${res.total} ข้อ`,`${pct}%, ${res.score} of ${res.total} correct`)}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="54"/><circle class="val" id="dialV" cx="60" cy="60" r="54"/></svg><div class="in" aria-hidden="true"><b><span id="pctN">${REDUCE||!fresh?pct:0}</span><small>%</small></b><span class="of">${T(`ถูก ${res.score} จาก ${res.total} ข้อ`,`${res.score} of ${res.total} correct`)}</span></div></div>
- <h2 class="rank-t">${esc(rkName)}<span class="sc" lang="${EN?'th':'en'}">${esc(rkSub)}</span></h2>
+ <h2 class="rank-t">${esc(rkName)}${rkSub?`<span class="sc" lang="en">${esc(rkSub)}</span>`:''}</h2>
  <p class="rank-m">${esc(T(rk.msgTh,rk.msgEn))}</p>
  <div class="stack later" id="later">
   ${res.again?`<p class="place">${T('คุณเคยเล่นด้วยชื่อนี้แล้ว นี่คือคะแนนรอบแรก','You’ve played under this name already. This is your first score.')}</p>`:!fresh&&!res.demo?`<p class="place">${T('เกมนี้เล่นได้เครื่องละหนึ่งครั้ง นี่คือผลที่เล่นไว้บนเครื่องนี้','One play per phone: this is the result played on this device.')}</p>`:res.rank?`<p class="place">${T(`ตอนนี้อยู่อันดับที่ ${res.rank}`,`You’re in place ${res.rank} right now`)}</p>`:''}
@@ -755,7 +780,7 @@ function result(res,fresh){const pct=res.total?Math.round(res.score/res.total*10
   ${backLink()?`<a class="btn2 wide" href="${esc(backLink())}">${IC.back} ${T('กลับไปที่การ์ดเชิญ','Back to the invitation')}</a>`:''}
   ${res.demo?`<button type="button" class="btn2 wide" id="again">${IC.again} ${T('เล่นอีกครั้ง','Play again')}</button>`:''}
   <div id="bd" style="width:100%"></div>
-  ${GAME.prize?`<p class="small">${T('ประกาศผู้ได้รางวัลในงาน','Winners announced at the wedding')} · ${esc(GAME.prize)}</p>`:''}
+  ${GAME.prize?`<p class="small">${T('ประกาศผู้ได้รางวัลในงาน','Winners announced at the wedding')} · ${esc(prizeText())}</p>`:''}
  </div>`);
  $('shareBtn').onclick=()=>sharePanel(res,pct,rkName);
  const ag=$('again');if(ag)ag.onclick=()=>{clearPlay();intro()};
@@ -768,9 +793,9 @@ function countUp(el,to,done){if(!to){el.textContent=to;done();return}let fin=fal
  const f=t=>{if(fin)return;const p=Math.min(1,(t-s)/d);el.textContent=Math.round((1-Math.pow(1-p,3))*to);if(p<1)requestAnimationFrame(f);else end()};requestAnimationFrame(f);setTimeout(end,d+400)}
 
 /* ---- sharing: text only, never the private game link or the guest's details ---- */
-function shareText(pct,rk){const a=names.A,b=names.B;
- return T(`ได้ ${pct}/100 คะแนนในเกม “รู้จักเราดีแค่ไหน” งานแต่งของ ${a} & ${b} ได้ตำแหน่ง “${rk}” ♡ ใครจะทำได้ดีกว่านี้บ้าง`,
-  `I scored ${pct}/100 on “How Well Do You Know Us?” for ${a} & ${b}’s wedding and earned “${rk}” ♡ Can you beat my score?`)}
+function shareText(pct,rk){const [a,b]=duo();
+ return T(`ได้ ${pct}/100 คะแนนในเกม “${title()}” งานแต่งของ ${a} & ${b} ได้ตำแหน่ง “${rk}” ♡ ใครจะทำได้ดีกว่านี้บ้าง`,
+  `I scored ${pct}/100 on “${title()}” for ${a} & ${b}’s wedding and earned “${rk}” ♡ Can you beat my score?`)}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();return ok}}
 function sharePanel(res,pct,rk){const p=$('sharePanel'),btn=$('shareBtn');if(!p.hidden){p.hidden=true;btn.setAttribute('aria-expanded','false');return}
  const text=shareText(pct,rk),canShare=!!navigator.share;
@@ -799,7 +824,7 @@ async function drawScore(res,pct,rk){const W=1080,H=1920,cv=document.createEleme
  x.strokeStyle='#C7A46A';x.lineWidth=3;arch(x,ax,ay,aw,ah);x.stroke();x.strokeStyle='rgba(199,164,106,.4)';x.lineWidth=2;arch(x,ax-16,ay-16,aw+32,ah+32);x.stroke();
  if(bow){const bw=300,bh=bw*bow.height/bow.width;x.drawImage(bow,W/2-bw*.46,ay-bh*.32,bw,bh)}
  const put=(t,font,size,color,y,max,w)=>{x.fillStyle=color;x.textAlign='center';x.textBaseline='alphabetic';let s=size;do{x.font=`${w||400} ${s}px ${font}`;s-=2}while(x.measureText(t).width>max&&s>20);x.fillText(t,W/2,y)};
- put(title(),EN?FD:FB,EN?64:58,'#39252A',760,900);put(`${names.A} & ${names.B}`,FS,96,'#7D2638',880,860);
+ put(title(),EN?FD:FB,EN?64:58,'#39252A',760,900);put(duo().join(' & '),FS,96,'#7D2638',880,860);
  /* figures in Trirong: Cormorant's are old-style (100 reads IOO) and a canvas can't ask for lining ones */
  const FN='Trirong,"Cormorant Garamond",serif';x.font=`400 214px ${FN}`;const a=String(pct);const aW=x.measureText(a).width+8;x.font=`400 82px ${FN}`;const b='%';const bW=x.measureText(b).width;const sx=(W-aW-bW)/2;
  x.textAlign='left';x.fillStyle='#39252A';x.font=`400 214px ${FN}`;x.fillText(a,sx,1196);x.fillStyle='#8A6A35';x.font=`400 82px ${FN}`;x.fillText(b,sx+aW,1196);
@@ -833,7 +858,7 @@ const DEMO_N=T(['พลอย','ณัฐ','เบน','อ้อม','ตี๋
 function demoBoard(){if(demoRows.length>=DEMO_N.length)demoRows=[];const add=demoRows.length<4?4-demoRows.length:1;
  for(let i=0;i<add;i++){demoRows.push({name:DEMO_N[demoRows.length],score:Math.min(6,Math.floor(Math.random()*5)+(demoRows.length>3?2:0)),total:6,ms:15000+Math.floor(Math.random()*60000)})}
  return demoRows.slice().sort((a,b)=>b.score-a.score||a.ms-b.ms).slice(0,10)}
-function board(){setTitle();paint('screen bb',`${deco('trophy','bb-trophy',240,224)}<h1 class="bb-t">${T('กระดานคะแนนเกมทายใจ','Quiz scoreboard')}</h1><p class="bb-names">${esc(names.A)} &amp; ${esc(names.B)}</p><div id="bd"></div><p class="small" style="text-align:center">${LIVE?T('อัปเดตทุก 10 วินาที','Updates every 10 seconds'):T('ตัวอย่าง: ผู้เล่นสมมติ','Preview: pretend players')}</p>`);
+function board(){setTitle();paint('screen bb',`${deco('trophy','bb-trophy',240,224)}<h1 class="bb-t">${T('กระดานคะแนนเกมทายใจ','Quiz scoreboard')}</h1><p class="bb-names">${duo().map(esc).join(' &amp; ')}</p><div id="bd"></div><p class="small" style="text-align:center">${LIVE?T('อัปเดตทุก 10 วินาที','Updates every 10 seconds'):T('ตัวอย่าง: ผู้เล่นสมมติ','Preview: pretend players')}</p>`);
  const tick=async()=>{let rows=[];if(LIVE){try{const j=await rpc('game_board',{p_token:TOKEN});rows=Array.isArray(j)?j:[]}catch(e){return}}else rows=demoBoard();renderBig(rows)};
  tick();setInterval(tick,LIVE?10000:4000)}
 

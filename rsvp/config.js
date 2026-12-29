@@ -13,6 +13,9 @@ window.RSVP_CONFIG = {
   // ใครเป็นเจ้าบ่าว/เจ้าสาว (ชื่อเล่นในแอปหรือชื่อบนการ์ด): เกมทายใจ (game/) ใช้ไอคอนหูกระต่าย/ชุดเจ้าสาวในคำถาม "ใคร"
   groom: ['มอธ', 'Moth', 'วชิรพงศ์'],
   bride: ['มน', 'Mon', 'มนชนก'],
+  // ในแอป "คนที่หนึ่ง" (ตั้งค่า › ข้อมูลงาน) คือใคร: 'bride' เจ้าสาว หรือ 'groom' เจ้าบ่าว
+  // คำตอบ "คุณเป็นแขกของ" บนการ์ดจะเข้าฝั่งที่ถูกในแอป ถ้าสลับชื่อในแอปให้แก้ตรงนี้ด้วย (หน้าการ์ดเชิญในแอปจะเตือน)
+  appA: 'bride',
   // ชื่อเต็มพร้อมนามสกุล แสดงเป็นลายเซ็นใต้ข้อความต้อนรับ
   fullA: 'วชิรพงศ์ อาภรณ์พงษ์',
   fullB: 'มนชนก อภิชนพงศ์พันธ์',
@@ -21,7 +24,7 @@ window.RSVP_CONFIG = {
   weddingDate: '2027-10-27',
   ceremonyTime: '09:09',   // เวลาฤกษ์พิธีช่วงเช้า (ยืนยันเวลาฤกษ์จริงอีกครั้ง)
   partyTime: '11:00',      // เวลาเริ่มเลี้ยงอาหารหลังพิธี
-  endTime: '13:00',        // เวลาจบงานโดยประมาณ
+  endTime: '13:00',        // เวลาจบงานโดยประมาณ (ตั้งในแอปได้ที่ แผนวันงาน › เลิกงานโดยประมาณ ค่าในแอปมาก่อนค่านี้)
   // ถ้าแก้วัน เวลาเริ่ม เวลาจบ หรือสถานที่ ให้แก้ wedding.ics (ปุ่มปฏิทินบน iPhone) ให้ตรงกันด้วย  node tests/smoke.mjs จะเตือนถ้าไม่ตรง
 
   welcome: 'เราสองคนตั้งใจเชิญคุณมาร่วมเป็นส่วนหนึ่งของวันสำคัญ ขอบคุณที่สละเวลาตอบรับ เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดีสำหรับทุกคน',
@@ -74,7 +77,7 @@ window.RSVP_CONFIG = {
     { time: '08:09', title: 'พิธีแห่ขันหมาก', zone: 'hall' },
     { time: '09:09', title: 'พิธีหลั่งน้ำพระพุทธมนต์', zone: 'hall', main: true, note: 'ร่วมรดน้ำอวยพรบ่าวสาว' },
     { time: '10:30', title: 'ถ่ายภาพร่วมกับบ่าวสาว', zone: 'hall' },
-    { time: '11:00', title: 'เลี้ยงอาหารกลางวัน', zone: 'hall', note: 'ถึงประมาณ 13:00 น.' },
+    { time: '11:00', title: 'เลี้ยงอาหารกลางวัน', zone: 'hall' },   // “ถึงประมาณ … น.” การ์ดเติมให้เองจากเวลาจบงาน
   ],
 
   // ---------- ธีมงาน (Theme) ----------
@@ -142,14 +145,12 @@ window.RSVP_CONFIG = {
   maxPlus: 1,              // จำนวนผู้ติดตามสูงสุดที่แขกเลือกได้ (กำหนดรายคนได้ในแอป › แขก › แก้ไขแขก › ผู้ติดตามได้สูงสุด)
 
   // ---------- คำถามที่แขกมักถาม ----------
-  // เรื่องการแต่งกายและเวลาที่ควรมาถึง การ์ดสร้างให้เองจากธีมและกำหนดการ
+  // เรื่องการแต่งกาย เวลาที่ควรมาถึง และเวลาเลิก การ์ดสร้างให้เองจากธีมและกำหนดการ
   // ใส่คำตอบ (a / aEn) เมื่อพร้อม คำถามที่ยังไม่มีคำตอบจะไม่แสดงให้แขกเห็น
   // (ข้อที่มีคำตอบแล้วเขียนจากข้อมูลในไฟล์นี้ ถ้าแก้วัน เวลา หรือสถานที่ อย่าลืมแก้คำตอบด้วย)
   faq: [
     { q: 'งานจัดในร่มหรือกลางแจ้ง', a: 'พิธีช่วงเช้าและเลี้ยงอาหารกลางวันจัดใน Rarin Hall ส่วนสวนเป็นมุมถ่ายรูป',
       qEn: 'Is it indoors or outdoors?', aEn: 'The morning ceremony and lunch are in Rarin Hall. The garden is our photo spot.' },
-    { q: 'งานเลิกกี่โมง', a: 'เลี้ยงอาหารกลางวันตั้งแต่ 11:00 น. และจบงานประมาณ 13:00 น.',
-      qEn: 'What time does it finish?', aEn: 'Lunch starts at 11:00 and we expect to wrap up around 1 pm.' },
     { q: 'พาผู้ติดตามมาด้วยได้ไหม', a: 'ในฟอร์มตอบรับจะเลือกจำนวนผู้ติดตามได้ตามที่เราเตรียมที่นั่งไว้ให้ ถ้าอยากพามาเพิ่ม ทักเรามาก่อนได้เลย',
       qEn: 'Can I bring a guest?', aEn: 'The reply form lets you choose as many guests as we’ve saved seats for. If you’d like to bring more, just message us first.' },
     { q: 'แจ้งเรื่องอาหารที่ทานไม่ได้อย่างไร', a: 'เลือกในฟอร์มตอบรับ ข้อ “ข้อจำกัดด้านอาหาร” แพ้อาหารอะไรพิมพ์บอกเราได้เลย เราจะแจ้งทีมอาหารให้',
@@ -202,7 +203,7 @@ window.RSVP_CONFIG = {
       { time: '08:09', title: 'Khan Maak procession', zone: 'hall', note: 'The groom’s joyful parade of gifts' },
       { time: '09:09', title: 'Water blessing ceremony', zone: 'hall', main: true, note: 'Pour water over our hands and share your blessing' },
       { time: '10:30', title: 'Photos with the couple', zone: 'hall' },
-      { time: '11:00', title: 'Lunch reception', zone: 'hall', note: 'Until about 1 pm' },
+      { time: '11:00', title: 'Lunch reception', zone: 'hall' },
     ],
     theme: {
       name: '',            // e.g. 'Riverside garden at dusk'
@@ -228,3 +229,14 @@ window.RSVP_CONFIG = {
     ]
   }
 };
+
+/* ส่วนนี้ไม่ต้องแก้ ทุกหน้าใช้ร่วมกัน: ใครเป็นเจ้าบ่าวเจ้าสาวดูจากรายชื่อ groom / bride ด้านบน
+   role(ชื่อ) = 'groom' | 'bride' | '' · letter(ชื่อ) = 'A' | 'B' ที่แอปใช้เก็บฝั่งของคนนั้น ('' = ไม่รู้จักชื่อ)
+   pair(ก, ข) = ชื่อสองคนเรียงแบบบนการ์ด (nameA ก่อน) ไม่ว่าในแอปใครเป็นคนที่หนึ่ง ชื่อที่ไม่รู้จักคงลำดับเดิม */
+window.RSVP_COUPLE = (function (R) {
+  function has(list, n) { return (list || []).some(function (x) { return String(x).trim().toLowerCase() === n; }); }
+  function role(n) { n = String(n || '').trim().toLowerCase(); return n && has(R.groom, n) ? 'groom' : n && has(R.bride, n) ? 'bride' : ''; }
+  function letter(n) { var r = role(n); return r && R.appA ? (r === R.appA ? 'A' : 'B') : ''; }
+  function pair(a, b) { var first = role(R.nameA); return first && role(b) === first && role(a) !== first ? [b, a] : [a, b]; }
+  return { role: role, letter: letter, pair: pair };
+})(window.RSVP_CONFIG);
