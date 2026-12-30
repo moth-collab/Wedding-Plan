@@ -1,7 +1,7 @@
 // Smoke test for OUR DAY. No dependencies: Node 22+ and a local Chrome or Edge.
 //
 //   node tests/smoke.mjs            all checks
-//   node tests/smoke.mjs app rsvp   only some groups (app, names, money, wall, venue, rsvp, reply, times, morning, savedate, links, game, quiz, team, desk, screens)
+//   node tests/smoke.mjs app rsvp   only some groups (app, names, money, plan, wall, venue, rsvp, reply, times, morning, savedate, links, game, quiz, team, desk, screens)
 //   node tests/smoke.mjs app --w=360 only one width (360, 390, 1280), so parts can run side by side
 //
 // What it checks:
@@ -315,6 +315,46 @@ const page = async (s, r) => { await s.evaluate(`location.hash = '#${r}'`); awai
 const text = (s, q) => s.evaluate(`[...document.querySelectorAll('${q}')].map(e => e.textContent).join(' | ').replace(/\\s+/g, ' ')`);
 // Fill the open dialog by the names of its fields and save it.
 async function fill(s, values) { await s.evaluate(`(() => { const f = document.getElementById('mform'), v = ${JSON.stringify(values)}; for (const k in v) { const e = f.elements[k]; if (e.type === 'checkbox') { if (e.checked !== v[k]) e.click(); } else { e.value = v[k]; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); } } f.requestSubmit(); })()`); await sleep(450); }
+
+// The plan as a whole: categories and prices that add up to more than the total have to be said on the home page (and stop being said when they fit),
+// the Thai morning has its own tasks, and a category without a vendor offers a message that never gives the budget away.
+async function planning(s, base) {
+  const click = async (q, ms = 400) => { const ok = await s.evaluate(`(() => { const b = document.querySelector(${JSON.stringify(q)}); if (!b) return false; b.click(); return true; })()`); if (!ok) fail('plan', 'no ' + q); await sleep(ms); };
+  const set = (q, v) => s.evaluate(`(() => { const e = document.querySelector(${JSON.stringify(q)}); e.value = ${JSON.stringify(String(v))}; e.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await ownDemo(s, base, 500000); await s.evaluate(`localStorage.removeItem('ourday-polite')`); // the choice is remembered, also from the width before
+  await page(s, 'budget');
+  for (const [cat, amt] of [['venue', 372000], ['photo', 40000], ['makeup', 15000], ['outfits', 40000], ['contingency', 25000]]) { await click('main [data-act="catBudget"]:not([data-id])', 250); await fill(s, { cat, amt: String(amt) }); }
+  await page(s, 'home'); if (await text(s, '.fit-ask')) fail('plan', 'warns although 492,000 fits 500,000');
+  await page(s, 'vendors'); await click('main [data-act="newVendor"]', 300); await fill(s, { name: 'สถานที่ทดสอบ', quoted: '400000' });
+  await page(s, 'home'); if (await text(s, '.fit-ask')) fail('plan', 'counts the price of a vendor who is only being looked at');
+  await page(s, 'budget'); await click('main [data-act="newExpense"]', 300);
+  const ven = await s.evaluate(`document.querySelector('#f_vendorId option:last-child').value`); await fill(s, { name: 'มัดจำสถานที่', vendorId: ven, estimated: '60000', agreed: '60000' });
+  await click('[data-act="payExp"]', 300); await click('[data-pall]', 300); await s.evaluate(`document.querySelector('#modal-root [data-close]')?.click()`); await sleep(400);
+  await page(s, 'home'); if (await text(s, '.fit-ask')) fail('plan', 'warns about 20,000 that the reserve of 25,000 covers');
+  await page(s, 'budget'); await click('main [data-act="catBudget"]:not([data-id])', 250); await fill(s, { cat: 'invites', amt: '50000' });
+  for (const r of ['home', 'budget']) { await page(s, r); const t = await text(s, '.fit-ask'); if (!/เกินงบ ฿70,000/.test(t) || !/฿542,000/.test(t) || !/฿28,000/.test(t)) fail('plan #' + r, 'should be 70,000 over (542,000 planned, the venue asks 28,000 more), it says: ' + (t || 'nothing')); if (/เหลืองบ/.test(await text(s, '.gap-ask'))) fail('plan #' + r, 'says money is left next to the warning'); await s.check('plan over budget #' + r); }
+  await page(s, 'home'); if (!/แผนเกินงบ ฿70,000/.test(await text(s, '.focus .fchips'))) fail('plan #home', 'the chip at the top is missing');
+  await click('.fit-ask [data-act="budgetFit"]'); if (!/฿570,000/.test(await text(s, '#fitSum')) || !/฿70,000/.test(await text(s, '#fitSum'))) fail('plan dialog', 'reads ' + await text(s, '#fitSum')); await s.check('plan dialog');
+  await click('#fitGrow', 200); if (!/พอดี/.test(await text(s, '#fitSum'))) fail('plan dialog', 'raising the total does not make it fit');
+  await set('#fitTotal', 500000); await set(await s.evaluate(`'#' + [...document.querySelectorAll('.fit-list li')].find(l => /การ์ดและ/.test(l.textContent)).querySelector('input').id`), 0); if (!/เกินงบรวม ฿20,000/.test(await text(s, '#fitSum'))) fail('plan dialog', 'changing a category does not count: ' + await text(s, '#fitSum'));
+  await click('#fitGrow', 200); await click('#fitSave', 600); if (await text(s, '.fit-ask')) fail('plan', 'still warns after the plan fits');
+  if (!/฿520,000/.test(await text(s, 'main .figs4'))) fail('plan', 'the new total was not saved');
+  await s.evaluate(`[...document.querySelectorAll('#toasts button')].pop()?.click()`); await sleep(500); if (!/฿70,000/.test(await text(s, '.fit-ask'))) fail('plan undo', 'undo did not bring the old budget back');
+  // vendors: nobody for photo, makeup, outfits, invites
+  await page(s, 'vendors'); const vf = await text(s, '.vfind'); if (!/4 หมวด/.test(vf) || !/^.*ช่างภาพ.*แต่งหน้า/.test(vf)) fail('plan vendors', 'reads ' + vf.slice(0, 200)); await s.check('plan vendors');
+  await click('.vfind [data-act="askVendor"][data-id="photo"]'); const msg = () => s.evaluate(`document.getElementById('vfMsg').value`);
+  let m = await msg(); if (!/ว่างไหม/.test(m) || !/RARIN/.test(m) || !/07:30/.test(m) || !/ค่ะ/.test(m)) fail('plan message', 'misses the day, place, hour or the polite word: ' + m); if (/40,?000|฿|Moth|Mon\b/.test(m)) fail('plan message', 'gives away the budget or the names');
+  await click('[data-p="ครับ"]', 150); m = await msg(); if (/ค่ะ/.test(m) || !/ครับ/.test(m)) fail('plan message', 'the polite word does not change'); await s.check('plan message');
+  await click('#vfAdd'); if ((await s.evaluate(`document.getElementById('f_cat').value + document.getElementById('f_status').value`)) !== 'photocontacted') fail('plan vendors', 'the new vendor does not start in its category'); await fill(s, { name: 'ช่างภาพทดสอบ' });
+  if (/ช่างภาพและวิดีโอ/.test(await text(s, '.vfind li'))) fail('plan vendors', 'photo still counts as without a vendor');
+  await s.evaluate(`[...document.querySelectorAll('.vcard')].find(c => /สถานที่ทดสอบ/.test(c.textContent)).querySelector('[data-act="askVendor"]').click()`); await sleep(400); m = await msg(); if (/ว่างไหม/.test(m) || !/รวมอาหาร/.test(m)) fail('plan message', 'asks a venue with a paid deposit whether the day is free: ' + m); await click('#modal-root [data-close]');
+  // the morning
+  await page(s, 'tasks'); if (await text(s, '[data-act="mornTasks"]')) fail('plan morning', 'asks although there is no checklist yet');
+  await click('main [data-act="newTask"]', 300); await fill(s, { title: 'งานแรก' }); await click('[data-act="mornTasks"]');
+  if ((await text(s, '#mtSave')).trim() !== 'เพิ่ม 10 งาน') fail('plan morning', 'should offer 10 with the monks left out: ' + await text(s, '#mtSave')); await s.check('plan morning dialog');
+  await click('#mtSave', 600); const tk = await text(s, '.trow'); if (!/จองพานขันหมาก/.test(tk) || !/สินสอด/.test(tk) || /นิมนต์พระ/.test(tk)) fail('plan morning', 'the ticked tasks are not in the list'); if (await text(s, '[data-act="mornTasks"]')) fail('plan morning', 'still asks'); await s.check('plan morning saved');
+  await click('main [data-act="templates"]'); if (!/พิธีเช้าแบบไทย/.test(await text(s, '#modal-root'))) fail('plan templates', 'the morning is not among the templates'); await s.check('plan templates');
+}
 
 // A deposit is not the whole price. With 50,000 noted for a venue that asks 500,000 and marked "paid in full", the app would count 450,000
 // too much as left over. It has to notice, say what will really be left, and take the full price with the rest in instalments.
@@ -963,7 +1003,7 @@ let br;
 try {
   br = await launch();
   console.log(`Browser: ${path.basename(br.exe)} · site: ${base} · Supabase and Apps Script blocked`);
-  const groups = [['app', app], ['names', names], ['money', money], ['wall', wall], ['venue', venue], ['rsvp', rsvp], ['reply', reply], ['times', times], ['morning', morning], ['savedate', savedate], ['links', links], ['game', game], ['quiz', quiz], ['team', team], ['desk', desk], ['screens', screens]].filter(([g]) => want(g));
+  const groups = [['app', app], ['names', names], ['money', money], ['plan', planning], ['wall', wall], ['venue', venue], ['rsvp', rsvp], ['reply', reply], ['times', times], ['morning', morning], ['savedate', savedate], ['links', links], ['game', game], ['quiz', quiz], ['team', team], ['desk', desk], ['screens', screens]].filter(([g]) => want(g));
   for (const vp of VIEWPORTS) {
     for (const [g, fn] of groups) {
       const s = await session(br.port, base, vp);
