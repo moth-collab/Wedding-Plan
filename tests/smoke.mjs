@@ -578,6 +578,9 @@ async function rsvp(s, base) {
       await sleep(1100);
     } else await sleep(400);
     if (label !== 'card TH') await noThai(s, 'rsvp ' + label);
+    // the front: both names whole inside the gold frame, one under the other, and the date in the first screen
+    const fr = await s.evaluate(`(() => { const f = document.querySelector('.hero-frame').getBoundingClientRect(), [a, b] = [...document.querySelectorAll('#names span')].map(e => e.getBoundingClientRect()), z = parseFloat(getComputedStyle(document.getElementById('names')).fontSize) * .2, d = document.getElementById('dateTh').getBoundingClientRect().bottom + scrollY; return Math.min(a.left, b.left) + z < f.left || Math.max(a.right, b.right) - z > f.right ? 'the names run into the frame' : b.top - a.top < z ? 'the names are not on two lines' : d > innerHeight ? 'the date is ' + Math.round(d - innerHeight) + 'px below the first screen' : ''; })()`);
+    if (fr) fail('rsvp ' + label, fr);
     if (label === 'card day-of' && !(await s.evaluate(`!!document.querySelector('#today .tt-n')?.textContent.trim()`))) fail(label, 'the guest’s table is missing from the day-of box');
     // walk every page so lazy parts (map, 3D, gallery) get a chance to run
     const n = await s.evaluate(`document.querySelectorAll('main section, section.page').length`);

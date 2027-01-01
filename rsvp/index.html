@@ -399,7 +399,8 @@ body.preview .hero-fl.fl-a{top:-4px}
 .hero-frame{position:absolute;inset:12px;border:1px solid rgba(199,164,106,.42);border-radius:4px;pointer-events:none}
 .hero-frame::after{content:'';position:absolute;inset:5px;border:1px solid rgba(199,164,106,.2);border-radius:2px}
 body.preview .hero-frame{top:4px}
-.hero-glow{position:absolute;left:50%;top:46%;width:min(120vw,980px);aspect-ratio:1.6;translate:-50% -50%;background:radial-gradient(closest-side,rgba(233,217,208,.7),rgba(233,217,208,0));pointer-events:none}
+/* paper grain under a soft light from above; both are gone before the next sheet begins, which is plain ivory */
+.hero-glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 60% at 50% 0,rgba(255,253,251,.95),rgba(255,253,251,0) 70%),url(img/deco/paper.webp) 0 0/256px;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent);pointer-events:none}
 .hero-in{position:relative;z-index:2;width:min(100% - 48px,760px);margin-inline:auto}
 .hero-copy{text-align:center;display:flex;flex-direction:column;align-items:center}
 .hero-mono{position:relative;display:flex;align-items:center;justify-content:center;width:78px;height:78px;margin:0 0 clamp(20px,4vw,30px);border:1px solid rgba(199,164,106,.75);border-radius:50%;font:400 1.75rem/1 var(--f-script);color:var(--burgundy);cursor:default;user-select:none}
@@ -408,21 +409,31 @@ body.preview .hero-frame{top:4px}
 .hero-mono:has(img){border:0;width:84px;height:84px}.hero-mono:has(img)::after{content:none}
 .hero-mono img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 7px rgba(91,23,37,.28))}
 .hero-mono i{font:italic 400 .52em var(--f-num);color:var(--gold-ink);margin:0 .14em}
-.p-to{margin:0 0 6px;font:400 clamp(2rem,1.6rem + 1.6vw,2.6rem)/1.4 var(--f-script);color:var(--burgundy)}
+.p-to{margin:0 0 6px;font:400 clamp(2rem,1.6rem + 1.6vw,2.6rem)/1.4 var(--f-script);color:#7A5C2C}
 html[lang=th] .p-to{margin-bottom:8px;font:400 1.375rem/1.6 var(--f-display)}
 @media (prefers-reduced-motion:no-preference){.p-to.in,.hero-invite.in{animation:greetIn .9s var(--ease) both}.hero-invite.in{animation-delay:.12s}}
 @keyframes greetIn{from{opacity:0;transform:translateY(10px)}}
 .hero-invite{margin:0;font:italic 400 clamp(1.25rem,1.1rem + .6vw,1.5rem)/1.5 var(--f-display);color:var(--ink-2)}
-html[lang=th] .hero-invite{font:400 clamp(1.1875rem,1.1rem + .4vw,1.375rem)/1.7 var(--f-display)}
-.names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.22em;margin:.1em 0 0;font:400 clamp(3.7rem,2.3rem + 6.4vw,7.6rem)/1.15 var(--f-script);color:var(--cocoa);outline:none;cursor:default}
-.names i{font:italic 400 .36em/1 var(--f-num);color:var(--gold-ink);translate:0 -.18em}
+html[lang=th] .hero-invite{font:400 clamp(1.125rem,1.05rem + .4vw,1.3125rem)/1.75 var(--f-display)}
+@media (max-width:560px){.hero-invite{max-width:15.5em;text-wrap:balance}}   /* in one line it ran into the gold frame */
+/* the names on two lines, set apart like a hand-lettered card: the first to the left, "&" and the second to the right. --n = letters in the longer one,
+   so a longer name gets smaller letters instead of running into the frame; on a wide screen the height of the window counts too, to keep the date in view */
+.names{--foil:linear-gradient(168deg,#8E2F43 18%,#5B1725 46%,#7D2638 62%,#4A101C 84%);display:grid;grid-template-columns:auto auto;justify-content:center;align-items:baseline;column-gap:.1em;width:max-content;max-width:100%;margin:.17em auto 0;font:400 min(6rem,(100vw - 64px)/(var(--n,4)*.62 + .9))/.9 var(--f-script);color:var(--wine);outline:none;cursor:default}
+@media (min-width:760px){.names{font-size:min(clamp(6rem,3.4rem + 5.6vw,8.4rem),max(5.4rem,15.5vh),80vw/(var(--n,4)*.62 + .9))}}
+.names span{padding:.2em .35em;margin:-.2em -.35em}
+.names span:first-of-type{grid-column:1/-1;justify-self:start;margin-left:-.62em}.names span:last-of-type{margin-right:-.5em}
+.names i{font:italic 400 .5em/1 var(--f-num);color:#A67C3D;align-self:center;justify-self:end;translate:0 .06em}
+/* wine ink that catches the light, like foil pressed into the paper */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){@media screen and (forced-colors:none){.names span{background:var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}}
+html.th-names .names{display:flex;flex-wrap:wrap;column-gap:.22em}html.th-names .names span{margin-inline:-.35em}html.th-names .names i{font-size:.36em;translate:0 -.18em}
 html.th-names .names{font-size:clamp(2.4rem,1.5rem + 5.6vw,5.2rem);line-height:1.62;margin-top:.3em}
 .divider.hero-div{width:min(250px,70vw);margin:clamp(12px,2.4vw,18px) auto clamp(16px,3vw,22px)}
-.date-th{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--cocoa)}
+.date-th{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--wine)}
 .date-th .wd{font:500 .8125rem/1.6 var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy)}
+.date-th .wd{display:flex;align-items:center;gap:14px}.date-th .wd::before,.date-th .wd::after{content:'';width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.date-th .wd::after{scale:-1 1}
 .date-th .wd:lang(th){letter-spacing:0;text-transform:none;font:400 clamp(1.0625rem,1rem + .3vw,1.1875rem)/1.6 var(--f-display)}
-.date-th .dm{font:500 clamp(1.6rem,1.35rem + 1.1vw,2.2rem)/1.3 var(--f-display);font-variant-numeric:lining-nums}
-.date-th .dm:lang(th){font:400 clamp(1.625rem,1.4rem + 1vw,2.125rem)/1.45 var(--f-display)}
+.date-th .dm{font:500 clamp(1.9rem,1.6rem + 1.5vw,2.75rem)/1.3 var(--f-display);font-variant-numeric:lining-nums}
+.date-th .dm:lang(th){font:400 clamp(1.875rem,1.6rem + 1.3vw,2.625rem)/1.4 var(--f-display)}
 .date-num{margin:6px 0 0;color:var(--ink-2);font-size:.9375rem}
 .hero-msg{max-width:30em;margin:clamp(16px,3vw,22px) 0 0;font:400 clamp(1.25rem,1.18rem + .3vw,1.4375rem)/1.55 var(--f-display);color:var(--ink-2);text-wrap:balance}
 html[lang=th] .hero-msg{max-width:34em;font:400 clamp(1.0625rem,1rem + .3vw,1.1875rem)/1.95 var(--f-display)}
@@ -464,7 +475,7 @@ html[lang=th] .hero-msg{max-width:34em;font:400 clamp(1.0625rem,1rem + .3vw,1.18
 @keyframes flSway{from{rotate:-1deg;scale:1}to{rotate:1.2deg;scale:1.02}}
 /* once the names are in, a gold light runs across them, like foil catching the light (the class is on only while it runs) */
 @media (prefers-reduced-motion:no-preference){
-  .names.sheen span{padding:.18em .35em;margin:-.18em -.35em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(100deg,var(--cocoa) 0 41%,#C7A46A 46%,#FFF1D2 50%,#C7A46A 54%,var(--cocoa) 59% 100%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:nameSheen 1.7s cubic-bezier(.45,.05,.3,1) both}
+  .names.sheen span{background:linear-gradient(100deg,rgba(199,164,106,0) 41%,#C7A46A 46%,#FFF1D2 50%,#C7A46A 54%,rgba(199,164,106,0) 59%) 100% 0/250% 100% no-repeat,var(--foil);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:nameSheen 1.7s cubic-bezier(.45,.05,.3,1) both}
 }
 @keyframes nameSheen{to{background-position:0 0}}
 
@@ -755,6 +766,7 @@ html[lang=en] .sos-h{font:400 1.5rem/1.3 var(--f-display)}
 .ess-t{margin:0;font:500 clamp(1.75rem,1.5rem + 1vw,2.125rem)/1.3 var(--f-display);color:var(--cocoa)}
 html[lang=th] .ess-t{font:300 clamp(1.75rem,1.55rem + .8vw,2.0625rem)/1.45 var(--f-display)}
 .divider{display:block;width:min(240px,70vw);height:auto;margin:10px auto 26px}
+.divider,.orn{filter:hue-rotate(10deg) saturate(.72) brightness(1.06)}   /* the picture is copper; the sprigs and the seal's heart are champagne gold */
 /* set in type like the details card of a printed invitation: the day in the middle, the hour and the place either side */
 .ess-card{position:relative;background:var(--paper);border:1px solid rgba(199,164,106,.6);border-radius:6px;box-shadow:var(--shadow);padding:clamp(30px,5vw,48px) clamp(24px,4.500vw,48px) clamp(28px,4vw,38px);text-align:center}
 .ess-card::before{content:'';position:absolute;inset:7px;border:1px solid rgba(199,164,106,.32);border-radius:3px;pointer-events:none}
@@ -1609,7 +1621,7 @@ if(PREVIEW&&!SAVE)document.body.classList.add('preview');   // the short card ha
 /* ---- cover ---- */
 $('demo').hidden=LIVE||SAVE;if(NOLINK&&LK.bad)$('demo').textContent=T('ไม่พบการ์ดเชิญของลิงก์นี้ จึงยังส่งคำตอบไม่ได้ กรุณาขอลิงก์ใหม่จากบ่าวสาว','We couldn’t find the invitation for this link, so replies can’t be sent yet. Please ask the couple for a new one.');else if(NOLINK)$('demo').textContent=T('หน้านี้เปิดโดยไม่มีรหัสการ์ดเชิญ จึงยังส่งคำตอบไม่ได้ กรุณาเปิดจากลิงก์ที่ได้รับจากบ่าวสาว','This page was opened without your invitation code, so replies can’t be sent yet. Please open the link the couple sent you.');else if(!LIVE&&TOKEN)$('demo').textContent=T('ลิงก์นี้ยังไม่ครบ กรุณาเปิดจากลิงก์ที่ได้รับจากเจ้าของงาน (หน้านี้แสดงเป็นตัวอย่าง)','This link is incomplete. Please open the one the couple sent you (showing a preview).');
 if(!LIVE){const dh=()=>document.body.style.setProperty('--demo-h',$('demo').offsetHeight+'px');dh();addEventListener('resize',dh)}
-$('names').innerHTML=`<span>${esc(C.nameA)}</span><i>&amp;</i><span>${esc(C.nameB)}</span>`;
+$('names').innerHTML=`<span>${esc(C.nameA)}</span><i>&amp;</i><span>${esc(C.nameB)}</span>`;$('names').style.setProperty('--n',Math.max(4,C.nameA.length,C.nameB.length));
 // a short line under the date; the couple can write their own as config.heroMessage (and en.heroMessage)
 $('heroMsg').textContent=C.heroMessage||T('พร้อมด้วยครอบครัวของเรา ขอเรียนเชิญร่วมเป็นเกียรติ และร่วมแบ่งปันความสุขในวันสำคัญของเรา','Together with our families, we would be honoured to have you with us as we begin our life together.');
 const INI=`${esc((C.nameA||'').trim().charAt(0))}<i>&amp;</i>${esc((C.nameB||'').trim().charAt(0))}`;
